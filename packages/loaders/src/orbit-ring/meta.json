@@ -1,0 +1,18 @@
+{
+  "id": "orbit-ring",
+  "name": "Orbit Ring",
+  "tag": "orbux-orbit-ring",
+  "tier": "css-svg",
+  "description": "A thin ring with a satellite dot orbiting a glowing core — mechanical and precise, it tightens while calling a tool.",
+  "tags": ["ring", "orbit", "satellite", "mechanical", "dependency-free"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["orbit-ring.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

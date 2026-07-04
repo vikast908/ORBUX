@@ -1,0 +1,18 @@
+{
+  "id": "arc-spinner",
+  "name": "Arc Spinner",
+  "tag": "orbux-arc-spinner",
+  "tier": "css-svg",
+  "description": "A rotating conic-gradient ring — indeterminate by default, or a determinate arc when progress is set.",
+  "tags": ["spinner", "ring", "gradient", "progress"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": true,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["arc-spinner.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

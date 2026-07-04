@@ -1,0 +1,18 @@
+{
+  "id": "dot-grid",
+  "name": "Dot Grid",
+  "tag": "orbux-dot-grid",
+  "tier": "css-svg",
+  "description": "A 3×3 grid of dots doing a diagonal wave ripple — faster while streaming, a checkerboard pulse for tools, all-green on done.",
+  "tags": ["grid", "dots", "wave", "minimal"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["dot-grid.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-accent"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "plasma-field",
+  "name": "Plasma Field",
+  "tag": "orbux-plasma-field",
+  "tier": "webgl",
+  "description": "A full-bleed layered-sine plasma, colored by theme and energized by state — great as a generating banner or background.",
+  "tags": ["plasma", "background", "field", "generative", "webgl"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["background", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["plasma-field.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

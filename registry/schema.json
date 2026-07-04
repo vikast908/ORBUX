@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://orbux.dev/schema/meta.json",
+  "title": "OrbUX loader metadata",
+  "description": "Schema for each loader's meta.json. Validated in CI and used by editors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "tag", "tier", "description", "states", "files", "version"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Unique, stable, kebab-case identifier (used in URLs and the CLI)."
+    },
+    "name": { "type": "string", "description": "Human-readable display name." },
+    "tag": {
+      "type": "string",
+      "pattern": "^orbux-[a-z0-9-]+$",
+      "description": "Custom element tag name."
+    },
+    "tier": {
+      "enum": ["css-svg", "canvas", "webgl", "lottie"],
+      "description": "Rendering technique."
+    },
+    "description": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "states": {
+      "type": "array",
+      "items": {
+        "enum": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"]
+      },
+      "description": "Agent states this loader visually distinguishes."
+    },
+    "supportsProgress": { "type": "boolean", "default": false },
+    "placement": {
+      "type": "array",
+      "items": { "enum": ["inline", "block", "background"] }
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "External npm dependencies (name -> semver range). Empty = dependency-free.",
+      "additionalProperties": { "type": "string" }
+    },
+    "internalDeps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "OrbUX workspace packages this loader relies on (e.g. @orbux/core)."
+    },
+    "files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Source files that make up the loader, relative to its folder."
+    },
+    "cssVars": { "type": "array", "items": { "type": "string" } },
+    "author": { "type": "string" },
+    "license": { "type": "string", "default": "MIT" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" }
+  }
+}

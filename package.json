@@ -1,0 +1,30 @@
+{
+  "name": "orbux",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An open-source collection of AI / agent loaders — from CSS spinners to WebGL orbs — unified by a framework-agnostic component contract and a state-driven agent model.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "registry": "node scripts/build-registry.mjs",
+    "site": "pnpm --filter @orbux/site dev",
+    "site:build": "pnpm registry && pnpm --filter @orbux/site build",
+    "dev": "pnpm registry && pnpm --filter @orbux/site dev",
+    "build": "pnpm registry && turbo run build",
+    "new:loader": "node scripts/new-loader.mjs",
+    "format": "biome format --write .",
+    "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.0",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp"]
+  }
+}

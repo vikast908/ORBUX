@@ -1,0 +1,23 @@
+{
+  "name": "@orbux/loaders",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The OrbUX loader collection — one self-contained folder per loader.",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@orbux/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

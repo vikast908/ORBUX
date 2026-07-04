@@ -1,0 +1,44 @@
+---
+import { type Loader, TIER_LABELS, primaryCode, formatBytes } from '../data/registry';
+
+interface Props {
+  loader: Loader;
+}
+
+const { loader } = Astro.props;
+const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
+const previewSize = loader.tier === 'webgl' ? 132 : 62;
+const source = primaryCode(loader);
+---
+
+<article class="card" data-card data-tier={loader.tier} data-loader-scope>
+  <div class="card-preview">
+    <span class="tier-badge">{TIER_LABELS[loader.tier]}</span>
+    <Tag data-orbux state="thinking" style={`--orbux-size:${previewSize}px`}></Tag>
+  </div>
+
+  <div class="card-body">
+    <div class="card-title">
+      <h3>{loader.name}</h3>
+      <span class="size">{formatBytes(loader.sizeBytes)}</span>
+    </div>
+    <p class="card-desc">{loader.description}</p>
+
+    <div class="state-switch">
+      {
+        loader.states.map((state, i) => (
+          <button class:list={['state-btn', { 'is-active': i === 1 }]} data-set-state={state}>
+            {state}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="card-actions">
+      <a class="btn btn-ghost mini" href={`/loaders/${loader.id}`}>View →</a>
+      <button class="btn btn-primary mini" data-copy-target={`#code-${loader.id}`}>Copy source</button>
+    </div>
+  </div>
+
+  <pre id={`code-${loader.id}`} class="sr-only">{source}</pre>
+</article>

@@ -1,0 +1,1103 @@
+{
+  "schema": "https://orbux.dev/schema/registry.json",
+  "version": 1,
+  "count": 22,
+  "tiers": [
+    "css-svg",
+    "canvas",
+    "webgl",
+    "lottie"
+  ],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error"
+  ],
+  "loaders": [
+    {
+      "id": "arc-spinner",
+      "name": "Arc Spinner",
+      "tag": "orbux-arc-spinner",
+      "tier": "css-svg",
+      "description": "A rotating conic-gradient ring — indeterminate by default, or a determinate arc when progress is set.",
+      "tags": [
+        "spinner",
+        "ring",
+        "gradient",
+        "progress"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": true,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "arc-spinner.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/arc-spinner",
+      "sizeBytes": 2832,
+      "code": {
+        "arc-spinner.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Arc Spinner — a rotating conic-gradient ring. Indeterminate by default; if a\n * `progress` value (0..1) is set it becomes a determinate arc filled to that\n * fraction. Turns a full green ring on done, red on error.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 1.1s; --_p: 0%; }\n.ring {\n  inline-size: 100%;\n  block-size: 100%;\n  border-radius: 50%;\n  background: conic-gradient(from 0deg,\n    transparent 0%,\n    color-mix(in srgb, var(--orbux-color, #6366f1) 55%, transparent) 55%,\n    var(--orbux-color, #6366f1) 85%,\n    var(--orbux-color-2, #a855f7) 100%);\n  -webkit-mask: radial-gradient(farthest-side, #0000 76%, #000 78%);\n  mask: radial-gradient(farthest-side, #0000 76%, #000 78%);\n  animation: orbux-arc-spin calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;\n}\n\n@keyframes orbux-arc-spin { to { transform: rotate(360deg); } }\n\n/* ---- indeterminate state speeds ---- */\n:host([data-state=\"thinking\"])     { --_dur: 1.1s; }\n:host([data-state=\"streaming\"])    { --_dur: 0.7s; }\n:host([data-state=\"tool-calling\"]) { --_dur: 0.9s; }\n:host([data-state=\"idle\"])         { --_dur: 2.6s; }\n:host([data-state=\"waiting\"])      { --_dur: 2.2s; }\n\n/* ---- determinate (progress set) ---- */\n:host([data-determinate]) .ring {\n  animation: none;\n  background: conic-gradient(\n    var(--orbux-color-2, #a855f7) var(--_p),\n    color-mix(in srgb, var(--orbux-color, #6366f1) 18%, transparent) 0);\n}\n\n/* ---- done / error (override determinate) ---- */\n:host([data-state=\"done\"]) .ring {\n  animation: none;\n  background: conic-gradient(var(--orbux-color-accent, #22c55e) 100%, transparent 0);\n}\n:host([data-state=\"error\"]) .ring {\n  animation: none;\n  background: conic-gradient(var(--orbux-color-accent, #ef4444) 100%, transparent 0);\n}\n\n/* ---- run state ---- */\n:host([data-paused=\"true\"]) .ring { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .ring { animation: none !important; }\n`;\n\nexport class OrbuxArcSpinner extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const ring = document.createElement('div');\n    ring.className = 'ring';\n    ring.setAttribute('part', 'ring');\n    this.root.append(style, ring);\n  }\n\n  protected onProgressChange(progress: number | null): void {\n    if (progress == null) {\n      this.removeAttribute('data-determinate');\n    } else {\n      this.setAttribute('data-determinate', '');\n      this.style.setProperty('--_p', `${(progress * 100).toFixed(1)}%`);\n    }\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-arc-spinner')) {\n  customElements.define('orbux-arc-spinner', OrbuxArcSpinner);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-arc-spinner': OrbuxArcSpinner;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "aurora-orb",
+      "name": "Aurora Orb",
+      "tag": "orbux-aurora-orb",
+      "tier": "webgl",
+      "description": "A sphere of flowing aurora ribbons. Color and energy shift with state; supports a progress ring.",
+      "tags": [
+        "orb",
+        "aurora",
+        "gradient",
+        "hero",
+        "webgl",
+        "fluid"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": true,
+      "placement": [
+        "block",
+        "background"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "aurora-orb.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/aurora-orb",
+      "sizeBytes": 3589,
+      "code": {
+        "aurora-orb.ts": "import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';\n\nconst FRAG = /* glsl */ `\nprecision highp float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform vec3  uColorA;\nuniform vec3  uColorB;\nuniform float uActivity;\nuniform float uProgress;\n\nvoid main() {\n  vec2 uv = (gl_FragCoord.xy * 2.0 - uRes) / min(uRes.x, uRes.y);\n  float r = length(uv);\n  float t = uTime;\n\n  // layered aurora ribbons advected over time\n  float bands = 0.0;\n  for (int i = 0; i < 4; i++) {\n    float fi = float(i);\n    bands += sin(uv.x * (2.5 + fi) + t * (0.5 + fi * 0.35)\n              + sin(uv.y * 2.0 - t * 0.4) * (1.0 + uActivity)) * (0.5 / (fi + 1.0));\n  }\n  float ang = atan(uv.y, uv.x);\n  float shade = clamp(0.5 + 0.5 * bands + 0.18 * sin(ang * 3.0 + t), 0.0, 1.0);\n  vec3 col = mix(uColorA, uColorB, shade);\n\n  float body = smoothstep(0.92, 0.6, r);\n  float glow = smoothstep(1.3, 0.0, r) * (0.3 + 0.45 * uActivity);\n  float rim = smoothstep(0.92, 0.88, r) - smoothstep(0.88, 0.68, r);\n  col += rim * 0.4;\n\n  if (uProgress >= 0.0) {\n    float a01 = (ang + 3.14159265) / 6.2831853;\n    float ring = smoothstep(0.03, 0.0, abs(r - 0.97));\n    col = mix(col, vec3(1.0), ring * step(a01, uProgress) * 0.9);\n  }\n\n  vec3 outCol = col * body + mix(uColorA, uColorB, 0.5) * glow;\n  gl_FragColor = vec4(outCol, max(body, glow));\n}\n`;\n\ntype RGB = [number, number, number];\ninterface Visual {\n  activity: number;\n  a: RGB;\n  b: RGB;\n}\n\nconst STATE_VISUALS: Record<AgentState, Visual> = {\n  idle: { activity: 0.15, a: [0.16, 0.24, 0.44], b: [0.2, 0.5, 0.55] },\n  thinking: { activity: 0.5, a: [0.36, 0.32, 0.9], b: [0.3, 0.72, 0.86] },\n  streaming: { activity: 0.95, a: [0.2, 0.72, 0.85], b: [0.5, 0.95, 0.8] },\n  'tool-calling': { activity: 0.75, a: [0.13, 0.72, 0.5], b: [0.65, 0.9, 0.35] },\n  waiting: { activity: 0.2, a: [0.28, 0.32, 0.52], b: [0.4, 0.55, 0.68] },\n  done: { activity: 0.28, a: [0.13, 0.7, 0.42], b: [0.5, 0.92, 0.6] },\n  error: { activity: 0.55, a: [0.82, 0.2, 0.3], b: [0.95, 0.55, 0.35] },\n};\n\n/**\n * Aurora Orb — a sphere of flowing aurora ribbons. Color and energy shift with\n * state; supports a `progress` ring.\n */\nexport class OrbuxAuroraOrb extends ShaderElement {\n  #act = 0.5;\n  #a: RGB = [0.36, 0.32, 0.9];\n  #b: RGB = [0.3, 0.72, 0.86];\n\n  protected fragmentSource(): string {\n    return FRAG;\n  }\n\n  protected override timeScale(): number {\n    return 0.4 + this.#act;\n  }\n\n  protected override fallbackBackground(): string {\n    return 'background:radial-gradient(circle at 40% 35%,var(--orbux-color-2,#4ade80),var(--orbux-color,#6366f1) 72%);';\n  }\n\n  protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {\n    const v = STATE_VISUALS[info.state];\n    let ta = v.a;\n    let tb = v.b;\n    if (info.state !== 'done' && info.state !== 'error') {\n      ta = this.cssColorRGB('--orbux-color', v.a);\n      tb = this.cssColorRGB('--orbux-color-2', v.b);\n    }\n    const k = clamp(info.dt * 3.5, 0, 1);\n    this.#act = lerp(this.#act, v.activity, k);\n    for (let i = 0; i < 3; i++) {\n      this.#a[i] = lerp(this.#a[i] ?? 0, ta[i] ?? 0, k);\n      this.#b[i] = lerp(this.#b[i] ?? 0, tb[i] ?? 0, k);\n    }\n    gl.uniform3fv(this.uniform('uColorA'), this.#a);\n    gl.uniform3fv(this.uniform('uColorB'), this.#b);\n    gl.uniform1f(this.uniform('uActivity'), this.#act);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-aurora-orb')) {\n  customElements.define('orbux-aurora-orb', OrbuxAuroraOrb);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-aurora-orb': OrbuxAuroraOrb;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "breathing-ring",
+      "name": "Breathing Ring",
+      "tag": "orbux-breathing-ring",
+      "tier": "css-svg",
+      "description": "A soft glowing ring that breathes while a dashed segment rotates around it — calm and meditative, green on done.",
+      "tags": [
+        "ring",
+        "breathe",
+        "minimal",
+        "calm"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "breathing-ring.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/breathing-ring",
+      "sizeBytes": 3361,
+      "code": {
+        "breathing-ring.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Breathing Ring — a soft glowing ring that breathes while a dashed segment\n * slowly rotates around it. Calm and meditative: slow when idle, brighter and\n * faster while streaming, the segment spins up while calling a tool, a solid\n * green ring on `done`, red on `error`.\n */\nconst STYLES = /* css */ `\n:host { --_breath: 3.4s; --_spin: 3s; }\n.ring { display: grid; place-items: center; inline-size: 100%; block-size: 100%; }\nsvg { inline-size: 100%; block-size: 100%; overflow: visible; }\n.halo {\n  fill: none;\n  stroke: var(--orbux-color, #6366f1);\n  stroke-width: 7;\n  transform-box: fill-box;\n  transform-origin: center;\n  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--orbux-color, #6366f1) 55%, transparent));\n  animation: orbux-breathe calc(var(--_breath) * var(--orbux-speed-scale)) ease-in-out infinite;\n}\n.dash {\n  fill: none;\n  stroke: var(--orbux-color-2, #a855f7);\n  stroke-width: 7;\n  stroke-linecap: round;\n  stroke-dasharray: 22 78;\n  transform-box: fill-box;\n  transform-origin: center;\n  animation: orbux-spin calc(var(--_spin) * var(--orbux-speed-scale)) linear infinite;\n}\n@keyframes orbux-breathe {\n  0%, 100% { transform: scale(0.86); opacity: 0.55; }\n  50%      { transform: scale(1.04); opacity: 1; }\n}\n@keyframes orbux-spin { to { transform: rotate(360deg); } }\n\n/* ---- states ---- */\n:host([data-state=\"idle\"])         { --_breath: 6s;   --_spin: 6s; }\n:host([data-state=\"waiting\"])      { --_breath: 5s;   --_spin: 5s; }\n:host([data-state=\"thinking\"])     { --_breath: 3.4s; --_spin: 3s; }\n:host([data-state=\"streaming\"])    { --_breath: 2s;   --_spin: 2s; }\n:host([data-state=\"tool-calling\"]) { --_breath: 3s;   --_spin: 1s; }\n\n:host([data-state=\"done\"]) .halo { stroke: var(--orbux-color-accent, #22c55e); animation-duration: calc(4s * var(--orbux-speed-scale)); }\n:host([data-state=\"done\"]) .dash { display: none; }\n\n:host([data-state=\"error\"]) { --_breath: 2.4s; }\n:host([data-state=\"error\"]) .halo { stroke: var(--orbux-color-accent, #ef4444); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--orbux-color-accent, #ef4444) 55%, transparent)); }\n:host([data-state=\"error\"]) .dash { stroke: var(--orbux-color-accent, #ef4444); }\n\n:host([data-paused=\"true\"]) .halo,\n:host([data-paused=\"true\"]) .dash { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .halo,\n:host([data-reduced-motion=\"true\"]) .dash { animation: none !important; transform: none; opacity: 0.9; }\n`;\n\nexport class OrbuxBreathingRing extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const ring = document.createElement('div');\n    ring.className = 'ring';\n    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\n    svg.setAttribute('viewBox', '0 0 100 100');\n    svg.innerHTML =\n      '<circle class=\"halo\" part=\"halo\" cx=\"50\" cy=\"50\" r=\"34\"/>' +\n      '<circle class=\"dash\" part=\"dash\" cx=\"50\" cy=\"50\" r=\"34\" pathLength=\"100\"/>';\n    ring.appendChild(svg);\n    this.root.append(style, ring);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-breathing-ring')) {\n  customElements.define('orbux-breathing-ring', OrbuxBreathingRing);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-breathing-ring': OrbuxBreathingRing;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "comet-track",
+      "name": "Comet Track",
+      "tag": "orbux-comet-track",
+      "tier": "css-svg",
+      "description": "A bright comet tracing a rounded-square track — fast for tools, parked on a green track on done, red on error.",
+      "tags": [
+        "comet",
+        "track",
+        "orbit",
+        "mechanical"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "comet-track.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/comet-track",
+      "sizeBytes": 2451,
+      "code": {
+        "comet-track.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Comet Track — a bright comet tracing a rounded-square track. Fast while\n * calling a tool, medium while streaming, parked on an accent-green track on\n * `done`, red on `error`.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 2.4s; }\nsvg { inline-size: 100%; block-size: 100%; overflow: visible; }\n.track {\n  fill: none;\n  stroke: color-mix(in srgb, var(--orbux-color, #6366f1) 30%, transparent);\n  stroke-width: 6;\n}\n.comet {\n  fill: none;\n  stroke: var(--orbux-color-2, #a855f7);\n  stroke-width: 6;\n  stroke-linecap: round;\n  stroke-dasharray: 42 258;\n  filter: drop-shadow(0 0 5px var(--orbux-color-2, #a855f7));\n  animation: orbux-comet calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;\n}\n@keyframes orbux-comet { to { stroke-dashoffset: -300; } }\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])     { --_dur: 2.4s; }\n:host([data-state=\"streaming\"])    { --_dur: 1.5s; }\n:host([data-state=\"tool-calling\"]) { --_dur: 0.9s; }\n:host([data-state=\"idle\"]),\n:host([data-state=\"waiting\"])      { --_dur: 4.5s; }\n\n:host([data-state=\"done\"]) .comet { opacity: 0; }\n:host([data-state=\"done\"]) .track { stroke: var(--orbux-color-accent, #22c55e); }\n\n:host([data-state=\"error\"]) .comet { stroke: var(--orbux-color-accent, #ef4444); filter: drop-shadow(0 0 5px var(--orbux-color-accent, #ef4444)); }\n:host([data-state=\"error\"]) .track { stroke: color-mix(in srgb, var(--orbux-color-accent, #ef4444) 30%, transparent); }\n\n:host([data-paused=\"true\"]) .comet { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .comet { animation: none !important; }\n`;\n\nexport class OrbuxCometTrack extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\n    svg.setAttribute('viewBox', '0 0 100 100');\n    svg.innerHTML =\n      '<rect class=\"track\" part=\"track\" x=\"16\" y=\"16\" width=\"68\" height=\"68\" rx=\"22\" pathLength=\"300\"/>' +\n      '<rect class=\"comet\" part=\"comet\" x=\"16\" y=\"16\" width=\"68\" height=\"68\" rx=\"22\" pathLength=\"300\"/>';\n    this.root.append(style, svg);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-comet-track')) {\n  customElements.define('orbux-comet-track', OrbuxCometTrack);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-comet-track': OrbuxCometTrack;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "dot-grid",
+      "name": "Dot Grid",
+      "tag": "orbux-dot-grid",
+      "tier": "css-svg",
+      "description": "A 3×3 grid of dots doing a diagonal wave ripple — faster while streaming, a checkerboard pulse for tools, all-green on done.",
+      "tags": [
+        "grid",
+        "dots",
+        "wave",
+        "minimal"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "dot-grid.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/dot-grid",
+      "sizeBytes": 2650,
+      "code": {
+        "dot-grid.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Dot Grid — a 3×3 grid of dots doing a diagonal wave ripple. Faster while\n * streaming, a checkerboard pulse while calling a tool, all-green on `done`,\n * red flicker on `error`.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 1.4s; }\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-template-rows: repeat(3, 1fr);\n  gap: 14%;\n  inline-size: 100%; block-size: 100%;\n  place-items: center;\n  padding: 10%;\n  box-sizing: border-box;\n}\n.grid i {\n  inline-size: 100%; aspect-ratio: 1; border-radius: 50%;\n  background: var(--orbux-color, #6366f1);\n  animation: orbux-dg calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite;\n  animation-delay: calc(var(--_dur) * var(--d, 0) * 0.13 * var(--orbux-speed-scale));\n}\n@keyframes orbux-dg {\n  0%, 60%, 100% { transform: scale(0.45); opacity: 0.35; }\n  30%           { transform: scale(1);    opacity: 1;    }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])  { --_dur: 1.4s; }\n:host([data-state=\"streaming\"]) { --_dur: 0.85s; }\n:host([data-state=\"idle\"]),\n:host([data-state=\"waiting\"])   { --_dur: 2.6s; }\n:host([data-state=\"tool-calling\"]) { --_dur: 1s; }\n:host([data-state=\"tool-calling\"]) .grid i {\n  animation-delay: calc(var(--_dur) * var(--p, 0) * 0.5 * var(--orbux-speed-scale));\n}\n\n:host([data-state=\"done\"]) .grid i {\n  animation: none;\n  transform: scale(0.9);\n  opacity: 1;\n  background: var(--orbux-color-accent, #22c55e);\n}\n:host([data-state=\"error\"]) { --_dur: 0.5s; }\n:host([data-state=\"error\"]) .grid i {\n  background: var(--orbux-color-accent, #ef4444);\n  animation-delay: 0s;\n}\n\n:host([data-paused=\"true\"]) .grid i { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .grid i { animation: none !important; transform: none; opacity: 0.8; }\n`;\n\nexport class OrbuxDotGrid extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const grid = document.createElement('div');\n    grid.className = 'grid';\n    grid.setAttribute('part', 'grid');\n    for (let r = 0; r < 3; r++) {\n      for (let c = 0; c < 3; c++) {\n        const dot = document.createElement('i');\n        dot.style.setProperty('--d', String(r + c));\n        dot.style.setProperty('--p', String((r + c) % 2));\n        grid.appendChild(dot);\n      }\n    }\n    this.root.append(style, grid);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-dot-grid')) {\n  customElements.define('orbux-dot-grid', OrbuxDotGrid);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-dot-grid': OrbuxDotGrid;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "energy-core",
+      "name": "Energy Core",
+      "tag": "orbux-energy-core",
+      "tier": "webgl",
+      "description": "A pulsing hot core with a turbulent corona of flares — intense while streaming, unstable red on error, calm green on done. Supports a progress ring.",
+      "tags": [
+        "core",
+        "energy",
+        "sun",
+        "corona",
+        "webgl",
+        "premium"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": true,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "energy-core.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/energy-core",
+      "sizeBytes": 3816,
+      "code": {
+        "energy-core.ts": "import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';\n\nconst FRAG = /* glsl */ `\nprecision highp float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform vec3  uColorA;   // outer / corona\nuniform vec3  uColorB;   // hot inner\nuniform float uActivity;\nuniform float uProgress;\n\nfloat hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }\nfloat noise(vec2 p){\n  vec2 i=floor(p), f=fract(p);\n  float a=hash(i), b=hash(i+vec2(1,0)), c=hash(i+vec2(0,1)), d=hash(i+vec2(1,1));\n  vec2 u=f*f*(3.0-2.0*f);\n  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;\n}\nfloat fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.0; a*=0.5;} return v; }\n\nvoid main(){\n  vec2 uv=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);\n  float r=length(uv); float ang=atan(uv.y,uv.x); float t=uTime;\n\n  // turbulent corona: noise flares modulated by angle & time\n  float flare=fbm(vec2(ang*2.5, t*0.9)) + fbm(vec2(ang*5.0 - t*0.6, t*0.4))*0.5;\n  float coronaR=0.34 + flare*0.5*(0.5+uActivity);\n  float corona=smoothstep(coronaR, coronaR-0.4, r)*(0.55+0.45*uActivity);\n\n  // pulsing hot core\n  float pulse=0.85+0.15*sin(t*3.0);\n  float core=smoothstep(0.34, 0.0, r)*pulse;\n\n  vec3 col=mix(uColorA, uColorB, core);\n  col=mix(col, uColorA, corona*0.5);\n  col+=vec3(core*0.85);\n  float glow=smoothstep(1.25,0.0,r)*0.3*uActivity;\n  float alpha=clamp(core + corona + glow, 0.0, 1.0);\n\n  if(uProgress>=0.0){\n    float a01=(ang+3.14159265)/6.2831853;\n    float ring=smoothstep(0.03,0.0,abs(r-0.9));\n    float f=ring*step(a01,uProgress);\n    col=mix(col, vec3(1.0), f*0.9);\n    alpha=max(alpha, f);\n  }\n  gl_FragColor=vec4(col, alpha);\n}\n`;\n\ntype RGB = [number, number, number];\ninterface Visual {\n  act: number;\n  a: RGB;\n  b: RGB;\n}\n\nconst STATE_VISUALS: Record<AgentState, Visual> = {\n  idle: { act: 0.15, a: [0.3, 0.25, 0.6], b: [0.6, 0.5, 0.95] },\n  thinking: { act: 0.5, a: [0.4, 0.3, 0.9], b: [0.8, 0.6, 1.0] },\n  streaming: { act: 0.95, a: [0.3, 0.6, 1.0], b: [0.75, 0.95, 1.0] },\n  'tool-calling': { act: 0.72, a: [0.1, 0.7, 0.6], b: [0.6, 1.0, 0.8] },\n  waiting: { act: 0.2, a: [0.35, 0.35, 0.6], b: [0.6, 0.6, 0.85] },\n  done: { act: 0.3, a: [0.15, 0.6, 0.35], b: [0.6, 1.0, 0.7] },\n  error: { act: 0.6, a: [0.7, 0.15, 0.2], b: [1.0, 0.5, 0.3] },\n};\n\n/** Energy Core — a pulsing hot core with a turbulent corona of flares. */\nexport class OrbuxEnergyCore extends ShaderElement {\n  #act = 0.5;\n  #a: RGB = [0.4, 0.3, 0.9];\n  #b: RGB = [0.8, 0.6, 1.0];\n\n  protected fragmentSource(): string {\n    return FRAG;\n  }\n  protected override timeScale(): number {\n    return 0.4 + this.#act;\n  }\n  protected override fallbackBackground(): string {\n    return 'background:radial-gradient(circle at 50% 50%,#ffffff,var(--orbux-color-2,#f0abfc) 30%,var(--orbux-color,#6366f1) 75%);';\n  }\n\n  protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {\n    const v = STATE_VISUALS[info.state];\n    let a = v.a;\n    let b = v.b;\n    if (info.state !== 'done' && info.state !== 'error') {\n      a = this.cssColorRGB('--orbux-color', v.a);\n      b = this.cssColorRGB('--orbux-color-2', v.b);\n    }\n    const k = clamp(info.dt * 3.5, 0, 1);\n    this.#act = lerp(this.#act, v.act, k);\n    for (let i = 0; i < 3; i++) {\n      this.#a[i] = lerp(this.#a[i] ?? 0, a[i] ?? 0, k);\n      this.#b[i] = lerp(this.#b[i] ?? 0, b[i] ?? 0, k);\n    }\n    gl.uniform3fv(this.uniform('uColorA'), this.#a);\n    gl.uniform3fv(this.uniform('uColorB'), this.#b);\n    gl.uniform1f(this.uniform('uActivity'), this.#act);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-energy-core')) {\n  customElements.define('orbux-energy-core', OrbuxEnergyCore);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-energy-core': OrbuxEnergyCore;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "flow-field",
+      "name": "Flow Field",
+      "tag": "orbux-flow-field",
+      "tier": "canvas",
+      "description": "Particles advected by a smooth noise flow field, leaving fading trails — converges on done, turns turbulent on error.",
+      "tags": [
+        "flow",
+        "field",
+        "particles",
+        "generative",
+        "noise"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "flow-field.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/flow-field",
+      "sizeBytes": 4338,
+      "code": {
+        "flow-field.ts": "import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';\n\nconst TAU = Math.PI * 2;\n\ninterface Particle {\n  x: number;\n  y: number;\n  tint: number;\n}\n\ninterface Tune {\n  speed: number;\n  pull: number; // toward center (converge)\n  turb: number; // random turbulence\n  fade: number; // trail fade\n}\n\nconst STATE_TUNE: Record<AgentState, Tune> = {\n  idle: { speed: 0.25, pull: 0, turb: 0, fade: 0.06 },\n  thinking: { speed: 0.55, pull: 0, turb: 0, fade: 0.1 },\n  streaming: { speed: 1.2, pull: 0, turb: 0, fade: 0.16 },\n  'tool-calling': { speed: 0.9, pull: 0.12, turb: 0, fade: 0.14 },\n  waiting: { speed: 0.3, pull: 0, turb: 0, fade: 0.07 },\n  done: { speed: 0.5, pull: 0.6, turb: 0, fade: 0.12 },\n  error: { speed: 0.8, pull: 0, turb: 0.8, fade: 0.14 },\n};\n\n/**\n * Flow Field — particles advected by a smooth pseudo-noise flow field, leaving\n * short fading trails. Elegant generative motion that converges on `done` and\n * turns turbulent on `error`.\n */\nexport class OrbuxFlowField extends Canvas2DElement {\n  #particles: Particle[] = [];\n  #cur: Tune = { ...STATE_TUNE.thinking };\n\n  protected override keepAnimating(): boolean {\n    return true;\n  }\n\n  protected override setup(): void {\n    this.#seed();\n  }\n  protected override onResize(): void {\n    this.#seed();\n  }\n\n  #seed(): void {\n    const count = clamp(Math.round(Math.min(this.width, this.height) * 1.0), 40, 150);\n    this.#particles = Array.from({ length: count }, (_, i) => ({\n      x: Math.random() * this.width,\n      y: Math.random() * this.height,\n      tint: i % 2,\n    }));\n  }\n\n  #flow(nx: number, ny: number, time: number): number {\n    return (\n      (Math.sin(nx * 3.2 + time * 0.4) +\n        Math.cos(ny * 3.0 - time * 0.3) +\n        Math.sin((nx + ny) * 4.0 + time * 0.2)) *\n      1.4\n    );\n  }\n\n  protected draw(info: OrbuxFrameInfo): void {\n    const ctx = this.ctx;\n    if (!ctx) return;\n    const t = STATE_TUNE[info.state];\n    const k = clamp(info.dt * 3, 0, 1);\n    this.#cur.speed = lerp(this.#cur.speed, t.speed, k);\n    this.#cur.pull = lerp(this.#cur.pull, t.pull, k);\n    this.#cur.turb = lerp(this.#cur.turb, t.turb, k);\n    this.#cur.fade = lerp(this.#cur.fade, t.fade, k);\n\n    const c1 = this.cssColor('--orbux-color', '#6366f1');\n    const c2 = this.cssColor('--orbux-color-2', '#a855f7');\n    const terminal =\n      info.state === 'done'\n        ? this.cssColor('--orbux-color-accent', '#22c55e')\n        : info.state === 'error'\n          ? this.cssColor('--orbux-color-accent', '#ef4444')\n          : null;\n\n    const w = this.width;\n    const h = this.height;\n    const reach = Math.min(w, h);\n    const spd = reach * 0.35 * this.#cur.speed * (0.5 + info.speed);\n\n    // fade previous frame (keeps transparency, leaves trails)\n    ctx.globalCompositeOperation = 'destination-out';\n    ctx.fillStyle = `rgba(0,0,0,${this.#cur.fade})`;\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.globalCompositeOperation = 'lighter';\n    for (const p of this.#particles) {\n      const nx = p.x / w;\n      const ny = p.y / h;\n      let ang = this.#flow(nx, ny, info.elapsed);\n      let vx = Math.cos(ang);\n      let vy = Math.sin(ang);\n      if (this.#cur.pull > 0) {\n        vx += (0.5 - nx) * this.#cur.pull * 3;\n        vy += (0.5 - ny) * this.#cur.pull * 3;\n      }\n      if (this.#cur.turb > 0) {\n        vx += (Math.random() - 0.5) * this.#cur.turb * 2;\n        vy += (Math.random() - 0.5) * this.#cur.turb * 2;\n      }\n      p.x += vx * spd * info.dt;\n      p.y += vy * spd * info.dt;\n\n      // wrap unless strongly converging\n      if (this.#cur.pull < 0.3) {\n        if (p.x < 0) p.x += w;\n        else if (p.x > w) p.x -= w;\n        if (p.y < 0) p.y += h;\n        else if (p.y > h) p.y -= h;\n      }\n\n      const color = terminal ?? (p.tint ? c2 : c1);\n      const s = Math.max(1, reach * 0.012);\n      ctx.beginPath();\n      ctx.arc(p.x, p.y, s, 0, TAU);\n      ctx.fillStyle = color;\n      ctx.shadowBlur = s * 2.5;\n      ctx.shadowColor = color;\n      ctx.fill();\n    }\n\n    ctx.globalCompositeOperation = 'source-over';\n    ctx.shadowBlur = 0;\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-flow-field')) {\n  customElements.define('orbux-flow-field', OrbuxFlowField);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-flow-field': OrbuxFlowField;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "gradient-blob",
+      "name": "Gradient Blob",
+      "tag": "orbux-gradient-blob",
+      "tier": "webgl",
+      "description": "A soft, gooey metaball with a dreamy pastel gradient that drifts and energizes with state.",
+      "tags": [
+        "blob",
+        "gradient",
+        "gooey",
+        "soft",
+        "webgl"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "gradient-blob.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/gradient-blob",
+      "sizeBytes": 3077,
+      "code": {
+        "gradient-blob.ts": "import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';\n\nconst FRAG = /* glsl */ `\nprecision highp float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform vec3  uColorA;\nuniform vec3  uColorB;\nuniform float uActivity;\n\nvoid main(){\n  vec2 uv=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);\n  float t=uTime;\n  float amp=0.24*(0.6+uActivity);\n  vec2 c1=vec2(sin(t*0.7),     cos(t*0.9))     * amp;\n  vec2 c2=vec2(sin(t*0.9+2.0), cos(t*0.6+1.0)) * (amp*1.15);\n  vec2 c3=vec2(sin(t*0.5+4.0), cos(t*1.1+3.0)) * (amp*0.8);\n  float f=0.0;\n  f+=0.05/dot(uv-c1,uv-c1);\n  f+=0.05/dot(uv-c2,uv-c2);\n  f+=0.04/dot(uv-c3,uv-c3);\n  float body=smoothstep(0.8,1.4,f);\n  float grad=clamp(smoothstep(0.8,2.6,f),0.0,1.0);\n  vec3 col=mix(uColorA, uColorB, grad);\n  float glow=smoothstep(0.4,1.0,f)*0.3;\n  gl_FragColor=vec4(col*body + mix(uColorA,uColorB,0.5)*glow, clamp(body+glow*0.5,0.0,1.0));\n}\n`;\n\ntype RGB = [number, number, number];\ninterface Visual {\n  act: number;\n  a: RGB;\n  b: RGB;\n}\n\nconst STATE_VISUALS: Record<AgentState, Visual> = {\n  idle: { act: 0.15, a: [0.4, 0.46, 0.78], b: [0.62, 0.5, 0.86] },\n  thinking: { act: 0.5, a: [0.42, 0.4, 0.95], b: [0.72, 0.42, 0.95] },\n  streaming: { act: 0.95, a: [0.3, 0.7, 0.98], b: [0.55, 0.92, 0.98] },\n  'tool-calling': { act: 0.72, a: [0.2, 0.82, 0.68], b: [0.55, 0.92, 0.5] },\n  waiting: { act: 0.2, a: [0.42, 0.46, 0.66], b: [0.56, 0.6, 0.8] },\n  done: { act: 0.28, a: [0.24, 0.82, 0.5], b: [0.52, 0.94, 0.62] },\n  error: { act: 0.55, a: [0.9, 0.32, 0.34], b: [0.98, 0.58, 0.4] },\n};\n\n/** Gradient Blob — a soft, gooey metaball with a dreamy pastel gradient. */\nexport class OrbuxGradientBlob extends ShaderElement {\n  #act = 0.5;\n  #a: RGB = [0.42, 0.4, 0.95];\n  #b: RGB = [0.72, 0.42, 0.95];\n\n  protected fragmentSource(): string {\n    return FRAG;\n  }\n  protected override timeScale(): number {\n    return 0.35 + this.#act;\n  }\n  protected override fallbackBackground(): string {\n    return 'background:radial-gradient(circle at 40% 35%,var(--orbux-color,#6366f1),var(--orbux-color-2,#a855f7) 75%);';\n  }\n\n  protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {\n    const v = STATE_VISUALS[info.state];\n    let a = v.a;\n    let b = v.b;\n    if (info.state !== 'done' && info.state !== 'error') {\n      a = this.cssColorRGB('--orbux-color', v.a);\n      b = this.cssColorRGB('--orbux-color-2', v.b);\n    }\n    const k = clamp(info.dt * 3.5, 0, 1);\n    this.#act = lerp(this.#act, v.act, k);\n    for (let i = 0; i < 3; i++) {\n      this.#a[i] = lerp(this.#a[i] ?? 0, a[i] ?? 0, k);\n      this.#b[i] = lerp(this.#b[i] ?? 0, b[i] ?? 0, k);\n    }\n    gl.uniform3fv(this.uniform('uColorA'), this.#a);\n    gl.uniform3fv(this.uniform('uColorB'), this.#b);\n    gl.uniform1f(this.uniform('uActivity'), this.#act);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-gradient-blob')) {\n  customElements.define('orbux-gradient-blob', OrbuxGradientBlob);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-gradient-blob': OrbuxGradientBlob;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "liquid-metal",
+      "name": "Liquid Metal",
+      "tag": "orbux-liquid-metal",
+      "tier": "webgl",
+      "description": "A reflective, chrome-like orb with sharp specular streaks that ripple with activity; supports a progress ring.",
+      "tags": [
+        "orb",
+        "metal",
+        "chrome",
+        "liquid",
+        "webgl",
+        "premium"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": true,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "liquid-metal.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/liquid-metal",
+      "sizeBytes": 3375,
+      "code": {
+        "liquid-metal.ts": "import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';\n\nconst FRAG = /* glsl */ `\nprecision highp float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform vec3  uColorA;   // highlight tint\nuniform vec3  uColorB;   // dark base metal\nuniform float uActivity;\nuniform float uProgress;\n\nfloat hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }\nfloat noise(vec2 p){\n  vec2 i=floor(p), f=fract(p);\n  float a=hash(i), b=hash(i+vec2(1,0)), c=hash(i+vec2(0,1)), d=hash(i+vec2(1,1));\n  vec2 u=f*f*(3.0-2.0*f);\n  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;\n}\nfloat fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.0; a*=0.5;} return v; }\nmat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }\n\nvoid main(){\n  vec2 uv=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);\n  float r=length(uv); float t=uTime;\n  vec2 q=uv*rot(t*0.1);\n  float n=fbm(q*3.0 + fbm(q*2.0 + t*0.25)*(1.0+uActivity));\n  // metallic banding -> sharp specular streaks\n  float bands=sin(n*16.0 + t*2.0);\n  float hi=pow(0.5+0.5*bands, 3.0);\n  vec3 col=mix(uColorB, uColorA, hi);\n  float rim=smoothstep(0.86,0.98,r);\n  col=mix(col, uColorA, rim*0.5);\n  float body=smoothstep(0.92,0.6,r);\n  float glow=smoothstep(1.2,0.0,r)*0.28*uActivity;\n\n  if(uProgress>=0.0){\n    float a01=(atan(uv.y,uv.x)+3.14159265)/6.2831853;\n    float ring=smoothstep(0.03,0.0,abs(r-0.96));\n    col=mix(col, vec3(1.0), ring*step(a01,uProgress)*0.9);\n  }\n  gl_FragColor=vec4(col*body + uColorA*glow, max(body,glow));\n}\n`;\n\ntype RGB = [number, number, number];\nconst BASE: RGB = [0.05, 0.06, 0.09];\n\nconst STATE_HI: Record<AgentState, { act: number; hi: RGB }> = {\n  idle: { act: 0.15, hi: [0.4, 0.45, 0.7] },\n  thinking: { act: 0.5, hi: [0.52, 0.52, 0.96] },\n  streaming: { act: 0.95, hi: [0.42, 0.82, 1.0] },\n  'tool-calling': { act: 0.72, hi: [0.32, 0.92, 0.82] },\n  waiting: { act: 0.22, hi: [0.46, 0.5, 0.72] },\n  done: { act: 0.3, hi: [0.32, 0.92, 0.52] },\n  error: { act: 0.55, hi: [1.0, 0.36, 0.36] },\n};\n\n/** Liquid Metal — a reflective, chrome-like orb with sharp specular streaks. */\nexport class OrbuxLiquidMetal extends ShaderElement {\n  #act = 0.5;\n  #hi: RGB = [0.52, 0.52, 0.96];\n\n  protected fragmentSource(): string {\n    return FRAG;\n  }\n  protected override timeScale(): number {\n    return 0.4 + this.#act;\n  }\n  protected override fallbackBackground(): string {\n    return 'background:radial-gradient(circle at 38% 32%,var(--orbux-color-2,#c7d2fe),#0b0d14 72%);';\n  }\n\n  protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {\n    const v = STATE_HI[info.state];\n    let hi = v.hi;\n    if (info.state !== 'done' && info.state !== 'error') {\n      hi = this.cssColorRGB('--orbux-color', v.hi);\n    }\n    const k = clamp(info.dt * 3.5, 0, 1);\n    this.#act = lerp(this.#act, v.act, k);\n    for (let i = 0; i < 3; i++) this.#hi[i] = lerp(this.#hi[i] ?? 0, hi[i] ?? 0, k);\n    gl.uniform3fv(this.uniform('uColorA'), this.#hi);\n    gl.uniform3fv(this.uniform('uColorB'), BASE);\n    gl.uniform1f(this.uniform('uActivity'), this.#act);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-liquid-metal')) {\n  customElements.define('orbux-liquid-metal', OrbuxLiquidMetal);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-liquid-metal': OrbuxLiquidMetal;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "morph-blob",
+      "name": "Morph Blob",
+      "tag": "orbux-morph-blob",
+      "tier": "css-svg",
+      "description": "A gradient blob that fluidly morphs and rotates — energetic while streaming, blockier for tools, a smooth green circle on done.",
+      "tags": [
+        "blob",
+        "morph",
+        "organic",
+        "gradient"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "morph-blob.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/morph-blob",
+      "sizeBytes": 3473,
+      "code": {
+        "morph-blob.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Morph Blob — a gradient blob that fluidly morphs its shape while slowly\n * rotating. Faster and more energetic while streaming, blockier while calling a\n * tool, a smooth green circle on `done`, red and jittery on `error`.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 7s; }\n.wrap { display: grid; place-items: center; inline-size: 100%; block-size: 100%; }\n.blob {\n  inline-size: 74%; aspect-ratio: 1;\n  background: radial-gradient(circle at 32% 28%, var(--orbux-color-2, #a855f7), var(--orbux-color, #6366f1));\n  box-shadow: 0 0 18px color-mix(in srgb, var(--orbux-color, #6366f1) 40%, transparent);\n  animation:\n    orbux-morph calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite,\n    orbux-rot calc(var(--_dur) * 1.6 * var(--orbux-speed-scale)) linear infinite;\n}\n@keyframes orbux-morph {\n  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }\n  25%      { border-radius: 62% 38% 41% 59% / 58% 62% 38% 42%; }\n  50%      { border-radius: 38% 62% 55% 45% / 49% 38% 62% 51%; }\n  75%      { border-radius: 55% 45% 38% 62% / 62% 51% 49% 38%; }\n}\n@keyframes orbux-rot { to { transform: rotate(360deg); } }\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])  { --_dur: 6s; }\n:host([data-state=\"streaming\"]) { --_dur: 3s; }\n:host([data-state=\"idle\"])      { --_dur: 12s; }\n:host([data-state=\"waiting\"])   { --_dur: 10s; }\n:host([data-state=\"tool-calling\"]) .blob { animation: orbux-rot calc(var(--_dur) * 0.8 * var(--orbux-speed-scale)) linear infinite; border-radius: 24%; }\n\n:host([data-state=\"done\"]) .blob {\n  animation: none;\n  border-radius: 50%;\n  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-accent, #22c55e) 60%, white), var(--orbux-color-accent, #22c55e));\n  box-shadow: 0 0 20px color-mix(in srgb, var(--orbux-color-accent, #22c55e) 55%, transparent);\n  transition: border-radius 0.4s ease;\n}\n:host([data-state=\"error\"]) { --_dur: 2s; }\n:host([data-state=\"error\"]) .blob {\n  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-accent, #ef4444) 55%, white), var(--orbux-color-accent, #ef4444));\n  box-shadow: 0 0 18px color-mix(in srgb, var(--orbux-color-accent, #ef4444) 50%, transparent);\n  animation:\n    orbux-morph-spiky calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite,\n    orbux-rot calc(var(--_dur) * 1.2 * var(--orbux-speed-scale)) linear infinite;\n}\n@keyframes orbux-morph-spiky {\n  0%, 100% { border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%; }\n  50%      { border-radius: 30% 70% 70% 30% / 40% 60% 40% 60%; }\n}\n\n:host([data-paused=\"true\"]) .blob { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .blob { animation: none !important; border-radius: 46% 54% 58% 42% / 44% 48% 52% 56%; }\n`;\n\nexport class OrbuxMorphBlob extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const wrap = document.createElement('div');\n    wrap.className = 'wrap';\n    const blob = document.createElement('div');\n    blob.className = 'blob';\n    blob.setAttribute('part', 'blob');\n    wrap.appendChild(blob);\n    this.root.append(style, wrap);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-morph-blob')) {\n  customElements.define('orbux-morph-blob', OrbuxMorphBlob);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-morph-blob': OrbuxMorphBlob;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "neural-nodes",
+      "name": "Neural Nodes",
+      "tag": "orbux-neural-nodes",
+      "tier": "canvas",
+      "description": "A network graph with pulses of light traveling its edges — pulse rate rises with activity; glows green on done, flickers red on error.",
+      "tags": [
+        "neural",
+        "graph",
+        "nodes",
+        "network",
+        "reasoning"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "neural-nodes.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/neural-nodes",
+      "sizeBytes": 5714,
+      "code": {
+        "neural-nodes.ts": "import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';\n\nconst TAU = Math.PI * 2;\n\ninterface Node {\n  x: number;\n  y: number;\n  glow: number;\n}\ninterface Edge {\n  a: number;\n  b: number;\n}\ninterface Pulse {\n  edge: number;\n  t: number;\n  dir: 1 | -1;\n}\n\ninterface Tune {\n  rate: number; // pulses per second\n  speed: number; // pulse travel speed\n  base: number; // ambient edge/node brightness\n}\n\nconst STATE_TUNE: Record<AgentState, Tune> = {\n  idle: { rate: 0.6, speed: 0.4, base: 0.18 },\n  thinking: { rate: 2.5, speed: 0.9, base: 0.28 },\n  streaming: { rate: 6, speed: 1.7, base: 0.42 },\n  'tool-calling': { rate: 4, speed: 1.3, base: 0.36 },\n  waiting: { rate: 0.8, speed: 0.5, base: 0.22 },\n  done: { rate: 0.4, speed: 0.6, base: 0.7 },\n  error: { rate: 3, speed: 1.1, base: 0.3 },\n};\n\n/**\n * Neural Nodes — a small network graph with pulses of light traveling along its\n * edges. Pulse rate and speed rise with activity; the graph glows green on\n * `done` and flickers red on `error`.\n */\nexport class OrbuxNeuralNodes extends Canvas2DElement {\n  #nodes: Node[] = [];\n  #edges: Edge[] = [];\n  #pulses: Pulse[] = [];\n  #spawnAcc = 0;\n  #cur: Tune = { ...STATE_TUNE.thinking };\n\n  protected override keepAnimating(): boolean {\n    return true;\n  }\n\n  protected override setup(): void {\n    // 1 center node + 6 ring nodes\n    this.#nodes = [{ x: 0.5, y: 0.5, glow: 0 }];\n    for (let i = 0; i < 6; i++) {\n      const a = (i / 6) * TAU - Math.PI / 2;\n      this.#nodes.push({\n        x: 0.5 + Math.cos(a) * 0.34,\n        y: 0.5 + Math.sin(a) * 0.34,\n        glow: 0,\n      });\n    }\n    this.#edges = [];\n    for (let i = 1; i <= 6; i++) {\n      this.#edges.push({ a: 0, b: i }); // spoke\n      this.#edges.push({ a: i, b: (i % 6) + 1 }); // rim\n    }\n  }\n\n  protected draw(info: OrbuxFrameInfo): void {\n    const ctx = this.ctx;\n    if (!ctx || this.#nodes.length === 0) return;\n    const t = STATE_TUNE[info.state];\n    const k = clamp(info.dt * 3, 0, 1);\n    this.#cur.rate = lerp(this.#cur.rate, t.rate, k);\n    this.#cur.speed = lerp(this.#cur.speed, t.speed, k);\n    this.#cur.base = lerp(this.#cur.base, t.base, k);\n\n    const primary = this.cssColor('--orbux-color', '#6366f1');\n    const secondary = this.cssColor('--orbux-color-2', '#a855f7');\n    const terminal =\n      info.state === 'done'\n        ? this.cssColor('--orbux-color-accent', '#22c55e')\n        : info.state === 'error'\n          ? this.cssColor('--orbux-color-accent', '#ef4444')\n          : null;\n    const edgeColor = terminal ?? primary;\n    const pulseColor = terminal ?? secondary;\n\n    const px = (n: Node) => n.x * this.width;\n    const py = (n: Node) => n.y * this.height;\n    const r = Math.min(this.width, this.height);\n\n    // spawn pulses\n    this.#spawnAcc += info.dt * this.#cur.rate * (0.5 + info.speed);\n    while (this.#spawnAcc >= 1 && info.state !== 'done') {\n      this.#spawnAcc -= 1;\n      const edge = Math.floor(Math.random() * this.#edges.length);\n      this.#pulses.push({ edge, t: 0, dir: Math.random() < 0.5 ? 1 : -1 });\n    }\n\n    // update + advance pulses\n    for (const p of this.#pulses) {\n      p.t += info.dt * this.#cur.speed * (0.5 + info.speed);\n      if (p.t >= 1) {\n        const e = this.#edges[p.edge];\n        if (e) {\n          const target = this.#nodes[p.dir === 1 ? e.b : e.a];\n          if (target) target.glow = 1;\n        }\n      }\n    }\n    this.#pulses = this.#pulses.filter((p) => p.t < 1);\n\n    // decay glows\n    for (const n of this.#nodes) {\n      n.glow = Math.max(info.state === 'done' ? 0.85 : 0, n.glow - info.dt * 2.2);\n    }\n\n    this.clear();\n\n    // edges\n    ctx.lineWidth = Math.max(1, r * 0.006);\n    for (let i = 0; i < this.#edges.length; i++) {\n      const e = this.#edges[i];\n      if (!e) continue;\n      const a = this.#nodes[e.a];\n      const b = this.#nodes[e.b];\n      if (!a || !b) continue;\n      const flicker = info.state === 'error' && Math.random() < 0.12 ? 0 : 1;\n      ctx.globalAlpha = this.#cur.base * flicker;\n      ctx.strokeStyle = edgeColor;\n      if (info.state === 'error') ctx.setLineDash([r * 0.03, r * 0.03]);\n      else ctx.setLineDash([]);\n      ctx.beginPath();\n      ctx.moveTo(px(a), py(a));\n      ctx.lineTo(px(b), py(b));\n      ctx.stroke();\n    }\n    ctx.setLineDash([]);\n    ctx.globalAlpha = 1;\n\n    // pulses (additive)\n    ctx.globalCompositeOperation = 'lighter';\n    for (const p of this.#pulses) {\n      const e = this.#edges[p.edge];\n      if (!e) continue;\n      const a = this.#nodes[e.a];\n      const b = this.#nodes[e.b];\n      if (!a || !b) continue;\n      const tt = p.dir === 1 ? p.t : 1 - p.t;\n      const x = lerp(px(a), px(b), tt);\n      const y = lerp(py(a), py(b), tt);\n      const s = r * 0.02;\n      ctx.beginPath();\n      ctx.arc(x, y, s, 0, TAU);\n      ctx.fillStyle = pulseColor;\n      ctx.shadowBlur = s * 3;\n      ctx.shadowColor = pulseColor;\n      ctx.fill();\n    }\n\n    // nodes\n    for (const n of this.#nodes) {\n      const s = r * (0.028 + 0.02 * n.glow);\n      ctx.beginPath();\n      ctx.arc(px(n), py(n), s, 0, TAU);\n      ctx.fillStyle = n.glow > 0.05 ? pulseColor : edgeColor;\n      ctx.shadowBlur = s * (1 + 3 * n.glow);\n      ctx.shadowColor = n.glow > 0.05 ? pulseColor : edgeColor;\n      ctx.globalAlpha = 0.5 + 0.5 * Math.max(this.#cur.base, n.glow);\n      ctx.fill();\n    }\n\n    ctx.globalCompositeOperation = 'source-over';\n    ctx.globalAlpha = 1;\n    ctx.shadowBlur = 0;\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-neural-nodes')) {\n  customElements.define('orbux-neural-nodes', OrbuxNeuralNodes);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-neural-nodes': OrbuxNeuralNodes;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "orbit-ring",
+      "name": "Orbit Ring",
+      "tag": "orbux-orbit-ring",
+      "tier": "css-svg",
+      "description": "A thin ring with a satellite dot orbiting a glowing core — mechanical and precise, it tightens while calling a tool.",
+      "tags": [
+        "ring",
+        "orbit",
+        "satellite",
+        "mechanical",
+        "dependency-free"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "orbit-ring.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/orbit-ring",
+      "sizeBytes": 4636,
+      "code": {
+        "orbit-ring.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Orbit Ring — a thin ring with a satellite dot orbiting a glowing core.\n * Mechanical, precise. Speeds up and tightens while calling a tool, leaves a\n * faint comet arc while streaming, parks and turns green on done.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 2.4s; --_inset: 9%; }\n.stage {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n}\n.ring {\n  position: absolute;\n  inset: var(--_inset);\n  border-radius: 50%;\n  border: 2px solid color-mix(in srgb, var(--orbux-color, #6366f1) 28%, transparent);\n}\n.core {\n  position: absolute;\n  inset-inline-start: 50%;\n  inset-block-start: 50%;\n  inline-size: 15%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  transform: translate(-50%, -50%);\n  background: radial-gradient(circle at 30% 30%, var(--orbux-color-2, #a855f7), var(--orbux-color, #6366f1));\n  box-shadow: 0 0 8px color-mix(in srgb, var(--orbux-color, #6366f1) 60%, transparent);\n}\n.orbit {\n  position: absolute;\n  inset: var(--_inset);\n  animation: orbux-orbit-spin calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;\n}\n.sat {\n  position: absolute;\n  inset-block-start: 0;\n  inset-inline-start: 50%;\n  inline-size: 17%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  transform: translate(-50%, -50%);\n  background: var(--orbux-color-2, #a855f7);\n  box-shadow: 0 0 8px var(--orbux-color-2, #a855f7);\n}\n.trail {\n  position: absolute;\n  inset: var(--_inset);\n  border-radius: 50%;\n  opacity: 0;\n  animation: orbux-orbit-spin calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;\n  background: conic-gradient(from -20deg,\n    transparent 0 68%,\n    color-mix(in srgb, var(--orbux-color-2, #a855f7) 55%, transparent) 92%,\n    transparent 100%);\n  -webkit-mask: radial-gradient(farthest-side, #0000 82%, #000 84%);\n  mask: radial-gradient(farthest-side, #0000 82%, #000 84%);\n}\n\n@keyframes orbux-orbit-spin { to { transform: rotate(360deg); } }\n@keyframes orbux-orbit-jitter {\n  0%, 100% { transform: translate(0, 0); }\n  25% { transform: translate(-4%, 2%); }\n  75% { transform: translate(4%, -2%); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])     { --_dur: 2.4s; }\n:host([data-state=\"streaming\"])    { --_dur: 1.5s; }\n:host([data-state=\"streaming\"]) .trail { opacity: 1; }\n:host([data-state=\"tool-calling\"]) { --_dur: 0.85s; --_inset: 20%; }\n:host([data-state=\"idle\"])         { --_dur: 4.5s; }\n:host([data-state=\"waiting\"])      { --_dur: 3.6s; }\n:host([data-state=\"idle\"]) .stage,\n:host([data-state=\"waiting\"]) .stage { opacity: 0.7; }\n\n:host([data-state=\"done\"]) .orbit { animation: none; transform: rotate(0deg); }\n:host([data-state=\"done\"]) .trail { opacity: 0; }\n:host([data-state=\"done\"]) .ring { border-color: color-mix(in srgb, var(--orbux-color-accent, #22c55e) 70%, transparent); }\n:host([data-state=\"done\"]) .sat,\n:host([data-state=\"done\"]) .core {\n  background: var(--orbux-color-accent, #22c55e);\n  box-shadow: 0 0 10px var(--orbux-color-accent, #22c55e);\n}\n\n:host([data-state=\"error\"]) .orbit { animation: none; }\n:host([data-state=\"error\"]) .trail { opacity: 0; }\n:host([data-state=\"error\"]) .stage { animation: orbux-orbit-jitter 0.4s ease-in-out infinite; }\n:host([data-state=\"error\"]) .ring { border-color: color-mix(in srgb, var(--orbux-color-accent, #ef4444) 65%, transparent); }\n:host([data-state=\"error\"]) .sat,\n:host([data-state=\"error\"]) .core {\n  background: var(--orbux-color-accent, #ef4444);\n  box-shadow: 0 0 10px var(--orbux-color-accent, #ef4444);\n}\n\n/* ---- run state ---- */\n:host([data-paused=\"true\"]) .orbit,\n:host([data-paused=\"true\"]) .trail,\n:host([data-paused=\"true\"]) .stage { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .orbit,\n:host([data-reduced-motion=\"true\"]) .trail,\n:host([data-reduced-motion=\"true\"]) .stage { animation: none !important; }\n`;\n\nexport class OrbuxOrbitRing extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const stage = document.createElement('div');\n    stage.className = 'stage';\n    stage.setAttribute('part', 'stage');\n    stage.innerHTML =\n      '<div class=\"ring\" part=\"ring\"></div>' +\n      '<div class=\"trail\" part=\"trail\"></div>' +\n      '<div class=\"core\" part=\"core\"></div>' +\n      '<div class=\"orbit\"><span class=\"sat\" part=\"satellite\"></span></div>';\n    this.root.append(style, stage);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-orbit-ring')) {\n  customElements.define('orbux-orbit-ring', OrbuxOrbitRing);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-ring': OrbuxOrbitRing;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "particle-swarm",
+      "name": "Particle Swarm",
+      "tag": "orbux-particle-swarm",
+      "tier": "canvas",
+      "description": "A cloud of glowing particles orbiting a core — they speed up, tighten, converge on done, and scatter on error.",
+      "tags": [
+        "particles",
+        "canvas",
+        "orbit",
+        "generative",
+        "energetic"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "particle-swarm.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/particle-swarm",
+      "sizeBytes": 4487,
+      "code": {
+        "particle-swarm.ts": "import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';\n\nconst TAU = Math.PI * 2;\n\ninterface Particle {\n  angle: number;\n  radius: number; // 0..1 fraction of base radius\n  speed: number;\n  size: number;\n  tint: number; // 0 or 1 — which theme color\n  wobble: number;\n}\n\ninterface Tune {\n  orbit: number; // angular velocity scale\n  spread: number; // radius multiplier\n  converge: number; // 0..1 pull toward center\n  jitter: number; // 0..1 random shake\n}\n\nconst STATE_TUNE: Record<AgentState, Tune> = {\n  idle: { orbit: 0.12, spread: 1.0, converge: 0, jitter: 0 },\n  thinking: { orbit: 0.5, spread: 1.0, converge: 0, jitter: 0 },\n  streaming: { orbit: 1.0, spread: 1.15, converge: 0, jitter: 0 },\n  'tool-calling': { orbit: 0.85, spread: 0.78, converge: 0, jitter: 0 },\n  waiting: { orbit: 0.16, spread: 1.05, converge: 0, jitter: 0 },\n  done: { orbit: 0.3, spread: 0.5, converge: 0.85, jitter: 0 },\n  error: { orbit: 0.35, spread: 1.2, converge: 0, jitter: 1 },\n};\n\n/**\n * Particle Swarm — a cloud of glowing particles orbiting a core. They speed up\n * while streaming, tighten while calling a tool, converge into a bright point\n * on `done`, and scatter with a shake on `error`.\n */\nexport class OrbuxParticleSwarm extends Canvas2DElement {\n  #particles: Particle[] = [];\n  #cur: Tune = { ...STATE_TUNE.thinking };\n\n  protected override keepAnimating(): boolean {\n    return true;\n  }\n\n  protected override setup(): void {\n    this.#seed();\n  }\n\n  protected override onResize(): void {\n    this.#seed();\n  }\n\n  #seed(): void {\n    const count = clamp(Math.round(Math.min(this.width, this.height) * 0.55), 26, 90);\n    this.#particles = Array.from({ length: count }, (_, i) => ({\n      angle: (i / count) * TAU + Math.sin(i) * 0.4,\n      radius: 0.55 + ((i * 137.5) % 45) / 100,\n      speed: 0.6 + ((i * 53) % 80) / 100,\n      size: 1.1 + ((i * 29) % 22) / 10,\n      tint: i % 3 === 0 ? 1 : 0,\n      wobble: (i % 7) / 7,\n    }));\n  }\n\n  protected draw(info: OrbuxFrameInfo): void {\n    const ctx = this.ctx;\n    if (!ctx) return;\n    const tune = STATE_TUNE[info.state];\n    const k = clamp(info.dt * 3, 0, 1);\n    this.#cur.orbit = lerp(this.#cur.orbit, tune.orbit, k);\n    this.#cur.spread = lerp(this.#cur.spread, tune.spread, k);\n    this.#cur.converge = lerp(this.#cur.converge, tune.converge, k);\n    this.#cur.jitter = lerp(this.#cur.jitter, tune.jitter, k);\n\n    const c1 = this.cssColor('--orbux-color', '#6366f1');\n    const c2 = this.cssColor('--orbux-color-2', '#a855f7');\n    const accent =\n      info.state === 'done'\n        ? this.cssColor('--orbux-color-accent', '#22c55e')\n        : info.state === 'error'\n          ? this.cssColor('--orbux-color-accent', '#ef4444')\n          : null;\n\n    const cx = this.width / 2;\n    const cy = this.height / 2;\n    const base = Math.min(this.width, this.height) * 0.34;\n\n    this.clear();\n    ctx.globalCompositeOperation = 'lighter';\n\n    for (const p of this.#particles) {\n      p.angle += p.speed * this.#cur.orbit * info.dt * (0.6 + info.speed) * 2.2;\n      const breathe = 1 + 0.12 * Math.sin(info.elapsed * 1.6 + p.wobble * TAU);\n      let r = base * this.#cur.spread * p.radius * breathe;\n      r = lerp(r, base * 0.06, this.#cur.converge);\n      const jx = this.#cur.jitter ? (Math.sin(info.elapsed * 40 + p.angle) * base) / 12 : 0;\n      const jy = this.#cur.jitter ? (Math.cos(info.elapsed * 37 + p.angle) * base) / 12 : 0;\n      const x = cx + Math.cos(p.angle) * r + jx;\n      const y = cy + Math.sin(p.angle) * r + jy;\n\n      const color = accent ?? (p.tint ? c2 : c1);\n      const size = p.size * (1 + this.#cur.converge * 0.6);\n      ctx.beginPath();\n      ctx.arc(x, y, size, 0, TAU);\n      ctx.fillStyle = color;\n      ctx.shadowBlur = size * 3;\n      ctx.shadowColor = color;\n      ctx.fill();\n    }\n\n    // bright converged core on `done`\n    if (this.#cur.converge > 0.2) {\n      ctx.beginPath();\n      ctx.arc(cx, cy, base * 0.14 * this.#cur.converge, 0, TAU);\n      ctx.fillStyle = accent ?? c2;\n      ctx.shadowBlur = 24 * this.#cur.converge;\n      ctx.shadowColor = accent ?? c2;\n      ctx.fill();\n    }\n\n    ctx.globalCompositeOperation = 'source-over';\n    ctx.shadowBlur = 0;\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-particle-swarm')) {\n  customElements.define('orbux-particle-swarm', OrbuxParticleSwarm);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-particle-swarm': OrbuxParticleSwarm;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "plasma-field",
+      "name": "Plasma Field",
+      "tag": "orbux-plasma-field",
+      "tier": "webgl",
+      "description": "A full-bleed layered-sine plasma, colored by theme and energized by state — great as a generating banner or background.",
+      "tags": [
+        "plasma",
+        "background",
+        "field",
+        "generative",
+        "webgl"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "background",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "plasma-field.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/plasma-field",
+      "sizeBytes": 2998,
+      "code": {
+        "plasma-field.ts": "import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';\n\nconst FRAG = /* glsl */ `\nprecision highp float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform vec3  uColorA;\nuniform vec3  uColorB;\nuniform float uActivity;\n\nvoid main(){\n  vec2 p=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);\n  float t=uTime;\n  float v=0.0;\n  v+=sin(p.x*3.0 + t);\n  v+=sin(p.y*3.5 - t*0.8);\n  v+=sin((p.x+p.y)*2.5 + t*1.2);\n  float cx=p.x + 0.5*sin(t*0.4);\n  float cy=p.y + 0.5*cos(t*0.5);\n  v+=sin(sqrt(cx*cx+cy*cy)*4.0 + t)*(1.0+uActivity);\n  v/=4.0;\n  float m=0.5+0.5*sin(v*3.14159265 + t*0.2);\n  vec3 col=mix(uColorA, uColorB, m);\n  col+=0.12*uActivity*sin(v*10.0);\n  float vig=smoothstep(1.5,0.25,length(p));\n  gl_FragColor=vec4(col, vig);\n}\n`;\n\ntype RGB = [number, number, number];\ninterface Visual {\n  act: number;\n  a: RGB;\n  b: RGB;\n}\n\nconst STATE_VISUALS: Record<AgentState, Visual> = {\n  idle: { act: 0.12, a: [0.12, 0.16, 0.34], b: [0.24, 0.2, 0.44] },\n  thinking: { act: 0.5, a: [0.3, 0.28, 0.72], b: [0.55, 0.3, 0.85] },\n  streaming: { act: 0.95, a: [0.16, 0.42, 0.85], b: [0.3, 0.82, 0.92] },\n  'tool-calling': { act: 0.72, a: [0.08, 0.55, 0.55], b: [0.35, 0.82, 0.45] },\n  waiting: { act: 0.2, a: [0.22, 0.26, 0.44], b: [0.32, 0.38, 0.6] },\n  done: { act: 0.28, a: [0.1, 0.5, 0.32], b: [0.36, 0.82, 0.5] },\n  error: { act: 0.55, a: [0.6, 0.12, 0.2], b: [0.92, 0.42, 0.24] },\n};\n\n/**\n * Plasma Field — a full-bleed layered-sine plasma, colored by theme and\n * energized by state. Great as a \"generating\" banner or background.\n */\nexport class OrbuxPlasmaField extends ShaderElement {\n  #act = 0.5;\n  #a: RGB = [0.3, 0.28, 0.72];\n  #b: RGB = [0.55, 0.3, 0.85];\n\n  protected fragmentSource(): string {\n    return FRAG;\n  }\n  protected override timeScale(): number {\n    return 0.4 + this.#act;\n  }\n  protected override fallbackBackground(): string {\n    return 'border-radius:12px;background:linear-gradient(120deg,var(--orbux-color,#6366f1),var(--orbux-color-2,#a855f7));';\n  }\n\n  protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {\n    const v = STATE_VISUALS[info.state];\n    let a = v.a;\n    let b = v.b;\n    if (info.state !== 'done' && info.state !== 'error') {\n      a = this.cssColorRGB('--orbux-color', v.a);\n      b = this.cssColorRGB('--orbux-color-2', v.b);\n    }\n    const k = clamp(info.dt * 3.5, 0, 1);\n    this.#act = lerp(this.#act, v.act, k);\n    for (let i = 0; i < 3; i++) {\n      this.#a[i] = lerp(this.#a[i] ?? 0, a[i] ?? 0, k);\n      this.#b[i] = lerp(this.#b[i] ?? 0, b[i] ?? 0, k);\n    }\n    gl.uniform3fv(this.uniform('uColorA'), this.#a);\n    gl.uniform3fv(this.uniform('uColorB'), this.#b);\n    gl.uniform1f(this.uniform('uActivity'), this.#act);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-plasma-field')) {\n  customElements.define('orbux-plasma-field', OrbuxPlasmaField);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-plasma-field': OrbuxPlasmaField;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "pulse-dots",
+      "name": "Pulse Dots",
+      "tag": "orbux-pulse-dots",
+      "tier": "css-svg",
+      "description": "Three breathing dots — the dependable, dependency-free 'thinking' indicator.",
+      "tags": [
+        "dots",
+        "minimal",
+        "inline",
+        "thinking",
+        "dependency-free"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "pulse-dots.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/pulse-dots",
+      "sizeBytes": 3268,
+      "code": {
+        "pulse-dots.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Pulse Dots — three breathing dots. The dependable, dependency-free\n * \"thinking\" indicator. Pure CSS: no render loop, no dependencies.\n *\n * States it responds to:\n *   thinking / streaming / tool-calling — animated (faster while streaming)\n *   idle / waiting                      — slowed, calm\n *   done                                — settle to the accent color\n *   error                               — shake, desaturate to error color\n */\nconst STYLES = /* css */ `\n:host {\n  --_dur: 1.2s;\n  --_gap: 18%;\n}\n.dots {\n  display: flex;\n  gap: var(--_gap);\n  align-items: center;\n  justify-content: center;\n  inline-size: 100%;\n  block-size: 100%;\n}\n.dot {\n  inline-size: 22%;\n  aspect-ratio: 1 / 1;\n  border-radius: 50%;\n  background: radial-gradient(\n    circle at 30% 30%,\n    var(--orbux-color-2, #a855f7),\n    var(--orbux-color, #6366f1)\n  );\n  animation: orbux-pulse calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite;\n}\n.dot:nth-child(2) { animation-delay: calc(var(--_dur) * 0.16 * var(--orbux-speed-scale)); }\n.dot:nth-child(3) { animation-delay: calc(var(--_dur) * 0.32 * var(--orbux-speed-scale)); }\n\n@keyframes orbux-pulse {\n  0%, 80%, 100% { transform: scale(0.45); opacity: 0.35; }\n  40%           { transform: scale(1);    opacity: 1;    }\n}\n\n/* ---- state variants ---- */\n:host([data-state=\"streaming\"])    { --_dur: 0.7s; }\n:host([data-state=\"tool-calling\"]) .dot { border-radius: 22%; }\n:host([data-state=\"idle\"])         { --_dur: 3s; }\n:host([data-state=\"waiting\"])      { --_dur: 2.4s; }\n\n:host([data-state=\"done\"]) .dot {\n  animation: none;\n  transform: scale(0.9);\n  opacity: 1;\n  background: var(--orbux-color-accent, #22c55e);\n}\n:host([data-state=\"done\"]) .dots { animation: orbux-bloom 0.45s ease forwards; }\n\n:host([data-state=\"error\"]) .dot {\n  animation: none;\n  transform: scale(0.85);\n  opacity: 0.95;\n  background: var(--orbux-color-accent, #ef4444);\n}\n:host([data-state=\"error\"]) .dots { animation: orbux-shake 0.42s ease; }\n\n@keyframes orbux-bloom { from { transform: scale(0.7); } to { transform: scale(1); } }\n@keyframes orbux-shake {\n  0%, 100% { transform: translateX(0); }\n  25%      { transform: translateX(-9%); }\n  75%      { transform: translateX(9%); }\n}\n\n/* ---- honor base-element run state ---- */\n:host([data-paused=\"true\"]) .dot { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .dot {\n  animation: none !important;\n  transform: none;\n  opacity: 0.85;\n}\n`;\n\nexport class OrbuxPulseDots extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n\n    const wrap = document.createElement('div');\n    wrap.className = 'dots';\n    wrap.setAttribute('part', 'dots');\n    for (let i = 0; i < 3; i++) {\n      const dot = document.createElement('span');\n      dot.className = 'dot';\n      dot.setAttribute('part', 'dot');\n      wrap.appendChild(dot);\n    }\n\n    this.root.append(style, wrap);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-pulse-dots')) {\n  customElements.define('orbux-pulse-dots', OrbuxPulseDots);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-dots': OrbuxPulseDots;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "pulse-orb",
+      "name": "Pulse Orb",
+      "tag": "orbux-pulse-orb",
+      "tier": "webgl",
+      "description": "A glowing, fluid, GPU-rendered orb — the signature OrbUX visual. Self-contained raw WebGL, no libraries.",
+      "tags": [
+        "orb",
+        "glow",
+        "fluid",
+        "hero",
+        "webgl",
+        "premium"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": true,
+      "placement": [
+        "block",
+        "background"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "pulse-orb.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/pulse-orb",
+      "sizeBytes": 12255,
+      "code": {
+        "pulse-orb.ts": "import { type AgentState, clamp, lerp, OrbuxElement, type OrbuxFrameInfo } from '@orbux/core';\n\n/**\n * Pulse Orb — a glowing, fluid, GPU-rendered orb. The signature OrbUX visual.\n *\n * Self-contained raw WebGL (no third-party library): a single full-screen quad\n * driven by a domain-warped fbm noise shader. State controls color, energy and\n * spin; `progress` (0..1) draws an optional ring. Falls back to an animated CSS\n * gradient if WebGL is unavailable.\n */\n\nconst VERT = /* glsl */ `\nattribute vec2 position;\nvoid main() { gl_Position = vec4(position, 0.0, 1.0); }\n`;\n\nconst FRAG = /* glsl */ `\nprecision highp float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform vec3  uColorA;\nuniform vec3  uColorB;\nuniform float uActivity;   // 0..1 — how energetic the surface is\nuniform float uSpin;       // rotation speed\nuniform float uProgress;   // 0..1, or < 0 to hide the ring\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n\nfloat noise(vec2 p) {\n  vec2 i = floor(p), f = fract(p);\n  float a = hash(i), b = hash(i + vec2(1.0, 0.0));\n  float c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;\n}\n\nfloat fbm(vec2 p) {\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.0; a *= 0.5; }\n  return v;\n}\n\nmat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }\n\nvoid main() {\n  vec2 uv = (gl_FragCoord.xy * 2.0 - uRes) / min(uRes.x, uRes.y);\n  float r = length(uv);\n  float t = uTime;\n\n  // domain-warped noise for a fluid surface\n  vec2 q = uv * rot(t * uSpin);\n  float warp = fbm(q * 1.5 + t * 0.2);\n  float n = fbm(q * 2.5 + vec2(t * 0.6, -t * 0.4) + warp * (0.6 + uActivity));\n\n  float edge = 0.86;\n  float body = smoothstep(edge, edge - 0.30, r);\n  float glow = smoothstep(1.30, 0.0, r) * (0.35 + 0.35 * uActivity);\n\n  float shade = 0.5 + 0.55 * n + 0.25 * uActivity * sin(t * 3.0 + n * 6.2831);\n  vec3 col = mix(uColorA, uColorB, clamp(shade, 0.0, 1.0));\n\n  // bright rim\n  float rim = smoothstep(edge, edge - 0.04, r) - smoothstep(edge - 0.04, edge - 0.22, r);\n  col += rim * 0.45;\n\n  // optional progress ring\n  if (uProgress >= 0.0) {\n    float ang = atan(uv.y, uv.x);\n    float a01 = (ang + 3.14159265) / 6.2831853;\n    float ring = smoothstep(0.025, 0.0, abs(r - 0.95));\n    float fill = step(a01, uProgress);\n    col = mix(col, vec3(1.0), ring * fill * 0.9);\n  }\n\n  vec3 outCol = col * body + mix(uColorA, uColorB, 0.5) * glow;\n  float alpha = max(body, glow);\n  gl_FragColor = vec4(outCol, alpha);\n}\n`;\n\ninterface Visual {\n  activity: number;\n  spin: number;\n  colorA: [number, number, number];\n  colorB: [number, number, number];\n}\n\nconst STATE_VISUALS: Record<AgentState, Visual> = {\n  idle: { activity: 0.15, spin: 0.05, colorA: [0.2, 0.28, 0.45], colorB: [0.36, 0.46, 0.72] },\n  thinking: { activity: 0.5, spin: 0.15, colorA: [0.39, 0.4, 0.95], colorB: [0.66, 0.33, 0.97] },\n  streaming: { activity: 0.95, spin: 0.28, colorA: [0.32, 0.6, 0.98], colorB: [0.55, 0.9, 1.0] },\n  'tool-calling': { activity: 0.75, spin: 0.42, colorA: [0.06, 0.7, 0.6], colorB: [0.2, 0.9, 0.75] },\n  waiting: { activity: 0.2, spin: 0.06, colorA: [0.3, 0.34, 0.5], colorB: [0.5, 0.52, 0.72] },\n  done: { activity: 0.25, spin: 0.1, colorA: [0.13, 0.7, 0.4], colorB: [0.4, 0.9, 0.55] },\n  error: { activity: 0.55, spin: 0.02, colorA: [0.85, 0.2, 0.25], colorB: [0.95, 0.5, 0.32] },\n};\n\n/** Parse any CSS color string to normalized RGB using a 1x1 canvas. */\nfunction parseColor(input: string): [number, number, number] | null {\n  const value = input.trim();\n  if (!value) return null;\n  const canvas = document.createElement('canvas');\n  canvas.width = canvas.height = 1;\n  const ctx = canvas.getContext('2d');\n  if (!ctx) return null;\n  ctx.fillStyle = '#000';\n  ctx.fillStyle = value;\n  ctx.fillRect(0, 0, 1, 1);\n  const d = ctx.getImageData(0, 0, 1, 1).data;\n  return [(d[0] ?? 0) / 255, (d[1] ?? 0) / 255, (d[2] ?? 0) / 255];\n}\n\nconst FALLBACK_STYLES = /* css */ `\n:host { inline-size: var(--orbux-size, 120px); block-size: var(--orbux-size, 120px); }\n.fallback {\n  inline-size: 100%; block-size: 100%; border-radius: 50%;\n  background: radial-gradient(circle at 35% 30%,\n    var(--orbux-color-2, #a855f7), var(--orbux-color, #6366f1) 70%);\n  animation: orbux-orb-breathe calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;\n  filter: drop-shadow(0 0 12px var(--orbux-color, #6366f1));\n}\n@keyframes orbux-orb-breathe {\n  0%, 100% { transform: scale(0.92); opacity: 0.85; }\n  50%      { transform: scale(1.0);  opacity: 1;    }\n}\n:host([data-paused=\"true\"]) .fallback,\n:host([data-reduced-motion=\"true\"]) .fallback { animation: none; }\n`;\n\nconst GL_STYLES = /* css */ `\n:host { inline-size: var(--orbux-size, 120px); block-size: var(--orbux-size, 120px); }\ncanvas { display: block; inline-size: 100%; block-size: 100%; }\n`;\n\nexport class OrbuxPulseOrb extends OrbuxElement {\n  protected override usesRenderLoop = true;\n\n  #canvas: HTMLCanvasElement | null = null;\n  #gl: WebGLRenderingContext | null = null;\n  #program: WebGLProgram | null = null;\n  #uniforms: Record<string, WebGLUniformLocation | null> = {};\n  #ro: ResizeObserver | null = null;\n  #time = 0;\n\n  #cur: Visual = {\n    activity: 0.5,\n    spin: 0.15,\n    colorA: [0.39, 0.4, 0.95],\n    colorB: [0.66, 0.33, 0.97],\n  };\n  #target: Visual = {\n    activity: 0.5,\n    spin: 0.15,\n    colorA: [0.39, 0.4, 0.95],\n    colorB: [0.66, 0.33, 0.97],\n  };\n\n  protected build(): void {\n    const canvas = document.createElement('canvas');\n    const gl = (canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true }) ??\n      canvas.getContext('experimental-webgl', { alpha: true })) as WebGLRenderingContext | null;\n\n    if (!gl || !this.#initGL(gl)) {\n      this.#buildFallback();\n      return;\n    }\n\n    this.#canvas = canvas;\n    this.#gl = gl;\n\n    const style = document.createElement('style');\n    style.textContent = GL_STYLES;\n    this.root.append(style, canvas);\n\n    this.#ro = new ResizeObserver(() => this.#resize());\n    this.#ro.observe(this);\n    this.#resize();\n    this.#setTarget(this.state);\n    // start at target so the first frame isn't a lerp from defaults\n    this.#cur = structuredCloneVisual(this.#target);\n  }\n\n  #buildFallback(): void {\n    // WebGL unavailable — degrade to an animated CSS gradient orb.\n    this.usesRenderLoop = false;\n    const style = document.createElement('style');\n    style.textContent = FALLBACK_STYLES;\n    const div = document.createElement('div');\n    div.className = 'fallback';\n    div.setAttribute('part', 'fallback');\n    this.root.append(style, div);\n  }\n\n  #initGL(gl: WebGLRenderingContext): boolean {\n    const program = createProgram(gl, VERT, FRAG);\n    if (!program) return false;\n    this.#program = program;\n    gl.useProgram(program);\n\n    const buffer = gl.createBuffer();\n    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);\n    // two triangles covering clip space\n    gl.bufferData(\n      gl.ARRAY_BUFFER,\n      new Float32Array([-1, -1, 3, -1, -1, 3]),\n      gl.STATIC_DRAW,\n    );\n    const loc = gl.getAttribLocation(program, 'position');\n    gl.enableVertexAttribArray(loc);\n    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);\n\n    for (const name of ['uRes', 'uTime', 'uColorA', 'uColorB', 'uActivity', 'uSpin', 'uProgress']) {\n      this.#uniforms[name] = gl.getUniformLocation(program, name);\n    }\n\n    gl.enable(gl.BLEND);\n    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);\n    gl.clearColor(0, 0, 0, 0);\n    return true;\n  }\n\n  #resize(): void {\n    const gl = this.#gl;\n    const canvas = this.#canvas;\n    if (!gl || !canvas) return;\n    const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);\n    const w = Math.max(1, Math.round(this.clientWidth * dpr));\n    const h = Math.max(1, Math.round(this.clientHeight * dpr));\n    if (canvas.width !== w || canvas.height !== h) {\n      canvas.width = w;\n      canvas.height = h;\n      gl.viewport(0, 0, w, h);\n    }\n    if (this.reducedMotion || this.paused) this.#draw();\n  }\n\n  #readColorOverride(prop: string): [number, number, number] | null {\n    if (typeof getComputedStyle === 'undefined') return null;\n    return parseColor(getComputedStyle(this).getPropertyValue(prop));\n  }\n\n  #setTarget(state: AgentState): void {\n    const v = STATE_VISUALS[state];\n    this.#target.activity = v.activity;\n    this.#target.spin = v.spin;\n    let a: [number, number, number] = [...v.colorA];\n    let b: [number, number, number] = [...v.colorB];\n    // Let CSS theming override color, but keep semantic done/error colors.\n    if (state !== 'done' && state !== 'error') {\n      a = this.#readColorOverride('--orbux-color') ?? a;\n      b = this.#readColorOverride('--orbux-color-2') ?? b;\n    }\n    this.#target.colorA = a;\n    this.#target.colorB = b;\n  }\n\n  protected override onStateChange(next: AgentState): void {\n    this.#setTarget(next);\n  }\n\n  protected override keepAnimating(): boolean {\n    // The orb stays gently alive in every state (it looks broken frozen),\n    // except when reduced-motion / paused / offscreen (handled by the base).\n    return true;\n  }\n\n  protected override frame(info: OrbuxFrameInfo): void {\n    // ease current visual toward the target\n    const k = clamp(info.dt * 4, 0, 1);\n    this.#cur.activity = lerp(this.#cur.activity, this.#target.activity, k);\n    this.#cur.spin = lerp(this.#cur.spin, this.#target.spin, k);\n    for (let i = 0; i < 3; i++) {\n      this.#cur.colorA[i] = lerp(this.#cur.colorA[i] ?? 0, this.#target.colorA[i] ?? 0, k);\n      this.#cur.colorB[i] = lerp(this.#cur.colorB[i] ?? 0, this.#target.colorB[i] ?? 0, k);\n    }\n    // advance time faster when more energetic\n    this.#time += info.dt * info.speed * (0.5 + this.#cur.activity);\n    this.#draw();\n  }\n\n  protected override renderStatic(): void {\n    this.#draw();\n  }\n\n  #draw(): void {\n    const gl = this.#gl;\n    const canvas = this.#canvas;\n    if (!gl || !canvas || !this.#program) return;\n    gl.useProgram(this.#program);\n    gl.clear(gl.COLOR_BUFFER_BIT);\n    gl.uniform2f(this.#uniforms.uRes ?? null, canvas.width, canvas.height);\n    gl.uniform1f(this.#uniforms.uTime ?? null, this.#time);\n    gl.uniform3fv(this.#uniforms.uColorA ?? null, this.#cur.colorA);\n    gl.uniform3fv(this.#uniforms.uColorB ?? null, this.#cur.colorB);\n    gl.uniform1f(this.#uniforms.uActivity ?? null, this.#cur.activity);\n    gl.uniform1f(this.#uniforms.uSpin ?? null, this.#cur.spin);\n    gl.uniform1f(this.#uniforms.uProgress ?? null, this.progress == null ? -1 : this.progress);\n    gl.drawArrays(gl.TRIANGLES, 0, 3);\n  }\n\n  disconnectedCallback(): void {\n    super.disconnectedCallback();\n    this.#ro?.disconnect();\n    this.#ro = null;\n  }\n}\n\nfunction structuredCloneVisual(v: Visual): Visual {\n  return {\n    activity: v.activity,\n    spin: v.spin,\n    colorA: [...v.colorA],\n    colorB: [...v.colorB],\n  };\n}\n\nfunction createShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {\n  const shader = gl.createShader(type);\n  if (!shader) return null;\n  gl.shaderSource(shader, source);\n  gl.compileShader(shader);\n  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {\n    console.warn('[orbux-pulse-orb] shader error:', gl.getShaderInfoLog(shader));\n    gl.deleteShader(shader);\n    return null;\n  }\n  return shader;\n}\n\nfunction createProgram(gl: WebGLRenderingContext, vert: string, frag: string): WebGLProgram | null {\n  const vs = createShader(gl, gl.VERTEX_SHADER, vert);\n  const fs = createShader(gl, gl.FRAGMENT_SHADER, frag);\n  if (!vs || !fs) return null;\n  const program = gl.createProgram();\n  if (!program) return null;\n  gl.attachShader(program, vs);\n  gl.attachShader(program, fs);\n  gl.linkProgram(program);\n  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {\n    console.warn('[orbux-pulse-orb] link error:', gl.getProgramInfoLog(program));\n    return null;\n  }\n  return program;\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-pulse-orb')) {\n  customElements.define('orbux-pulse-orb', OrbuxPulseOrb);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-orb': OrbuxPulseOrb;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "radar-ping",
+      "name": "Radar Ping",
+      "tag": "orbux-radar-ping",
+      "tier": "css-svg",
+      "description": "Concentric rings expanding from a bright core like a sonar ping — faster while streaming, calm on done.",
+      "tags": [
+        "radar",
+        "ping",
+        "ripple",
+        "pulse",
+        "dependency-free"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "radar-ping.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/radar-ping",
+      "sizeBytes": 3406,
+      "code": {
+        "radar-ping.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Radar Ping — concentric rings expanding outward from a bright core, like a\n * sonar ping. Pings faster while streaming, calms on done, goes irregular red\n * on error.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 2s; }\n.stage {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n}\n.ring {\n  position: absolute;\n  inset: 0;\n  border-radius: 50%;\n  border: 2px solid var(--orbux-color, #6366f1);\n  transform: scale(0.1);\n  opacity: 0;\n  animation: orbux-ping calc(var(--_dur) * var(--orbux-speed-scale)) ease-out infinite;\n}\n.ring:nth-child(2) { animation-delay: calc(var(--_dur) * 0.33); }\n.ring:nth-child(3) { animation-delay: calc(var(--_dur) * 0.66); }\n.dot {\n  position: absolute;\n  inset-inline-start: 50%;\n  inset-block-start: 50%;\n  inline-size: 18%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  transform: translate(-50%, -50%);\n  background: radial-gradient(circle at 30% 30%, var(--orbux-color-2, #a855f7), var(--orbux-color, #6366f1));\n  box-shadow: 0 0 8px color-mix(in srgb, var(--orbux-color, #6366f1) 70%, transparent);\n}\n\n@keyframes orbux-ping {\n  0%   { transform: scale(0.1); opacity: 0.85; }\n  80%  { opacity: 0; }\n  100% { transform: scale(1); opacity: 0; }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])     { --_dur: 2s; }\n:host([data-state=\"streaming\"])    { --_dur: 1.1s; }\n:host([data-state=\"tool-calling\"]) { --_dur: 1.4s; }\n:host([data-state=\"idle\"])         { --_dur: 3.4s; }\n:host([data-state=\"waiting\"])      { --_dur: 3s; }\n:host([data-state=\"idle\"]) .stage,\n:host([data-state=\"waiting\"]) .stage { opacity: 0.65; }\n\n:host([data-state=\"done\"]) .ring { animation: none; opacity: 0; }\n:host([data-state=\"done\"]) .dot {\n  background: var(--orbux-color-accent, #22c55e);\n  box-shadow: 0 0 14px var(--orbux-color-accent, #22c55e);\n}\n\n:host([data-state=\"error\"]) .ring { border-color: var(--orbux-color-accent, #ef4444); }\n:host([data-state=\"error\"]) .ring:nth-child(1) { animation-duration: calc(1.3s * var(--orbux-speed-scale)); }\n:host([data-state=\"error\"]) .ring:nth-child(2) { animation-duration: calc(0.9s * var(--orbux-speed-scale)); }\n:host([data-state=\"error\"]) .ring:nth-child(3) { animation-duration: calc(1.6s * var(--orbux-speed-scale)); }\n:host([data-state=\"error\"]) .dot {\n  background: var(--orbux-color-accent, #ef4444);\n  box-shadow: 0 0 12px var(--orbux-color-accent, #ef4444);\n}\n\n/* ---- run state ---- */\n:host([data-paused=\"true\"]) .ring { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .ring {\n  animation: none !important;\n  transform: scale(0.7);\n  opacity: 0.3;\n}\n`;\n\nexport class OrbuxRadarPing extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const stage = document.createElement('div');\n    stage.className = 'stage';\n    stage.setAttribute('part', 'stage');\n    stage.innerHTML =\n      '<span class=\"ring\" part=\"ring\"></span>' +\n      '<span class=\"ring\" part=\"ring\"></span>' +\n      '<span class=\"ring\" part=\"ring\"></span>' +\n      '<span class=\"dot\" part=\"core\"></span>';\n    this.root.append(style, stage);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-radar-ping')) {\n  customElements.define('orbux-radar-ping', OrbuxRadarPing);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-radar-ping': OrbuxRadarPing;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "ripple-field",
+      "name": "Ripple Field",
+      "tag": "orbux-ripple-field",
+      "tier": "canvas",
+      "description": "Concentric sonar-like ripples radiating from a pulsing core; rate, speed and thickness scale with activity.",
+      "tags": [
+        "ripple",
+        "waves",
+        "concentric",
+        "sonar",
+        "canvas"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "ripple-field.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/ripple-field",
+      "sizeBytes": 3359,
+      "code": {
+        "ripple-field.ts": "import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';\n\nconst TAU = Math.PI * 2;\n\ninterface Ring {\n  radius: number; // 0..1 fraction of max\n  width: number;\n}\n\ninterface Tune {\n  rate: number; // rings per second\n  speed: number; // expansion speed\n  width: number; // stroke width factor\n}\n\nconst STATE_TUNE: Record<AgentState, Tune> = {\n  idle: { rate: 0.5, speed: 0.28, width: 1 },\n  thinking: { rate: 1.4, speed: 0.5, width: 1.2 },\n  streaming: { rate: 3.4, speed: 0.95, width: 1.8 },\n  'tool-calling': { rate: 2.2, speed: 0.7, width: 2.6 },\n  waiting: { rate: 0.7, speed: 0.32, width: 1 },\n  done: { rate: 0.5, speed: 0.4, width: 2.2 },\n  error: { rate: 2.8, speed: 0.8, width: 1.6 },\n};\n\n/**\n * Ripple Field — concentric sonar-like ripples radiating from a pulsing core.\n * Ring rate, speed and thickness scale with activity.\n */\nexport class OrbuxRippleField extends Canvas2DElement {\n  #rings: Ring[] = [];\n  #acc = 0;\n  #cur: Tune = { ...STATE_TUNE.thinking };\n\n  protected override keepAnimating(): boolean {\n    return true;\n  }\n\n  protected draw(info: OrbuxFrameInfo): void {\n    const ctx = this.ctx;\n    if (!ctx) return;\n    const t = STATE_TUNE[info.state];\n    const k = clamp(info.dt * 3, 0, 1);\n    this.#cur.rate = lerp(this.#cur.rate, t.rate, k);\n    this.#cur.speed = lerp(this.#cur.speed, t.speed, k);\n    this.#cur.width = lerp(this.#cur.width, t.width, k);\n\n    const color = this.cssColor('--orbux-color', '#6366f1');\n    const color2 = this.cssColor('--orbux-color-2', '#a855f7');\n    const terminal =\n      info.state === 'done'\n        ? this.cssColor('--orbux-color-accent', '#22c55e')\n        : info.state === 'error'\n          ? this.cssColor('--orbux-color-accent', '#ef4444')\n          : null;\n    const ringColor = terminal ?? color;\n\n    const cx = this.width / 2;\n    const cy = this.height / 2;\n    const maxR = Math.min(this.width, this.height) * 0.48;\n\n    // spawn\n    this.#acc += info.dt * this.#cur.rate * (0.5 + info.speed);\n    while (this.#acc >= 1) {\n      this.#acc -= 1;\n      this.#rings.push({ radius: 0, width: this.#cur.width });\n    }\n\n    // advance\n    for (const ring of this.#rings) {\n      ring.radius += info.dt * this.#cur.speed * (0.5 + info.speed);\n    }\n    this.#rings = this.#rings.filter((r) => r.radius < 1);\n\n    this.clear();\n    ctx.lineCap = 'round';\n    for (const ring of this.#rings) {\n      const jitter = info.state === 'error' ? (Math.random() - 0.5) * maxR * 0.04 : 0;\n      ctx.beginPath();\n      ctx.arc(cx + jitter, cy + jitter, ring.radius * maxR, 0, TAU);\n      ctx.strokeStyle = ringColor;\n      ctx.globalAlpha = clamp(1 - ring.radius, 0, 1) * 0.85;\n      ctx.lineWidth = Math.max(1, maxR * 0.02 * ring.width);\n      ctx.stroke();\n    }\n\n    // core\n    ctx.globalAlpha = 1;\n    const pulse = 1 + 0.18 * Math.sin(info.elapsed * 4);\n    ctx.beginPath();\n    ctx.arc(cx, cy, maxR * 0.1 * pulse, 0, TAU);\n    ctx.fillStyle = terminal ?? color2;\n    ctx.shadowBlur = maxR * 0.12;\n    ctx.shadowColor = terminal ?? color2;\n    ctx.fill();\n    ctx.shadowBlur = 0;\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-ripple-field')) {\n  customElements.define('orbux-ripple-field', OrbuxRippleField);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-ripple-field': OrbuxRippleField;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "shimmer-lines",
+      "name": "Shimmer Lines",
+      "tag": "orbux-shimmer-lines",
+      "tier": "css-svg",
+      "description": "Three skeleton text lines with a diagonal highlight sweeping across — the classic 'generating a response' look.",
+      "tags": [
+        "skeleton",
+        "shimmer",
+        "text",
+        "streaming",
+        "dependency-free"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "shimmer-lines.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/shimmer-lines",
+      "sizeBytes": 2635,
+      "code": {
+        "shimmer-lines.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Shimmer Lines — three skeleton text lines with a diagonal highlight sweeping\n * across them. The classic \"generating a response\" content-loading look.\n */\nconst STYLES = /* css */ `\n:host {\n  --_dur: 1.8s;\n  --_track: color-mix(in srgb, var(--orbux-color, #6366f1) 20%, transparent);\n  --_hi: color-mix(in srgb, var(--orbux-color-2, #a855f7) 60%, transparent);\n}\n.lines {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 12%;\n  inline-size: 100%;\n  block-size: 100%;\n  padding: 8% 6%;\n}\n.line {\n  block-size: 14%;\n  border-radius: 99px;\n  background: linear-gradient(100deg, var(--_track) 30%, var(--_hi) 50%, var(--_track) 70%);\n  background-size: 220% 100%;\n  animation: orbux-shimmer calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;\n}\n.line:nth-child(1) { inline-size: 92%; }\n.line:nth-child(2) { inline-size: 100%; }\n.line:nth-child(3) { inline-size: 64%; }\n\n@keyframes orbux-shimmer {\n  0%   { background-position: 180% 0; }\n  100% { background-position: -80% 0; }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])     { --_dur: 1.8s; }\n:host([data-state=\"streaming\"])    { --_dur: 0.9s; }\n:host([data-state=\"tool-calling\"]) { --_dur: 1.2s; }\n:host([data-state=\"idle\"])         { --_dur: 3s; }\n:host([data-state=\"waiting\"])      { --_dur: 2.6s; }\n\n:host([data-state=\"done\"]) .line {\n  animation: none;\n  background: color-mix(in srgb, var(--orbux-color-accent, #22c55e) 55%, transparent);\n}\n:host([data-state=\"error\"]) .line {\n  animation: none;\n  background: color-mix(in srgb, var(--orbux-color-accent, #ef4444) 50%, transparent);\n}\n\n/* ---- run state ---- */\n:host([data-paused=\"true\"]) .line { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .line {\n  animation: none !important;\n  background: var(--_track);\n}\n`;\n\nexport class OrbuxShimmerLines extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const lines = document.createElement('div');\n    lines.className = 'lines';\n    lines.setAttribute('part', 'lines');\n    for (let i = 0; i < 3; i++) {\n      const line = document.createElement('span');\n      line.className = 'line';\n      line.setAttribute('part', 'line');\n      lines.appendChild(line);\n    }\n    this.root.append(style, lines);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-shimmer-lines')) {\n  customElements.define('orbux-shimmer-lines', OrbuxShimmerLines);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shimmer-lines': OrbuxShimmerLines;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "typing-caret",
+      "name": "Typing Caret",
+      "tag": "orbux-typing-caret",
+      "tier": "css-svg",
+      "description": "A chat-style 'assistant is typing' indicator: a blinking caret and cascading dots, resolving to a green check on done.",
+      "tags": [
+        "caret",
+        "typing",
+        "chat",
+        "inline",
+        "streaming"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "typing-caret.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/typing-caret",
+      "sizeBytes": 3467,
+      "code": {
+        "typing-caret.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Typing Caret — a chat-style \"assistant is typing\" indicator: a blinking text\n * caret followed by three cascading dots. Steady while streaming, calmer while\n * thinking, a green check on `done`, red on `error`.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 1.1s; display: inline-flex; }\n.row { display: flex; align-items: center; justify-content: center; gap: 9%; inline-size: 100%; block-size: 100%; }\n.caret {\n  inline-size: 8%; block-size: 58%; border-radius: 999px;\n  background: var(--orbux-color, #6366f1);\n  animation: orbux-blink calc(var(--_dur) * var(--orbux-speed-scale)) steps(1, end) infinite;\n}\n.dots { display: flex; align-items: center; gap: 8%; }\n.dots i {\n  inline-size: 13%; aspect-ratio: 1; border-radius: 50%;\n  background: var(--orbux-color-2, #a855f7);\n  animation: orbux-tc-bounce calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite;\n}\n.dots i:nth-child(2) { animation-delay: calc(var(--_dur) * 0.18 * var(--orbux-speed-scale)); }\n.dots i:nth-child(3) { animation-delay: calc(var(--_dur) * 0.36 * var(--orbux-speed-scale)); }\n.check { display: none; inline-size: 46%; block-size: 46%; }\n.check path {\n  fill: none; stroke: var(--orbux-color-accent, #22c55e); stroke-width: 14;\n  stroke-linecap: round; stroke-linejoin: round;\n  stroke-dasharray: 60; stroke-dashoffset: 60;\n  animation: orbux-draw 0.4s ease forwards;\n}\n\n@keyframes orbux-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0.15; } }\n@keyframes orbux-tc-bounce {\n  0%, 70%, 100% { transform: translateY(22%); opacity: 0.4; }\n  35%           { transform: translateY(-22%); opacity: 1; }\n}\n@keyframes orbux-draw { to { stroke-dashoffset: 0; } }\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])  { --_dur: 1.4s; }\n:host([data-state=\"streaming\"]) { --_dur: 0.75s; }\n:host([data-state=\"idle\"]),\n:host([data-state=\"waiting\"])   { --_dur: 2s; }\n:host([data-state=\"idle\"]) .dots,\n:host([data-state=\"waiting\"]) .dots { opacity: 0.25; }\n:host([data-state=\"tool-calling\"]) { --_dur: 0.9s; }\n\n:host([data-state=\"done\"]) .caret,\n:host([data-state=\"done\"]) .dots { display: none; }\n:host([data-state=\"done\"]) .check { display: block; }\n\n:host([data-state=\"error\"]) .caret { background: var(--orbux-color-accent, #ef4444); }\n:host([data-state=\"error\"]) .dots i { background: var(--orbux-color-accent, #ef4444); animation: none; transform: none; opacity: 0.9; }\n\n:host([data-paused=\"true\"]) .caret,\n:host([data-paused=\"true\"]) .dots i { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .caret,\n:host([data-reduced-motion=\"true\"]) .dots i { animation: none !important; opacity: 0.85; transform: none; }\n`;\n\nexport class OrbuxTypingCaret extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const row = document.createElement('div');\n    row.className = 'row';\n    row.innerHTML =\n      '<span class=\"caret\" part=\"caret\"></span>' +\n      '<span class=\"dots\"><i></i><i></i><i></i></span>' +\n      '<svg class=\"check\" part=\"check\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M20 54 L42 76 L82 28\"/></svg>';\n    this.root.append(style, row);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-typing-caret')) {\n  customElements.define('orbux-typing-caret', OrbuxTypingCaret);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-typing-caret': OrbuxTypingCaret;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "wave-bars",
+      "name": "Wave Bars",
+      "tag": "orbux-wave-bars",
+      "tier": "css-svg",
+      "description": "Five equalizer bars bouncing in a wave — tall and fast while streaming, flat green on done.",
+      "tags": [
+        "equalizer",
+        "audio",
+        "bars",
+        "inline",
+        "dependency-free"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "wave-bars.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-2",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/wave-bars",
+      "sizeBytes": 3037,
+      "code": {
+        "wave-bars.ts": "import { OrbuxElement } from '@orbux/core';\n\n/**\n * Wave Bars — five equalizer bars bouncing in a wave. Tall and fast while\n * streaming, calm while idle, flat green on done, jagged red on error.\n */\nconst STYLES = /* css */ `\n:host { --_dur: 1s; --_min: 0.3; }\n.bars {\n  display: flex;\n  gap: 12%;\n  align-items: center;\n  justify-content: center;\n  inline-size: 100%;\n  block-size: 100%;\n}\n.bar {\n  inline-size: 11%;\n  block-size: 72%;\n  border-radius: 99px;\n  transform: scaleY(var(--_min));\n  background: linear-gradient(var(--orbux-color-2, #a855f7), var(--orbux-color, #6366f1));\n  animation: orbux-wave calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite;\n}\n.bar:nth-child(1) { animation-delay: calc(var(--_dur) * 0.0); }\n.bar:nth-child(2) { animation-delay: calc(var(--_dur) * 0.12); }\n.bar:nth-child(3) { animation-delay: calc(var(--_dur) * 0.24); }\n.bar:nth-child(4) { animation-delay: calc(var(--_dur) * 0.12); }\n.bar:nth-child(5) { animation-delay: calc(var(--_dur) * 0.0); }\n\n@keyframes orbux-wave {\n  0%, 100% { transform: scaleY(var(--_min)); }\n  50%      { transform: scaleY(1); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"])     { --_dur: 1s;    --_min: 0.32; }\n:host([data-state=\"streaming\"])    { --_dur: 0.55s; --_min: 0.16; }\n:host([data-state=\"tool-calling\"]) { --_dur: 0.7s;  --_min: 0.24; }\n:host([data-state=\"idle\"])         { --_dur: 2.2s;  --_min: 0.5; }\n:host([data-state=\"waiting\"])      { --_dur: 1.9s;  --_min: 0.55; }\n\n:host([data-state=\"done\"]) .bar {\n  animation: none;\n  transform: scaleY(0.42);\n  background: var(--orbux-color-accent, #22c55e);\n}\n:host([data-state=\"error\"]) .bar {\n  animation: none;\n  background: var(--orbux-color-accent, #ef4444);\n}\n:host([data-state=\"error\"]) .bar:nth-child(1) { transform: scaleY(0.5); }\n:host([data-state=\"error\"]) .bar:nth-child(2) { transform: scaleY(0.95); }\n:host([data-state=\"error\"]) .bar:nth-child(3) { transform: scaleY(0.35); }\n:host([data-state=\"error\"]) .bar:nth-child(4) { transform: scaleY(0.8); }\n:host([data-state=\"error\"]) .bar:nth-child(5) { transform: scaleY(0.45); }\n\n/* ---- run state ---- */\n:host([data-paused=\"true\"]) .bar { animation-play-state: paused; }\n:host([data-reduced-motion=\"true\"]) .bar { animation: none !important; transform: scaleY(0.6); }\n`;\n\nexport class OrbuxWaveBars extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const bars = document.createElement('div');\n    bars.className = 'bars';\n    bars.setAttribute('part', 'bars');\n    for (let i = 0; i < 5; i++) {\n      const bar = document.createElement('span');\n      bar.className = 'bar';\n      bar.setAttribute('part', 'bar');\n      bars.appendChild(bar);\n    }\n    this.root.append(style, bars);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-wave-bars')) {\n  customElements.define('orbux-wave-bars', OrbuxWaveBars);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-wave-bars': OrbuxWaveBars;\n  }\n}\n"
+      }
+    },
+    {
+      "id": "waveform-scope",
+      "name": "Waveform Scope",
+      "tag": "orbux-waveform-scope",
+      "tier": "canvas",
+      "description": "An oscilloscope trace whose amplitude, frequency and shape reflect state — sine, busy signal, stepped wave, green flatline, or red spikes.",
+      "tags": [
+        "waveform",
+        "oscilloscope",
+        "audio",
+        "scope",
+        "streaming"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "streaming",
+        "tool-calling",
+        "waiting",
+        "done",
+        "error"
+      ],
+      "supportsProgress": false,
+      "placement": [
+        "inline",
+        "block"
+      ],
+      "dependencies": {},
+      "internalDeps": [
+        "@orbux/core"
+      ],
+      "files": [
+        "waveform-scope.ts"
+      ],
+      "cssVars": [
+        "--orbux-size",
+        "--orbux-speed",
+        "--orbux-color",
+        "--orbux-color-accent"
+      ],
+      "author": "OrbUX",
+      "license": "MIT",
+      "version": "0.1.0",
+      "sourceDir": "packages/loaders/src/waveform-scope",
+      "sizeBytes": 3608,
+      "code": {
+        "waveform-scope.ts": "import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';\n\ninterface Tune {\n  amp: number; // amplitude fraction\n  freq: number; // cycles across width\n  harm: number; // harmonic richness\n  square: number; // 0 sine .. 1 square\n  erratic: number; // random spikes\n}\n\nconst STATE_TUNE: Record<AgentState, Tune> = {\n  idle: { amp: 0.06, freq: 2, harm: 0, square: 0, erratic: 0 },\n  thinking: { amp: 0.4, freq: 2.4, harm: 0.2, square: 0, erratic: 0 },\n  streaming: { amp: 0.8, freq: 3.6, harm: 0.7, square: 0, erratic: 0 },\n  'tool-calling': { amp: 0.55, freq: 2.2, harm: 0.1, square: 0.85, erratic: 0 },\n  waiting: { amp: 0.12, freq: 1.6, harm: 0, square: 0, erratic: 0 },\n  done: { amp: 0.04, freq: 1, harm: 0, square: 0, erratic: 0 },\n  error: { amp: 0.7, freq: 3, harm: 0.4, square: 0, erratic: 0.9 },\n};\n\n/**\n * Waveform Scope — an oscilloscope trace whose amplitude, frequency and shape\n * reflect state: a gentle sine while thinking, a busy signal while streaming, a\n * stepped wave while calling a tool, a green flatline on `done`, red spikes on\n * `error`.\n */\nexport class OrbuxWaveformScope extends Canvas2DElement {\n  #cur: Tune = { ...STATE_TUNE.thinking };\n\n  protected override keepAnimating(): boolean {\n    return true;\n  }\n\n  protected draw(info: OrbuxFrameInfo): void {\n    const ctx = this.ctx;\n    if (!ctx) return;\n    const t = STATE_TUNE[info.state];\n    const k = clamp(info.dt * 3, 0, 1);\n    this.#cur.amp = lerp(this.#cur.amp, t.amp, k);\n    this.#cur.freq = lerp(this.#cur.freq, t.freq, k);\n    this.#cur.harm = lerp(this.#cur.harm, t.harm, k);\n    this.#cur.square = lerp(this.#cur.square, t.square, k);\n    this.#cur.erratic = lerp(this.#cur.erratic, t.erratic, k);\n\n    const color =\n      info.state === 'done'\n        ? this.cssColor('--orbux-color-accent', '#22c55e')\n        : info.state === 'error'\n          ? this.cssColor('--orbux-color-accent', '#ef4444')\n          : this.cssColor('--orbux-color', '#6366f1');\n\n    const w = this.width;\n    const h = this.height;\n    const cy = h / 2;\n    const time = info.elapsed * (0.6 + info.speed);\n\n    this.clear();\n\n    // center axis\n    ctx.strokeStyle = color;\n    ctx.globalAlpha = 0.14;\n    ctx.lineWidth = 1;\n    ctx.beginPath();\n    ctx.moveTo(0, cy);\n    ctx.lineTo(w, cy);\n    ctx.stroke();\n\n    // waveform\n    const samples = Math.max(28, Math.floor(w / 2.5));\n    ctx.globalAlpha = 1;\n    ctx.strokeStyle = color;\n    ctx.lineWidth = Math.max(1.5, h * 0.03);\n    ctx.lineJoin = 'round';\n    ctx.lineCap = 'round';\n    ctx.shadowBlur = h * 0.12;\n    ctx.shadowColor = color;\n    ctx.beginPath();\n    for (let i = 0; i < samples; i++) {\n      const nx = i / (samples - 1);\n      const phase = nx * this.#cur.freq * Math.PI * 2 + time * 3;\n      let v = Math.sin(phase);\n      v += this.#cur.harm * Math.sin(phase * 2.3 + time * 2);\n      if (this.#cur.square > 0) v = lerp(v, Math.sign(Math.sin(phase)), this.#cur.square);\n      if (this.#cur.erratic > 0) v += (Math.random() - 0.5) * this.#cur.erratic * 2;\n      // window the ends so the trace tapers to the axis\n      const window = Math.sin(nx * Math.PI);\n      const y = cy - v * this.#cur.amp * (h * 0.42) * window;\n      if (i === 0) ctx.moveTo(nx * w, y);\n      else ctx.lineTo(nx * w, y);\n    }\n    ctx.stroke();\n    ctx.shadowBlur = 0;\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-waveform-scope')) {\n  customElements.define('orbux-waveform-scope', OrbuxWaveformScope);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-waveform-scope': OrbuxWaveformScope;\n  }\n}\n"
+      }
+    }
+  ]
+}

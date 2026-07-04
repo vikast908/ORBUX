@@ -1,0 +1,24 @@
+{
+  "id": "pulse-dots",
+  "name": "Pulse Dots",
+  "tag": "orbux-pulse-dots",
+  "tier": "css-svg",
+  "description": "Three breathing dots — the dependable, dependency-free 'thinking' indicator.",
+  "tags": ["dots", "minimal", "inline", "thinking", "dependency-free"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["pulse-dots.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-accent"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

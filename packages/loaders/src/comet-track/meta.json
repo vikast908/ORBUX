@@ -1,0 +1,18 @@
+{
+  "id": "comet-track",
+  "name": "Comet Track",
+  "tag": "orbux-comet-track",
+  "tier": "css-svg",
+  "description": "A bright comet tracing a rounded-square track — fast for tools, parked on a green track on done, red on error.",
+  "tags": ["comet", "track", "orbit", "mechanical"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["comet-track.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

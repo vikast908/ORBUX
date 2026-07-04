@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.turbo/
+.astro/
+apps/site/dist/
+
+# playwright / screenshots
+.playwright-mcp/
+*-screenshot.png
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# env / editor / os
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

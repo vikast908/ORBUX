@@ -1,0 +1,98 @@
+<div align="center">
+
+# OrbUX
+
+**The open-source home for AI / agent loaders.**
+
+From dependency-free CSS spinners to GPU-accelerated WebGL orbs — every loader speaks one
+framework-agnostic API and understands *agent state* (`thinking`, `streaming`, `tool-calling`,
+`done`, `error`).
+
+**22 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
+
+</div>
+
+---
+
+## Why
+
+Every AI product ships a "thinking…" indicator. Today they're hand-rolled one-offs, or scavenged
+from generic loader galleries that know nothing about agent state. OrbUX is a single, curated
+collection that spans **every rendering technique** and models the **agent lifecycle**.
+
+- **Framework-agnostic** — standard Web Components + CSS. Works in React, Vue, Svelte, Angular, or plain HTML.
+- **State-driven** — set `state="streaming"` and the loader responds.
+- **Copy-paste first** — browse the gallery, copy the code, own it. No runtime lock-in.
+- **Four tiers** — CSS/SVG · Canvas 2D · WebGL/shaders · Lottie.
+
+## Quick start
+
+Register the element (import the loader's source), then use the tag anywhere:
+
+```html
+<orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
+<orbux-pulse-dots state="streaming"></orbux-pulse-dots>
+```
+
+Drive it from your agent code:
+
+```js
+const orb = document.querySelector('orbux-pulse-orb');
+orb.state = 'tool-calling';   // idle | thinking | streaming | tool-calling | waiting | done | error
+orb.progress = 0.6;           // optional 0..1 for determinate loaders
+```
+
+Theme it with CSS custom properties — no rebuild:
+
+```css
+orbux-pulse-orb {
+  --orbux-size: 160px;
+  --orbux-color: #6366f1;
+  --orbux-color-2: #a855f7;
+}
+```
+
+## The collection
+
+| Tier | Loaders |
+| --- | --- |
+| **CSS/SVG** (11) | Pulse Dots · Orbit Ring · Wave Bars · Shimmer Lines · Arc Spinner *(progress)* · Radar Ping · Morph Blob · Typing Caret · Dot Grid · Comet Track · Breathing Ring |
+| **Canvas 2D** (5) | Particle Swarm · Neural Nodes · Ripple Field · Flow Field · Waveform Scope |
+| **WebGL** (6) | Pulse Orb · Aurora Orb · Liquid Metal · Plasma Field · Gradient Blob · Energy Core |
+
+Every loader reacts to all seven states, is themeable via `--orbux-*`, and inherits reduced-motion,
+`role="status"`, and offscreen auto-pause from the base classes. All are dependency-free (raw WebGL —
+no Three/OGL, no Lottie player).
+
+## Repository layout
+
+```
+packages/core      # @orbux/core — state model + base classes:
+                   #   OrbuxElement (contract, a11y, reduced-motion, pause),
+                   #   Canvas2DElement (canvas + DPR + loop),
+                   #   ShaderElement (full-screen fragment-shader boilerplate)
+packages/loaders   # @orbux/loaders — one self-contained folder per loader (component + meta.json + README)
+registry/          # schema.json + generated registry.json (powers the gallery + future CLI)
+apps/site          # Astro gallery + docs (auto-generated from the registry)
+scripts/           # build-registry.mjs, new-loader.mjs (scaffolder)
+```
+
+## Develop
+
+```bash
+pnpm install
+pnpm dev           # build the registry, then run the Astro gallery at localhost:4321
+pnpm registry      # regenerate registry/registry.json
+pnpm site:build    # build the registry + static gallery
+pnpm new:loader <id> [css-svg|canvas|webgl]   # scaffold a new loader
+```
+
+Adding a loader: `pnpm new:loader my-loader canvas`, implement it, register it in
+`packages/loaders/src/index.ts`, run `pnpm registry` — the gallery picks it up automatically.
+
+See [`PLAN.md`](./PLAN.md) for the full specification and [`RESUME.md`](./RESUME.md) for current
+status and next steps.
+
+## License
+
+[MIT](./LICENSE) © OrbUX contributors

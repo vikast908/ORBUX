@@ -1,0 +1,18 @@
+{
+  "id": "radar-ping",
+  "name": "Radar Ping",
+  "tag": "orbux-radar-ping",
+  "tier": "css-svg",
+  "description": "Concentric rings expanding from a bright core like a sonar ping — faster while streaming, calm on done.",
+  "tags": ["radar", "ping", "ripple", "pulse", "dependency-free"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["radar-ping.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

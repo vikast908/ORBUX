@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+/**
+ * Scaffold a new OrbUX loader.
+ *
+ *   pnpm new:loader <id> [tier]
+ *
+ * Creates packages/loaders/src/<id>/ with a starter component, meta.json and
+ * README, and reminds you to register it in src/index.ts.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+const id = process.argv[2];
+const tier = process.argv[3] ?? 'css-svg';
+const VALID_TIERS = ['css-svg', 'canvas', 'webgl', 'lottie'];
+
+if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
+  console.error('Usage: pnpm new:loader <kebab-id> [css-svg|canvas|webgl|lottie]');
+  process.exit(1);
+}
+if (!VALID_TIERS.includes(tier)) {
+  console.error(`Invalid tier "${tier}". Expected one of: ${VALID_TIERS.join(', ')}`);
+  process.exit(1);
+}
+
+const pascal = id
+  .split('-')
+  .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+  .join('');
+const className = `Orbux${pascal}`;
+const tag = `orbux-${id}`;
+const name = id
+  .split('-')
+  .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+  .join(' ');
+
+const folder = path.join(ROOT, 'packages', 'loaders', 'src', id);
+
+const component = `import { OrbuxElement } from '@orbux/core';
+
+const STYLES = /* css */ \`
+.stage {
+  inline-size: 100%;
+  block-size: 100%;
+  display: grid;
+  place-items: center;
+}
+/* TODO: implement your loader. React to states via :host([data-state="..."]). */
+:host([data-reduced-motion="true"]) * { animation: none !important; }
+:host([data-paused="true"]) * { animation-play-state: paused; }
+\`;
+
+export class ${className} extends OrbuxElement {
+  protected build(): void {
+    const style = document.createElement('style');
+    style.textContent = STYLES;
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    stage.setAttribute('part', 'stage');
+    this.root.append(style, stage);
+  }
+}
+
+if (typeof customElements !== 'undefined' && !customElements.get('${tag}')) {
+  customElements.define('${tag}', ${className});
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    '${tag}': ${className};
+  }
+}
+`;
+
+const meta = {
+  id,
+  name,
+  tag,
+  tier,
+  description: `TODO: describe ${name}.`,
+  tags: [],
+  states: ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'],
+  supportsProgress: false,
+  placement: ['block'],
+  dependencies: {},
+  internalDeps: ['@orbux/core'],
+  files: [`${id}.ts`],
+  cssVars: ['--orbux-size', '--orbux-speed', '--orbux-color', '--orbux-color-2'],
+  author: 'OrbUX',
+  license: 'MIT',
+  version: '0.1.0',
+};
+
+const readme = `# ${name}
+
+TODO: describe ${name}.
+
+- **Tier:** ${tier} · **Dependencies:** none (extends \`@orbux/core\`)
+
+\`\`\`html
+<${tag} state="thinking"></${tag}>
+\`\`\`
+`;
+
+await mkdir(folder, { recursive: true });
+await writeFile(path.join(folder, `${id}.ts`), component, { flag: 'wx' }).catch(() => {
+  console.error(`Refusing to overwrite existing ${id}/${id}.ts`);
+  process.exit(1);
+});
+await writeFile(path.join(folder, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);
+await writeFile(path.join(folder, 'README.md'), readme);
+
+console.log(`\x1b[32m✔ created packages/loaders/src/${id}/\x1b[0m`);
+console.log('  Next steps:');
+console.log(`    1. Add  import './${id}/${id}.js';  to packages/loaders/src/index.ts`);
+console.log(`    2. Also export { ${className} } from './${id}/${id}.js';`);
+console.log('    3. Implement the loader, then run  pnpm registry');

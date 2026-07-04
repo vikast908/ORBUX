@@ -1,0 +1,18 @@
+{
+  "id": "gradient-blob",
+  "name": "Gradient Blob",
+  "tag": "orbux-gradient-blob",
+  "tier": "webgl",
+  "description": "A soft, gooey metaball with a dreamy pastel gradient that drifts and energizes with state.",
+  "tags": ["blob", "gradient", "gooey", "soft", "webgl"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["gradient-blob.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

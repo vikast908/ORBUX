@@ -1,0 +1,18 @@
+{
+  "id": "liquid-metal",
+  "name": "Liquid Metal",
+  "tag": "orbux-liquid-metal",
+  "tier": "webgl",
+  "description": "A reflective, chrome-like orb with sharp specular streaks that ripple with activity; supports a progress ring.",
+  "tags": ["orb", "metal", "chrome", "liquid", "webgl", "premium"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["liquid-metal.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

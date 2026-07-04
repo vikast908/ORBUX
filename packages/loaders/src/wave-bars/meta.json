@@ -1,0 +1,18 @@
+{
+  "id": "wave-bars",
+  "name": "Wave Bars",
+  "tag": "orbux-wave-bars",
+  "tier": "css-svg",
+  "description": "Five equalizer bars bouncing in a wave — tall and fast while streaming, flat green on done.",
+  "tags": ["equalizer", "audio", "bars", "inline", "dependency-free"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["wave-bars.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'OrbUX — AI & agent loaders',
+  description = 'An open-source collection of AI / agent loaders — from CSS spinners to WebGL orbs — unified by one framework-agnostic API and a state-driven agent model.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/">
+          <span class="brand-orb" aria-hidden="true"></span>
+          OrbUX
+        </a>
+        <nav class="nav">
+          <a href="/#gallery">Gallery</a>
+          <a href="/docs">Docs</a>
+          <a class="ghbtn" href="https://github.com/orbux/orbux" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>MIT © OrbUX contributors</span>
+        <span>The open-source home for AI / agent loaders.</span>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,317 @@
+import { onReducedMotionChange, prefersReducedMotion } from './motion.js';
+import {
+  ACTIVE_STATES,
+  type AgentState,
+  DEFAULT_STATE,
+  STATE_LABELS,
+  toAgentState,
+} from './state.js';
+
+/** Per-frame information handed to {@link OrbuxElement.frame}. */
+export interface OrbuxFrameInfo {
+  /** Seconds since the previous frame. */
+  dt: number;
+  /** Seconds since the render loop (re)started. */
+  elapsed: number;
+  /** Current agent state. */
+  state: AgentState;
+  /** Progress 0..1, or null if not set. */
+  progress: number | null;
+  /** Animation speed multiplier (1 = default). */
+  speed: number;
+}
+
+/** Styles applied to every loader's shadow root before its own styles. */
+const BASE_STYLES = /* css */ `
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--orbux-size, 48px);
+  block-size: var(--orbux-size, 48px);
+  color: var(--orbux-color, #6366f1);
+  contain: layout paint style;
+  --orbux-speed-scale: 1;
+}
+:host([hidden]) { display: none; }
+* { box-sizing: border-box; }
+`;
+
+/**
+ * Base class for all OrbUX loaders.
+ *
+ * Handles the shared component contract so individual loaders only implement
+ * their visuals:
+ *  - reactive `state` / `progress` / `size` / `speed` / `label` / `paused`
+ *  - accessibility (`role="status"`, `aria-live`, `aria-label`, `data-state`)
+ *  - `prefers-reduced-motion`
+ *  - automatic pause when offscreen or the tab is hidden
+ *  - an optional requestAnimationFrame loop (for Canvas / WebGL loaders)
+ */
+export abstract class OrbuxElement extends HTMLElement {
+  static readonly observedAttributes = ['state', 'progress', 'size', 'speed', 'label', 'paused'];
+
+  /**
+   * Set to `true` by loaders that render via `requestAnimationFrame`
+   * (Canvas / WebGL). CSS/SVG loaders leave this `false` and animate in CSS.
+   */
+  protected usesRenderLoop = false;
+
+  protected readonly root: ShadowRoot;
+
+  #state: AgentState = DEFAULT_STATE;
+  #progress: number | null = null;
+  #speed = 1;
+  #label: string | null = null;
+  #paused = false;
+
+  #reducedMotion = false;
+  #visible = true;
+  #built = false;
+
+  #rafId = 0;
+  #startTime = 0;
+  #lastTime = 0;
+
+  #io: IntersectionObserver | null = null;
+  #cleanup: Array<() => void> = [];
+
+  constructor() {
+    super();
+    this.root = this.attachShadow({ mode: 'open' });
+  }
+
+  // ---------------------------------------------------------------- properties
+
+  get state(): AgentState {
+    return this.#state;
+  }
+  set state(value: AgentState) {
+    const next = toAgentState(value);
+    const prev = this.#state;
+    if (next === prev && this.#built) return;
+    this.#state = next;
+    this.#syncA11y();
+    if (!this.#built) return;
+    this.onStateChange(next, prev);
+    this.#reconcileLoop();
+    if (next !== prev && (next === 'done' || next === 'error')) {
+      this.dispatchEvent(new CustomEvent(`orbux:${next}`, { bubbles: true, composed: true }));
+    }
+  }
+
+  get progress(): number | null {
+    return this.#progress;
+  }
+  set progress(value: number | null) {
+    this.#progress = value == null || Number.isNaN(value) ? null : Math.min(1, Math.max(0, value));
+    if (this.#built) this.onProgressChange(this.#progress);
+  }
+
+  get speed(): number {
+    return this.#speed;
+  }
+  set speed(value: number) {
+    this.#speed = Number.isFinite(value) && value > 0 ? value : 1;
+    // CSS loaders multiply their durations by this scale.
+    this.style.setProperty('--orbux-speed-scale', String(1 / this.#speed));
+  }
+
+  get paused(): boolean {
+    return this.#paused;
+  }
+  set paused(value: boolean) {
+    this.#paused = Boolean(value);
+    if (this.#built) this.#reconcileLoop();
+    this.#reflectRunState();
+  }
+
+  /** The effective accessible label (explicit `label`, else derived from state). */
+  get label(): string {
+    return this.#label ?? STATE_LABELS[this.#state];
+  }
+  set label(value: string | null) {
+    this.#label = value && value.length > 0 ? value : null;
+    this.#syncA11y();
+  }
+
+  get reducedMotion(): boolean {
+    return this.#reducedMotion;
+  }
+
+  // ----------------------------------------------------------------- lifecycle
+
+  connectedCallback(): void {
+    if (!this.#built) {
+      this.#injectBaseStyles();
+      this.build();
+      this.#built = true;
+    }
+
+    if (!this.hasAttribute('role')) this.setAttribute('role', 'status');
+    this.setAttribute('aria-live', 'polite');
+    this.#syncA11y();
+
+    this.#reducedMotion = prefersReducedMotion();
+    this.setAttribute('data-reduced-motion', String(this.#reducedMotion));
+    this.#cleanup.push(
+      onReducedMotionChange((reduced) => {
+        this.#reducedMotion = reduced;
+        this.setAttribute('data-reduced-motion', String(reduced));
+        this.onReducedMotionChange(reduced);
+        this.#reconcileLoop();
+      }),
+    );
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      this.#io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) this.#visible = entry.isIntersecting;
+          this.#reconcileLoop();
+          this.#reflectRunState();
+        },
+        { threshold: 0 },
+      );
+      this.#io.observe(this);
+    }
+
+    const onVisibility = (): void => this.#reconcileLoop();
+    document.addEventListener('visibilitychange', onVisibility);
+    this.#cleanup.push(() => document.removeEventListener('visibilitychange', onVisibility));
+
+    this.onStateChange(this.#state, this.#state);
+    this.onProgressChange(this.#progress);
+    this.#reconcileLoop();
+  }
+
+  disconnectedCallback(): void {
+    this.#stopLoop();
+    this.#io?.disconnect();
+    this.#io = null;
+    for (const dispose of this.#cleanup) dispose();
+    this.#cleanup = [];
+  }
+
+  attributeChangedCallback(name: string, _old: string | null, value: string | null): void {
+    switch (name) {
+      case 'state':
+        this.state = toAgentState(value);
+        break;
+      case 'progress':
+        this.progress = value == null || value === '' ? null : Number(value);
+        break;
+      case 'size':
+        this.style.setProperty('--orbux-size', value ?? '');
+        break;
+      case 'speed':
+        this.speed = value == null ? 1 : Number(value);
+        break;
+      case 'label':
+        this.label = value;
+        break;
+      case 'paused':
+        this.paused = value != null && value !== 'false';
+        break;
+    }
+  }
+
+  // ------------------------------------------------------------- render loop
+
+  #wantsAnimation(): boolean {
+    if (!this.usesRenderLoop || !this.#built) return false;
+    if (this.#paused || this.#reducedMotion || !this.#visible) return false;
+    if (typeof document !== 'undefined' && document.hidden) return false;
+    if (ACTIVE_STATES.has(this.#state)) return true;
+    return this.keepAnimating(this.#state);
+  }
+
+  #reconcileLoop(): void {
+    if (this.#wantsAnimation()) {
+      this.#startLoop();
+    } else {
+      this.#stopLoop();
+      // Draw a single frame so canvas/WebGL loaders don't show a blank surface
+      // while paused, offscreen, or in reduced-motion mode.
+      if (this.usesRenderLoop && this.#built) this.renderStatic();
+    }
+  }
+
+  #startLoop(): void {
+    if (this.#rafId) return;
+    this.#startTime = 0;
+    this.#lastTime = 0;
+    const tick = (now: number): void => {
+      if (this.#startTime === 0) {
+        this.#startTime = now;
+        this.#lastTime = now;
+      }
+      const dt = (now - this.#lastTime) / 1000;
+      const elapsed = (now - this.#startTime) / 1000;
+      this.#lastTime = now;
+      this.frame({
+        dt,
+        elapsed,
+        state: this.#state,
+        progress: this.#progress,
+        speed: this.#speed,
+      });
+      this.#rafId = requestAnimationFrame(tick);
+    };
+    this.#rafId = requestAnimationFrame(tick);
+  }
+
+  #stopLoop(): void {
+    if (this.#rafId) cancelAnimationFrame(this.#rafId);
+    this.#rafId = 0;
+  }
+
+  // ------------------------------------------------------------------ helpers
+
+  #reflectRunState(): void {
+    const stopped =
+      this.#paused ||
+      !this.#visible ||
+      (typeof document !== 'undefined' && document.hidden);
+    this.setAttribute('data-paused', String(stopped));
+  }
+
+  #syncA11y(): void {
+    this.setAttribute('aria-label', this.label);
+    this.setAttribute('data-state', this.#state);
+  }
+
+  #injectBaseStyles(): void {
+    const style = document.createElement('style');
+    style.textContent = BASE_STYLES;
+    this.root.appendChild(style);
+  }
+
+  // -------------------------------------------------------- subclass overrides
+
+  /** Build the shadow DOM once, on first connect. Required. */
+  protected abstract build(): void;
+
+  /** Called on each animation frame. Only runs when `usesRenderLoop` is true. */
+  protected frame(_info: OrbuxFrameInfo): void {}
+
+  /** Draw a single static frame (paused / reduced-motion / offscreen). */
+  protected renderStatic(): void {}
+
+  /** React to a state change (e.g. swap classes, retarget colors). */
+  protected onStateChange(_next: AgentState, _prev: AgentState): void {}
+
+  /** React to a progress change. */
+  protected onProgressChange(_progress: number | null): void {}
+
+  /** React to a reduced-motion preference change. */
+  protected onReducedMotionChange(_reduced: boolean): void {}
+
+  /**
+   * For non-active states, return `true` to keep the render loop running
+   * (e.g. a WebGL orb that stays gently alive while `idle`). Defaults to false.
+   */
+  protected keepAnimating(_state: AgentState): boolean {
+    return false;
+  }
+}

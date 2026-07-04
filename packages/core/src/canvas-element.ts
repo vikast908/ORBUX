@@ -1,0 +1,120 @@
+import { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
+
+const CANVAS_STYLES = /* css */ `
+:host { inline-size: var(--orbux-size, 96px); block-size: var(--orbux-size, 96px); }
+canvas { display: block; inline-size: 100%; block-size: 100%; }
+`;
+
+/**
+ * Base class for Canvas 2D loaders.
+ *
+ * Handles canvas creation, device-pixel-ratio scaling, resize, and the render
+ * loop. Subclasses implement {@link Canvas2DElement.draw} (and optionally
+ * `setup` / `onResize`). All drawing coordinates are in **logical (CSS)
+ * pixels** — the context is pre-scaled by the device pixel ratio, so a loader
+ * can treat `this.width` / `this.height` as its canvas size.
+ *
+ * By default a canvas loader only animates during active states. Override
+ * {@link OrbuxElement.keepAnimating} to return `true` if it should stay alive
+ * in every state (the base still pauses it when offscreen / reduced-motion).
+ */
+export abstract class Canvas2DElement extends OrbuxElement {
+  protected usesRenderLoop = true;
+
+  protected ctx: CanvasRenderingContext2D | null = null;
+  /** Logical (CSS-pixel) width of the canvas. */
+  protected width = 0;
+  /** Logical (CSS-pixel) height of the canvas. */
+  protected height = 0;
+  /** Device pixel ratio in use (clamped to 2). */
+  protected dpr = 1;
+
+  #canvas: HTMLCanvasElement | null = null;
+  #ro: ResizeObserver | null = null;
+  #ready = false;
+  #lastElapsed = 0;
+
+  protected build(): void {
+    const style = document.createElement('style');
+    style.textContent = CANVAS_STYLES + this.canvasStyles();
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('part', 'canvas');
+    this.#canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.root.append(style, canvas);
+
+    this.#ro = new ResizeObserver(() => this.#resize());
+    this.#ro.observe(this);
+    this.#resize();
+    this.setup();
+    this.#ready = true;
+    this.#paint(0);
+  }
+
+  #resize(): void {
+    const canvas = this.#canvas;
+    const ctx = this.ctx;
+    if (!canvas || !ctx) return;
+    this.dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+    this.width = Math.max(1, this.clientWidth);
+    this.height = Math.max(1, this.clientHeight);
+    canvas.width = Math.round(this.width * this.dpr);
+    canvas.height = Math.round(this.height * this.dpr);
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.onResize();
+    if (this.#ready) this.#paint(0);
+  }
+
+  #paint(dt: number): void {
+    if (!this.ctx) return;
+    this.draw({
+      dt,
+      elapsed: this.#lastElapsed,
+      state: this.state,
+      progress: this.progress,
+      speed: this.speed,
+    });
+  }
+
+  protected frame(info: OrbuxFrameInfo): void {
+    this.#lastElapsed = info.elapsed;
+    this.draw(info);
+  }
+
+  protected renderStatic(): void {
+    this.#paint(0);
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#ro?.disconnect();
+    this.#ro = null;
+  }
+
+  // --------------------------------------------------------------- utilities
+
+  /** Clear the whole canvas (logical pixels). */
+  protected clear(): void {
+    this.ctx?.clearRect(0, 0, this.width, this.height);
+  }
+
+  /** Read a themed CSS color (e.g. `--orbux-color`) with a fallback string. */
+  protected cssColor(name: string, fallback: string): string {
+    if (typeof getComputedStyle === 'undefined') return fallback;
+    const value = getComputedStyle(this).getPropertyValue(name).trim();
+    return value || fallback;
+  }
+
+  // --------------------------------------------------------- subclass hooks
+
+  /** Optional extra styles appended to the shadow root. */
+  protected canvasStyles(): string {
+    return '';
+  }
+  /** Called once, after the canvas & context are ready. */
+  protected setup(): void {}
+  /** Called after every resize (with `width`/`height` updated). */
+  protected onResize(): void {}
+  /** Draw a single frame. Coordinates are in logical (CSS) pixels. */
+  protected abstract draw(info: OrbuxFrameInfo): void;
+}

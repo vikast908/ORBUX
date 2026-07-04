@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Docs — OrbUX" description="How OrbUX loaders work: the agent state model, theming, and accessibility.">
+  <section class="container prose">
+    <h1>Docs</h1>
+    <p>
+      Every OrbUX loader is a standard Web Component. It works in React, Vue, Svelte, Angular, or
+      plain HTML with no wrapper, and shares one contract regardless of whether it's drawn with CSS,
+      Canvas, WebGL, or Lottie.
+    </p>
+
+    <h2>Quick start</h2>
+    <p>Register the element (import its source), then use the tag and drive its <code>state</code>:</p>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
+      <pre id="doc-quickstart">{`import '@orbux/loaders/pulse-orb';
+
+<orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
+
+const orb = document.querySelector('orbux-pulse-orb');
+orb.state = 'streaming';
+orb.progress = 0.6; // determinate loaders only`}</pre>
+    </div>
+
+    <h2>The agent state model</h2>
+    <p>
+      This is what makes OrbUX loaders <em>AI</em> loaders rather than generic spinners. Set
+      <code>state</code> and the loader changes how it moves. The model is transport-agnostic — it
+      doesn't depend on any AI SDK.
+    </p>
+    <table>
+      <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>idle</code></td><td>Present but not working.</td></tr>
+        <tr><td><code>thinking</code></td><td>Reasoning; indeterminate.</td></tr>
+        <tr><td><code>streaming</code></td><td>Emitting output tokens.</td></tr>
+        <tr><td><code>tool-calling</code></td><td>Executing a tool or action.</td></tr>
+        <tr><td><code>waiting</code></td><td>Awaiting human input.</td></tr>
+        <tr><td><code>done</code></td><td>Completed successfully.</td></tr>
+        <tr><td><code>error</code></td><td>Failed.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Loaders declare which states they distinguish; unsupported states fall back gracefully.
+      Use <code>progress</code> (0–1) for determinate loaders.
+    </p>
+
+    <h2>Theming</h2>
+    <p>Theme with CSS custom properties — no rebuild needed:</p>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-theme">Copy</button>
+      <pre id="doc-theme">{`orbux-pulse-orb {
+  --orbux-size: 160px;
+  --orbux-color: #6366f1;
+  --orbux-color-2: #a855f7;
+  --orbux-color-accent: #22c55e; /* done / error */
+}`}</pre>
+    </div>
+
+    <h2>Accessibility &amp; performance</h2>
+    <ul>
+      <li>Respects <code>prefers-reduced-motion</code> (swaps to a minimal / static presentation).</li>
+      <li>Sets <code>role="status"</code> with a live, state-derived <code>aria-label</code>.</li>
+      <li>Auto-pauses when scrolled offscreen or the browser tab is hidden.</li>
+      <li>WebGL loaders clamp device-pixel-ratio and render a single static frame when paused.</li>
+    </ul>
+
+    <h2>Framework notes</h2>
+    <p>
+      In React 19+, custom elements accept properties and attributes directly. In older React, pass
+      <code>state</code> as an attribute (string). In Vue/Svelte/Angular, bind attributes as usual.
+    </p>
+    <a class="back-link" href="/#gallery">← Back to the gallery</a>
+  </section>
+</Base>

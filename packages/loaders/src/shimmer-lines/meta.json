@@ -1,0 +1,18 @@
+{
+  "id": "shimmer-lines",
+  "name": "Shimmer Lines",
+  "tag": "orbux-shimmer-lines",
+  "tier": "css-svg",
+  "description": "Three skeleton text lines with a diagonal highlight sweeping across — the classic 'generating a response' look.",
+  "tags": ["skeleton", "shimmer", "text", "streaming", "dependency-free"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["shimmer-lines.ts"],
+  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -1,0 +1,52 @@
+---
+import LoaderCard from '../components/LoaderCard.astro';
+import { loaders, registry, TIER_LABELS } from '../data/registry';
+import Base from '../layouts/Base.astro';
+
+const tiersPresent = registry.tiers.filter((t) => loaders.some((l) => l.tier === t));
+---
+
+<Base>
+  <section class="container hero">
+    <div>
+      <h1>AI loaders that <span class="grad">speak agent state</span>.</h1>
+      <p class="lead">
+        One open-source home for every kind of agent loader — from dependency-free CSS spinners to
+        GPU-rendered WebGL orbs. Framework-agnostic Web Components. Copy-paste ready.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#gallery">Browse the gallery</a>
+        <a class="btn btn-ghost" href="/docs">Read the docs</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <orbux-pulse-orb data-orbux data-autocycle state="thinking" style="--orbux-size:220px"
+      ></orbux-pulse-orb>
+      <span class="state-pill" data-state-pill>state = "thinking"</span>
+    </div>
+  </section>
+
+  <section class="container section" id="gallery">
+    <div class="section-head">
+      <div>
+        <h2>The collection</h2>
+        <p>{registry.count} loaders · framework-agnostic Web Components · state-driven</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" data-filter-bar>
+      <button class="chip is-active" data-filter-tier="all">All</button>
+      {
+        tiersPresent.map((t) => (
+          <button class="chip" data-filter-tier={t}>
+            {TIER_LABELS[t]}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="grid">
+      {loaders.map((loader) => <LoaderCard loader={loader} />)}
+    </div>
+  </section>
+</Base>
