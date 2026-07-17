@@ -120,6 +120,15 @@ Adding a loader: `pnpm new:loader my-loader canvas`, implement it, register it i
 See [`PLAN.md`](./PLAN.md) for the full specification and [`RESUME.md`](./RESUME.md) for current
 status and next steps.
 
+## Community
+
+- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before proposing a loader or submitting code.
+- Follow the [Code of Conduct](./CODE_OF_CONDUCT.md) in every project space.
+- Use [SUPPORT.md](./SUPPORT.md) to choose the right help or issue channel.
+- Report vulnerabilities privately through [SECURITY.md](./SECURITY.md).
+- Project roles and decisions are described in [GOVERNANCE.md](./GOVERNANCE.md).
+- User-facing changes are tracked in [CHANGELOG.md](./CHANGELOG.md).
+
 ## License
 
 [MIT](./LICENSE) © OrbUX contributors

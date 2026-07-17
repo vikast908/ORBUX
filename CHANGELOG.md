@@ -1,0 +1,49 @@
+# Changelog
+
+Notable user-facing changes to OrbUX are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+OrbUX has not published its first tagged release. Everything below is part of the upcoming `0.1.0`
+release.
+
+## [Unreleased]
+
+### Added
+
+- 237 state-aware loaders across CSS/SVG, Canvas 2D, and WebGL tiers.
+- 200 generated structural recipes composed from 20 forms and 10 motion topologies.
+- Twelve handcrafted signature loaders covering elemental, energy, shadow, cosmic, magic, and cyber
+  visual systems.
+- Registry-driven Astro gallery, loader detail pages, interactive controls, and motion lab.
+- Per-loader ESM browser bundles and package subpath exports.
+- Shared preflight styles for stable custom-element layout before upgrade.
+- Core accessibility behavior for status, progress, live regions, terminal events, and consumer-owned
+  ARIA overrides.
+- Reduced-motion, offscreen pause, tab visibility, resize, reconnect, theme refresh, and terminal
+  settle lifecycle behavior.
+- Node contract and catalog tests plus Chromium browser verification.
+- Contribution, conduct, security, support, governance, changelog, pull-request, and issue guidance.
+
+### Changed
+
+- Redesigned the gallery with adaptive light and dark appearance, stronger typography, and restrained
+  interface motion.
+- Unified speed semantics and state behavior across CSS, Canvas, and WebGL loaders.
+- Made the structural catalog generator authoritative for generated adapters, package exports,
+  registration, preflight selectors, and catalog metadata.
+- Cached theme color sampling in core rendering tiers and made theme refresh explicit.
+- Measured and exposed browser bundle sizes through the generated registry.
+
+### Fixed
+
+- Restored visible typing-caret dots and determinate WebGL progress rings.
+- Prevented reduced-motion WebGL colors from becoming stale and gave static loaders meaningful paused
+  compositions.
+- Reconnected Canvas and WebGL resize observers and preserved elapsed animation time across pauses.
+- Corrected particle-swarm error decay, neural-node pulse accumulation, flow-field frame-rate
+  dependence, and CSS stagger speed scaling.
+- Corrected package exports and browser copy snippets so documented installation paths resolve.
+- Hardened metadata validation, generated path handling, atomic registry writes, and site tag output.
+
+[Unreleased]: https://github.com/vikast908/ORBUX/commits/main
