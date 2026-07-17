@@ -5,7 +5,7 @@
   "tag": "orbux-fold-helix",
   "tier": "css-svg",
   "description": "A helix structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "fold", "helix", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "fold", "helix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

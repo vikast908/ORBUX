@@ -74,6 +74,10 @@ The recipe catalog combines 20 genuinely different structures with 10 motion top
 size, speed, and color remain runtime controls on each component; they are never counted as separate
 loaders.
 
+`packages/loaders/src/recipe-catalog.json` is the canonical recipe manifest. Run
+`pnpm catalog:generate` after changing it; generated adapter folders are marked and reconciled
+automatically. Catalog sizes are measured from minified browser bundles and displayed gzip-compressed.
+
 Every loader reacts to all seven states, is themeable via `--orbux-*`, and inherits reduced-motion,
 `role="status"`, and offscreen auto-pause from the base classes. All are dependency-free (raw WebGL —
 no Three/OGL, no Lottie player).

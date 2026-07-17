@@ -5,7 +5,7 @@
   "tag": "orbux-orbit-ripple",
   "tier": "css-svg",
   "description": "A ripple structure animated with a distinct orbit motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "orbit", "ripple", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "orbit", "ripple", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

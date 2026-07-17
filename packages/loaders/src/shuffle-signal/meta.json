@@ -5,7 +5,7 @@
   "tag": "orbux-shuffle-signal",
   "tier": "css-svg",
   "description": "A signal structure animated with a distinct shuffle motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "shuffle", "signal", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "shuffle", "signal", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

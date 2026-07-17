@@ -5,7 +5,7 @@
   "tag": "orbux-spiral-tracer",
   "tier": "css-svg",
   "description": "A tracer structure animated with a distinct spiral motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "spiral", "tracer", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "spiral", "tracer", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

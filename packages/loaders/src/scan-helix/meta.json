@@ -5,7 +5,7 @@
   "tag": "orbux-scan-helix",
   "tier": "css-svg",
   "description": "A helix structure animated with a distinct scan motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "scan", "helix", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "scan", "helix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

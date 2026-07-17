@@ -3,13 +3,16 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import Ajv from 'ajv';
+import { build } from 'esbuild';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const LOADERS_DIR = path.join(ROOT, 'packages', 'loaders', 'src');
 const OUT_FILE = path.join(ROOT, 'registry', 'registry.json');
 const SCHEMA_FILE = path.join(ROOT, 'registry', 'schema.json');
+const CORE_ENTRY = path.join(ROOT, 'packages', 'core', 'src', 'index.ts');
 const VALID_TIERS = ['css-svg', 'canvas', 'webgl', 'lottie'];
 const VALID_STATES = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
 
@@ -43,6 +46,7 @@ async function main() {
 
   const loaders = [];
   const seenIds = new Set();
+  const bundleEntries = {};
 
   for (const dir of loaderDirs) {
     const folder = path.join(LOADERS_DIR, dir);
@@ -61,6 +65,7 @@ async function main() {
     assert(meta.id === dir, `${dir}/meta.json: id "${meta.id}" must match folder name "${dir}"`);
     assert(!seenIds.has(meta.id), `duplicate loader id "${meta.id}"`);
     seenIds.add(meta.id);
+    bundleEntries[meta.id] = path.join(folder, `${meta.id}.ts`);
 
     const code = {};
     let sizeBytes = 0;
@@ -92,6 +97,14 @@ async function main() {
     });
   }
 
+  const bundleSizes = await measureBrowserBundles(bundleEntries);
+  for (const loader of loaders) {
+    const sizes = bundleSizes.get(loader.id);
+    assert(sizes, `${loader.id}: browser bundle size was not produced`);
+    loader.bundleBytes = sizes.bundleBytes;
+    loader.gzipBytes = sizes.gzipBytes;
+  }
+
   loaders.sort((a, b) => a.name.localeCompare(b.name));
   const registry = {
     schema: 'https://orbux.dev/schema/registry.json',
@@ -109,6 +122,33 @@ async function main() {
   ).join('  ·  ');
   console.log(`\x1b[32m✔ registry: ${loaders.length} loaders\x1b[0m  (${byTier})`);
   console.log(`  → ${path.relative(ROOT, OUT_FILE)}`);
+}
+
+async function measureBrowserBundles(entryPoints) {
+  const result = await build({
+    entryPoints,
+    outdir: path.join(ROOT, '.orbux-size-measurement'),
+    entryNames: '[name]',
+    bundle: true,
+    write: false,
+    minify: true,
+    legalComments: 'none',
+    format: 'esm',
+    platform: 'browser',
+    target: 'es2022',
+    alias: { '@orbux/core': CORE_ENTRY },
+    logLevel: 'silent',
+  });
+  const sizes = new Map();
+  for (const file of result.outputFiles) {
+    if (!file.path.endsWith('.js')) continue;
+    sizes.set(path.basename(file.path, '.js'), {
+      bundleBytes: file.contents.byteLength,
+      gzipBytes: gzipSync(file.contents).byteLength,
+    });
+  }
+  assert(sizes.size === Object.keys(entryPoints).length, 'Not every loader produced a bundle size');
+  return sizes;
 }
 
 main().catch((error) => {

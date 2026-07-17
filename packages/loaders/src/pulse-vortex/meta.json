@@ -5,7 +5,7 @@
   "tag": "orbux-pulse-vortex",
   "tier": "css-svg",
   "description": "A vortex structure animated with a distinct pulse motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "pulse", "vortex", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "pulse", "vortex", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -21,6 +21,8 @@ export interface Loader {
   version: string;
   sourceDir: string;
   sizeBytes: number;
+  bundleBytes: number;
+  gzipBytes: number;
   code: Record<string, string>;
 }
 

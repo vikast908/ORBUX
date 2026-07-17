@@ -5,7 +5,7 @@
   "tag": "orbux-orbit-cascade",
   "tier": "css-svg",
   "description": "A cascade structure animated with a distinct orbit motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "orbit", "cascade", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "orbit", "cascade", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

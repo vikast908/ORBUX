@@ -5,7 +5,7 @@
   "tag": "orbux-shuffle-mesh",
   "tier": "css-svg",
   "description": "A mesh structure animated with a distinct shuffle motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "shuffle", "mesh", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "shuffle", "mesh", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -22,7 +22,7 @@ const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.s
   <div class="card-preview">
     <span class="tier-badge">{TIER_LABELS[loader.tier]}</span>
     <Tag data-orbux state={initialState} style={`--orbux-size:${previewSize}px`}></Tag>
-    <span class="preview-size">{formatBytes(loader.sizeBytes)}</span>
+    <span class="preview-size">{formatBytes(loader.gzipBytes)} gzip</span>
   </div>
 
   <div class="card-body">

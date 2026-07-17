@@ -5,7 +5,7 @@
   "tag": "orbux-weave-tracer",
   "tier": "css-svg",
   "description": "A tracer structure animated with a distinct weave motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "weave", "tracer", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "weave", "tracer", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -5,7 +5,7 @@
   "tag": "orbux-fold-bloom",
   "tier": "css-svg",
   "description": "A bloom structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "fold", "bloom", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "fold", "bloom", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -5,7 +5,7 @@
   "tag": "orbux-switch-waveform",
   "tier": "css-svg",
   "description": "A waveform structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "switch", "waveform", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "switch", "waveform", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

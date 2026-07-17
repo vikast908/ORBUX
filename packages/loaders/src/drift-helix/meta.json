@@ -5,7 +5,7 @@
   "tag": "orbux-drift-helix",
   "tier": "css-svg",
   "description": "A helix structure animated with a distinct drift motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "drift", "helix", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "drift", "helix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

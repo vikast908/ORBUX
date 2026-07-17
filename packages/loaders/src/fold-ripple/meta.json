@@ -5,7 +5,7 @@
   "tag": "orbux-fold-ripple",
   "tier": "css-svg",
   "description": "A ripple structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "fold", "ripple", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "fold", "ripple", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -5,7 +5,7 @@
   "tag": "orbux-spiral-filament",
   "tier": "css-svg",
   "description": "A filament structure animated with a distinct spiral motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "spiral", "filament", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "spiral", "filament", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

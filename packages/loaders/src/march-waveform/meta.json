@@ -5,7 +5,7 @@
   "tag": "orbux-march-waveform",
   "tier": "css-svg",
   "description": "A waveform structure animated with a distinct march motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "march", "waveform", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "march", "waveform", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -5,7 +5,7 @@
   "tag": "orbux-fold-filament",
   "tier": "css-svg",
   "description": "A filament structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "fold", "filament", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "fold", "filament", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

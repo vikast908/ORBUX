@@ -5,7 +5,7 @@
   "tag": "orbux-drift-vortex",
   "tier": "css-svg",
   "description": "A vortex structure animated with a distinct drift motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "drift", "vortex", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "drift", "vortex", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

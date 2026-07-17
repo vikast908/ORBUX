@@ -5,7 +5,7 @@
   "tag": "orbux-pulse-helix",
   "tier": "css-svg",
   "description": "A helix structure animated with a distinct pulse motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "pulse", "helix", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "pulse", "helix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -5,7 +5,7 @@
   "tag": "orbux-march-matrix",
   "tier": "css-svg",
   "description": "A matrix structure animated with a distinct march motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "march", "matrix", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "march", "matrix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

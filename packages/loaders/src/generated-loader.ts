@@ -1,56 +1,17 @@
 import { OrbuxElement } from '@orbux/core';
+import { recipeCatalog } from './recipe-catalog.generated.js';
 
-type Layout =
-  | 'bars'
-  | 'beads'
-  | 'grid'
-  | 'orbit'
-  | 'petals'
-  | 'prism'
-  | 'rings'
-  | 'signal'
-  | 'thread';
+type Motion = (typeof recipeCatalog.motions)[number];
+type FormId = (typeof recipeCatalog.forms)[number]['id'];
+type Layout = (typeof recipeCatalog.forms)[number]['layout'];
 
-interface Form {
-  count: number;
-  layout: Layout;
+export interface GeneratedRecipeDefinition {
+  readonly id: string;
+  readonly motion: Motion;
+  readonly form: FormId;
+  readonly count: number;
+  readonly layout: Layout;
 }
-
-const MOTIONS = new Set([
-  'drift',
-  'fold',
-  'march',
-  'orbit',
-  'pulse',
-  'scan',
-  'shuffle',
-  'spiral',
-  'switch',
-  'weave',
-]);
-
-const FORMS: Record<string, Form> = {
-  halo: { count: 2, layout: 'rings' },
-  beads: { count: 4, layout: 'beads' },
-  columns: { count: 5, layout: 'bars' },
-  matrix: { count: 9, layout: 'grid' },
-  satellite: { count: 3, layout: 'orbit' },
-  sonar: { count: 3, layout: 'rings' },
-  waveform: { count: 7, layout: 'bars' },
-  helix: { count: 7, layout: 'beads' },
-  mesh: { count: 8, layout: 'grid' },
-  tracer: { count: 2, layout: 'orbit' },
-  beacon: { count: 6, layout: 'signal' },
-  prism: { count: 3, layout: 'prism' },
-  ripple: { count: 4, layout: 'rings' },
-  signal: { count: 5, layout: 'signal' },
-  bloom: { count: 6, layout: 'petals' },
-  filament: { count: 5, layout: 'thread' },
-  vortex: { count: 8, layout: 'orbit' },
-  glyph: { count: 4, layout: 'grid' },
-  portal: { count: 3, layout: 'rings' },
-  cascade: { count: 6, layout: 'beads' },
-};
 
 const COMMON_STYLES = /* css */ `
 :host {
@@ -75,61 +36,6 @@ const COMMON_STYLES = /* css */ `
   animation-delay: var(--_delay);
   animation-iteration-count: infinite;
   animation-timing-function: var(--_ease-in-out);
-  will-change: transform, opacity;
-}
-
-:host([data-motion="drift"]) .piece { animation-name: orbux-recipe-drift; }
-:host([data-motion="fold"]) .piece { animation-name: orbux-recipe-fold; transform-origin:left center; }
-:host([data-motion="march"]) .piece { animation-name: orbux-recipe-march; animation-timing-function:steps(4,end); }
-:host([data-motion="orbit"]) .piece { animation-name: orbux-recipe-orbit; animation-timing-function:linear; }
-:host([data-motion="pulse"]) .piece { animation-name: orbux-recipe-pulse; }
-:host([data-motion="scan"]) .piece { animation-name: orbux-recipe-scan; animation-timing-function:linear; }
-:host([data-motion="shuffle"]) .piece { animation-name: orbux-recipe-shuffle; }
-:host([data-motion="spiral"]) .piece { animation-name: orbux-recipe-spiral; }
-:host([data-motion="switch"]) .piece { animation-name: orbux-recipe-switch; animation-timing-function:steps(2,end); }
-:host([data-motion="weave"]) .piece { animation-name: orbux-recipe-weave; }
-
-@keyframes orbux-recipe-drift {
-  0%, 100% { transform: translateX(-28%); opacity:.42; }
-  50% { transform: translateX(28%); opacity:1; }
-}
-@keyframes orbux-recipe-fold {
-  0%, 100% { transform: scaleX(.42) rotate(-4deg); opacity:.48; }
-  50% { transform: scaleX(1) rotate(4deg); opacity:1; }
-}
-@keyframes orbux-recipe-march {
-  0%, 100% { transform: translateY(24%); opacity:.38; }
-  50% { transform: translateY(-24%); opacity:1; }
-}
-@keyframes orbux-recipe-orbit {
-  from { transform: rotate(var(--_angle)) translateY(-145%); }
-  to { transform: rotate(calc(var(--_angle) + 360deg)) translateY(-145%); }
-}
-@keyframes orbux-recipe-pulse {
-  0%, 100% { transform: scale(.62); opacity:.38; }
-  50% { transform: scale(1); opacity:1; }
-}
-@keyframes orbux-recipe-scan {
-  0% { transform: translateX(-52%) scale(.72); opacity:.22; }
-  50% { opacity:1; }
-  100% { transform: translateX(52%) scale(1); opacity:.22; }
-}
-@keyframes orbux-recipe-shuffle {
-  0%, 100% { transform: translate(var(--_offset), -18%); opacity:.46; }
-  50% { transform: translate(var(--_offset-reverse), 18%); opacity:1; }
-}
-@keyframes orbux-recipe-spiral {
-  0% { transform: rotate(0) scale(.58); opacity:.35; }
-  50% { opacity:1; }
-  100% { transform: rotate(360deg) scale(1); opacity:.35; }
-}
-@keyframes orbux-recipe-switch {
-  0%, 100% { transform: rotate(-45deg) scale(.72); opacity:.48; }
-  50% { transform: rotate(45deg) scale(1); opacity:1; }
-}
-@keyframes orbux-recipe-weave {
-  0%, 100% { transform: translateY(-24%) rotate(-8deg); opacity:.4; }
-  50% { transform: translateY(24%) rotate(8deg); opacity:1; }
 }
 
 :host([data-state="streaming"]) { --_duration: .72s; }
@@ -159,6 +65,71 @@ const COMMON_STYLES = /* css */ `
 :host([data-reduced-motion="true"][data-state="tool-calling"]) .piece { border-radius:18%; }
 :host([data-reduced-motion="true"][data-state="waiting"]) .piece:nth-child(even) { opacity:.18; }
 `;
+
+const MOTION_STYLES: Record<Motion, string> = {
+  drift: /* css */ `
+.piece { animation-name: orbux-recipe-drift; }
+@keyframes orbux-recipe-drift {
+  0%, 100% { transform: translateX(-28%); opacity:.42; }
+  50% { transform: translateX(28%); opacity:1; }
+}`,
+  fold: /* css */ `
+.piece { animation-name: orbux-recipe-fold; transform-origin:left center; }
+@keyframes orbux-recipe-fold {
+  0%, 100% { transform: scaleX(.42) rotate(-4deg); opacity:.48; }
+  50% { transform: scaleX(1) rotate(4deg); opacity:1; }
+}`,
+  march: /* css */ `
+.piece { animation-name: orbux-recipe-march; animation-timing-function:steps(4,end); }
+@keyframes orbux-recipe-march {
+  0%, 100% { transform: translateY(24%); opacity:.38; }
+  50% { transform: translateY(-24%); opacity:1; }
+}`,
+  orbit: /* css */ `
+.piece { animation-name: orbux-recipe-orbit; animation-timing-function:linear; }
+@keyframes orbux-recipe-orbit {
+  from { transform: rotate(var(--_angle)) translateY(-145%); }
+  to { transform: rotate(calc(var(--_angle) + 360deg)) translateY(-145%); }
+}`,
+  pulse: /* css */ `
+.piece { animation-name: orbux-recipe-pulse; }
+@keyframes orbux-recipe-pulse {
+  0%, 100% { transform: scale(.62); opacity:.38; }
+  50% { transform: scale(1); opacity:1; }
+}`,
+  scan: /* css */ `
+.piece { animation-name: orbux-recipe-scan; animation-timing-function:linear; }
+@keyframes orbux-recipe-scan {
+  0% { transform: translateX(-52%) scale(.72); opacity:.22; }
+  50% { opacity:1; }
+  100% { transform: translateX(52%) scale(1); opacity:.22; }
+}`,
+  shuffle: /* css */ `
+.piece { animation-name: orbux-recipe-shuffle; }
+@keyframes orbux-recipe-shuffle {
+  0%, 100% { transform: translate(var(--_offset), -18%); opacity:.46; }
+  50% { transform: translate(var(--_offset-reverse), 18%); opacity:1; }
+}`,
+  spiral: /* css */ `
+.piece { animation-name: orbux-recipe-spiral; }
+@keyframes orbux-recipe-spiral {
+  0% { transform: rotate(0) scale(.58); opacity:.35; }
+  50% { opacity:1; }
+  100% { transform: rotate(360deg) scale(1); opacity:.35; }
+}`,
+  switch: /* css */ `
+.piece { animation-name: orbux-recipe-switch; animation-timing-function:steps(2,end); }
+@keyframes orbux-recipe-switch {
+  0%, 100% { transform: rotate(-45deg) scale(.72); opacity:.48; }
+  50% { transform: rotate(45deg) scale(1); opacity:1; }
+}`,
+  weave: /* css */ `
+.piece { animation-name: orbux-recipe-weave; }
+@keyframes orbux-recipe-weave {
+  0%, 100% { transform: translateY(-24%) rotate(-8deg); opacity:.4; }
+  50% { transform: translateY(24%) rotate(8deg); opacity:1; }
+}`,
+};
 
 const LAYOUT_STYLES: Record<Layout, string> = {
   beads: /* css */ `
@@ -192,45 +163,149 @@ const LAYOUT_STYLES: Record<Layout, string> = {
   thread: /* css */ `.stage{display:flex;flex-direction:column;justify-content:center;gap:9%;padding:12%}.piece{position:relative;inline-size:calc(100% - var(--_i) * 7%);block-size:5%;border-radius:999px;transform-origin:left center}`,
 };
 
-/** Shared renderer for 200 structurally and kinetically distinct catalog recipes. */
-export class GeneratedLoaderElement extends OrbuxElement {
-  static recipeId = 'pulse-halo';
+const validLayouts = new Set<Layout>(Object.keys(LAYOUT_STYLES) as Layout[]);
+const recipeDefinitions = createRecipeDefinitions(recipeCatalog);
+const stylesheetCache = new Map<string, CSSStyleSheet>();
+
+function createRecipeDefinitions(
+  source: typeof recipeCatalog,
+): ReadonlyMap<string, Readonly<GeneratedRecipeDefinition>> {
+  if (source.version !== 1)
+    throw new Error(`Unsupported recipe catalog version: ${source.version}`);
+  const definitions = new Map<string, Readonly<GeneratedRecipeDefinition>>();
+  const seenMotions = new Set<string>();
+  const seenForms = new Set<string>();
+
+  for (const motion of source.motions) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(motion) || seenMotions.has(motion)) {
+      throw new Error(`Invalid or duplicate generated motion: ${motion}`);
+    }
+    if (!MOTION_STYLES[motion]) throw new Error(`Generated motion has no styles: ${motion}`);
+    seenMotions.add(motion);
+  }
+
+  for (const form of source.forms) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(form.id) || seenForms.has(form.id)) {
+      throw new Error(`Invalid or duplicate generated form: ${form.id}`);
+    }
+    if (!Number.isInteger(form.count) || form.count < 1 || form.count > 24) {
+      throw new Error(`Generated form has an invalid piece count: ${form.id}`);
+    }
+    if (!validLayouts.has(form.layout)) {
+      throw new Error(`Generated form has an unknown layout: ${form.id}`);
+    }
+    seenForms.add(form.id);
+    for (const motion of source.motions) {
+      const id = `${motion}-${form.id}`;
+      definitions.set(
+        id,
+        Object.freeze({
+          id,
+          motion,
+          form: form.id,
+          count: form.count,
+          layout: form.layout,
+        }),
+      );
+    }
+  }
+
+  return definitions;
+}
+
+/** Resolve and validate a generated recipe through the catalog's canonical interface. */
+export function getGeneratedRecipe(recipeId: string): Readonly<GeneratedRecipeDefinition> {
+  const recipe = recipeDefinitions.get(recipeId);
+  if (!recipe) throw new TypeError(`Unknown generated loader recipe: ${recipeId}`);
+  return recipe;
+}
+
+function supportsSharedStylesheets(root: ShadowRoot): boolean {
+  return (
+    typeof CSSStyleSheet !== 'undefined' &&
+    'replaceSync' in CSSStyleSheet.prototype &&
+    'adoptedStyleSheets' in root
+  );
+}
+
+function getStylesheet(key: string, css: string): CSSStyleSheet {
+  const cached = stylesheetCache.get(key);
+  if (cached) return cached;
+  const stylesheet = new CSSStyleSheet();
+  stylesheet.replaceSync(css);
+  stylesheetCache.set(key, stylesheet);
+  return stylesheet;
+}
+
+function installRecipeStyles(root: ShadowRoot, recipe: Readonly<GeneratedRecipeDefinition>): void {
+  const motionStyles = MOTION_STYLES[recipe.motion];
+  const layoutStyles = LAYOUT_STYLES[recipe.layout];
+  if (!motionStyles || !layoutStyles) throw new Error(`Incomplete recipe styles: ${recipe.id}`);
+  const styles = [
+    ['common', COMMON_STYLES],
+    [`motion:${recipe.motion}`, motionStyles],
+    [`layout:${recipe.layout}`, layoutStyles],
+  ] as const;
+
+  if (supportsSharedStylesheets(root)) {
+    root.adoptedStyleSheets = [
+      ...root.adoptedStyleSheets,
+      ...styles.map(([key, css]) => getStylesheet(key, css)),
+    ];
+    return;
+  }
+
+  for (const [key, css] of styles) {
+    const style = document.createElement('style');
+    style.dataset.recipeStyle = key;
+    style.textContent = css;
+    root.append(style);
+  }
+}
+
+/** Shared implementation behind every generated loader adapter. */
+export abstract class GeneratedLoaderElement extends OrbuxElement {
+  protected abstract get recipe(): Readonly<GeneratedRecipeDefinition>;
 
   protected build(): void {
-    const [motionName = 'pulse', formName = 'halo'] = (
-      this.constructor as typeof GeneratedLoaderElement
-    ).recipeId.split('-');
-    const form = FORMS[formName] ?? FORMS.halo;
-    if (!form || !MOTIONS.has(motionName)) return;
+    const recipe = this.recipe;
+    this.dataset.form = recipe.form;
+    this.dataset.motion = recipe.motion;
+    this.dataset.layout = recipe.layout;
+    installRecipeStyles(this.root, recipe);
 
-    this.dataset.form = formName;
-    this.dataset.motion = motionName;
-    const style = document.createElement('style');
-    style.textContent = COMMON_STYLES + LAYOUT_STYLES[form.layout];
     const stage = document.createElement('span');
     stage.className = 'stage';
     stage.setAttribute('part', 'stage');
-    for (let index = 0; index < form.count; index++) {
+    for (let index = 0; index < recipe.count; index++) {
       const piece = document.createElement('i');
       piece.className = 'piece';
       piece.setAttribute('part', 'piece');
       piece.style.setProperty('--_i', String(index));
-      piece.style.setProperty('--_n', String(form.count));
-      piece.style.setProperty('--_angle', `${(360 / form.count) * index}deg`);
-      const offset = (index - (form.count - 1) / 2) * 4;
+      piece.style.setProperty('--_n', String(recipe.count));
+      piece.style.setProperty('--_angle', `${(360 / recipe.count) * index}deg`);
+      const offset = (index - (recipe.count - 1) / 2) * 4;
       piece.style.setProperty('--_offset', `${offset}%`);
       piece.style.setProperty('--_offset-reverse', `${-offset}%`);
       stage.append(piece);
     }
-    this.root.append(style, stage);
+    this.root.append(stage);
   }
 }
 
-export type GeneratedLoaderConstructor = typeof GeneratedLoaderElement;
+export interface GeneratedLoaderConstructor {
+  new (): GeneratedLoaderElement;
+}
 
-export function defineGeneratedLoader(tag: string, recipeId: string): GeneratedLoaderConstructor {
-  class RecipeLoader extends GeneratedLoaderElement {}
-  RecipeLoader.recipeId = recipeId;
+/** Define the immutable custom-element adapter for one canonical recipe. */
+export function defineGeneratedLoader(recipeId: string): GeneratedLoaderConstructor {
+  const recipe = getGeneratedRecipe(recipeId);
+  const tag = `orbux-${recipe.id}`;
+  class RecipeLoader extends GeneratedLoaderElement {
+    protected get recipe(): Readonly<GeneratedRecipeDefinition> {
+      return recipe;
+    }
+  }
   if (typeof customElements !== 'undefined' && !customElements.get(tag)) {
     customElements.define(tag, RecipeLoader);
   }

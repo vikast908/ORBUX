@@ -5,7 +5,7 @@
   "tag": "orbux-weave-portal",
   "tier": "css-svg",
   "description": "A portal structure animated with a distinct weave motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "weave", "portal", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "weave", "portal", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

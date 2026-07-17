@@ -19,6 +19,12 @@ await import('../../packages/loaders/dist/index.js');
 const registry = JSON.parse(
   await readFile(new URL('../../registry/registry.json', import.meta.url)),
 );
+const recipeCatalog = JSON.parse(
+  await readFile(new URL('../../packages/loaders/src/recipe-catalog.json', import.meta.url)),
+);
+const { defineGeneratedLoader, getGeneratedRecipe } = await import(
+  '../../packages/loaders/dist/generated-loader.js'
+);
 
 test('every registry loader upgrades and honors the public state contract', () => {
   assert.equal(registry.loaders.length, 225);
@@ -41,23 +47,62 @@ test('every registry loader upgrades and honors the public state contract', () =
 
 test('the recipe catalog contains 200 structure-and-motion combinations', () => {
   const recipes = registry.loaders.filter((loader) => loader.tags.includes('recipe'));
-  const motions = new Set();
-  const forms = new Set();
+  const motions = new Set(recipeCatalog.motions);
+  const forms = new Map(recipeCatalog.forms.map((form) => [form.id, form]));
   const combinations = new Set();
 
   for (const loader of recipes) {
-    const [, motion, form] = loader.tags;
-    assert.ok(motion, `${loader.id} declares a motion topology`);
-    assert.ok(form, `${loader.id} declares a visual structure`);
-    motions.add(motion);
-    forms.add(form);
-    combinations.add(`${motion}:${form}`);
+    const recipe = getGeneratedRecipe(loader.id);
+    const form = forms.get(recipe.form);
+    assert.ok(motions.has(recipe.motion), `${loader.id} resolves a canonical motion`);
+    assert.ok(form, `${loader.id} resolves a canonical form`);
+    assert.ok(loader.tags.includes('generated-recipe'), `${loader.id} is marked as generated`);
+    assert.ok(loader.tags.includes(recipe.motion), `${loader.id} publishes its motion tag`);
+    assert.ok(loader.tags.includes(recipe.form), `${loader.id} publishes its form tag`);
+    combinations.add(`${recipe.motion}:${recipe.form}`);
+
+    const element = document.createElement(loader.tag);
+    document.body.append(element);
+    assert.equal(element.dataset.motion, recipe.motion, loader.id);
+    assert.equal(element.dataset.form, recipe.form, loader.id);
+    assert.equal(element.dataset.layout, form.layout, loader.id);
+    assert.equal(
+      element.shadowRoot?.querySelectorAll('[part="piece"]').length,
+      form.count,
+      loader.id,
+    );
+    assert.equal(
+      'recipeId' in element.constructor,
+      false,
+      `${loader.id} does not expose mutable identity`,
+    );
+    assert.equal(
+      Object.hasOwn(element, 'recipe'),
+      false,
+      `${loader.id} keeps identity in its closure`,
+    );
+    element.remove();
   }
 
   assert.equal(recipes.length, 200);
   assert.equal(motions.size, 10);
   assert.equal(forms.size, 20);
   assert.equal(combinations.size, 200);
+  assert.throws(
+    () => defineGeneratedLoader('drift-missing-form'),
+    /Unknown generated loader recipe/,
+  );
+});
+
+test('registry reports measured browser bundle sizes', () => {
+  for (const loader of registry.loaders) {
+    assert.ok(loader.bundleBytes > 0, `${loader.id} has a minified bundle size`);
+    assert.ok(loader.gzipBytes > 0, `${loader.id} has a gzip bundle size`);
+    assert.ok(loader.gzipBytes <= loader.bundleBytes, `${loader.id} gzip size is plausible`);
+    if (loader.tags.includes('generated-recipe')) {
+      assert.ok(loader.bundleBytes > loader.sizeBytes, `${loader.id} includes its shared runtime`);
+    }
+  }
 });
 
 test('every progress-capable loader exposes determinate ARIA values', () => {

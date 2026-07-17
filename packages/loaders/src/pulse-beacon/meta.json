@@ -5,7 +5,7 @@
   "tag": "orbux-pulse-beacon",
   "tier": "css-svg",
   "description": "A beacon structure animated with a distinct pulse motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "pulse", "beacon", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "pulse", "beacon", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

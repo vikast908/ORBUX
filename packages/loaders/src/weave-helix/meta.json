@@ -5,7 +5,7 @@
   "tag": "orbux-weave-helix",
   "tier": "css-svg",
   "description": "A helix structure animated with a distinct weave motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "weave", "helix", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "weave", "helix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

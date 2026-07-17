@@ -59,9 +59,55 @@ async function runPass(name, extraArgs) {
         const recipes = elements.filter((element) => element.dataset.motion && element.dataset.form);
         const recipeMotions = new Set(recipes.map((element) => element.dataset.motion));
         const recipeForms = new Set(recipes.map((element) => element.dataset.form));
+        const recipeAnimationNames = new Set();
         const animatedRecipes = recipes.filter((element) => {
           const piece = element.shadowRoot?.querySelector('.piece');
-          return piece && getComputedStyle(piece).animationName !== 'none';
+          const animationName = piece ? getComputedStyle(piece).animationName : 'none';
+          if (animationName !== 'none') recipeAnimationNames.add(animationName);
+          return animationName !== 'none';
+        }).length;
+        const formFingerprints = new Set();
+        for (const form of recipeForms) {
+          const element = recipes.find((candidate) => candidate.dataset.form === form);
+          const stage = element?.shadowRoot?.querySelector('.stage');
+          const pieces = [...(element?.shadowRoot?.querySelectorAll('.piece') ?? [])];
+          const stageStyle = stage ? getComputedStyle(stage) : null;
+          const first = pieces[0] ? getComputedStyle(pieces[0]) : null;
+          const second = pieces[1] ? getComputedStyle(pieces[1]) : null;
+          formFingerprints.add([
+            element?.dataset.layout,
+            pieces.length,
+            stageStyle?.display,
+            stageStyle?.gridTemplateColumns,
+            stageStyle?.flexDirection,
+            stageStyle?.alignItems,
+            stageStyle?.padding,
+            first?.position,
+            first?.width,
+            first?.height,
+            first?.borderRadius,
+            first?.borderStyle,
+            first?.backgroundImage,
+            first?.clipPath,
+            first?.rotate,
+            second?.borderStyle,
+            second?.translate,
+          ].join('|'));
+        }
+        const sharedSheetRecipes = recipes.filter(
+          (element) => (element.shadowRoot?.adoptedStyleSheets.length ?? 0) >= 3,
+        ).length;
+        const sharedRecipeStylesheetCount = new Set(
+          recipes.flatMap((element) => [...(element.shadowRoot?.adoptedStyleSheets ?? [])]),
+        ).size;
+        const inlineRecipeStyleCharacters = recipes.reduce(
+          (total, element) => total + [...(element.shadowRoot?.querySelectorAll('style[data-recipe-style]') ?? [])]
+            .reduce((length, style) => length + (style.textContent?.length ?? 0), 0),
+          0,
+        );
+        const persistentWillChange = recipes.filter((element) => {
+          const piece = element.shadowRoot?.querySelector('.piece');
+          return piece && getComputedStyle(piece).willChange !== 'auto';
         }).length;
         const progress = elements.filter((element) => element.hasAttribute('data-progress-capable'));
         const states = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
@@ -93,7 +139,13 @@ async function runPass(name, extraArgs) {
           recipeCount: recipes.length,
           recipeMotionCount: recipeMotions.size,
           recipeFormCount: recipeForms.size,
+          recipeAnimationNameCount: recipeAnimationNames.size,
+          formFingerprintCount: formFingerprints.size,
           animatedRecipes,
+          sharedSheetRecipes,
+          sharedRecipeStylesheetCount,
+          inlineRecipeStyleCharacters,
+          persistentWillChange,
           shadowCount: elements.filter((element) => element.shadowRoot?.childElementCount).length,
           progressCount: progress.length,
           progressAria: progress.filter((element) => element.getAttribute('role') === 'progressbar' && element.getAttribute('aria-valuenow') === '64').length,
@@ -119,7 +171,16 @@ async function runPass(name, extraArgs) {
     assert(result.recipeCount === expectedRecipes, `${name}: generated recipe count drifted`);
     assert(result.recipeMotionCount === 10, `${name}: motion topology count drifted`);
     assert(result.recipeFormCount === 20, `${name}: visual structure count drifted`);
+    assert(result.formFingerprintCount === 20, `${name}: visual structures are not distinct`);
+    assert(
+      result.sharedSheetRecipes === expectedRecipes,
+      `${name}: recipe stylesheets are not shared`,
+    );
+    assert(result.sharedRecipeStylesheetCount === 20, `${name}: stylesheet cache topology drifted`);
+    assert(result.inlineRecipeStyleCharacters === 0, `${name}: recipe CSS was duplicated inline`);
+    assert(result.persistentWillChange === 0, `${name}: recipe pieces retain compositor hints`);
     if (!extraArgs.includes('--force-prefers-reduced-motion=reduce')) {
+      assert(result.recipeAnimationNameCount === 10, `${name}: computed motion styles drifted`);
       assert(
         result.animatedRecipes === expectedRecipes,
         `${name}: recipe animation CSS did not apply`,

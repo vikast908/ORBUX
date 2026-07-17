@@ -5,7 +5,7 @@
   "tag": "orbux-switch-columns",
   "tier": "css-svg",
   "description": "A columns structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "switch", "columns", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "switch", "columns", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

@@ -5,7 +5,7 @@
   "tag": "orbux-march-helix",
   "tier": "css-svg",
   "description": "A helix structure animated with a distinct march motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "march", "helix", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "march", "helix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

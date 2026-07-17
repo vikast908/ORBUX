@@ -5,7 +5,7 @@
   "tag": "orbux-march-signal",
   "tier": "css-svg",
   "description": "A signal structure animated with a distinct march motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "march", "signal", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "march", "signal", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

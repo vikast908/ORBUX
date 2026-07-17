@@ -5,7 +5,7 @@
   "tag": "orbux-spiral-columns",
   "tier": "css-svg",
   "description": "A columns structure animated with a distinct spiral motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "spiral", "columns", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "spiral", "columns", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

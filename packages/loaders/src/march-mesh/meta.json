@@ -5,7 +5,7 @@
   "tag": "orbux-march-mesh",
   "tier": "css-svg",
   "description": "A mesh structure animated with a distinct march motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "march", "mesh", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "march", "mesh", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

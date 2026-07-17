@@ -5,7 +5,7 @@
   "tag": "orbux-scan-beacon",
   "tier": "css-svg",
   "description": "A beacon structure animated with a distinct scan motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "scan", "beacon", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "scan", "beacon", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

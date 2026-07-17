@@ -5,7 +5,7 @@
   "tag": "orbux-switch-tracer",
   "tier": "css-svg",
   "description": "A tracer structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "switch", "tracer", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "switch", "tracer", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

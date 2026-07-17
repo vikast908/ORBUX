@@ -5,7 +5,7 @@
   "tag": "orbux-march-beads",
   "tier": "css-svg",
   "description": "A beads structure animated with a distinct march motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "march", "beads", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "march", "beads", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

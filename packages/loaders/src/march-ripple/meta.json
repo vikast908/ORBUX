@@ -5,7 +5,7 @@
   "tag": "orbux-march-ripple",
   "tier": "css-svg",
   "description": "A ripple structure animated with a distinct march motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "march", "ripple", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "march", "ripple", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

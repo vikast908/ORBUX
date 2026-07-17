@@ -5,7 +5,7 @@
   "tag": "orbux-scan-filament",
   "tier": "css-svg",
   "description": "A filament structure animated with a distinct scan motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "scan", "filament", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "scan", "filament", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],

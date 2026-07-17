@@ -5,7 +5,7 @@
   "tag": "orbux-weave-sonar",
   "tier": "css-svg",
   "description": "A sonar structure animated with a distinct weave motion topology, with the complete OrbUX agent lifecycle.",
-  "tags": ["recipe", "weave", "sonar", "state-aware"],
+  "tags": ["recipe", "generated-recipe", "weave", "sonar", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
