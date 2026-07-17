@@ -674,8 +674,10 @@ a {
   ::view-transition-new(root) {
     animation: none;
   }
-  [data-copy-label],
-  [data-copy-status] {
+  [data-copy-target] [data-copy-label],
+  [data-copy-target] [data-copy-status],
+  [data-copy-target].has-copy-result [data-copy-label],
+  [data-copy-target].has-copy-result [data-copy-status] {
     transition: opacity 80ms ease-out;
     transform: none;
   }
