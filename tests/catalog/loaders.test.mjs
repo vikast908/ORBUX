@@ -33,6 +33,14 @@ const { defineGeneratedLoader, getGeneratedRecipe } = await import(
 test('registry matches its published schema', () => {
   const validate = new Ajv({ allErrors: true }).compile(registrySchema);
   assert.equal(validate(registry), true, JSON.stringify(validate.errors, null, 2));
+
+  const noStates = structuredClone(registry);
+  noStates.loaders[0].states = [];
+  assert.equal(validate(noStates), false, 'empty state lists must be rejected');
+
+  const traversingFile = structuredClone(registry);
+  traversingFile.loaders[0].files = ['../outside.ts'];
+  assert.equal(validate(traversingFile), false, 'loader files must remain inside their folder');
 });
 
 test('every registry loader upgrades and honors the public state contract', () => {

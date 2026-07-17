@@ -8,7 +8,7 @@ OrbUX collects small CSS indicators, Canvas animations, and WebGL effects behind
 API. Each loader responds to agent states such as `thinking`, `streaming`, `tool-calling`, `done`,
 and `error`.
 
-**237 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
+**237 loaders** · CSS/SVG · Canvas 2D · WebGL · no third-party runtime dependencies · MIT
 
 </div>
 

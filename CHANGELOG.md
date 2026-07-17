@@ -24,7 +24,7 @@ release.
   settle lifecycle behavior.
 - Node contract and catalog tests plus Chromium browser verification.
 - Contribution, conduct, security, support, governance, changelog, pull-request, and issue guidance.
-- A published JSON Schema for the generated loader registry.
+- A JSON Schema for the generated loader registry.
 
 ### Changed
 
