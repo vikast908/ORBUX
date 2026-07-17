@@ -15,7 +15,8 @@ const {
 const pathname = Astro.url.pathname;
 const onDocs = pathname.startsWith('/docs');
 const onLab = pathname.startsWith('/lab');
-const onGallery = pathname === '/' || pathname.startsWith('/loaders');
+const onCatalog = pathname.startsWith('/catalog') || pathname.startsWith('/loaders');
+const onGallery = pathname === '/';
 ---
 
 <!doctype html>
@@ -49,6 +50,7 @@ const onGallery = pathname === '/' || pathname.startsWith('/loaders');
         </a>
         <nav class="nav" aria-label="Primary navigation">
           <a href="/#gallery" aria-current={onGallery ? 'page' : undefined}>Gallery</a>
+          <a href="/catalog/1" aria-current={onCatalog ? 'page' : undefined}>Catalog</a>
           <a href="/docs" aria-current={onDocs ? 'page' : undefined}>Docs</a>
           <a href="/lab" aria-current={onLab ? 'page' : undefined}>Lab</a>
           <a class="github-link" href="https://github.com/vikast908/ORBUX" rel="noopener">

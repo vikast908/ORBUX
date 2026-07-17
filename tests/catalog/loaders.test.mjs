@@ -21,7 +21,7 @@ const registry = JSON.parse(
 );
 
 test('every registry loader upgrades and honors the public state contract', () => {
-  assert.equal(registry.loaders.length, 25);
+  assert.equal(registry.loaders.length, 225);
 
   for (const loader of registry.loaders) {
     assert.ok(customElements.get(loader.tag), `${loader.tag} is registered`);
@@ -37,6 +37,27 @@ test('every registry loader upgrades and honors the public state contract', () =
     assert.equal(element.getAttribute('aria-busy'), 'false', loader.tag);
     element.remove();
   }
+});
+
+test('the recipe catalog contains 200 structure-and-motion combinations', () => {
+  const recipes = registry.loaders.filter((loader) => loader.tags.includes('recipe'));
+  const motions = new Set();
+  const forms = new Set();
+  const combinations = new Set();
+
+  for (const loader of recipes) {
+    const [, motion, form] = loader.tags;
+    assert.ok(motion, `${loader.id} declares a motion topology`);
+    assert.ok(form, `${loader.id} declares a visual structure`);
+    motions.add(motion);
+    forms.add(form);
+    combinations.add(`${motion}:${form}`);
+  }
+
+  assert.equal(recipes.length, 200);
+  assert.equal(motions.size, 10);
+  assert.equal(forms.size, 20);
+  assert.equal(combinations.size, 200);
 });
 
 test('every progress-capable loader exposes determinate ARIA values', () => {

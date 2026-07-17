@@ -12,6 +12,7 @@
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
     "browser-bundles": "node scripts/build-browser-bundles.mjs",
+    "catalog:generate": "node scripts/generate-recipe-catalog.mjs",
     "site": "pnpm --filter @orbux/site dev",
     "site:build": "pnpm registry && pnpm --filter @orbux/site build",
     "dev": "pnpm registry && pnpm --filter @orbux/site dev",

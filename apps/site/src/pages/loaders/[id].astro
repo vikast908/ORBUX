@@ -11,6 +11,7 @@ const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
 const source = primaryCode(loader);
 const initialSize = loader.tier === 'webgl' ? 170 : 78;
 const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.states[0] ?? 'idle');
+const catalogPage = Math.floor(loaders.findIndex((entry) => entry.id === loader.id) / 45) + 1;
 const bundleUrl = new URL(`/orbux/${loader.id}.js`, Astro.site ?? Astro.url).href;
 const usage = `<script type="module" src="${bundleUrl}"></script>
 
@@ -20,7 +21,7 @@ const deps = Object.entries(loader.dependencies);
 
 <Base title={`${loader.name} — OrbUX`} description={loader.description}>
   <section class="container detail-page">
-    <a class="back-link" href="/#gallery"><span aria-hidden="true">←</span> All loaders</a>
+    <a class="back-link" href={`/catalog/${catalogPage}`}><span aria-hidden="true">←</span> All loaders</a>
 
     <header class="detail-header">
       <p class="eyebrow">{TIER_LABELS[loader.tier]} · {formatBytes(loader.sizeBytes)}</p>

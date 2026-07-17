@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "switch-waveform",
+  "name": "Switch Waveform",
+  "tag": "orbux-switch-waveform",
+  "tier": "css-svg",
+  "description": "A waveform structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
+  "tags": ["recipe", "switch", "waveform", "state-aware"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["switch-waveform.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

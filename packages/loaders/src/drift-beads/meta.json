@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "drift-beads",
+  "name": "Drift Beads",
+  "tag": "orbux-drift-beads",
+  "tier": "css-svg",
+  "description": "A beads structure animated with a distinct drift motion topology, with the complete OrbUX agent lifecycle.",
+  "tags": ["recipe", "drift", "beads", "state-aware"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["drift-beads.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

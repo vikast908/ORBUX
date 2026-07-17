@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "spiral-filament",
+  "name": "Spiral Filament",
+  "tag": "orbux-spiral-filament",
+  "tier": "css-svg",
+  "description": "A filament structure animated with a distinct spiral motion topology, with the complete OrbUX agent lifecycle.",
+  "tags": ["recipe", "spiral", "filament", "state-aware"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["spiral-filament.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 const BASE_URL = process.env.ORBUX_BASE_URL ?? 'http://127.0.0.1:4321';
-const expectedLoaders = 25;
+const expectedLoaders = 225;
+const expectedRecipes = 200;
 const expectedWebgl = 6;
 const expectedProgress = 6;
 
@@ -55,6 +56,13 @@ async function runPass(name, extraArgs) {
       client,
       `(async () => {
         const elements = [...document.querySelectorAll('[data-lab-loader]')];
+        const recipes = elements.filter((element) => element.dataset.motion && element.dataset.form);
+        const recipeMotions = new Set(recipes.map((element) => element.dataset.motion));
+        const recipeForms = new Set(recipes.map((element) => element.dataset.form));
+        const animatedRecipes = recipes.filter((element) => {
+          const piece = element.shadowRoot?.querySelector('.piece');
+          return piece && getComputedStyle(piece).animationName !== 'none';
+        }).length;
         const progress = elements.filter((element) => element.hasAttribute('data-progress-capable'));
         const states = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
         const reflectedStates = {};
@@ -82,6 +90,10 @@ async function runPass(name, extraArgs) {
         }
         return {
           count: elements.length,
+          recipeCount: recipes.length,
+          recipeMotionCount: recipeMotions.size,
+          recipeFormCount: recipeForms.size,
+          animatedRecipes,
           shadowCount: elements.filter((element) => element.shadowRoot?.childElementCount).length,
           progressCount: progress.length,
           progressAria: progress.filter((element) => element.getAttribute('role') === 'progressbar' && element.getAttribute('aria-valuenow') === '64').length,
@@ -104,6 +116,15 @@ async function runPass(name, extraArgs) {
       result.shadowCount === expectedLoaders,
       `${name}: ${result.shadowCount} loaders rendered`,
     );
+    assert(result.recipeCount === expectedRecipes, `${name}: generated recipe count drifted`);
+    assert(result.recipeMotionCount === 10, `${name}: motion topology count drifted`);
+    assert(result.recipeFormCount === 20, `${name}: visual structure count drifted`);
+    if (!extraArgs.includes('--force-prefers-reduced-motion=reduce')) {
+      assert(
+        result.animatedRecipes === expectedRecipes,
+        `${name}: recipe animation CSS did not apply`,
+      );
+    }
     assert(result.progressCount === expectedProgress, `${name}: progress metadata count drifted`);
     assert(result.progressAria === expectedProgress, `${name}: determinate ARIA contract failed`);
     assert(

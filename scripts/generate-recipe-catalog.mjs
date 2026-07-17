@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LOADERS = path.join(ROOT, 'packages', 'loaders', 'src');
+const PACKAGE_FILE = path.join(ROOT, 'packages', 'loaders', 'package.json');
+const INDEX_FILE = path.join(LOADERS, 'index.ts');
+const PREFLIGHT_FILE = path.join(ROOT, 'packages', 'loaders', 'preflight.css');
+
+const obsoleteTones = [
+  'aether',
+  'cobalt',
+  'ember',
+  'frost',
+  'lumen',
+  'nova',
+  'onyx',
+  'pearl',
+  'quartz',
+  'solar',
+];
+const motions = [
+  'drift',
+  'fold',
+  'march',
+  'orbit',
+  'pulse',
+  'scan',
+  'shuffle',
+  'spiral',
+  'switch',
+  'weave',
+];
+const forms = [
+  'halo',
+  'beads',
+  'columns',
+  'matrix',
+  'satellite',
+  'sonar',
+  'waveform',
+  'helix',
+  'mesh',
+  'tracer',
+  'beacon',
+  'prism',
+  'ripple',
+  'signal',
+  'bloom',
+  'filament',
+  'vortex',
+  'glyph',
+  'portal',
+  'cascade',
+];
+
+const title = (value) =>
+  value.replace(
+    /(^|-)([a-z])/g,
+    (_match, separator, letter) => `${separator ? ' ' : ''}${letter.toUpperCase()}`,
+  );
+const pascal = (value) =>
+  value
+    .split('-')
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join('');
+
+const packageJson = JSON.parse(await readFile(PACKAGE_FILE, 'utf8'));
+for (const tone of obsoleteTones) {
+  for (const form of forms) {
+    const id = `${tone}-${form}`;
+    const folder = path.resolve(LOADERS, id);
+    if (path.dirname(folder) !== path.resolve(LOADERS))
+      throw new Error(`Unsafe generated path: ${folder}`);
+    await rm(folder, { recursive: true, force: true });
+    delete packageJson.exports[`./${id}`];
+  }
+}
+
+for (const motion of motions) {
+  for (const form of forms) {
+    const id = `${motion}-${form}`;
+    const tag = `orbux-${id}`;
+    const className = `Orbux${pascal(id)}`;
+    const folder = path.join(LOADERS, id);
+    await mkdir(folder, { recursive: true });
+    const source = `import { defineGeneratedLoader } from '../generated-loader.js';
+
+/** ${title(id)} — a distinct ${form} structure driven by a ${motion} motion topology. */
+export const ${className} = defineGeneratedLoader('${tag}', '${id}');
+
+declare global {
+  interface HTMLElementTagNameMap {
+    '${tag}': InstanceType<typeof ${className}>;
+  }
+}
+`;
+    const meta = {
+      $schema: '../../../../registry/schema.json',
+      id,
+      name: title(id),
+      tag,
+      tier: 'css-svg',
+      description: `A ${form} structure animated with a distinct ${motion} motion topology, with the complete OrbUX agent lifecycle.`,
+      tags: ['recipe', motion, form, 'state-aware'],
+      states: ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'],
+      supportsProgress: false,
+      placement: ['inline', 'block'],
+      dependencies: {},
+      internalDeps: ['@orbux/core'],
+      files: [`${id}.ts`],
+      cssVars: [
+        '--orbux-size',
+        '--orbux-width',
+        '--orbux-height',
+        '--orbux-speed',
+        '--orbux-color',
+        '--orbux-color-2',
+        '--orbux-color-success',
+        '--orbux-color-error',
+      ],
+      author: 'OrbUX',
+      license: 'MIT',
+      version: '0.1.0',
+    };
+    const readme = `# ${title(id)}\n\nA ${form} loader with a ${motion} motion topology.\n\n\`\`\`html\n<${tag} state="thinking"></${tag}>\n\`\`\`\n`;
+    await writeFile(path.join(folder, `${id}.ts`), source, 'utf8');
+    await writeFile(path.join(folder, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`, 'utf8');
+    await writeFile(path.join(folder, 'README.md'), readme, 'utf8');
+  }
+}
+
+const entries = await readdir(LOADERS, { withFileTypes: true });
+const catalog = [];
+for (const entry of entries) {
+  if (!entry.isDirectory()) continue;
+  const meta = JSON.parse(await readFile(path.join(LOADERS, entry.name, 'meta.json'), 'utf8'));
+  catalog.push({ id: meta.id, tag: meta.tag, className: `Orbux${pascal(meta.id)}` });
+}
+catalog.sort((a, b) => a.id.localeCompare(b.id));
+await writeFile(
+  INDEX_FILE,
+  `${catalog.map(({ id }) => `import './${id}/${id}.js';`).join('\n')}\n\n${catalog.map(({ className, id }) => `export { ${className} } from './${id}/${id}.js';`).join('\n')}\n`,
+  'utf8',
+);
+
+for (const { id } of catalog) {
+  packageJson.exports[`./${id}`] = {
+    types: `./dist/${id}/${id}.d.ts`,
+    default: `./dist/${id}/${id}.js`,
+  };
+}
+packageJson.exports = Object.fromEntries(
+  Object.entries(packageJson.exports).sort(([a], [b]) => a.localeCompare(b)),
+);
+await writeFile(PACKAGE_FILE, `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8');
+
+const selector = catalog.map(({ tag }) => `  ${tag}`).join(',\n');
+await writeFile(
+  PREFLIGHT_FILE,
+  `/* Optional sizing fallback shown before custom elements upgrade. Generated by generate-recipe-catalog.mjs. */\n:where(\n${selector}\n):not(:defined){display:inline-block;inline-size:var(--orbux-width,var(--orbux-size,48px));block-size:var(--orbux-height,var(--orbux-size,48px));border-radius:999px;background:color-mix(in srgb,var(--orbux-color,currentColor) 14%,transparent)}\norbux-button-spinner:not(:defined){inline-size:var(--orbux-width,var(--orbux-size,20px));block-size:var(--orbux-height,var(--orbux-size,20px))}\norbux-progress-bar:not(:defined){inline-size:var(--orbux-width,var(--orbux-size,160px));block-size:var(--orbux-height,8px)}\norbux-skeleton-stack:not(:defined){inline-size:var(--orbux-width,var(--orbux-size,180px));block-size:var(--orbux-height,72px);border-radius:8px}\n`,
+  'utf8',
+);
+
+console.log(
+  `\x1b[32m✔ generated structural catalog: ${motions.length * forms.length} loaders\x1b[0m`,
+);

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "pulse-bloom",
+  "name": "Pulse Bloom",
+  "tag": "orbux-pulse-bloom",
+  "tier": "css-svg",
+  "description": "A bloom structure animated with a distinct pulse motion topology, with the complete OrbUX agent lifecycle.",
+  "tags": ["recipe", "pulse", "bloom", "state-aware"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["pulse-bloom.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

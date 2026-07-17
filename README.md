@@ -8,7 +8,7 @@ From dependency-free CSS spinners to GPU-accelerated WebGL orbs — every loader
 framework-agnostic API and understands *agent state* (`thinking`, `streaming`, `tool-calling`,
 `done`, `error`).
 
-**25 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
+**225 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
 
 </div>
 
@@ -66,9 +66,13 @@ orbux-pulse-orb {
 
 | Tier | Loaders |
 | --- | --- |
-| **CSS/SVG** (14) | Pulse Dots · Orbit Ring · Wave Bars · Shimmer Lines · Arc Spinner *(progress)* · Radar Ping · Morph Blob · Typing Caret · Dot Grid · Comet Track · Breathing Ring · Button Spinner · Progress Bar *(progress)* · Skeleton Stack |
+| **CSS/SVG** (214) | 14 handcrafted loaders plus 200 structural recipes spanning 20 forms and 10 motion topologies |
 | **Canvas 2D** (5) | Particle Swarm · Neural Nodes · Ripple Field · Flow Field · Waveform Scope |
 | **WebGL** (6) | Pulse Orb · Aurora Orb · Liquid Metal · Plasma Field · Gradient Blob · Energy Core |
+
+The recipe catalog combines 20 genuinely different structures with 10 motion topologies. State,
+size, speed, and color remain runtime controls on each component; they are never counted as separate
+loaders.
 
 Every loader reacts to all seven states, is themeable via `--orbux-*`, and inherits reduced-motion,
 `role="status"`, and offscreen auto-pause from the base classes. All are dependency-free (raw WebGL —

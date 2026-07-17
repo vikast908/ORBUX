@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "switch-beacon",
+  "name": "Switch Beacon",
+  "tag": "orbux-switch-beacon",
+  "tier": "css-svg",
+  "description": "A beacon structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
+  "tags": ["recipe", "switch", "beacon", "state-aware"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["switch-beacon.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}
