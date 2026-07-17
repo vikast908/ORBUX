@@ -88,7 +88,7 @@ executable before running it.
 | `pnpm browser-bundles` | Build browser modules used by copy-paste examples |
 | `pnpm typecheck` | Type-check core, loaders, and site |
 | `pnpm test` | Build packages and run Node contract/catalog tests |
-| `pnpm test:browser` | Verify the built gallery and loaders in Chromium |
+| `pnpm test:browser` | Verify a running gallery in Chromium; requires a server described below |
 | `pnpm lint` | Run Biome checks |
 | `pnpm format` | Format supported files with Biome |
 | `pnpm build` | Validate the registry and build the workspace |
@@ -213,11 +213,25 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-pnpm test:browser
 ```
 
 `pnpm format` changes files; inspect its diff before committing. If a browser test is unavailable in
 your environment, state that clearly in the pull request and describe the manual browser coverage.
+
+Browser verification expects the gallery to be reachable at `http://127.0.0.1:4321`. Keep a server
+running in one terminal:
+
+```bash
+pnpm dev
+```
+
+Then run the verification in another:
+
+```bash
+pnpm test:browser
+```
+
+Set `ORBUX_BASE_URL` when verifying a preview hosted at another origin.
 
 For visual changes, test at minimum:
 

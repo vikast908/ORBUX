@@ -54,15 +54,21 @@ appointed representative, or participating as a maintainer at an event.
 
 ## Reporting
 
-Report abusive, harassing, or otherwise unacceptable behavior privately to the project maintainers.
-Until a dedicated conduct address is established, use the private reporting form at:
+Confidential project conduct reporting is a public-launch prerequisite. Once the dedicated channel
+below is configured, abusive, harassing, or otherwise unacceptable behavior should be reported there
+rather than in a public project space.
 
-<https://github.com/vikast908/ORBUX/security/advisories/new>
+### Public-launch prerequisite
 
-Begin the report title with `Conduct report`. This channel is also used for security reports, but
-conduct reports are handled under this document and should not be published as security advisories.
-If the form is unavailable, contact [@vikast908](https://github.com/vikast908) and request a private
-channel without including sensitive details publicly.
+Before the repository is made public, the project must establish a monitored, dedicated conduct
+address and update this section with that address. It must not reuse vulnerability advisories for
+conduct reports. The public launch is blocked until a confidential channel exists and its access and
+retention rules have been tested.
+
+OrbUX currently has one maintainer and therefore cannot promise independent internal review when a
+report concerns that maintainer. Conduct occurring on GitHub can be reported privately to GitHub
+through its [Report Abuse form](https://support.github.com/contact/report-abuse). Do not include
+sensitive details in a public issue, profile message, discussion, or pull request.
 
 Include the location and date of the incident, a description of what happened, relevant links or
 screenshots, and any immediate safety concern. Anonymous reports are accepted when the reporting
@@ -73,9 +79,9 @@ of the reporter and affected people as far as reasonably possible. Details will 
 people needed to assess and resolve the report. Retaliation against a person making a good-faith
 report or participating in an investigation is itself a violation.
 
-If a report concerns the lead maintainer, the reporter may use GitHub's platform-level content
-reporting tools. As the maintainer team grows, a non-conflicted enforcement contact will be added to
-this document.
+As the maintainer team grows, a non-conflicted project enforcement contact will be added to this
+document. Until then, GitHub can address GitHub-platform violations but cannot make governance
+decisions on behalf of OrbUX.
 
 ## Enforcement guidelines
 
@@ -118,9 +124,9 @@ of project roles or repository access.
 
 ## Appeals and records
 
-A person subject to enforcement may submit one written appeal through the original private reporting
-channel within 14 days. The appeal should identify a factual or procedural error, new information, or
-a disproportionate consequence. When possible, an uninvolved maintainer will review it. The appeal
+A person subject to enforcement may submit one written appeal through the dedicated conduct channel
+within 14 days. The appeal should identify a factual or procedural error, new information, or a
+disproportionate consequence. When possible, an uninvolved maintainer will review it. The appeal
 decision is final.
 
 Maintainers will keep a confidential record of reports and outcomes for consistency and safety.

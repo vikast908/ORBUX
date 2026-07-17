@@ -2,7 +2,7 @@
 
 # OrbUX
 
-**The open-source home for AI / agent loaders.**
+**The MIT-licensed home for AI / agent loaders, preparing for public open-source launch.**
 
 From dependency-free CSS spinners to GPU-accelerated WebGL orbs — every loader speaks one
 framework-agnostic API and understands *agent state* (`thinking`, `streaming`, `tool-calling`,
@@ -123,9 +123,12 @@ status and next steps.
 ## Community
 
 - Read [CONTRIBUTING.md](./CONTRIBUTING.md) before proposing a loader or submitting code.
+- Use the [issue chooser](https://github.com/vikast908/ORBUX/issues/new/choose) for bugs,
+  documentation, features, and loader proposals; pull requests receive the
+  [review template](./.github/pull_request_template.md) automatically.
 - Follow the [Code of Conduct](./CODE_OF_CONDUCT.md) in every project space.
 - Use [SUPPORT.md](./SUPPORT.md) to choose the right help or issue channel.
-- Report vulnerabilities privately through [SECURITY.md](./SECURITY.md).
+- Follow [SECURITY.md](./SECURITY.md) before disclosing a vulnerability; public reports are prohibited.
 - Project roles and decisions are described in [GOVERNANCE.md](./GOVERNANCE.md).
 - User-facing changes are tracked in [CHANGELOG.md](./CHANGELOG.md).
 

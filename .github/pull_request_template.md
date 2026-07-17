@@ -24,7 +24,7 @@
 - [ ] `pnpm typecheck`
 - [ ] `pnpm test`
 - [ ] `pnpm build`
-- [ ] `pnpm test:browser`
+- [ ] `pnpm test:browser` against a running `pnpm dev` or preview server
 
 Manual coverage:
 
@@ -56,7 +56,7 @@ Manual coverage:
 
 ## Checklist
 
-- [ ] The pull request is focused and linked to the relevant issue or proposal
+- [ ] The pull request is focused and linked to an issue or proposal when one exists or is required
 - [ ] Documentation and changelog entries are updated when user-facing behavior changed
 - [ ] Generated adapters were changed through their canonical source
 - [ ] No credentials, personal data, build output, or unrelated changes are included

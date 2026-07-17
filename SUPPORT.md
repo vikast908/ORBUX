@@ -1,7 +1,8 @@
 # Support
 
-OrbUX is a community-maintained open-source project. The project can help with reproducible OrbUX
-problems, but it cannot provide guaranteed response times or application-specific consulting.
+OrbUX is an MIT-licensed, community-maintained project preparing for public open-source launch. The
+project can help with reproducible OrbUX problems, but it cannot provide guaranteed response times or
+application-specific consulting.
 
 ## Choose the right channel
 
@@ -10,8 +11,8 @@ problems, but it cannot provide guaranteed response times or application-specifi
 | Reproducible defect in OrbUX | [Bug report](https://github.com/vikast908/ORBUX/issues/new?template=bug_report.md) |
 | New capability or API change | [Feature request](https://github.com/vikast908/ORBUX/issues/new?template=feature_request.md) |
 | New loader concept | [Loader proposal](https://github.com/vikast908/ORBUX/issues/new?template=loader_proposal.md) |
-| Vulnerability or exposed secret | Follow [SECURITY.md](./SECURITY.md) privately |
-| Contribution workflow question | Open a documentation issue |
+| Vulnerability or exposed secret | Follow [SECURITY.md](./SECURITY.md); never report it publicly |
+| Contribution workflow question | [Open a documentation issue](https://github.com/vikast908/ORBUX/issues/new?template=documentation.md) |
 
 If GitHub Discussions is enabled later, usage questions and show-and-tell posts should move there.
 Until then, a narrowly scoped issue is acceptable when the documentation does not answer a question.

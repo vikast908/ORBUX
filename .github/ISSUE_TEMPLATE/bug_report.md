@@ -33,7 +33,7 @@ assignees: ""
 - Browser and version:
 - Operating system:
 - Framework and version, if any:
-- Rendering tier (`css-svg`, `canvas`, or `webgl`):
+- Rendering tier (`css-svg`, `canvas`, `webgl`, or `lottie`):
 
 ## Contract conditions
 
