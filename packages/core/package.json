@@ -1,10 +1,12 @@
 {
   "name": "@orbux/core",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Shared foundation for OrbUX loaders: agent state model, base custom element, theming tokens, and accessibility/motion helpers.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "files": [
     "dist"

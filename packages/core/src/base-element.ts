@@ -105,6 +105,9 @@ export abstract class OrbuxElement extends HTMLElement {
     this.#state = next;
     this.#syncA11y();
     if (!this.#built) return;
+    // Theme colors may be inherited from a state-specific ancestor. Clear the
+    // tier caches before the loader samples its targets for the new state.
+    this.onThemeChange();
     this.onStateChange(next, prev);
     this.#reconcileLoop();
     if (next !== prev && (next === 'done' || next === 'error')) {
@@ -191,6 +194,8 @@ export abstract class OrbuxElement extends HTMLElement {
     document.addEventListener('visibilitychange', onVisibility);
     this.#cleanup.push(() => document.removeEventListener('visibilitychange', onVisibility));
 
+    // Reconnecting can place an element beneath a different themed ancestor.
+    this.onThemeChange();
     this.onStateChange(this.#state, this.#state);
     this.onProgressChange(this.#progress);
     this.#reconcileLoop();

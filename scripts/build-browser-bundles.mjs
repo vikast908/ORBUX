@@ -16,15 +16,22 @@ const entryPoints = {};
 for (const entry of entries) {
   if (!entry.isDirectory()) continue;
   const metaPath = path.join(LOADERS_DIR, entry.name, 'meta.json');
+  let metaText;
+  try {
+    metaText = await readFile(metaPath, 'utf8');
+  } catch (error) {
+    throw new Error(`Cannot read ${path.relative(ROOT, metaPath)}`, { cause: error });
+  }
   let meta;
   try {
-    meta = JSON.parse(await readFile(metaPath, 'utf8'));
-  } catch {
-    continue;
+    meta = JSON.parse(metaText);
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${path.relative(ROOT, metaPath)}`, { cause: error });
   }
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.id) || meta.id !== entry.name) {
     throw new Error(`Invalid loader id in ${path.relative(ROOT, metaPath)}`);
   }
+  if (entryPoints[meta.id]) throw new Error(`Duplicate loader id: ${meta.id}`);
   entryPoints[meta.id] = path.join(LOADERS_DIR, entry.name, `${meta.id}.ts`);
 }
 

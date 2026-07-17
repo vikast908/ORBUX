@@ -1,10 +1,12 @@
 {
   "name": "@orbux/loaders",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "The OrbUX loader collection — one self-contained folder per loader.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": true,
   "files": [
     "dist"
