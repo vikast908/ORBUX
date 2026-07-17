@@ -10,5 +10,5 @@ while streaming, parked on an accent-green track on `done`, red on `error`.
 <orbux-comet-track state="tool-calling" size="72px"></orbux-comet-track>
 ```
 
-Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-accent`. Respects
+Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-success` / `--orbux-color-error`. Respects
 `prefers-reduced-motion` and auto-pauses offscreen.

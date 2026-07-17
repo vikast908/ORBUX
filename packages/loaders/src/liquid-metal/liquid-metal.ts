@@ -33,12 +33,16 @@ void main(){
   float body=smoothstep(0.92,0.6,r);
   float glow=smoothstep(1.2,0.0,r)*0.28*uActivity;
 
+  vec3 outCol=col*body + uColorA*glow;
+  float alpha=max(body,glow);
   if(uProgress>=0.0){
     float a01=(atan(uv.y,uv.x)+3.14159265)/6.2831853;
     float ring=smoothstep(0.03,0.0,abs(r-0.96));
-    col=mix(col, vec3(1.0), ring*step(a01,uProgress)*0.9);
+    float fill=ring*step(a01,uProgress);
+    outCol=mix(outCol, vec3(1.0), fill*0.9);
+    alpha=max(alpha,fill);
   }
-  gl_FragColor=vec4(col*body + uColorA*glow, max(body,glow));
+  gl_FragColor=vec4(outCol,alpha);
 }
 `;
 
@@ -67,16 +71,20 @@ export class OrbuxLiquidMetal extends ShaderElement {
     return 0.4 + this.#act;
   }
   protected override fallbackBackground(): string {
-    return 'background:radial-gradient(circle at 38% 32%,var(--orbux-color-2,#c7d2fe),#0b0d14 72%);';
+    return 'background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--orbux-color,#818cf8) 45%,white),#0b0d14 72%);';
   }
 
   protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {
     const v = STATE_HI[info.state];
     let hi = v.hi;
-    if (info.state !== 'done' && info.state !== 'error') {
+    if (info.state === 'done') {
+      hi = this.cssColorRGB('--orbux-color-success', v.hi);
+    } else if (info.state === 'error') {
+      hi = this.cssColorRGB('--orbux-color-error', v.hi);
+    } else {
       hi = this.cssColorRGB('--orbux-color', v.hi);
     }
-    const k = clamp(info.dt * 3.5, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
     this.#act = lerp(this.#act, v.act, k);
     for (let i = 0; i < 3; i++) this.#hi[i] = lerp(this.#hi[i] ?? 0, hi[i] ?? 0, k);
     gl.uniform3fv(this.uniform('uColorA'), this.#hi);

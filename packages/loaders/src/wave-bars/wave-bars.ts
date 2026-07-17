@@ -22,11 +22,11 @@ const STYLES = /* css */ `
   background: linear-gradient(var(--orbux-color-2, #a855f7), var(--orbux-color, #6366f1));
   animation: orbux-wave calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite;
 }
-.bar:nth-child(1) { animation-delay: calc(var(--_dur) * 0.0); }
-.bar:nth-child(2) { animation-delay: calc(var(--_dur) * 0.12); }
-.bar:nth-child(3) { animation-delay: calc(var(--_dur) * 0.24); }
-.bar:nth-child(4) { animation-delay: calc(var(--_dur) * 0.12); }
-.bar:nth-child(5) { animation-delay: calc(var(--_dur) * 0.0); }
+.bar:nth-child(1) { animation-delay: calc(var(--_dur) * 0.0 * var(--orbux-speed-scale)); }
+.bar:nth-child(2) { animation-delay: calc(var(--_dur) * 0.12 * var(--orbux-speed-scale)); }
+.bar:nth-child(3) { animation-delay: calc(var(--_dur) * 0.24 * var(--orbux-speed-scale)); }
+.bar:nth-child(4) { animation-delay: calc(var(--_dur) * 0.12 * var(--orbux-speed-scale)); }
+.bar:nth-child(5) { animation-delay: calc(var(--_dur) * 0.0 * var(--orbux-speed-scale)); }
 
 @keyframes orbux-wave {
   0%, 100% { transform: scaleY(var(--_min)); }
@@ -43,11 +43,11 @@ const STYLES = /* css */ `
 :host([data-state="done"]) .bar {
   animation: none;
   transform: scaleY(0.42);
-  background: var(--orbux-color-accent, #22c55e);
+  background: var(--orbux-color-success, #22c55e);
 }
 :host([data-state="error"]) .bar {
   animation: none;
-  background: var(--orbux-color-accent, #ef4444);
+  background: var(--orbux-color-error, #ef4444);
 }
 :host([data-state="error"]) .bar:nth-child(1) { transform: scaleY(0.5); }
 :host([data-state="error"]) .bar:nth-child(2) { transform: scaleY(0.95); }

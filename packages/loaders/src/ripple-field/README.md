@@ -10,5 +10,5 @@ with activity — calm when idle, rapid while streaming, sharp while calling a t
 <orbux-ripple-field state="streaming" size="140px"></orbux-ripple-field>
 ```
 
-Themed via `--orbux-color`, `--orbux-color-2`, and `--orbux-color-accent` (`done`/`error`).
+Themed via `--orbux-color`, `--orbux-color-2`, and `--orbux-color-success` / `--orbux-color-error` (`done`/`error`).
 Auto-pauses offscreen; static frame under `prefers-reduced-motion`.

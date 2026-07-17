@@ -52,7 +52,7 @@ const STYLES = /* css */ `
   animation: none;
   transform: scale(0.9);
   opacity: 1;
-  background: var(--orbux-color-accent, #22c55e);
+  background: var(--orbux-color-success, #22c55e);
 }
 :host([data-state="done"]) .dots { animation: orbux-bloom 0.45s ease forwards; }
 
@@ -60,7 +60,7 @@ const STYLES = /* css */ `
   animation: none;
   transform: scale(0.85);
   opacity: 0.95;
-  background: var(--orbux-color-accent, #ef4444);
+  background: var(--orbux-color-error, #ef4444);
 }
 :host([data-state="error"]) .dots { animation: orbux-shake 0.42s ease; }
 
@@ -78,6 +78,7 @@ const STYLES = /* css */ `
   transform: none;
   opacity: 0.85;
 }
+:host([data-reduced-motion="true"]) .dots { animation: none !important; transform: none; }
 `;
 
 export class OrbuxPulseDots extends OrbuxElement {

@@ -11,20 +11,27 @@
   },
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
+    "browser-bundles": "node scripts/build-browser-bundles.mjs",
     "site": "pnpm --filter @orbux/site dev",
     "site:build": "pnpm registry && pnpm --filter @orbux/site build",
     "dev": "pnpm registry && pnpm --filter @orbux/site dev",
     "build": "pnpm registry && turbo run build",
+    "typecheck": "turbo run typecheck",
     "new:loader": "node scripts/new-loader.mjs",
     "format": "biome format --write .",
     "lint": "biome check ."
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.27.7",
     "turbo": "^2.3.3",
     "typescript": "^5.7.2"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "sharp"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }

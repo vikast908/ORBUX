@@ -7,6 +7,7 @@ dist/
 .turbo/
 .astro/
 apps/site/dist/
+apps/site/public/orbux/
 
 # playwright / screenshots
 .playwright-mcp/

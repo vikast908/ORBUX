@@ -27,7 +27,12 @@ collection that spans **every rendering technique** and models the **agent lifec
 
 ## Quick start
 
-Register the element (import the loader's source), then use the tag anywhere:
+Register only the loader you need through its package subpath, then use the tag anywhere:
+
+```js
+import '@orbux/loaders/pulse-orb';
+import '@orbux/loaders/pulse-dots';
+```
 
 ```html
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
@@ -49,6 +54,8 @@ orbux-pulse-orb {
   --orbux-size: 160px;
   --orbux-color: #6366f1;
   --orbux-color-2: #a855f7;
+  --orbux-color-success: #22c55e;
+  --orbux-color-error: #ef4444;
 }
 ```
 
@@ -83,8 +90,10 @@ scripts/           # build-registry.mjs, new-loader.mjs (scaffolder)
 pnpm install
 pnpm dev           # build the registry, then run the Astro gallery at localhost:4321
 pnpm registry      # regenerate registry/registry.json
+pnpm typecheck     # typecheck core, loaders, and the Astro site
+pnpm browser-bundles # build /orbux/<id>.js modules used by copy snippets
 pnpm site:build    # build the registry + static gallery
-pnpm new:loader <id> [css-svg|canvas|webgl]   # scaffold a new loader
+pnpm new:loader <id> [css-svg|canvas|webgl|lottie]   # scaffold a new loader
 ```
 
 Adding a loader: `pnpm new:loader my-loader canvas`, implement it, register it in

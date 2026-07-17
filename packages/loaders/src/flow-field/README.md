@@ -11,5 +11,5 @@ on `error`.
 <orbux-flow-field state="streaming" size="150px"></orbux-flow-field>
 ```
 
-Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-accent`. Auto-pauses offscreen; static
+Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-success` / `--orbux-color-error`. Auto-pauses offscreen; static
 frame under `prefers-reduced-motion`.

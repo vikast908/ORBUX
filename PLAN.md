@@ -10,7 +10,7 @@
 
 ## 0. Implementation status (updated 2026-07-04)
 
-**Built & verified (browser-tested, zero console errors):**
+**Built and validated (registry, typecheck, lint, and production build):**
 
 - ✅ Monorepo scaffold — pnpm workspaces + Turborepo + Biome + TypeScript, MIT license, git on `main`.
 - ✅ `@orbux/core` — agent state model, `OrbuxElement` base (reactive props, a11y, reduced-motion,
@@ -123,8 +123,8 @@ Every loader — regardless of tier — exposes the same surface:
 **Theming (CSS custom properties)** — no rebuild needed:
 ```
 --orbux-size, --orbux-speed,
---orbux-color, --orbux-color-2, --orbux-color-accent,
---orbux-glow, --orbux-bg
+--orbux-color, --orbux-color-2,
+--orbux-color-success, --orbux-color-error
 ```
 
 **Shadow parts** — `::part(...)` exposed for deep restyling where sensible.
@@ -190,7 +190,7 @@ orbux/
   "dependencies": { "ogl": "^1.0.0" },
   "internalDeps": ["core/base-element", "core/state"],
   "files": ["pulse-orb.ts"],
-  "cssVars": ["--orbux-color", "--orbux-glow", "--orbux-speed"],
+  "cssVars": ["--orbux-color", "--orbux-color-2", "--orbux-speed"],
   "author": "…",
   "license": "MIT",
   "version": "0.1.0"

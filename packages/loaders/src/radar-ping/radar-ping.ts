@@ -21,8 +21,8 @@ const STYLES = /* css */ `
   opacity: 0;
   animation: orbux-ping calc(var(--_dur) * var(--orbux-speed-scale)) ease-out infinite;
 }
-.ring:nth-child(2) { animation-delay: calc(var(--_dur) * 0.33); }
-.ring:nth-child(3) { animation-delay: calc(var(--_dur) * 0.66); }
+.ring:nth-child(2) { animation-delay: calc(var(--_dur) * 0.33 * var(--orbux-speed-scale)); }
+.ring:nth-child(3) { animation-delay: calc(var(--_dur) * 0.66 * var(--orbux-speed-scale)); }
 .dot {
   position: absolute;
   inset-inline-start: 50%;
@@ -52,17 +52,17 @@ const STYLES = /* css */ `
 
 :host([data-state="done"]) .ring { animation: none; opacity: 0; }
 :host([data-state="done"]) .dot {
-  background: var(--orbux-color-accent, #22c55e);
-  box-shadow: 0 0 14px var(--orbux-color-accent, #22c55e);
+  background: var(--orbux-color-success, #22c55e);
+  box-shadow: 0 0 14px var(--orbux-color-success, #22c55e);
 }
 
-:host([data-state="error"]) .ring { border-color: var(--orbux-color-accent, #ef4444); }
+:host([data-state="error"]) .ring { border-color: var(--orbux-color-error, #ef4444); }
 :host([data-state="error"]) .ring:nth-child(1) { animation-duration: calc(1.3s * var(--orbux-speed-scale)); }
 :host([data-state="error"]) .ring:nth-child(2) { animation-duration: calc(0.9s * var(--orbux-speed-scale)); }
 :host([data-state="error"]) .ring:nth-child(3) { animation-duration: calc(1.6s * var(--orbux-speed-scale)); }
 :host([data-state="error"]) .dot {
-  background: var(--orbux-color-accent, #ef4444);
-  box-shadow: 0 0 12px var(--orbux-color-accent, #ef4444);
+  background: var(--orbux-color-error, #ef4444);
+  box-shadow: 0 0 12px var(--orbux-color-error, #ef4444);
 }
 
 /* ---- run state ---- */

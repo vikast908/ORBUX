@@ -12,4 +12,4 @@ thinking, a busy signal while streaming, a stepped wave while calling a tool, a 
 <orbux-waveform-scope state="streaming" size="120px"></orbux-waveform-scope>
 ```
 
-Themed via `--orbux-color` and `--orbux-color-accent` (`done`/`error`). Auto-pauses offscreen.
+Themed via `--orbux-color` and `--orbux-color-success` / `--orbux-color-error` (`done`/`error`). Auto-pauses offscreen.

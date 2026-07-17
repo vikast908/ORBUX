@@ -24,6 +24,6 @@ document.querySelector('orbux-arc-spinner').progress = 0.8;
 | `--orbux-size`         | Square size (default 48px) |
 | `--orbux-color`        | Track / arc base color     |
 | `--orbux-color-2`      | Arc leading color          |
-| `--orbux-color-accent` | `done` / `error` color     |
+| `--orbux-color-success` / `--orbux-color-error` | `done` / `error` color     |
 
 Respects `prefers-reduced-motion` and auto-pauses when offscreen.

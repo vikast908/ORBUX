@@ -67,7 +67,7 @@ export class OrbuxFlowField extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = STATE_TUNE[info.state];
-    const k = clamp(info.dt * 3, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
     this.#cur.speed = lerp(this.#cur.speed, t.speed, k);
     this.#cur.pull = lerp(this.#cur.pull, t.pull, k);
     this.#cur.turb = lerp(this.#cur.turb, t.turb, k);
@@ -77,26 +77,27 @@ export class OrbuxFlowField extends Canvas2DElement {
     const c2 = this.cssColor('--orbux-color-2', '#a855f7');
     const terminal =
       info.state === 'done'
-        ? this.cssColor('--orbux-color-accent', '#22c55e')
+        ? this.cssColor('--orbux-color-success', '#22c55e')
         : info.state === 'error'
-          ? this.cssColor('--orbux-color-accent', '#ef4444')
+          ? this.cssColor('--orbux-color-error', '#ef4444')
           : null;
 
     const w = this.width;
     const h = this.height;
     const reach = Math.min(w, h);
-    const spd = reach * 0.35 * this.#cur.speed * (0.5 + info.speed);
+    const spd = reach * 0.525 * this.#cur.speed * info.speed;
 
     // fade previous frame (keeps transparency, leaves trails)
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = `rgba(0,0,0,${this.#cur.fade})`;
+    const fadeAlpha = 1 - (1 - this.#cur.fade) ** (info.dt * 60);
+    ctx.fillStyle = `rgba(0,0,0,${fadeAlpha})`;
     ctx.fillRect(0, 0, w, h);
 
     ctx.globalCompositeOperation = 'lighter';
     for (const p of this.#particles) {
       const nx = p.x / w;
       const ny = p.y / h;
-      let ang = this.#flow(nx, ny, info.elapsed);
+      const ang = this.#flow(nx, ny, info.elapsed);
       let vx = Math.cos(ang);
       let vy = Math.sin(ang);
       if (this.#cur.pull > 0) {

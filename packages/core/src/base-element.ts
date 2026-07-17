@@ -11,7 +11,7 @@ import {
 export interface OrbuxFrameInfo {
   /** Seconds since the previous frame. */
   dt: number;
-  /** Seconds since the render loop (re)started. */
+  /** Seconds accumulated across render-loop pauses for this element. */
   elapsed: number;
   /** Current agent state. */
   state: AgentState;
@@ -50,7 +50,16 @@ const BASE_STYLES = /* css */ `
  *  - an optional requestAnimationFrame loop (for Canvas / WebGL loaders)
  */
 export abstract class OrbuxElement extends HTMLElement {
-  static readonly observedAttributes = ['state', 'progress', 'size', 'speed', 'label', 'paused'];
+  static readonly observedAttributes = [
+    'state',
+    'progress',
+    'size',
+    'speed',
+    'label',
+    'paused',
+    'class',
+    'style',
+  ];
 
   /**
    * Set to `true` by loaders that render via `requestAnimationFrame`
@@ -63,6 +72,8 @@ export abstract class OrbuxElement extends HTMLElement {
   #state: AgentState = DEFAULT_STATE;
   #progress: number | null = null;
   #speed = 1;
+  #explicitSpeed = false;
+  #syncingSpeedStyle = false;
   #label: string | null = null;
   #paused = false;
 
@@ -71,8 +82,8 @@ export abstract class OrbuxElement extends HTMLElement {
   #built = false;
 
   #rafId = 0;
-  #startTime = 0;
   #lastTime = 0;
+  #elapsed = 0;
 
   #io: IntersectionObserver | null = null;
   #cleanup: Array<() => void> = [];
@@ -113,9 +124,7 @@ export abstract class OrbuxElement extends HTMLElement {
     return this.#speed;
   }
   set speed(value: number) {
-    this.#speed = Number.isFinite(value) && value > 0 ? value : 1;
-    // CSS loaders multiply their durations by this scale.
-    this.style.setProperty('--orbux-speed-scale', String(1 / this.#speed));
+    this.#setSpeed(value, true);
   }
 
   get paused(): boolean {
@@ -150,7 +159,7 @@ export abstract class OrbuxElement extends HTMLElement {
     }
 
     if (!this.hasAttribute('role')) this.setAttribute('role', 'status');
-    this.setAttribute('aria-live', 'polite');
+    if (!this.hasAttribute('aria-live')) this.setAttribute('aria-live', 'polite');
     this.#syncA11y();
 
     this.#reducedMotion = prefersReducedMotion();
@@ -163,6 +172,8 @@ export abstract class OrbuxElement extends HTMLElement {
         this.#reconcileLoop();
       }),
     );
+
+    if (!this.#explicitSpeed) this.#syncSpeedToken();
 
     if (typeof IntersectionObserver !== 'undefined') {
       this.#io = new IntersectionObserver(
@@ -205,13 +216,25 @@ export abstract class OrbuxElement extends HTMLElement {
         this.style.setProperty('--orbux-size', value ?? '');
         break;
       case 'speed':
-        this.speed = value == null ? 1 : Number(value);
+        if (value == null) {
+          this.#explicitSpeed = false;
+          this.#syncSpeedToken();
+        } else {
+          this.#setSpeed(Number(value), true);
+        }
         break;
       case 'label':
         this.label = value;
         break;
       case 'paused':
         this.paused = value != null && value !== 'false';
+        break;
+      case 'class':
+      case 'style':
+        if (this.#syncingSpeedStyle) break;
+        if (!this.#explicitSpeed) this.#syncSpeedToken();
+        this.onThemeChange();
+        this.#reconcileLoop();
         break;
     }
   }
@@ -239,19 +262,17 @@ export abstract class OrbuxElement extends HTMLElement {
 
   #startLoop(): void {
     if (this.#rafId) return;
-    this.#startTime = 0;
     this.#lastTime = 0;
     const tick = (now: number): void => {
-      if (this.#startTime === 0) {
-        this.#startTime = now;
+      if (this.#lastTime === 0) {
         this.#lastTime = now;
       }
       const dt = (now - this.#lastTime) / 1000;
-      const elapsed = (now - this.#startTime) / 1000;
       this.#lastTime = now;
+      this.#elapsed += dt;
       this.frame({
         dt,
-        elapsed,
+        elapsed: this.#elapsed,
         state: this.#state,
         progress: this.#progress,
         speed: this.#speed,
@@ -270,9 +291,7 @@ export abstract class OrbuxElement extends HTMLElement {
 
   #reflectRunState(): void {
     const stopped =
-      this.#paused ||
-      !this.#visible ||
-      (typeof document !== 'undefined' && document.hidden);
+      this.#paused || !this.#visible || (typeof document !== 'undefined' && document.hidden);
     this.setAttribute('data-paused', String(stopped));
   }
 
@@ -285,6 +304,21 @@ export abstract class OrbuxElement extends HTMLElement {
     const style = document.createElement('style');
     style.textContent = BASE_STYLES;
     this.root.appendChild(style);
+  }
+
+  #setSpeed(value: number, explicit: boolean): void {
+    this.#speed = Number.isFinite(value) && value > 0 ? value : 1;
+    this.#explicitSpeed = explicit;
+    this.#syncingSpeedStyle = true;
+    // CSS loaders multiply their durations and delays by this scale.
+    this.style.setProperty('--orbux-speed-scale', String(1 / this.#speed));
+    this.#syncingSpeedStyle = false;
+  }
+
+  #syncSpeedToken(): void {
+    if (typeof getComputedStyle === 'undefined' || !this.isConnected) return;
+    const token = Number.parseFloat(getComputedStyle(this).getPropertyValue('--orbux-speed'));
+    this.#setSpeed(token, false);
   }
 
   // -------------------------------------------------------- subclass overrides
@@ -306,6 +340,9 @@ export abstract class OrbuxElement extends HTMLElement {
 
   /** React to a reduced-motion preference change. */
   protected onReducedMotionChange(_reduced: boolean): void {}
+
+  /** React when host classes or inline theme styles change. */
+  protected onThemeChange(): void {}
 
   /**
    * For non-active states, return `true` to keep the render loop running

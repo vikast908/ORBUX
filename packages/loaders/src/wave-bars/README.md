@@ -17,6 +17,6 @@ an even green baseline on done, jagged red on error.
 | `--orbux-size`         | Square size (default 48px) |
 | `--orbux-color`        | Bar base color             |
 | `--orbux-color-2`      | Bar top gradient color     |
-| `--orbux-color-accent` | `done` / `error` color     |
+| `--orbux-color-success` / `--orbux-color-error` | `done` / `error` color     |
 
 Respects `prefers-reduced-motion` and auto-pauses when offscreen.

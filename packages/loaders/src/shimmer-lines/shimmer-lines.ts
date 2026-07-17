@@ -44,11 +44,11 @@ const STYLES = /* css */ `
 
 :host([data-state="done"]) .line {
   animation: none;
-  background: color-mix(in srgb, var(--orbux-color-accent, #22c55e) 55%, transparent);
+  background: color-mix(in srgb, var(--orbux-color-success, #22c55e) 55%, transparent);
 }
 :host([data-state="error"]) .line {
   animation: none;
-  background: color-mix(in srgb, var(--orbux-color-accent, #ef4444) 50%, transparent);
+  background: color-mix(in srgb, var(--orbux-color-error, #ef4444) 50%, transparent);
 }
 
 /* ---- run state ---- */

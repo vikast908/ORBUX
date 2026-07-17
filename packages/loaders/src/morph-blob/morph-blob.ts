@@ -34,14 +34,14 @@ const STYLES = /* css */ `
 :host([data-state="done"]) .blob {
   animation: none;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-accent, #22c55e) 60%, white), var(--orbux-color-accent, #22c55e));
-  box-shadow: 0 0 20px color-mix(in srgb, var(--orbux-color-accent, #22c55e) 55%, transparent);
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-success, #22c55e) 60%, white), var(--orbux-color-success, #22c55e));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--orbux-color-success, #22c55e) 55%, transparent);
   transition: border-radius 0.4s ease;
 }
 :host([data-state="error"]) { --_dur: 2s; }
 :host([data-state="error"]) .blob {
-  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-accent, #ef4444) 55%, white), var(--orbux-color-accent, #ef4444));
-  box-shadow: 0 0 18px color-mix(in srgb, var(--orbux-color-accent, #ef4444) 50%, transparent);
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-error, #ef4444) 55%, white), var(--orbux-color-error, #ef4444));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--orbux-color-error, #ef4444) 50%, transparent);
   animation:
     orbux-morph-spiky calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite,
     orbux-rot calc(var(--_dur) * 1.2 * var(--orbux-speed-scale)) linear infinite;

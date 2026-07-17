@@ -36,10 +36,6 @@ export interface Registry {
 export const registry = data as Registry;
 export const loaders: Loader[] = registry.loaders;
 
-export function getLoader(id: string): Loader | undefined {
-  return loaders.find((l) => l.id === id);
-}
-
 export const TIER_LABELS: Record<Tier, string> = {
   'css-svg': 'CSS / SVG',
   canvas: 'Canvas 2D',

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../../../registry/schema.json",
   "id": "pulse-dots",
   "name": "Pulse Dots",
   "tag": "orbux-pulse-dots",
@@ -16,7 +17,8 @@
     "--orbux-speed",
     "--orbux-color",
     "--orbux-color-2",
-    "--orbux-color-accent"
+    "--orbux-color-success",
+    "--orbux-color-error"
   ],
   "author": "OrbUX",
   "license": "MIT",

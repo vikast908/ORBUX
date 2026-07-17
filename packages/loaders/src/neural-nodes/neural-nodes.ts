@@ -71,7 +71,7 @@ export class OrbuxNeuralNodes extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx || this.#nodes.length === 0) return;
     const t = STATE_TUNE[info.state];
-    const k = clamp(info.dt * 3, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
     this.#cur.rate = lerp(this.#cur.rate, t.rate, k);
     this.#cur.speed = lerp(this.#cur.speed, t.speed, k);
     this.#cur.base = lerp(this.#cur.base, t.base, k);
@@ -80,9 +80,9 @@ export class OrbuxNeuralNodes extends Canvas2DElement {
     const secondary = this.cssColor('--orbux-color-2', '#a855f7');
     const terminal =
       info.state === 'done'
-        ? this.cssColor('--orbux-color-accent', '#22c55e')
+        ? this.cssColor('--orbux-color-success', '#22c55e')
         : info.state === 'error'
-          ? this.cssColor('--orbux-color-accent', '#ef4444')
+          ? this.cssColor('--orbux-color-error', '#ef4444')
           : null;
     const edgeColor = terminal ?? primary;
     const pulseColor = terminal ?? secondary;
@@ -92,16 +92,20 @@ export class OrbuxNeuralNodes extends Canvas2DElement {
     const r = Math.min(this.width, this.height);
 
     // spawn pulses
-    this.#spawnAcc += info.dt * this.#cur.rate * (0.5 + info.speed);
-    while (this.#spawnAcc >= 1 && info.state !== 'done') {
-      this.#spawnAcc -= 1;
-      const edge = Math.floor(Math.random() * this.#edges.length);
-      this.#pulses.push({ edge, t: 0, dir: Math.random() < 0.5 ? 1 : -1 });
+    if (info.state === 'done') {
+      this.#spawnAcc = 0;
+    } else {
+      this.#spawnAcc += info.dt * this.#cur.rate * info.speed * 1.5;
+      while (this.#spawnAcc >= 1) {
+        this.#spawnAcc -= 1;
+        const edge = Math.floor(Math.random() * this.#edges.length);
+        this.#pulses.push({ edge, t: 0, dir: Math.random() < 0.5 ? 1 : -1 });
+      }
     }
 
     // update + advance pulses
     for (const p of this.#pulses) {
-      p.t += info.dt * this.#cur.speed * (0.5 + info.speed);
+      p.t += info.dt * this.#cur.speed * info.speed * 1.5;
       if (p.t >= 1) {
         const e = this.#edges[p.edge];
         if (e) {

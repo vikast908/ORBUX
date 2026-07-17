@@ -11,5 +11,5 @@ tool, a solid green ring on `done`, red on `error`.
 <orbux-breathing-ring state="idle" size="64px"></orbux-breathing-ring>
 ```
 
-Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-accent`. Respects
+Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-success` / `--orbux-color-error`. Respects
 `prefers-reduced-motion` and auto-pauses offscreen.

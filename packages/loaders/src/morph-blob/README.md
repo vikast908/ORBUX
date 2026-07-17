@@ -10,5 +10,5 @@ while calling a tool, a smooth green circle on `done`, red and jittery on `error
 <orbux-morph-blob state="thinking" size="64px"></orbux-morph-blob>
 ```
 
-Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-accent`. Respects
+Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-success` / `--orbux-color-error`. Respects
 `prefers-reduced-motion` and auto-pauses offscreen.

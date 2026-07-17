@@ -1,4 +1,5 @@
 {
+  "$schema": "../../../../registry/schema.json",
   "id": "arc-spinner",
   "name": "Arc Spinner",
   "tag": "orbux-arc-spinner",
@@ -11,7 +12,14 @@
   "dependencies": {},
   "internalDeps": ["@orbux/core"],
   "files": ["arc-spinner.ts"],
-  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
   "author": "OrbUX",
   "license": "MIT",
   "version": "0.1.0"

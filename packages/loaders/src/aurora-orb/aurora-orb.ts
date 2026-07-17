@@ -30,14 +30,17 @@ void main() {
   float rim = smoothstep(0.92, 0.88, r) - smoothstep(0.88, 0.68, r);
   col += rim * 0.4;
 
+  vec3 outCol = col * body + mix(uColorA, uColorB, 0.5) * glow;
+  float alpha = max(body, glow);
   if (uProgress >= 0.0) {
     float a01 = (ang + 3.14159265) / 6.2831853;
     float ring = smoothstep(0.03, 0.0, abs(r - 0.97));
-    col = mix(col, vec3(1.0), ring * step(a01, uProgress) * 0.9);
+    float fill = ring * step(a01, uProgress);
+    outCol = mix(outCol, vec3(1.0), fill * 0.9);
+    alpha = max(alpha, fill);
   }
 
-  vec3 outCol = col * body + mix(uColorA, uColorB, 0.5) * glow;
-  gl_FragColor = vec4(outCol, max(body, glow));
+  gl_FragColor = vec4(outCol, alpha);
 }
 `;
 
@@ -83,11 +86,17 @@ export class OrbuxAuroraOrb extends ShaderElement {
     const v = STATE_VISUALS[info.state];
     let ta = v.a;
     let tb = v.b;
-    if (info.state !== 'done' && info.state !== 'error') {
+    if (info.state === 'done') {
+      ta = this.cssColorRGB('--orbux-color-success', v.a);
+      tb = this.cssColorRGB('--orbux-color-success', v.b);
+    } else if (info.state === 'error') {
+      ta = this.cssColorRGB('--orbux-color-error', v.a);
+      tb = this.cssColorRGB('--orbux-color-error', v.b);
+    } else {
       ta = this.cssColorRGB('--orbux-color', v.a);
       tb = this.cssColorRGB('--orbux-color-2', v.b);
     }
-    const k = clamp(info.dt * 3.5, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
     this.#act = lerp(this.#act, v.activity, k);
     for (let i = 0; i < 3; i++) {
       this.#a[i] = lerp(this.#a[i] ?? 0, ta[i] ?? 0, k);

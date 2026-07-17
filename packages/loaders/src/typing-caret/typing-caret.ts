@@ -13,7 +13,7 @@ const STYLES = /* css */ `
   background: var(--orbux-color, #6366f1);
   animation: orbux-blink calc(var(--_dur) * var(--orbux-speed-scale)) steps(1, end) infinite;
 }
-.dots { display: flex; align-items: center; gap: 8%; }
+.dots { display: flex; align-items: center; gap: 8%; inline-size: 100%; block-size: 100%; }
 .dots i {
   inline-size: 13%; aspect-ratio: 1; border-radius: 50%;
   background: var(--orbux-color-2, #a855f7);
@@ -23,7 +23,7 @@ const STYLES = /* css */ `
 .dots i:nth-child(3) { animation-delay: calc(var(--_dur) * 0.36 * var(--orbux-speed-scale)); }
 .check { display: none; inline-size: 46%; block-size: 46%; }
 .check path {
-  fill: none; stroke: var(--orbux-color-accent, #22c55e); stroke-width: 14;
+  fill: none; stroke: var(--orbux-color-success, #22c55e); stroke-width: 14;
   stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 60; stroke-dashoffset: 60;
   animation: orbux-draw 0.4s ease forwards;
@@ -49,13 +49,14 @@ const STYLES = /* css */ `
 :host([data-state="done"]) .dots { display: none; }
 :host([data-state="done"]) .check { display: block; }
 
-:host([data-state="error"]) .caret { background: var(--orbux-color-accent, #ef4444); }
-:host([data-state="error"]) .dots i { background: var(--orbux-color-accent, #ef4444); animation: none; transform: none; opacity: 0.9; }
+:host([data-state="error"]) .caret { background: var(--orbux-color-error, #ef4444); }
+:host([data-state="error"]) .dots i { background: var(--orbux-color-error, #ef4444); animation: none; transform: none; opacity: 0.9; }
 
 :host([data-paused="true"]) .caret,
 :host([data-paused="true"]) .dots i { animation-play-state: paused; }
 :host([data-reduced-motion="true"]) .caret,
 :host([data-reduced-motion="true"]) .dots i { animation: none !important; opacity: 0.85; transform: none; }
+:host([data-reduced-motion="true"]) .check path { animation: none !important; stroke-dashoffset: 0; }
 `;
 
 export class OrbuxTypingCaret extends OrbuxElement {

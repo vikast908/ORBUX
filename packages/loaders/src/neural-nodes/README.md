@@ -17,6 +17,6 @@ activity; the graph glows green on `done` and flickers red on `error`.
 | ---------------------- | ----------------------------- |
 | `--orbux-color`        | Nodes & edges                 |
 | `--orbux-color-2`      | Traveling pulses              |
-| `--orbux-color-accent` | `done` / `error` color        |
+| `--orbux-color-success` / `--orbux-color-error` | `done` / `error` color        |
 
 Auto-pauses offscreen; renders a static frame under `prefers-reduced-motion`.

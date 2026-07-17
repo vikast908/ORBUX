@@ -5,8 +5,11 @@
   "private": true,
   "description": "OrbUX gallery & documentation site.",
   "scripts": {
+    "predev": "node ../../scripts/build-browser-bundles.mjs",
     "dev": "astro dev",
+    "prebuild": "node ../../scripts/build-browser-bundles.mjs",
     "build": "astro build",
+    "typecheck": "astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -15,6 +18,7 @@
     "@orbux/loaders": "workspace:*"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.9",
     "astro": "^5.0.0"
   }
 }

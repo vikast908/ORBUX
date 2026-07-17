@@ -42,11 +42,11 @@ const STYLES = /* css */ `
   animation: none;
   transform: scale(0.9);
   opacity: 1;
-  background: var(--orbux-color-accent, #22c55e);
+  background: var(--orbux-color-success, #22c55e);
 }
 :host([data-state="error"]) { --_dur: 0.5s; }
 :host([data-state="error"]) .grid i {
-  background: var(--orbux-color-accent, #ef4444);
+  background: var(--orbux-color-error, #ef4444);
   animation-delay: 0s;
 }
 

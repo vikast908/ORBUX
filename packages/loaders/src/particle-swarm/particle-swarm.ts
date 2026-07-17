@@ -65,7 +65,7 @@ export class OrbuxParticleSwarm extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx) return;
     const tune = STATE_TUNE[info.state];
-    const k = clamp(info.dt * 3, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
     this.#cur.orbit = lerp(this.#cur.orbit, tune.orbit, k);
     this.#cur.spread = lerp(this.#cur.spread, tune.spread, k);
     this.#cur.converge = lerp(this.#cur.converge, tune.converge, k);
@@ -75,9 +75,9 @@ export class OrbuxParticleSwarm extends Canvas2DElement {
     const c2 = this.cssColor('--orbux-color-2', '#a855f7');
     const accent =
       info.state === 'done'
-        ? this.cssColor('--orbux-color-accent', '#22c55e')
+        ? this.cssColor('--orbux-color-success', '#22c55e')
         : info.state === 'error'
-          ? this.cssColor('--orbux-color-accent', '#ef4444')
+          ? this.cssColor('--orbux-color-error', '#ef4444')
           : null;
 
     const cx = this.width / 2;
@@ -88,12 +88,12 @@ export class OrbuxParticleSwarm extends Canvas2DElement {
     ctx.globalCompositeOperation = 'lighter';
 
     for (const p of this.#particles) {
-      p.angle += p.speed * this.#cur.orbit * info.dt * (0.6 + info.speed) * 2.2;
+      p.angle += p.speed * this.#cur.orbit * info.dt * info.speed * 3.52;
       const breathe = 1 + 0.12 * Math.sin(info.elapsed * 1.6 + p.wobble * TAU);
       let r = base * this.#cur.spread * p.radius * breathe;
       r = lerp(r, base * 0.06, this.#cur.converge);
-      const jx = this.#cur.jitter ? (Math.sin(info.elapsed * 40 + p.angle) * base) / 12 : 0;
-      const jy = this.#cur.jitter ? (Math.cos(info.elapsed * 37 + p.angle) * base) / 12 : 0;
+      const jx = (Math.sin(info.elapsed * 40 + p.angle) * base * this.#cur.jitter) / 12;
+      const jy = (Math.cos(info.elapsed * 37 + p.angle) * base * this.#cur.jitter) / 12;
       const x = cx + Math.cos(p.angle) * r + jx;
       const y = cy + Math.sin(p.angle) * r + jy;
 

@@ -33,6 +33,7 @@ export abstract class Canvas2DElement extends OrbuxElement {
   #ro: ResizeObserver | null = null;
   #ready = false;
   #lastElapsed = 0;
+  #colorCache = new Map<string, string | null>();
 
   protected build(): void {
     const style = document.createElement('style');
@@ -43,8 +44,7 @@ export abstract class Canvas2DElement extends OrbuxElement {
     this.ctx = canvas.getContext('2d');
     this.root.append(style, canvas);
 
-    this.#ro = new ResizeObserver(() => this.#resize());
-    this.#ro.observe(this);
+    this.#observeResize();
     this.#resize();
     this.setup();
     this.#ready = true;
@@ -85,10 +85,21 @@ export abstract class Canvas2DElement extends OrbuxElement {
     this.#paint(0);
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#observeResize();
+  }
+
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#ro?.disconnect();
     this.#ro = null;
+  }
+
+  #observeResize(): void {
+    if (this.#ro || typeof ResizeObserver === 'undefined') return;
+    this.#ro = new ResizeObserver(() => this.#resize());
+    this.#ro.observe(this);
   }
 
   // --------------------------------------------------------------- utilities
@@ -101,8 +112,15 @@ export abstract class Canvas2DElement extends OrbuxElement {
   /** Read a themed CSS color (e.g. `--orbux-color`) with a fallback string. */
   protected cssColor(name: string, fallback: string): string {
     if (typeof getComputedStyle === 'undefined') return fallback;
-    const value = getComputedStyle(this).getPropertyValue(name).trim();
-    return value || fallback;
+    if (!this.#colorCache.has(name)) {
+      const value = getComputedStyle(this).getPropertyValue(name).trim();
+      this.#colorCache.set(name, value || null);
+    }
+    return this.#colorCache.get(name) ?? fallback;
+  }
+
+  protected override onThemeChange(): void {
+    this.#colorCache.clear();
   }
 
   // --------------------------------------------------------- subclass hooks

@@ -85,11 +85,17 @@ export class OrbuxEnergyCore extends ShaderElement {
     const v = STATE_VISUALS[info.state];
     let a = v.a;
     let b = v.b;
-    if (info.state !== 'done' && info.state !== 'error') {
+    if (info.state === 'done') {
+      a = this.cssColorRGB('--orbux-color-success', v.a);
+      b = this.cssColorRGB('--orbux-color-success', v.b);
+    } else if (info.state === 'error') {
+      a = this.cssColorRGB('--orbux-color-error', v.a);
+      b = this.cssColorRGB('--orbux-color-error', v.b);
+    } else {
       a = this.cssColorRGB('--orbux-color', v.a);
       b = this.cssColorRGB('--orbux-color-2', v.b);
     }
-    const k = clamp(info.dt * 3.5, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
     this.#act = lerp(this.#act, v.act, k);
     for (let i = 0; i < 3; i++) {
       this.#a[i] = lerp(this.#a[i] ?? 0, a[i] ?? 0, k);

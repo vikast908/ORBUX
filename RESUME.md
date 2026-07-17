@@ -1,7 +1,7 @@
 # RESUME — OrbUX session handoff
 
 > Pick-up notes between sessions: what exists, what's verified, how to run it, and what to do next.
-> Last updated: **2026-07-04**.
+> Last updated: **2026-07-17**.
 
 ---
 
@@ -9,8 +9,8 @@
 
 OrbUX is an open-source collection of **AI / agent loaders** — Web Components that visualize agent
 state (`idle → thinking → streaming → tool-calling → waiting → done → error`). The foundation and
-**22 loaders** across CSS/SVG, Canvas 2D, and WebGL are **built and verified in a real browser**
-(zero console errors). Distribution is copy-paste (shadcn-style); a CLI comes later.
+**22 loaders** across CSS/SVG, Canvas 2D, and WebGL are built, typechecked, and served through the
+gallery. Distribution supports browser-ready copy snippets and package subpath imports; a CLI comes later.
 
 - **Run it:** `pnpm install` → `pnpm dev` → http://localhost:4321
 - **Full spec/roadmap:** [`PLAN.md`](./PLAN.md) (see §0 for status)
@@ -24,14 +24,13 @@ state (`idle → thinking → streaming → tool-calling → waiting → done �
 | --- | --- | --- |
 | Monorepo scaffold | ✅ | pnpm workspaces + Turborepo + Biome + TS; git on `main` |
 | `@orbux/core` | ✅ | typechecks clean |
-| 22 loaders | ✅ | typecheck clean; **all render live, zero console errors** |
+| 22 loaders | ✅ | core, loader, and site typechecks are wired into the build |
 | Registry build | ✅ | `pnpm registry` → validates + inlines source into `registry.json` |
 | Astro gallery + docs | ✅ | `pnpm site:build` → 24 static pages |
 | Playgrounds / copy / filters | ✅ | driven entirely by `registry.json` |
 
-**Verification method:** built the site, served it, screenshotted the full gallery + a detail page
-with Playwright, checked the console (0 errors), and confirmed the faintest loader (Ripple Field)
-animates at full size.
+**Verification method:** registry schema validation, package/site typechecks, lint, production build,
+and generated browser-bundle checks. Browser smoke tests remain useful before a release.
 
 ### The 22 loaders
 

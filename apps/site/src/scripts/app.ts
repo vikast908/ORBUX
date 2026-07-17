@@ -5,6 +5,31 @@ function loaderIn(scope: ParentNode): HTMLElement | null {
   return scope.querySelector<HTMLElement>('[data-orbux]');
 }
 
+const copyTimers = new WeakMap<HTMLElement, number>();
+
+async function copyText(source: string): Promise<void> {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(source);
+    return;
+  }
+  throw new Error('Clipboard API is unavailable');
+}
+
+function showCopyResult(button: HTMLElement, message: string, success: boolean): void {
+  const existing = copyTimers.get(button);
+  if (existing != null) window.clearTimeout(existing);
+  button.dataset.copyLabel ??= button.textContent ?? 'Copy';
+  button.textContent = message;
+  button.classList.toggle('is-copied', success);
+  button.classList.toggle('is-copy-error', !success);
+  const timer = window.setTimeout(() => {
+    button.textContent = button.dataset.copyLabel ?? 'Copy';
+    button.classList.remove('is-copied', 'is-copy-error');
+    copyTimers.delete(button);
+  }, 1400);
+  copyTimers.set(button, timer);
+}
+
 // --- state switching + copy (event delegation) ---
 document.addEventListener('click', (event) => {
   const target = event.target as HTMLElement;
@@ -22,15 +47,10 @@ document.addEventListener('click', (event) => {
   const copyBtn = target.closest<HTMLElement>('[data-copy-target]');
   if (copyBtn) {
     const source = document.querySelector(copyBtn.dataset.copyTarget ?? '')?.textContent ?? '';
-    void navigator.clipboard?.writeText(source).then(() => {
-      const original = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
-      copyBtn.classList.add('is-copied');
-      window.setTimeout(() => {
-        copyBtn.textContent = original;
-        copyBtn.classList.remove('is-copied');
-      }, 1400);
-    });
+    void copyText(source).then(
+      () => showCopyResult(copyBtn, 'Copied!', true),
+      () => showCopyResult(copyBtn, 'Copy failed', false),
+    );
   }
 });
 
@@ -89,5 +109,7 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-autocycle]')) {
     i += 1;
   };
   step();
-  window.setInterval(step, 2600);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.setInterval(step, 2600);
+  }
 }

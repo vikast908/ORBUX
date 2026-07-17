@@ -18,6 +18,6 @@ settles to a solid tint on done / error.
 | `--orbux-size`         | Square size (default 48px)  |
 | `--orbux-color`        | Track (base line) color     |
 | `--orbux-color-2`      | Shimmer highlight color     |
-| `--orbux-color-accent` | `done` / `error` tint       |
+| `--orbux-color-success` / `--orbux-color-error` | `done` / `error` tint       |
 
 Respects `prefers-reduced-motion` and auto-pauses when offscreen.

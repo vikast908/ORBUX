@@ -11,5 +11,5 @@ Steady while streaming, calmer while thinking, resolving to a green check on `do
 Assistant <orbux-typing-caret state="streaming" size="40px"></orbux-typing-caret>
 ```
 
-Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-accent`. Respects
+Themed via `--orbux-color`, `--orbux-color-2`, `--orbux-color-success` / `--orbux-color-error`. Respects
 `prefers-reduced-motion` and auto-pauses offscreen.

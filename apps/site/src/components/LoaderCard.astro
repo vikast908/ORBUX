@@ -9,12 +9,13 @@ const { loader } = Astro.props;
 const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
 const previewSize = loader.tier === 'webgl' ? 132 : 62;
 const source = primaryCode(loader);
+const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.states[0] ?? 'idle');
 ---
 
 <article class="card" data-card data-tier={loader.tier} data-loader-scope>
   <div class="card-preview">
     <span class="tier-badge">{TIER_LABELS[loader.tier]}</span>
-    <Tag data-orbux state="thinking" style={`--orbux-size:${previewSize}px`}></Tag>
+    <Tag data-orbux state={initialState} style={`--orbux-size:${previewSize}px`}></Tag>
   </div>
 
   <div class="card-body">
@@ -26,8 +27,8 @@ const source = primaryCode(loader);
 
     <div class="state-switch">
       {
-        loader.states.map((state, i) => (
-          <button class:list={['state-btn', { 'is-active': i === 1 }]} data-set-state={state}>
+        loader.states.map((state) => (
+          <button class:list={['state-btn', { 'is-active': state === initialState }]} data-set-state={state}>
             {state}
           </button>
         ))

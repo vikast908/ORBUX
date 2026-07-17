@@ -10,5 +10,5 @@ calling a tool, all-green on `done`, red flicker on `error`.
 <orbux-dot-grid state="thinking" size="56px"></orbux-dot-grid>
 ```
 
-Themed via `--orbux-color` and `--orbux-color-accent` (`done`/`error`). Respects
+Themed via `--orbux-color` and `--orbux-color-success` / `--orbux-color-error` (`done`/`error`). Respects
 `prefers-reduced-motion` and auto-pauses offscreen.

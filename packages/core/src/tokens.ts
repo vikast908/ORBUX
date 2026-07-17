@@ -14,12 +14,10 @@ export const ORBUX_TOKENS = {
   color: '--orbux-color',
   /** Secondary / gradient color. */
   color2: '--orbux-color-2',
-  /** Accent color, typically used for `done` / `error` cues. */
-  accent: '--orbux-color-accent',
-  /** Glow intensity (number 0..1) for tiers that support it. */
-  glow: '--orbux-glow',
-  /** Background color for full-bleed / block placements. */
-  bg: '--orbux-bg',
+  /** Success color used for `done` cues. */
+  success: '--orbux-color-success',
+  /** Error color used for `error` cues. */
+  error: '--orbux-color-error',
 } as const;
 
 export type OrbuxTokenName = (typeof ORBUX_TOKENS)[keyof typeof ORBUX_TOKENS];

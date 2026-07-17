@@ -1,4 +1,5 @@
 {
+  "$schema": "../../../../registry/schema.json",
   "id": "pulse-orb",
   "name": "Pulse Orb",
   "tag": "orbux-pulse-orb",
@@ -11,7 +12,14 @@
   "dependencies": {},
   "internalDeps": ["@orbux/core"],
   "files": ["pulse-orb.ts"],
-  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
   "author": "OrbUX",
   "license": "MIT",
   "version": "0.1.0"

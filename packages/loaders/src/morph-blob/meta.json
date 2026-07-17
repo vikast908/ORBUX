@@ -1,4 +1,5 @@
 {
+  "$schema": "../../../../registry/schema.json",
   "id": "morph-blob",
   "name": "Morph Blob",
   "tag": "orbux-morph-blob",
@@ -11,7 +12,14 @@
   "dependencies": {},
   "internalDeps": ["@orbux/core"],
   "files": ["morph-blob.ts"],
-  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-2", "--orbux-color-accent"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
   "author": "OrbUX",
   "license": "MIT",
   "version": "0.1.0"

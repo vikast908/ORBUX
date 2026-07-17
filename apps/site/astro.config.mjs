@@ -10,6 +10,10 @@ export default defineConfig({
     resolve: {
       alias: {
         '@registry': fileURLToPath(new URL('../../registry/registry.json', import.meta.url)),
+        '@orbux/core': fileURLToPath(new URL('../../packages/core/src/index.ts', import.meta.url)),
+        '@orbux/loaders': fileURLToPath(
+          new URL('../../packages/loaders/src/index.ts', import.meta.url),
+        ),
       },
     },
   },

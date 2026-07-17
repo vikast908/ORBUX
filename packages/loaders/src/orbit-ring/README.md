@@ -17,6 +17,6 @@ speeds up while calling a tool, leaves a faint comet arc while streaming, and pa
 | `--orbux-size`         | Square size (default 48px) |
 | `--orbux-color`        | Ring + core color          |
 | `--orbux-color-2`      | Satellite color            |
-| `--orbux-color-accent` | `done` / `error` color     |
+| `--orbux-color-success` / `--orbux-color-error` | `done` / `error` color     |
 
 Respects `prefers-reduced-motion` and auto-pauses when offscreen.

@@ -36,11 +36,19 @@ export class OrbuxRippleField extends Canvas2DElement {
     return true;
   }
 
+  protected override setup(): void {
+    this.#rings = [
+      { radius: 0.18, width: this.#cur.width },
+      { radius: 0.5, width: this.#cur.width },
+      { radius: 0.82, width: this.#cur.width },
+    ];
+  }
+
   protected draw(info: OrbuxFrameInfo): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = STATE_TUNE[info.state];
-    const k = clamp(info.dt * 3, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
     this.#cur.rate = lerp(this.#cur.rate, t.rate, k);
     this.#cur.speed = lerp(this.#cur.speed, t.speed, k);
     this.#cur.width = lerp(this.#cur.width, t.width, k);
@@ -49,9 +57,9 @@ export class OrbuxRippleField extends Canvas2DElement {
     const color2 = this.cssColor('--orbux-color-2', '#a855f7');
     const terminal =
       info.state === 'done'
-        ? this.cssColor('--orbux-color-accent', '#22c55e')
+        ? this.cssColor('--orbux-color-success', '#22c55e')
         : info.state === 'error'
-          ? this.cssColor('--orbux-color-accent', '#ef4444')
+          ? this.cssColor('--orbux-color-error', '#ef4444')
           : null;
     const ringColor = terminal ?? color;
 
@@ -60,7 +68,7 @@ export class OrbuxRippleField extends Canvas2DElement {
     const maxR = Math.min(this.width, this.height) * 0.48;
 
     // spawn
-    this.#acc += info.dt * this.#cur.rate * (0.5 + info.speed);
+    this.#acc += info.dt * this.#cur.rate * info.speed * 1.5;
     while (this.#acc >= 1) {
       this.#acc -= 1;
       this.#rings.push({ radius: 0, width: this.#cur.width });
@@ -68,7 +76,7 @@ export class OrbuxRippleField extends Canvas2DElement {
 
     // advance
     for (const ring of this.#rings) {
-      ring.radius += info.dt * this.#cur.speed * (0.5 + info.speed);
+      ring.radius += info.dt * this.#cur.speed * info.speed * 1.5;
     }
     this.#rings = this.#rings.filter((r) => r.radius < 1);
 

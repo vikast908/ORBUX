@@ -1,4 +1,5 @@
 {
+  "$schema": "../../../../registry/schema.json",
   "id": "dot-grid",
   "name": "Dot Grid",
   "tag": "orbux-dot-grid",
@@ -11,7 +12,13 @@
   "dependencies": {},
   "internalDeps": ["@orbux/core"],
   "files": ["dot-grid.ts"],
-  "cssVars": ["--orbux-size", "--orbux-speed", "--orbux-color", "--orbux-color-accent"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
   "author": "OrbUX",
   "license": "MIT",
   "version": "0.1.0"

@@ -12,7 +12,10 @@ import Base from '../layouts/Base.astro';
     </p>
 
     <h2>Quick start</h2>
-    <p>Register the element (import its source), then use the tag and drive its <code>state</code>:</p>
+    <p>
+      Install <code>@orbux/loaders</code>, register only the element you need, then drive its
+      <code>state</code>:
+    </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
       <pre id="doc-quickstart">{`import '@orbux/loaders/pulse-orb';
@@ -55,7 +58,8 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
   --orbux-size: 160px;
   --orbux-color: #6366f1;
   --orbux-color-2: #a855f7;
-  --orbux-color-accent: #22c55e; /* done / error */
+  --orbux-color-success: #22c55e;
+  --orbux-color-error: #ef4444;
 }`}</pre>
     </div>
 

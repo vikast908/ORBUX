@@ -1,42 +1,44 @@
 #!/usr/bin/env node
-/**
- * Build the machine-readable OrbUX registry.
- *
- * Scans every loader folder under packages/loaders/src, validates its meta.json,
- * inlines its source code (for the gallery's copy button and the future CLI),
- * and writes registry/registry.json.
- */
-import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
+/** Validate loader metadata, inline publishable source, and atomically build the registry. */
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import Ajv from 'ajv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const LOADERS_DIR = path.join(ROOT, 'packages', 'loaders', 'src');
 const OUT_FILE = path.join(ROOT, 'registry', 'registry.json');
-
+const SCHEMA_FILE = path.join(ROOT, 'registry', 'schema.json');
 const VALID_TIERS = ['css-svg', 'canvas', 'webgl', 'lottie'];
 const VALID_STATES = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
-const REQUIRED = ['id', 'name', 'tag', 'tier', 'description', 'states', 'files', 'version'];
 
-async function isDir(p) {
-  try {
-    return (await stat(p)).isDirectory();
-  } catch {
-    return false;
-  }
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
 }
 
-function fail(msg) {
-  console.error(`\x1b[31m✖ registry: ${msg}\x1b[0m`);
-  process.exitCode = 1;
+function safeSourcePath(folder, file, dir) {
+  assert(typeof file === 'string', `${dir}: every files entry must be a string`);
+  const resolved = path.resolve(folder, file);
+  const relative = path.relative(folder, resolved);
+  assert(
+    relative !== '' &&
+      !relative.startsWith(`..${path.sep}`) &&
+      relative !== '..' &&
+      !path.isAbsolute(relative),
+    `${dir}: listed file "${file}" escapes its loader folder`,
+  );
+  return resolved;
 }
 
 async function main() {
+  const schema = JSON.parse(await readFile(SCHEMA_FILE, 'utf8'));
+  const ajv = new Ajv({ allErrors: true, strict: false });
+  const validate = ajv.compile(schema);
   const entries = await readdir(LOADERS_DIR, { withFileTypes: true });
   const loaderDirs = entries
-    .filter((e) => e.isDirectory())
-    .map((e) => e.name)
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
     .sort();
 
   const loaders = [];
@@ -45,46 +47,39 @@ async function main() {
   for (const dir of loaderDirs) {
     const folder = path.join(LOADERS_DIR, dir);
     const metaPath = path.join(folder, 'meta.json');
-    if (!(await isDir(folder))) continue;
-
     let meta;
     try {
       meta = JSON.parse(await readFile(metaPath, 'utf8'));
-    } catch {
-      // Folders without a meta.json (e.g. shared helpers) are skipped silently.
-      continue;
+    } catch (error) {
+      throw new Error(`${dir}/meta.json could not be read or parsed`, { cause: error });
     }
 
-    // ---- validation ----
-    for (const key of REQUIRED) {
-      if (meta[key] == null) fail(`${dir}/meta.json missing required field "${key}"`);
+    if (!validate(meta)) {
+      const details = ajv.errorsText(validate.errors, { separator: '\n  ' });
+      throw new Error(`${dir}/meta.json failed schema validation:\n  ${details}`);
     }
-    if (meta.id !== dir) fail(`${dir}/meta.json: id "${meta.id}" must match folder name "${dir}"`);
-    if (seenIds.has(meta.id)) fail(`duplicate loader id "${meta.id}"`);
+    assert(meta.id === dir, `${dir}/meta.json: id "${meta.id}" must match folder name "${dir}"`);
+    assert(!seenIds.has(meta.id), `duplicate loader id "${meta.id}"`);
     seenIds.add(meta.id);
-    if (!VALID_TIERS.includes(meta.tier)) fail(`${dir}: invalid tier "${meta.tier}"`);
-    for (const s of meta.states ?? []) {
-      if (!VALID_STATES.includes(s)) fail(`${dir}: invalid state "${s}"`);
-    }
 
-    // ---- inline source ----
     const code = {};
     let sizeBytes = 0;
-    for (const file of meta.files ?? []) {
-      const filePath = path.join(folder, file);
+    for (const file of meta.files) {
+      const filePath = safeSourcePath(folder, file, dir);
+      let contents;
       try {
-        const contents = await readFile(filePath, 'utf8');
-        code[file] = contents;
-        sizeBytes += Buffer.byteLength(contents, 'utf8');
-      } catch {
-        fail(`${dir}: listed file "${file}" not found`);
+        contents = await readFile(filePath, 'utf8');
+      } catch (error) {
+        throw new Error(`${dir}: listed file "${file}" could not be read`, { cause: error });
       }
+      code[file] = contents;
+      sizeBytes += Buffer.byteLength(contents, 'utf8');
     }
 
+    const { $schema: _editorSchema, ...publishableMeta } = meta;
     loaders.push({
-      ...meta,
+      ...publishableMeta,
       tags: meta.tags ?? [],
-      states: meta.states ?? [],
       supportsProgress: meta.supportsProgress ?? false,
       placement: meta.placement ?? ['block'],
       dependencies: meta.dependencies ?? {},
@@ -98,7 +93,6 @@ async function main() {
   }
 
   loaders.sort((a, b) => a.name.localeCompare(b.name));
-
   const registry = {
     schema: 'https://orbux.dev/schema/registry.json',
     version: 1,
@@ -108,16 +102,16 @@ async function main() {
     loaders,
   };
 
+  // Validation and source reads have all succeeded before the output is touched.
   await writeFile(OUT_FILE, `${JSON.stringify(registry, null, 2)}\n`, 'utf8');
-
   const byTier = VALID_TIERS.map(
-    (t) => `${t}: ${loaders.filter((l) => l.tier === t).length}`,
+    (tier) => `${tier}: ${loaders.filter((loader) => loader.tier === tier).length}`,
   ).join('  ·  ');
   console.log(`\x1b[32m✔ registry: ${loaders.length} loaders\x1b[0m  (${byTier})`);
   console.log(`  → ${path.relative(ROOT, OUT_FILE)}`);
 }
 
-main().catch((err) => {
-  fail(err.stack || String(err));
+main().catch((error) => {
+  console.error(`\x1b[31m✖ registry: ${error.stack || String(error)}\x1b[0m`);
   process.exit(1);
 });

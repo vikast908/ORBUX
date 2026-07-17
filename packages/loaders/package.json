@@ -1,17 +1,110 @@
 {
   "name": "@orbux/loaders",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
   "description": "The OrbUX loader collection — one self-contained folder per loader.",
   "license": "MIT",
   "sideEffects": true,
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./arc-spinner": {
+      "types": "./dist/arc-spinner/arc-spinner.d.ts",
+      "default": "./dist/arc-spinner/arc-spinner.js"
+    },
+    "./aurora-orb": {
+      "types": "./dist/aurora-orb/aurora-orb.d.ts",
+      "default": "./dist/aurora-orb/aurora-orb.js"
+    },
+    "./breathing-ring": {
+      "types": "./dist/breathing-ring/breathing-ring.d.ts",
+      "default": "./dist/breathing-ring/breathing-ring.js"
+    },
+    "./comet-track": {
+      "types": "./dist/comet-track/comet-track.d.ts",
+      "default": "./dist/comet-track/comet-track.js"
+    },
+    "./dot-grid": {
+      "types": "./dist/dot-grid/dot-grid.d.ts",
+      "default": "./dist/dot-grid/dot-grid.js"
+    },
+    "./energy-core": {
+      "types": "./dist/energy-core/energy-core.d.ts",
+      "default": "./dist/energy-core/energy-core.js"
+    },
+    "./flow-field": {
+      "types": "./dist/flow-field/flow-field.d.ts",
+      "default": "./dist/flow-field/flow-field.js"
+    },
+    "./gradient-blob": {
+      "types": "./dist/gradient-blob/gradient-blob.d.ts",
+      "default": "./dist/gradient-blob/gradient-blob.js"
+    },
+    "./liquid-metal": {
+      "types": "./dist/liquid-metal/liquid-metal.d.ts",
+      "default": "./dist/liquid-metal/liquid-metal.js"
+    },
+    "./morph-blob": {
+      "types": "./dist/morph-blob/morph-blob.d.ts",
+      "default": "./dist/morph-blob/morph-blob.js"
+    },
+    "./neural-nodes": {
+      "types": "./dist/neural-nodes/neural-nodes.d.ts",
+      "default": "./dist/neural-nodes/neural-nodes.js"
+    },
+    "./orbit-ring": {
+      "types": "./dist/orbit-ring/orbit-ring.d.ts",
+      "default": "./dist/orbit-ring/orbit-ring.js"
+    },
+    "./particle-swarm": {
+      "types": "./dist/particle-swarm/particle-swarm.d.ts",
+      "default": "./dist/particle-swarm/particle-swarm.js"
+    },
+    "./plasma-field": {
+      "types": "./dist/plasma-field/plasma-field.d.ts",
+      "default": "./dist/plasma-field/plasma-field.js"
+    },
+    "./pulse-dots": {
+      "types": "./dist/pulse-dots/pulse-dots.d.ts",
+      "default": "./dist/pulse-dots/pulse-dots.js"
+    },
+    "./pulse-orb": {
+      "types": "./dist/pulse-orb/pulse-orb.d.ts",
+      "default": "./dist/pulse-orb/pulse-orb.js"
+    },
+    "./radar-ping": {
+      "types": "./dist/radar-ping/radar-ping.d.ts",
+      "default": "./dist/radar-ping/radar-ping.js"
+    },
+    "./ripple-field": {
+      "types": "./dist/ripple-field/ripple-field.d.ts",
+      "default": "./dist/ripple-field/ripple-field.js"
+    },
+    "./shimmer-lines": {
+      "types": "./dist/shimmer-lines/shimmer-lines.d.ts",
+      "default": "./dist/shimmer-lines/shimmer-lines.js"
+    },
+    "./typing-caret": {
+      "types": "./dist/typing-caret/typing-caret.d.ts",
+      "default": "./dist/typing-caret/typing-caret.js"
+    },
+    "./wave-bars": {
+      "types": "./dist/wave-bars/wave-bars.d.ts",
+      "default": "./dist/wave-bars/wave-bars.js"
+    },
+    "./waveform-scope": {
+      "types": "./dist/waveform-scope/waveform-scope.d.ts",
+      "default": "./dist/waveform-scope/waveform-scope.js"
     }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

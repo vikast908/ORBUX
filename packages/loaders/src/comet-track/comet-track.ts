@@ -32,10 +32,10 @@ svg { inline-size: 100%; block-size: 100%; overflow: visible; }
 :host([data-state="waiting"])      { --_dur: 4.5s; }
 
 :host([data-state="done"]) .comet { opacity: 0; }
-:host([data-state="done"]) .track { stroke: var(--orbux-color-accent, #22c55e); }
+:host([data-state="done"]) .track { stroke: var(--orbux-color-success, #22c55e); }
 
-:host([data-state="error"]) .comet { stroke: var(--orbux-color-accent, #ef4444); filter: drop-shadow(0 0 5px var(--orbux-color-accent, #ef4444)); }
-:host([data-state="error"]) .track { stroke: color-mix(in srgb, var(--orbux-color-accent, #ef4444) 30%, transparent); }
+:host([data-state="error"]) .comet { stroke: var(--orbux-color-error, #ef4444); filter: drop-shadow(0 0 5px var(--orbux-color-error, #ef4444)); }
+:host([data-state="error"]) .track { stroke: color-mix(in srgb, var(--orbux-color-error, #ef4444) 30%, transparent); }
 
 :host([data-paused="true"]) .comet { animation-play-state: paused; }
 :host([data-reduced-motion="true"]) .comet { animation: none !important; }

@@ -35,7 +35,7 @@ export class OrbuxWaveformScope extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = STATE_TUNE[info.state];
-    const k = clamp(info.dt * 3, 0, 1);
+    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
     this.#cur.amp = lerp(this.#cur.amp, t.amp, k);
     this.#cur.freq = lerp(this.#cur.freq, t.freq, k);
     this.#cur.harm = lerp(this.#cur.harm, t.harm, k);
@@ -44,15 +44,15 @@ export class OrbuxWaveformScope extends Canvas2DElement {
 
     const color =
       info.state === 'done'
-        ? this.cssColor('--orbux-color-accent', '#22c55e')
+        ? this.cssColor('--orbux-color-success', '#22c55e')
         : info.state === 'error'
-          ? this.cssColor('--orbux-color-accent', '#ef4444')
+          ? this.cssColor('--orbux-color-error', '#ef4444')
           : this.cssColor('--orbux-color', '#6366f1');
 
     const w = this.width;
     const h = this.height;
     const cy = h / 2;
-    const time = info.elapsed * (0.6 + info.speed);
+    const time = info.elapsed * info.speed * 1.6;
 
     this.clear();
 

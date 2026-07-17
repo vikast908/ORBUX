@@ -38,6 +38,7 @@ export abstract class ShaderElement extends OrbuxElement {
   #canvas: HTMLCanvasElement | null = null;
   #ro: ResizeObserver | null = null;
   #uniforms = new Map<string, WebGLUniformLocation | null>();
+  #colorCache = new Map<string, [number, number, number] | null>();
 
   protected build(): void {
     const canvas = document.createElement('canvas');
@@ -72,8 +73,7 @@ export abstract class ShaderElement extends OrbuxElement {
     style.textContent = GL_STYLES;
     this.root.append(style, canvas);
 
-    this.#ro = new ResizeObserver(() => this.#resize());
-    this.#ro.observe(this);
+    this.#observeResize();
     this.#resize();
     this.setup(gl, program);
   }
@@ -138,10 +138,21 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;}
     this.#render(0);
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#observeResize();
+  }
+
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#ro?.disconnect();
     this.#ro = null;
+  }
+
+  #observeResize(): void {
+    if (this.#ro || !this.#canvas || typeof ResizeObserver === 'undefined') return;
+    this.#ro = new ResizeObserver(() => this.#resize());
+    this.#ro.observe(this);
   }
 
   // --------------------------------------------------------------- utilities
@@ -156,9 +167,19 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;}
   }
 
   /** Read a themed CSS color into normalized RGB (0..1), with a fallback. */
-  protected cssColorRGB(name: string, fallback: [number, number, number]): [number, number, number] {
+  protected cssColorRGB(
+    name: string,
+    fallback: [number, number, number],
+  ): [number, number, number] {
     if (typeof getComputedStyle === 'undefined') return fallback;
-    return parseColor(getComputedStyle(this).getPropertyValue(name)) ?? fallback;
+    if (!this.#colorCache.has(name)) {
+      this.#colorCache.set(name, parseColor(getComputedStyle(this).getPropertyValue(name)));
+    }
+    return this.#colorCache.get(name) ?? fallback;
+  }
+
+  protected override onThemeChange(): void {
+    this.#colorCache.clear();
   }
 
   // --------------------------------------------------------- subclass hooks
@@ -187,15 +208,24 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;}
 export function parseColor(input: string): [number, number, number] | null {
   const value = input.trim();
   if (!value) return null;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1;
-  const ctx = canvas.getContext('2d');
+  const ctx = colorContext();
   if (!ctx) return null;
   ctx.fillStyle = '#000';
   ctx.fillStyle = value;
   ctx.fillRect(0, 0, 1, 1);
   const d = ctx.getImageData(0, 0, 1, 1).data;
   return [(d[0] ?? 0) / 255, (d[1] ?? 0) / 255, (d[2] ?? 0) / 255];
+}
+
+let sharedColorContext: CanvasRenderingContext2D | null | undefined;
+
+function colorContext(): CanvasRenderingContext2D | null {
+  if (sharedColorContext !== undefined) return sharedColorContext;
+  if (typeof document === 'undefined') return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  sharedColorContext = canvas.getContext('2d');
+  return sharedColorContext;
 }
 
 function createShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {

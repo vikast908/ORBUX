@@ -7,6 +7,10 @@
   "additionalProperties": false,
   "required": ["id", "name", "tag", "tier", "description", "states", "files", "version"],
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Editor-facing path to this schema."
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
@@ -15,7 +19,7 @@
     "name": { "type": "string", "description": "Human-readable display name." },
     "tag": {
       "type": "string",
-      "pattern": "^orbux-[a-z0-9-]+$",
+      "pattern": "^orbux-[a-z0-9]+(?:-[a-z0-9]+)*$",
       "description": "Custom element tag name."
     },
     "tier": {
@@ -26,6 +30,8 @@
     "tags": { "type": "array", "items": { "type": "string" } },
     "states": {
       "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": {
         "enum": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"]
       },
@@ -48,8 +54,12 @@
     },
     "files": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string",
+        "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9][A-Za-z0-9._/-]*$"
+      },
       "minItems": 1,
+      "uniqueItems": true,
       "description": "Source files that make up the loader, relative to its folder."
     },
     "cssVars": { "type": "array", "items": { "type": "string" } },

@@ -78,21 +78,21 @@ const STYLES = /* css */ `
 
 :host([data-state="done"]) .orbit { animation: none; transform: rotate(0deg); }
 :host([data-state="done"]) .trail { opacity: 0; }
-:host([data-state="done"]) .ring { border-color: color-mix(in srgb, var(--orbux-color-accent, #22c55e) 70%, transparent); }
+:host([data-state="done"]) .ring { border-color: color-mix(in srgb, var(--orbux-color-success, #22c55e) 70%, transparent); }
 :host([data-state="done"]) .sat,
 :host([data-state="done"]) .core {
-  background: var(--orbux-color-accent, #22c55e);
-  box-shadow: 0 0 10px var(--orbux-color-accent, #22c55e);
+  background: var(--orbux-color-success, #22c55e);
+  box-shadow: 0 0 10px var(--orbux-color-success, #22c55e);
 }
 
 :host([data-state="error"]) .orbit { animation: none; }
 :host([data-state="error"]) .trail { opacity: 0; }
 :host([data-state="error"]) .stage { animation: orbux-orbit-jitter 0.4s ease-in-out infinite; }
-:host([data-state="error"]) .ring { border-color: color-mix(in srgb, var(--orbux-color-accent, #ef4444) 65%, transparent); }
+:host([data-state="error"]) .ring { border-color: color-mix(in srgb, var(--orbux-color-error, #ef4444) 65%, transparent); }
 :host([data-state="error"]) .sat,
 :host([data-state="error"]) .core {
-  background: var(--orbux-color-accent, #ef4444);
-  box-shadow: 0 0 10px var(--orbux-color-accent, #ef4444);
+  background: var(--orbux-color-error, #ef4444);
+  box-shadow: 0 0 10px var(--orbux-color-error, #ef4444);
 }
 
 /* ---- run state ---- */

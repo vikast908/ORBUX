@@ -10,6 +10,7 @@ const { loader } = Astro.props;
 const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
 const source = primaryCode(loader);
 const initialSize = loader.tier === 'webgl' ? 170 : 78;
+const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.states[0] ?? 'idle');
 const usage = `<script type="module" src="/orbux/${loader.id}.js"></script>
 
 <${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
@@ -24,7 +25,7 @@ const deps = Object.entries(loader.dependencies);
       <!-- left column -->
       <div>
         <div class="detail-stage">
-          <Tag data-orbux state="thinking" style={`--orbux-size:${initialSize}px`}></Tag>
+          <Tag data-orbux state={initialState} style={`--orbux-size:${initialSize}px`}></Tag>
         </div>
 
         <div class="section" style="padding-top:2rem">
@@ -90,11 +91,11 @@ const deps = Object.entries(loader.dependencies);
       <aside>
         <div class="controls">
           <div class="control-group">
-            <label>State</label>
+            <span class="control-label">State</span>
             <div class="state-switch">
               {
-                loader.states.map((state, i) => (
-                  <button class:list={['state-btn', { 'is-active': i === 1 }]} data-set-state={state}>
+                loader.states.map((state) => (
+                  <button class:list={['state-btn', { 'is-active': state === initialState }]} data-set-state={state}>
                     {state}
                   </button>
                 ))
@@ -103,32 +104,36 @@ const deps = Object.entries(loader.dependencies);
           </div>
 
           <div class="control-group">
-            <label>Size — <span class="inline-code">{initialSize}px</span></label>
-            <input type="range" min="32" max="280" value={initialSize} data-control="size" />
+            <label for="loader-size">Size — <span class="inline-code">{initialSize}px</span></label>
+            <input id="loader-size" type="range" min="32" max="280" value={initialSize} data-control="size" />
           </div>
 
           <div class="control-group">
-            <label>Speed</label>
-            <input type="range" min="0.25" max="3" step="0.05" value="1" data-control="speed" />
+            <label for="loader-speed">Speed</label>
+            <input id="loader-speed" type="range" min="0.25" max="3" step="0.05" value="1" data-control="speed" />
           </div>
 
           {
             loader.supportsProgress && (
               <div class="control-group">
-                <label>Progress</label>
-                <input type="range" min="0" max="1" step="0.01" value="0.6" data-control="progress" />
+                <label for="loader-progress">Progress</label>
+                <input id="loader-progress" type="range" min="0" max="1" step="0.01" value="0.6" data-control="progress" />
               </div>
             )
           }
 
           <div class="control-group">
-            <label>Primary color</label>
-            <input type="color" value="#6366f1" data-control="color" />
+            <label for="loader-color">Primary color</label>
+            <input id="loader-color" type="color" value="#6366f1" data-control="color" />
           </div>
-          <div class="control-group">
-            <label>Secondary color</label>
-            <input type="color" value="#a855f7" data-control="color2" />
-          </div>
+          {
+            loader.cssVars.includes('--orbux-color-2') && (
+              <div class="control-group">
+                <label for="loader-color-2">Secondary color</label>
+                <input id="loader-color-2" type="color" value="#a855f7" data-control="color2" />
+              </div>
+            )
+          }
         </div>
 
         <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.4rem">

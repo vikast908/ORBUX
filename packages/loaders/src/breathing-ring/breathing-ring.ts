@@ -42,12 +42,12 @@ svg { inline-size: 100%; block-size: 100%; overflow: visible; }
 :host([data-state="streaming"])    { --_breath: 2s;   --_spin: 2s; }
 :host([data-state="tool-calling"]) { --_breath: 3s;   --_spin: 1s; }
 
-:host([data-state="done"]) .halo { stroke: var(--orbux-color-accent, #22c55e); animation-duration: calc(4s * var(--orbux-speed-scale)); }
+:host([data-state="done"]) .halo { stroke: var(--orbux-color-success, #22c55e); animation-duration: calc(4s * var(--orbux-speed-scale)); }
 :host([data-state="done"]) .dash { display: none; }
 
 :host([data-state="error"]) { --_breath: 2.4s; }
-:host([data-state="error"]) .halo { stroke: var(--orbux-color-accent, #ef4444); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--orbux-color-accent, #ef4444) 55%, transparent)); }
-:host([data-state="error"]) .dash { stroke: var(--orbux-color-accent, #ef4444); }
+:host([data-state="error"]) .halo { stroke: var(--orbux-color-error, #ef4444); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--orbux-color-error, #ef4444) 55%, transparent)); }
+:host([data-state="error"]) .dash { stroke: var(--orbux-color-error, #ef4444); }
 
 :host([data-paused="true"]) .halo,
 :host([data-paused="true"]) .dash { animation-play-state: paused; }

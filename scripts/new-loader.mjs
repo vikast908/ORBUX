@@ -7,7 +7,7 @@
  * Creates packages/loaders/src/<id>/ with a starter component, meta.json and
  * README, and reminds you to register it in src/index.ts.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -40,7 +40,8 @@ const name = id
 
 const folder = path.join(ROOT, 'packages', 'loaders', 'src', id);
 
-const component = `import { OrbuxElement } from '@orbux/core';
+function cssComponent() {
+  return `import { OrbuxElement } from '@orbux/core';
 
 const STYLES = /* css */ \`
 .stage {
@@ -75,8 +76,111 @@ declare global {
   }
 }
 `;
+}
+
+function canvasComponent() {
+  return `import { Canvas2DElement, type OrbuxFrameInfo } from '@orbux/core';
+
+export class ${className} extends Canvas2DElement {
+  protected draw(_info: OrbuxFrameInfo): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.clear();
+    ctx.fillStyle = this.cssColor('--orbux-color', '#6366f1');
+    ctx.beginPath();
+    ctx.arc(this.width / 2, this.height / 2, Math.min(this.width, this.height) * 0.25, 0, Math.PI * 2);
+    ctx.fill();
+    // TODO: animate from _info and distinguish every agent state.
+  }
+}
+
+if (typeof customElements !== 'undefined' && !customElements.get('${tag}')) {
+  customElements.define('${tag}', ${className});
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    '${tag}': ${className};
+  }
+}
+`;
+}
+
+function webglComponent() {
+  return `import { type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+
+const FRAGMENT = /* glsl */ \`
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec3 uColor;
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy * 2.0 - uRes) / min(uRes.x, uRes.y);
+  float radius = 0.62 + sin(uTime * 2.0) * 0.04;
+  float alpha = smoothstep(radius, radius - 0.08, length(uv));
+  gl_FragColor = vec4(uColor, alpha);
+}
+\`;
+
+export class ${className} extends ShaderElement {
+  protected fragmentSource(): string {
+    return FRAGMENT;
+  }
+
+  protected paint(gl: WebGLRenderingContext, _info: OrbuxFrameInfo): void {
+    gl.uniform3fv(this.uniform('uColor'), this.cssColorRGB('--orbux-color', [0.39, 0.4, 0.95]));
+    // TODO: distinguish every agent state using _info.state.
+  }
+}
+
+if (typeof customElements !== 'undefined' && !customElements.get('${tag}')) {
+  customElements.define('${tag}', ${className});
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    '${tag}': ${className};
+  }
+}
+`;
+}
+
+function lottieComponent() {
+  return `import { OrbuxElement } from '@orbux/core';
+
+export class ${className} extends OrbuxElement {
+  protected build(): void {
+    const stage = document.createElement('div');
+    stage.setAttribute('part', 'stage');
+    stage.textContent = 'TODO: mount and drive your Lottie renderer here.';
+    this.root.append(stage);
+  }
+}
+
+if (typeof customElements !== 'undefined' && !customElements.get('${tag}')) {
+  customElements.define('${tag}', ${className});
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    '${tag}': ${className};
+  }
+}
+`;
+}
+
+const component =
+  tier === 'canvas'
+    ? canvasComponent()
+    : tier === 'webgl'
+      ? webglComponent()
+      : tier === 'lottie'
+        ? lottieComponent()
+        : cssComponent();
 
 const meta = {
+  $schema: '../../../../registry/schema.json',
   id,
   name,
   tag,
@@ -89,7 +193,14 @@ const meta = {
   dependencies: {},
   internalDeps: ['@orbux/core'],
   files: [`${id}.ts`],
-  cssVars: ['--orbux-size', '--orbux-speed', '--orbux-color', '--orbux-color-2'],
+  cssVars: [
+    '--orbux-size',
+    '--orbux-speed',
+    '--orbux-color',
+    '--orbux-color-2',
+    '--orbux-color-success',
+    '--orbux-color-error',
+  ],
   author: 'OrbUX',
   license: 'MIT',
   version: '0.1.0',

@@ -41,11 +41,11 @@ const STYLES = /* css */ `
 /* ---- done / error (override determinate) ---- */
 :host([data-state="done"]) .ring {
   animation: none;
-  background: conic-gradient(var(--orbux-color-accent, #22c55e) 100%, transparent 0);
+  background: conic-gradient(var(--orbux-color-success, #22c55e) 100%, transparent 0);
 }
 :host([data-state="error"]) .ring {
   animation: none;
-  background: conic-gradient(var(--orbux-color-accent, #ef4444) 100%, transparent 0);
+  background: conic-gradient(var(--orbux-color-error, #ef4444) 100%, transparent 0);
 }
 
 /* ---- run state ---- */
