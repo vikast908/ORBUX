@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "crimson-sigil",
+  "name": "Crimson Sigil",
+  "tag": "orbux-crimson-sigil",
+  "tier": "css-svg",
+  "description": "An original anime-inspired ocular sigil with rotating marks, a focused pupil, and reactive crimson energy.",
+  "tags": ["signature", "anime-inspired", "ocular", "sigil", "energy"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["crimson-sigil.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "preview": {
+    "primary": "#ef3340",
+    "secondary": "#fb7185"
+  },
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

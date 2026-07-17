@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "ember-flame",
+  "name": "Ember Flame",
+  "tag": "orbux-ember-flame",
+  "tier": "css-svg",
+  "description": "A living multi-tongue flame with rising embers and state-aware elemental intensity.",
+  "tags": ["signature", "elemental", "fire", "flame", "embers"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["ember-flame.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "preview": {
+    "primary": "#f97316",
+    "secondary": "#facc15"
+  },
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

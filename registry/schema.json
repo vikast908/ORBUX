@@ -63,6 +63,16 @@
       "description": "Source files that make up the loader, relative to its folder."
     },
     "cssVars": { "type": "array", "items": { "type": "string" } },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary"],
+      "properties": {
+        "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      },
+      "description": "Optional authored palette used by the gallery and inspector previews."
+    },
     "author": { "type": "string" },
     "license": { "type": "string", "default": "MIT" },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" }

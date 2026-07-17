@@ -16,6 +16,10 @@ export interface Loader {
   internalDeps: string[];
   files: string[];
   cssVars: string[];
+  preview?: {
+    primary: string;
+    secondary: string;
+  };
   author: string;
   license: string;
   version: string;

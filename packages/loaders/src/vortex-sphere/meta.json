@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "vortex-sphere",
+  "name": "Vortex Sphere",
+  "tag": "orbux-vortex-sphere",
+  "tier": "css-svg",
+  "description": "An original anime-inspired compressed energy sphere with counter-rotating currents and a bright turbulent core.",
+  "tags": ["signature", "anime-inspired", "energy", "vortex", "orb"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["vortex-sphere.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "preview": {
+    "primary": "#38bdf8",
+    "secondary": "#6366f1"
+  },
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

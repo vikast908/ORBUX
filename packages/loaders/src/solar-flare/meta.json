@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "solar-flare",
+  "name": "Solar Flare",
+  "tag": "orbux-solar-flare",
+  "tier": "css-svg",
+  "description": "A radiant star core surrounded by breathing rays, a rotating corona, and a looping prominence.",
+  "tags": ["signature", "cosmic", "sun", "fire", "energy"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["solar-flare.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "preview": {
+    "primary": "#f59e0b",
+    "secondary": "#fef08a"
+  },
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

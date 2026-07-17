@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "spectral-smoke",
+  "name": "Spectral Smoke",
+  "tag": "orbux-spectral-smoke",
+  "tier": "css-svg",
+  "description": "Layered translucent smoke curls that drift upward with soft spectral depth.",
+  "tags": ["signature", "elemental", "smoke", "mist", "atmospheric"],
+  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "supportsProgress": false,
+  "placement": ["inline", "block"],
+  "dependencies": {},
+  "internalDeps": ["@orbux/core"],
+  "files": ["spectral-smoke.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-width",
+    "--orbux-height",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "preview": {
+    "primary": "#94a3b8",
+    "secondary": "#c4b5fd"
+  },
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

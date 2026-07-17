@@ -11,6 +11,7 @@ const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
 const source = primaryCode(loader);
 const initialSize = loader.tier === 'webgl' ? 170 : 78;
 const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.states[0] ?? 'idle');
+const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855f7' };
 const catalogPage = Math.floor(loaders.findIndex((entry) => entry.id === loader.id) / 45) + 1;
 const bundleUrl = new URL(`/orbux/${loader.id}.js`, Astro.site ?? Astro.url).href;
 const usage = `<script type="module" src="${bundleUrl}"></script>
@@ -37,7 +38,11 @@ const deps = Object.entries(loader.dependencies);
       <div class="detail-content">
         <div class="detail-stage">
           <span class="stage-caption">Interactive preview</span>
-          <Tag data-orbux state={initialState} style={`--orbux-size:${initialSize}px`}></Tag>
+          <Tag
+            data-orbux
+            state={initialState}
+            style={`--orbux-size:${initialSize}px;--orbux-color:${previewPalette.primary};--orbux-color-2:${previewPalette.secondary}`}
+          />
         </div>
 
         <section class="detail-section">
@@ -154,13 +159,13 @@ const deps = Object.entries(loader.dependencies);
 
           <div class="control-group">
             <label for="loader-color">Primary color</label>
-            <input id="loader-color" type="color" value="#6366f1" data-control="color" />
+            <input id="loader-color" type="color" value={previewPalette.primary} data-control="color" />
           </div>
           {
             loader.cssVars.includes('--orbux-color-2') && (
               <div class="control-group">
                 <label for="loader-color-2">Secondary color</label>
-                <input id="loader-color-2" type="color" value="#a855f7" data-control="color2" />
+                <input id="loader-color-2" type="color" value={previewPalette.secondary} data-control="color2" />
               </div>
             )
           }

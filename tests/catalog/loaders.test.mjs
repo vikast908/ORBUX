@@ -27,7 +27,7 @@ const { defineGeneratedLoader, getGeneratedRecipe } = await import(
 );
 
 test('every registry loader upgrades and honors the public state contract', () => {
-  assert.equal(registry.loaders.length, 225);
+  assert.equal(registry.loaders.length, 237);
 
   for (const loader of registry.loaders) {
     assert.ok(customElements.get(loader.tag), `${loader.tag} is registered`);
@@ -43,6 +43,62 @@ test('every registry loader upgrades and honors the public state contract', () =
     assert.equal(element.getAttribute('aria-busy'), 'false', loader.tag);
     element.remove();
   }
+});
+
+test('signature loaders are handcrafted and structurally independent', () => {
+  const expectedIds = new Set([
+    'arcane-seal',
+    'crimson-sigil',
+    'cyber-glitch',
+    'ember-flame',
+    'frost-bloom',
+    'shadow-rise',
+    'solar-flare',
+    'spectral-smoke',
+    'storm-sigil',
+    'tidal-orb',
+    'void-singularity',
+    'vortex-sphere',
+  ]);
+  const signatures = registry.loaders.filter((loader) => loader.tags.includes('signature'));
+  const motionNames = new Set();
+  const structureParts = new Set();
+  const previewPalettes = new Set();
+
+  assert.deepEqual(new Set(signatures.map((loader) => loader.id)), expectedIds);
+  for (const loader of signatures) {
+    assert.ok(!loader.tags.includes('generated-recipe'), `${loader.id} is handcrafted`);
+    assert.match(loader.preview?.primary ?? '', /^#[0-9a-f]{6}$/i, `${loader.id} has a primary`);
+    assert.match(
+      loader.preview?.secondary ?? '',
+      /^#[0-9a-f]{6}$/i,
+      `${loader.id} has a secondary`,
+    );
+    const element = document.createElement(loader.tag);
+    document.body.append(element);
+    const style = [...(element.shadowRoot?.querySelectorAll('style') ?? [])]
+      .map((node) => node.textContent ?? '')
+      .join('\n');
+    const motionName = style.match(/@keyframes\s+(orbux-[a-z0-9-]+)/)?.[1];
+    const structurePart = element.shadowRoot?.querySelector('[part]')?.getAttribute('part');
+
+    assert.ok(motionName, `${loader.id} owns a named motion system`);
+    assert.ok(structurePart, `${loader.id} exposes a visual part`);
+    assert.match(style, /data-state="streaming"/, `${loader.id} reacts to streaming`);
+    assert.match(style, /data-state="tool-calling"/, `${loader.id} reacts to tools`);
+    assert.match(style, /data-state="done"/, `${loader.id} reacts to completion`);
+    assert.match(style, /data-state="error"/, `${loader.id} reacts to errors`);
+    assert.match(style, /data-reduced-motion="true"/, `${loader.id} reduces motion`);
+    assert.match(style, /data-paused="true"/, `${loader.id} can pause`);
+    motionNames.add(motionName);
+    structureParts.add(structurePart);
+    previewPalettes.add(`${loader.preview.primary}:${loader.preview.secondary}`);
+    element.remove();
+  }
+
+  assert.equal(motionNames.size, expectedIds.size);
+  assert.equal(structureParts.size, expectedIds.size);
+  assert.equal(previewPalettes.size, expectedIds.size);
 });
 
 test('the recipe catalog contains 200 structure-and-motion combinations', () => {

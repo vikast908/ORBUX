@@ -31,14 +31,16 @@ import Base from '../layouts/Base.astro';
               : loader.id === 'button-spinner'
                 ? '--orbux-size:32px'
                 : '--orbux-size:72px';
+        const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855f7' };
         return (
           <article class="lab-card">
             <div class="lab-stage">
               <Tag
                 data-lab-loader
                 data-progress-capable={loader.supportsProgress ? '' : undefined}
+                data-signature-loader={loader.tags.includes('signature') ? '' : undefined}
                 state="thinking"
-                style={previewStyle}
+                style={`${previewStyle};--orbux-color:${previewPalette.primary};--orbux-color-2:${previewPalette.secondary}`}
               />
             </div>
             <strong>{loader.name}</strong>

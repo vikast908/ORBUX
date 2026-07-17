@@ -10,6 +10,7 @@ const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
 const previewSize = loader.tier === 'webgl' ? 132 : 62;
 const source = primaryCode(loader);
 const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.states[0] ?? 'idle');
+const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855f7' };
 ---
 
 <article
@@ -21,7 +22,11 @@ const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.s
 >
   <div class="card-preview">
     <span class="tier-badge">{TIER_LABELS[loader.tier]}</span>
-    <Tag data-orbux state={initialState} style={`--orbux-size:${previewSize}px`}></Tag>
+    <Tag
+      data-orbux
+      state={initialState}
+      style={`--orbux-size:${previewSize}px;--orbux-color:${previewPalette.primary};--orbux-color-2:${previewPalette.secondary}`}
+    />
     <span class="preview-size">{formatBytes(loader.gzipBytes)} gzip</span>
   </div>
 

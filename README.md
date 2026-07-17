@@ -8,7 +8,7 @@ From dependency-free CSS spinners to GPU-accelerated WebGL orbs — every loader
 framework-agnostic API and understands *agent state* (`thinking`, `streaming`, `tool-calling`,
 `done`, `error`).
 
-**225 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
+**237 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
 
 </div>
 
@@ -66,13 +66,17 @@ orbux-pulse-orb {
 
 | Tier | Loaders |
 | --- | --- |
-| **CSS/SVG** (214) | 14 handcrafted loaders plus 200 structural recipes spanning 20 forms and 10 motion topologies |
+| **CSS/SVG** (226) | 26 handcrafted loaders—including 12 signature effects—plus 200 structural recipes spanning 20 forms and 10 motion topologies |
 | **Canvas 2D** (5) | Particle Swarm · Neural Nodes · Ripple Field · Flow Field · Waveform Scope |
 | **WebGL** (6) | Pulse Orb · Aurora Orb · Liquid Metal · Plasma Field · Gradient Blob · Energy Core |
 
 The recipe catalog combines 20 genuinely different structures with 10 motion topologies. State,
 size, speed, and color remain runtime controls on each component; they are never counted as separate
 loaders.
+
+The signature collection is authored loader-by-loader rather than generated: anime-inspired energy
+and shadow effects, flame, smoke, water, ice, lightning, magic, cosmic, and cyber motion systems each
+own their silhouette, material behavior, rhythm, and preview palette.
 
 `packages/loaders/src/recipe-catalog.json` is the canonical recipe manifest. Run
 `pnpm catalog:generate` after changing it; generated adapter folders are marked and reconciled

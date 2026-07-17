@@ -5,10 +5,14 @@ import os from 'node:os';
 import path from 'node:path';
 
 const BASE_URL = process.env.ORBUX_BASE_URL ?? 'http://127.0.0.1:4321';
-const expectedLoaders = 225;
+const registry = JSON.parse(
+  await readFile(new URL('../registry/registry.json', import.meta.url), 'utf8'),
+);
+const expectedLoaders = registry.loaders.length;
 const expectedRecipes = 200;
-const expectedWebgl = 6;
-const expectedProgress = 6;
+const expectedSignatures = 12;
+const expectedWebgl = registry.loaders.filter((loader) => loader.tier === 'webgl').length;
+const expectedProgress = registry.loaders.filter((loader) => loader.supportsProgress).length;
 
 const chrome = await findChrome();
 await assertReachable(`${BASE_URL}/lab`);
@@ -57,6 +61,7 @@ async function runPass(name, extraArgs) {
       `(async () => {
         const elements = [...document.querySelectorAll('[data-lab-loader]')];
         const recipes = elements.filter((element) => element.dataset.motion && element.dataset.form);
+        const signatures = elements.filter((element) => element.hasAttribute('data-signature-loader'));
         const recipeMotions = new Set(recipes.map((element) => element.dataset.motion));
         const recipeForms = new Set(recipes.map((element) => element.dataset.form));
         const recipeAnimationNames = new Set();
@@ -109,6 +114,24 @@ async function runPass(name, extraArgs) {
           const piece = element.shadowRoot?.querySelector('.piece');
           return piece && getComputedStyle(piece).willChange !== 'auto';
         }).length;
+        const signatureFingerprints = new Set(signatures.map((element) => {
+          const nodes = [...(element.shadowRoot?.querySelectorAll('*') ?? [])].slice(0, 18);
+          return [
+            element.shadowRoot?.querySelector('[part]')?.getAttribute('part'),
+            nodes.length,
+            ...nodes.map((node) => {
+              const style = getComputedStyle(node);
+              return [
+                node.className,
+                style.position,
+                style.borderRadius,
+                style.backgroundImage,
+                style.clipPath,
+                style.animationName,
+              ].join(':');
+            }),
+          ].join('|');
+        }));
         const progress = elements.filter((element) => element.hasAttribute('data-progress-capable'));
         const states = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
         const reflectedStates = {};
@@ -137,6 +160,8 @@ async function runPass(name, extraArgs) {
         return {
           count: elements.length,
           recipeCount: recipes.length,
+          signatureCount: signatures.length,
+          signatureFingerprintCount: signatureFingerprints.size,
           recipeMotionCount: recipeMotions.size,
           recipeFormCount: recipeForms.size,
           recipeAnimationNameCount: recipeAnimationNames.size,
@@ -169,6 +194,11 @@ async function runPass(name, extraArgs) {
       `${name}: ${result.shadowCount} loaders rendered`,
     );
     assert(result.recipeCount === expectedRecipes, `${name}: generated recipe count drifted`);
+    assert(result.signatureCount === expectedSignatures, `${name}: signature loader count drifted`);
+    assert(
+      result.signatureFingerprintCount === expectedSignatures,
+      `${name}: signature loaders are not structurally distinct`,
+    );
     assert(result.recipeMotionCount === 10, `${name}: motion topology count drifted`);
     assert(result.recipeFormCount === 20, `${name}: visual structure count drifted`);
     assert(result.formFingerprintCount === 20, `${name}: visual structures are not distinct`);
