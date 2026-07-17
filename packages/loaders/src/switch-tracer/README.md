@@ -2,7 +2,7 @@
 
 # Switch Tracer
 
-A tracer loader with a switch motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Tracer geometry driven by the switch motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-switch-tracer state="thinking"></orbux-switch-tracer>

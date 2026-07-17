@@ -4,7 +4,7 @@
   "name": "Comet Track",
   "tag": "orbux-comet-track",
   "tier": "css-svg",
-  "description": "A bright comet tracing a rounded-square track — fast for tools, parked on a green track on done, red on error.",
+  "description": "A bright comet that follows a rounded-square track and changes speed and color with state.",
   "tags": ["comet", "track", "orbit", "mechanical"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

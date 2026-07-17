@@ -2,7 +2,7 @@
 
 # Weave Beads
 
-A beads loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Beads geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-beads state="thinking"></orbux-weave-beads>

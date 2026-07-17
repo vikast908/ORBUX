@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/vikast908/ORBUX/main/registry/registry.schema.json",
+  "title": "OrbUX loader registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "count", "tiers", "states", "loaders"],
+  "properties": {
+    "schema": {
+      "const": "https://raw.githubusercontent.com/vikast908/ORBUX/main/registry/registry.schema.json"
+    },
+    "version": { "type": "integer", "const": 1 },
+    "count": { "type": "integer", "minimum": 0 },
+    "tiers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["css-svg", "canvas", "webgl", "lottie"] }
+    },
+    "states": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"]
+      }
+    },
+    "loaders": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/loader" }
+    }
+  },
+  "definitions": {
+    "loader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "tag",
+        "tier",
+        "description",
+        "states",
+        "files",
+        "version",
+        "sourceDir",
+        "sizeBytes",
+        "code",
+        "bundleBytes",
+        "gzipBytes"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string", "pattern": "^orbux-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "tier": { "enum": ["css-svg", "canvas", "webgl", "lottie"] },
+        "description": { "type": "string", "minLength": 1 },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "states": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"]
+          }
+        },
+        "supportsProgress": { "type": "boolean" },
+        "placement": {
+          "type": "array",
+          "items": { "enum": ["inline", "block", "background"] }
+        },
+        "dependencies": { "type": "object", "additionalProperties": { "type": "string" } },
+        "internalDeps": { "type": "array", "items": { "type": "string" } },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "cssVars": { "type": "array", "items": { "type": "string" } },
+        "preview": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary"],
+          "properties": {
+            "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "author": { "type": "string" },
+        "license": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" },
+        "sourceDir": { "type": "string", "pattern": "^packages/loaders/src/[a-z0-9-]+$" },
+        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "code": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string" }
+        },
+        "bundleBytes": { "type": "integer", "minimum": 0 },
+        "gzipBytes": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

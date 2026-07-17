@@ -2,7 +2,7 @@
 
 # Orbit Vortex
 
-A vortex loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Vortex geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-vortex state="thinking"></orbux-orbit-vortex>

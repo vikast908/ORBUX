@@ -19,7 +19,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
 };
 
 /**
- * Waveform Scope — an oscilloscope trace whose amplitude, frequency and shape
+ * Waveform Scope: an oscilloscope trace whose amplitude, frequency and shape
  * reflect state: a gentle sine while thinking, a busy signal while streaming, a
  * stepped wave while calling a tool, a green flatline on `done`, red spikes on
  * `error`.

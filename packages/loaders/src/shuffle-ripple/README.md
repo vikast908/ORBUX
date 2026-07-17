@@ -2,7 +2,7 @@
 
 # Shuffle Ripple
 
-A ripple loader with a shuffle motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Ripple geometry driven by the shuffle motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-shuffle-ripple state="thinking"></orbux-shuffle-ripple>

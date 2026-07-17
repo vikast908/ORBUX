@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Shimmer Lines — three skeleton text lines with a diagonal highlight sweeping
+ * Shimmer Lines: three skeleton text lines with a diagonal highlight sweeping
  * across them. The classic "generating a response" content-loading look.
  */
 const STYLES = /* css */ `

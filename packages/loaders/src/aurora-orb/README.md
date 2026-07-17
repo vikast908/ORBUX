@@ -1,7 +1,7 @@
 # Aurora Orb
 
 A sphere of flowing aurora ribbons. Color and energy shift with state; supports a `progress` ring.
-Built on the shared `ShaderElement` base — a fragment shader plus a small `paint()` method.
+Built on the shared `ShaderElement` base with a fragment shader and a small `paint()` method.
 
 - **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** supported

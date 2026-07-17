@@ -4,7 +4,7 @@
   "name": "Shimmer Lines",
   "tag": "orbux-shimmer-lines",
   "tier": "css-svg",
-  "description": "Three skeleton text lines with a diagonal highlight sweeping across — the classic 'generating a response' look.",
+  "description": "Three skeleton text lines with a diagonal highlight and state-specific terminal styling.",
   "tags": ["skeleton", "shimmer", "text", "streaming", "dependency-free"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

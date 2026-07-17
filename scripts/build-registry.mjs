@@ -107,7 +107,7 @@ async function main() {
 
   loaders.sort((a, b) => a.name.localeCompare(b.name));
   const registry = {
-    schema: 'https://orbux.dev/schema/registry.json',
+    schema: 'https://raw.githubusercontent.com/vikast908/ORBUX/main/registry/registry.schema.json',
     version: 1,
     count: loaders.length,
     tiers: VALID_TIERS,

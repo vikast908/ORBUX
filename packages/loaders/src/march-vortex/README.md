@@ -2,7 +2,7 @@
 
 # March Vortex
 
-A vortex loader with a march motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Vortex geometry driven by the march motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-march-vortex state="thinking"></orbux-march-vortex>

@@ -1,7 +1,7 @@
 # Ripple Field
 
 Concentric sonar-like ripples radiating from a pulsing core. Ring rate, speed and thickness scale
-with activity — calm when idle, rapid while streaming, sharp while calling a tool.
+with activity: calm when idle, rapid while streaming, and sharp while calling a tool.
 
 - **Tier:** Canvas 2D · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported

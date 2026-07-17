@@ -4,7 +4,7 @@
   "name": "Fold Signal",
   "tag": "orbux-fold-signal",
   "tier": "css-svg",
-  "description": "A signal structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Signal geometry using fold motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "fold", "signal", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

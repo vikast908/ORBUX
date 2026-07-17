@@ -69,7 +69,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   error: { act: 0.6, a: [0.7, 0.15, 0.2], b: [1.0, 0.5, 0.3] },
 };
 
-/** Energy Core — a pulsing hot core with a turbulent corona of flares. */
+/** Energy Core: a pulsing hot core with a turbulent corona of flares. */
 export class OrbuxEnergyCore extends ShaderElement {
   #act = 0.5;
   #a: RGB = [0.4, 0.3, 0.9];

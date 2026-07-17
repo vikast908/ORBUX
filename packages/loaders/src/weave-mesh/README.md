@@ -2,7 +2,7 @@
 
 # Weave Mesh
 
-A mesh loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Mesh geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-mesh state="thinking"></orbux-weave-mesh>

@@ -2,7 +2,7 @@
 
 # Drift Beads
 
-A beads loader with a drift motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Beads geometry driven by the drift motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-drift-beads state="thinking"></orbux-drift-beads>

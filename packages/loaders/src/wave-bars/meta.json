@@ -4,7 +4,7 @@
   "name": "Wave Bars",
   "tag": "orbux-wave-bars",
   "tier": "css-svg",
-  "description": "Five equalizer bars bouncing in a wave — tall and fast while streaming, flat green on done.",
+  "description": "Five equalizer bars bouncing in a wave: tall and fast while streaming, flat green on done.",
   "tags": ["equalizer", "audio", "bars", "inline", "dependency-free"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

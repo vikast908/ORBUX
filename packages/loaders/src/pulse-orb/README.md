@@ -1,7 +1,7 @@
 # Pulse Orb
 
-A glowing, fluid, GPU-rendered orb — the signature OrbUX visual. A single full-screen quad driven
-by a domain-warped fbm noise shader. **Self-contained raw WebGL — no third-party library.**
+A glowing, fluid, GPU-rendered orb is the signature OrbUX visual. A single full-screen quad driven
+by a domain-warped fbm noise shader. It uses raw WebGL with no third-party library.
 
 - **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** supported (`progress` draws a ring)

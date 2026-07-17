@@ -1,6 +1,6 @@
 # Shadow Rise
 
-An original anime-inspired shadow ascension with rising violet wisps and a watchful crowned silhouette.
+A shadow ascension effect with rising violet wisps and a crowned silhouette.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions

@@ -66,7 +66,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
 };
 
 /**
- * Aurora Orb — a sphere of flowing aurora ribbons. Color and energy shift with
+ * Aurora Orb: a sphere of flowing aurora ribbons. Color and energy shift with
  * state; supports a `progress` ring.
  */
 export class OrbuxAuroraOrb extends ShaderElement {

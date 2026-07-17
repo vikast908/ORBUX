@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Dot Grid — a 3×3 grid of dots doing a diagonal wave ripple. Faster while
+ * Dot Grid: a 3×3 grid of dots doing a diagonal wave ripple. Faster while
  * streaming, a checkerboard pulse while calling a tool, all-green on `done`,
  * red flicker on `error`.
  */

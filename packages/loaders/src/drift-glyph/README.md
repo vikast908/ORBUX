@@ -2,7 +2,7 @@
 
 # Drift Glyph
 
-A glyph loader with a drift motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Glyph geometry driven by the drift motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-drift-glyph state="thinking"></orbux-drift-glyph>

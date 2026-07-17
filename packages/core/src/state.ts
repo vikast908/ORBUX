@@ -1,8 +1,8 @@
 /**
  * The canonical OrbUX agent state model.
  *
- * Every loader maps its motion to these states. The model is transport-agnostic —
- * it deliberately does not depend on any AI SDK. Adapters (v2) map external
+ * Every loader maps its motion to these states. The model is transport-agnostic;
+ * it deliberately does not depend on any AI SDK. Adapters can map external
  * protocols (e.g. Vercel AI SDK, AG-UI) onto these names.
  */
 export const AGENT_STATES = [
@@ -42,7 +42,7 @@ export const ACTIVE_STATES: ReadonlySet<AgentState> = new Set<AgentState>([
   'tool-calling',
 ]);
 
-/** Terminal states — the agent has stopped. */
+/** Terminal states: the agent has stopped. */
 export const TERMINAL_STATES: ReadonlySet<AgentState> = new Set<AgentState>(['done', 'error']);
 
 export function isAgentState(value: unknown): value is AgentState {

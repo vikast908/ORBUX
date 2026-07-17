@@ -2,7 +2,7 @@
 
 # Pulse Beacon
 
-A beacon loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Beacon geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-beacon state="thinking"></orbux-pulse-beacon>

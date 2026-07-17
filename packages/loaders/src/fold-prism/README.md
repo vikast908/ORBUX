@@ -2,7 +2,7 @@
 
 # Fold Prism
 
-A prism loader with a fold motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Prism geometry driven by the fold motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-fold-prism state="thinking"></orbux-fold-prism>

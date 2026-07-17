@@ -2,7 +2,7 @@
 
 # Weave Portal
 
-A portal loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Portal geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-portal state="thinking"></orbux-weave-portal>

@@ -4,7 +4,7 @@
   "name": "Pulse Portal",
   "tag": "orbux-pulse-portal",
   "tier": "css-svg",
-  "description": "A portal structure animated with a distinct pulse motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Portal geometry using pulse motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "pulse", "portal", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

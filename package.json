@@ -3,8 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "An open-source collection of AI / agent loaders — from CSS spinners to WebGL orbs — unified by a framework-agnostic component contract and a state-driven agent model.",
+  "description": "State-aware loaders for AI interfaces built with Web Components, CSS, Canvas 2D, and WebGL.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vikast908/ORBUX.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vikast908/ORBUX/issues"
+  },
+  "homepage": "https://github.com/vikast908/ORBUX#readme",
+  "keywords": [
+    "web-components",
+    "loaders",
+    "loading-animation",
+    "agent-ui",
+    "ai-ui",
+    "canvas",
+    "webgl"
+  ],
   "packageManager": "pnpm@10.26.2",
   "engines": {
     "node": ">=20"

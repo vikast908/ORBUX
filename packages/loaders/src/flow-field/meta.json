@@ -4,7 +4,7 @@
   "name": "Flow Field",
   "tag": "orbux-flow-field",
   "tier": "canvas",
-  "description": "Particles advected by a smooth noise flow field, leaving fading trails — converges on done, turns turbulent on error.",
+  "description": "Particles advected by a smooth noise flow field, leaving fading trails: converges on done, turns turbulent on error.",
   "tags": ["flow", "field", "particles", "generative", "noise"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

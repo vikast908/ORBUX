@@ -34,7 +34,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
 };
 
 /**
- * Neural Nodes — a small network graph with pulses of light traveling along its
+ * Neural Nodes: a small network graph with pulses of light traveling along its
  * edges. Pulse rate and speed rise with activity; the graph glows green on
  * `done` and flickers red on `error`.
  */

@@ -2,7 +2,7 @@
 
 # March Portal
 
-A portal loader with a march motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Portal geometry driven by the march motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-march-portal state="thinking"></orbux-march-portal>

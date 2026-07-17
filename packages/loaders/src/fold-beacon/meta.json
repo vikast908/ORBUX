@@ -4,7 +4,7 @@
   "name": "Fold Beacon",
   "tag": "orbux-fold-beacon",
   "tier": "css-svg",
-  "description": "A beacon structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Beacon geometry using fold motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "fold", "beacon", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

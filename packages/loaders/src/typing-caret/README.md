@@ -1,7 +1,7 @@
 # Typing Caret
 
-A chat-style "assistant is typing" indicator: a blinking caret followed by three cascading dots.
-Steady while streaming, calmer while thinking, resolving to a green check on `done`, red on `error`.
+A blinking caret followed by three cascading dots. It remains steady while streaming, slows while
+thinking, resolves to a green check on `done`, and becomes red on `error`.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported

@@ -24,6 +24,7 @@ release.
   settle lifecycle behavior.
 - Node contract and catalog tests plus Chromium browser verification.
 - Contribution, conduct, security, support, governance, changelog, pull-request, and issue guidance.
+- A published JSON Schema for the generated loader registry.
 
 ### Changed
 
@@ -34,6 +35,8 @@ release.
   registration, preflight selectors, and catalog metadata.
 - Cached theme color sampling in core rendering tiers and made theme refresh explicit.
 - Measured and exposed browser bundle sizes through the generated registry.
+- Replaced internal planning notes with a public roadmap and tightened repository, package, loader,
+  and site descriptions.
 
 ### Fixed
 

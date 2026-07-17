@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Comet Track — a bright comet tracing a rounded-square track. Fast while
+ * Comet Track: a bright comet tracing a rounded-square track. Fast while
  * calling a tool, medium while streaming, parked on an accent-green track on
  * `done`, red on `error`.
  */

@@ -2,7 +2,7 @@
 
 # Shuffle Tracer
 
-A tracer loader with a shuffle motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Tracer geometry driven by the shuffle motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-shuffle-tracer state="thinking"></orbux-shuffle-tracer>

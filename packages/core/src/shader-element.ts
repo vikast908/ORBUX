@@ -21,8 +21,8 @@ canvas { display: block; inline-size: 100%; block-size: 100%; }
  * Handles context creation, a full-screen triangle, program compilation,
  * DPR-aware resize, a speed-scaled time accumulator, and a CSS fallback when
  * WebGL is unavailable. Subclasses implement:
- *  - {@link ShaderElement.fragmentSource} — the fragment shader
- *  - {@link ShaderElement.paint} — set per-frame uniforms (state-driven)
+ *  - {@link ShaderElement.fragmentSource}: the fragment shader
+ *  - {@link ShaderElement.paint}: set per-frame uniforms (state-driven)
  *
  * The base automatically sets these uniforms if the shader declares them:
  *  - `uniform vec2  uRes;`      canvas resolution (device px)

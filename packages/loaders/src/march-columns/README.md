@@ -2,7 +2,7 @@
 
 # March Columns
 
-A columns loader with a march motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Columns geometry driven by the march motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-march-columns state="thinking"></orbux-march-columns>

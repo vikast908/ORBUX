@@ -1,6 +1,6 @@
 # Ember Flame
 
-A living multi-tongue flame with rising embers and state-aware elemental intensity.
+A multi-tongue flame with rising embers and state-driven intensity.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions

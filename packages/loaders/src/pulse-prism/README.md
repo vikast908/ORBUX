@@ -2,7 +2,7 @@
 
 # Pulse Prism
 
-A prism loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Prism geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-prism state="thinking"></orbux-pulse-prism>

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://orbux.dev/schema/meta.json",
+  "$id": "https://raw.githubusercontent.com/vikast908/ORBUX/main/registry/schema.json",
   "title": "OrbUX loader metadata",
   "description": "Schema for each loader's meta.json. Validated in CI and used by editors.",
   "type": "object",

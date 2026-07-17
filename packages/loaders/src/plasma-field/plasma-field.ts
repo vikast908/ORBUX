@@ -48,7 +48,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
 };
 
 /**
- * Plasma Field — a full-bleed layered-sine plasma, colored by theme and
+ * Plasma Field: a full-bleed layered-sine plasma, colored by theme and
  * energized by state. Great as a "generating" banner or background.
  */
 export class OrbuxPlasmaField extends ShaderElement {

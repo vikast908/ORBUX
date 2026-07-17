@@ -1,7 +1,6 @@
 # Gradient Blob
 
-A soft, gooey metaball with a dreamy pastel gradient that drifts and energizes with state. A calmer,
-friendlier alternative to the sharper orbs.
+A soft metaball with a pastel gradient that changes movement and intensity with state.
 
 - **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported

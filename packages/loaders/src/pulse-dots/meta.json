@@ -4,7 +4,7 @@
   "name": "Pulse Dots",
   "tag": "orbux-pulse-dots",
   "tier": "css-svg",
-  "description": "Three breathing dots — the dependable, dependency-free 'thinking' indicator.",
+  "description": "Three breathing dots with state-specific timing, color, and terminal marks.",
   "tags": ["dots", "minimal", "inline", "thinking", "dependency-free"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

@@ -2,7 +2,7 @@
 
 # Switch Mesh
 
-A mesh loader with a switch motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Mesh geometry driven by the switch motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-switch-mesh state="thinking"></orbux-switch-mesh>

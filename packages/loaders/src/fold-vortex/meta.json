@@ -4,7 +4,7 @@
   "name": "Fold Vortex",
   "tag": "orbux-fold-vortex",
   "tier": "css-svg",
-  "description": "A vortex structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Vortex geometry using fold motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "fold", "vortex", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

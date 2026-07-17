@@ -2,7 +2,7 @@
 
 # Spiral Cascade
 
-A cascade loader with a spiral motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Cascade geometry driven by the spiral motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-spiral-cascade state="thinking"></orbux-spiral-cascade>

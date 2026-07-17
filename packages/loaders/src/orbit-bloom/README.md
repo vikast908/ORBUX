@@ -2,7 +2,7 @@
 
 # Orbit Bloom
 
-A bloom loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Bloom geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-bloom state="thinking"></orbux-orbit-bloom>

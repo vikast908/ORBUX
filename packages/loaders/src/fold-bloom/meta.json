@@ -4,7 +4,7 @@
   "name": "Fold Bloom",
   "tag": "orbux-fold-bloom",
   "tier": "css-svg",
-  "description": "A bloom structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Bloom geometry using fold motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "fold", "bloom", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

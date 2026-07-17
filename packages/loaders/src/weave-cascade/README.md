@@ -2,7 +2,7 @@
 
 # Weave Cascade
 
-A cascade loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Cascade geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-cascade state="thinking"></orbux-weave-cascade>

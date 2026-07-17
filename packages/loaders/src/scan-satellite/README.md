@@ -2,7 +2,7 @@
 
 # Scan Satellite
 
-A satellite loader with a scan motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Satellite geometry driven by the scan motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-scan-satellite state="thinking"></orbux-scan-satellite>

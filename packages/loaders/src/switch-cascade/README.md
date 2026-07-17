@@ -2,7 +2,7 @@
 
 # Switch Cascade
 
-A cascade loader with a switch motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Cascade geometry driven by the switch motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-switch-cascade state="thinking"></orbux-switch-cascade>

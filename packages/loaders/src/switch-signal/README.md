@@ -2,7 +2,7 @@
 
 # Switch Signal
 
-A signal loader with a switch motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Signal geometry driven by the switch motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-switch-signal state="thinking"></orbux-switch-signal>

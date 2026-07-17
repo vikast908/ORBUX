@@ -4,7 +4,7 @@
   "name": "Breathing Ring",
   "tag": "orbux-breathing-ring",
   "tier": "css-svg",
-  "description": "A soft glowing ring that breathes while a dashed segment rotates around it — calm and meditative, green on done.",
+  "description": "A glowing ring with a breathing scale cycle and a rotating dashed segment.",
   "tags": ["ring", "breathe", "minimal", "calm"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

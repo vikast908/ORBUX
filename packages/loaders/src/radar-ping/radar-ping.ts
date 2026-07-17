@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Radar Ping — concentric rings expanding outward from a bright core, like a
+ * Radar Ping: concentric rings expanding outward from a bright core, like a
  * sonar ping. Pings faster while streaming, calms on done, goes irregular red
  * on error.
  */

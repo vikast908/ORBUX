@@ -2,7 +2,7 @@
 
 # Orbit Columns
 
-A columns loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Columns geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-columns state="thinking"></orbux-orbit-columns>

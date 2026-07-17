@@ -4,7 +4,7 @@
   "name": "Weave Glyph",
   "tag": "orbux-weave-glyph",
   "tier": "css-svg",
-  "description": "A glyph structure animated with a distinct weave motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Glyph geometry using weave motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "weave", "glyph", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

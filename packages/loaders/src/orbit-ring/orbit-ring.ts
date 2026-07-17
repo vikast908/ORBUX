@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Orbit Ring — a thin ring with a satellite dot orbiting a glowing core.
+ * Orbit Ring: a thin ring with a satellite dot orbiting a glowing core.
  * Mechanical, precise. Speeds up and tightens while calling a tool, leaves a
  * faint comet arc while streaming, parks and turns green on done.
  */

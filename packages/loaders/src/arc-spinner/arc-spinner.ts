@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Arc Spinner — a rotating conic-gradient ring. Indeterminate by default; if a
+ * Arc Spinner: a rotating conic-gradient ring. Indeterminate by default; if a
  * `progress` value (0..1) is set it becomes a determinate arc filled to that
  * fraction. Turns a full green ring on done, red on error.
  */

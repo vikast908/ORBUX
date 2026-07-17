@@ -4,7 +4,7 @@
   "name": "Typing Caret",
   "tag": "orbux-typing-caret",
   "tier": "css-svg",
-  "description": "A chat-style 'assistant is typing' indicator: a blinking caret and cascading dots, resolving to a green check on done.",
+  "description": "A blinking caret with cascading dots that resolves to a check mark when work completes.",
   "tags": ["caret", "typing", "chat", "inline", "streaming"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

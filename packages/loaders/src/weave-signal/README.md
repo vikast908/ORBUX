@@ -2,7 +2,7 @@
 
 # Weave Signal
 
-A signal loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Signal geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-signal state="thinking"></orbux-weave-signal>

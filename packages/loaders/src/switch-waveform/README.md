@@ -2,7 +2,7 @@
 
 # Switch Waveform
 
-A waveform loader with a switch motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Waveform geometry driven by the switch motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-switch-waveform state="thinking"></orbux-switch-waveform>

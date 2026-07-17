@@ -1,7 +1,7 @@
 # Plasma Field
 
-A full-bleed layered-sine plasma, colored by your theme and energized by state. Works as a compact
-loader or, stretched wide, as a "generating…" banner or animated background.
+A full-bleed layered-sine plasma controlled by theme and state. It can be used as a compact loader,
+wide banner, or animated background.
 
 - **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported

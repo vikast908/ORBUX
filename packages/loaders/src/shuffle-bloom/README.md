@@ -2,7 +2,7 @@
 
 # Shuffle Bloom
 
-A bloom loader with a shuffle motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Bloom geometry driven by the shuffle motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-shuffle-bloom state="thinking"></orbux-shuffle-bloom>

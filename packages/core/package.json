@@ -4,6 +4,22 @@
   "type": "module",
   "description": "Shared foundation for OrbUX loaders: agent state model, base custom element, theming tokens, and accessibility/motion helpers.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vikast908/ORBUX.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/vikast908/ORBUX/issues"
+  },
+  "homepage": "https://github.com/vikast908/ORBUX#readme",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "agent-ui",
+    "accessibility",
+    "animation"
+  ],
   "publishConfig": {
     "access": "public"
   },

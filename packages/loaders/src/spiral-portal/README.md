@@ -2,7 +2,7 @@
 
 # Spiral Portal
 
-A portal loader with a spiral motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Portal geometry driven by the spiral motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-spiral-portal state="thinking"></orbux-spiral-portal>

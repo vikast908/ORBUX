@@ -4,7 +4,7 @@
   "name": "Pulse Tracer",
   "tag": "orbux-pulse-tracer",
   "tier": "css-svg",
-  "description": "A tracer structure animated with a distinct pulse motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Tracer geometry using pulse motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "pulse", "tracer", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

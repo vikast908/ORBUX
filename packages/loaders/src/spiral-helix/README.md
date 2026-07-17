@@ -2,7 +2,7 @@
 
 # Spiral Helix
 
-A helix loader with a spiral motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Helix geometry driven by the spiral motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-spiral-helix state="thinking"></orbux-spiral-helix>

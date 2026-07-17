@@ -2,7 +2,7 @@
 
 # March Mesh
 
-A mesh loader with a march motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Mesh geometry driven by the march motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-march-mesh state="thinking"></orbux-march-mesh>

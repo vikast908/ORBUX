@@ -2,7 +2,7 @@
 
 # Drift Filament
 
-A filament loader with a drift motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Filament geometry driven by the drift motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-drift-filament state="thinking"></orbux-drift-filament>

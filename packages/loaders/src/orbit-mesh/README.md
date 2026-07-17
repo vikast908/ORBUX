@@ -2,7 +2,7 @@
 
 # Orbit Mesh
 
-A mesh loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Mesh geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-mesh state="thinking"></orbux-orbit-mesh>

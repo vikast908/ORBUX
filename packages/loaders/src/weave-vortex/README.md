@@ -2,7 +2,7 @@
 
 # Weave Vortex
 
-A vortex loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Vortex geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-vortex state="thinking"></orbux-weave-vortex>

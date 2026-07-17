@@ -2,7 +2,7 @@
 
 # Orbit Cascade
 
-A cascade loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Cascade geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-cascade state="thinking"></orbux-orbit-cascade>

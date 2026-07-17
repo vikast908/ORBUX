@@ -4,7 +4,7 @@
   "name": "Gradient Blob",
   "tag": "orbux-gradient-blob",
   "tier": "webgl",
-  "description": "A soft, gooey metaball with a dreamy pastel gradient that drifts and energizes with state.",
+  "description": "A soft metaball with a pastel gradient that changes movement and intensity with state.",
   "tags": ["blob", "gradient", "gooey", "soft", "webgl"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

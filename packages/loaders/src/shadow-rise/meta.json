@@ -4,7 +4,7 @@
   "name": "Shadow Rise",
   "tag": "orbux-shadow-rise",
   "tier": "css-svg",
-  "description": "An original anime-inspired shadow ascension with rising violet wisps and a watchful crowned silhouette.",
+  "description": "A shadow ascension effect with rising violet wisps and a crowned silhouette.",
   "tags": ["signature", "anime-inspired", "shadow", "summoning", "dark"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

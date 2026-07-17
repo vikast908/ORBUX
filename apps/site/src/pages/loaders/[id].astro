@@ -20,7 +20,7 @@ const usage = `<script type="module" src="${bundleUrl}"></script>
 const deps = Object.entries(loader.dependencies);
 ---
 
-<Base title={`${loader.name} — OrbUX`} description={loader.description}>
+<Base title={`${loader.name} | OrbUX`} description={loader.description}>
   <section class="container detail-page">
     <a class="back-link" href={`/catalog/${catalogPage}`}><span aria-hidden="true">←</span> All loaders</a>
 
@@ -85,7 +85,7 @@ const deps = Object.entries(loader.dependencies);
               {
                 loader.supportsProgress && (
                   <tr>
-                    <td><code>progress</code></td><td>number (0–1)</td>
+                    <td><code>progress</code></td><td>number (0 to 1)</td>
                     <td>Determinate progress from 0 to 1.</td>
                   </tr>
                 )
@@ -177,7 +177,7 @@ const deps = Object.entries(loader.dependencies);
               <tr><th>Tier</th><td>{TIER_LABELS[loader.tier]}</td></tr>
               <tr><th>Bundle</th><td>{formatBytes(loader.gzipBytes)} gzip</td></tr>
               <tr><th>Adapter source</th><td>{formatBytes(loader.sizeBytes)}</td></tr>
-              <tr><th>Progress</th><td>{loader.supportsProgress ? 'Supported' : '—'}</td></tr>
+              <tr><th>Progress</th><td>{loader.supportsProgress ? 'Supported' : 'Not supported'}</td></tr>
               <tr>
                 <th>Dependencies</th>
                 <td>{deps.length ? deps.map(([n, v]) => `${n}@${v}`).join(', ') : 'None'}</td>

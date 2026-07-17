@@ -4,7 +4,7 @@
   "name": "Fold Sonar",
   "tag": "orbux-fold-sonar",
   "tier": "css-svg",
-  "description": "A sonar structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Sonar geometry using fold motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "fold", "sonar", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

@@ -2,7 +2,7 @@
 
 # Spiral Columns
 
-A columns loader with a spiral motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Columns geometry driven by the spiral motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-spiral-columns state="thinking"></orbux-spiral-columns>

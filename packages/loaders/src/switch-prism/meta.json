@@ -4,7 +4,7 @@
   "name": "Switch Prism",
   "tag": "orbux-switch-prism",
   "tier": "css-svg",
-  "description": "A prism structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Prism geometry using switch motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "switch", "prism", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

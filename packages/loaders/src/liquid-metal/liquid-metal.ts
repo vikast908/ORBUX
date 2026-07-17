@@ -63,7 +63,7 @@ const STATE_HI: Record<AgentState, { act: number; hi: RGB }> = {
   error: { act: 0.55, hi: [1.0, 0.36, 0.36] },
 };
 
-/** Liquid Metal — a reflective, chrome-like orb with sharp specular streaks. */
+/** Liquid Metal: a reflective, chrome-like orb with sharp specular streaks. */
 export class OrbuxLiquidMetal extends ShaderElement {
   #act = 0.5;
   #hi: RGB = [0.52, 0.52, 0.96];

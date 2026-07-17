@@ -2,7 +2,7 @@
 
 # Fold Tracer
 
-A tracer loader with a fold motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Tracer geometry driven by the fold motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-fold-tracer state="thinking"></orbux-fold-tracer>

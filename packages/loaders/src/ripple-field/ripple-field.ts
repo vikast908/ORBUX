@@ -31,7 +31,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
 };
 
 /**
- * Ripple Field — concentric sonar-like ripples radiating from a pulsing core.
+ * Ripple Field: concentric sonar-like ripples radiating from a pulsing core.
  * Ring rate, speed and thickness scale with activity.
  */
 export class OrbuxRippleField extends Canvas2DElement {

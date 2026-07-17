@@ -1,8 +1,7 @@
 # Flow Field
 
-Particles advected by a smooth pseudo-noise flow field, leaving short fading trails. Elegant
-generative motion: calm drift when idle, fast flow while streaming, converging on `done`, turbulent
-on `error`.
+Particles move through a pseudo-noise flow field and leave short fading trails. They drift while
+idle, move faster while streaming, converge on `done`, and become turbulent on `error`.
 
 - **Tier:** Canvas 2D · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported

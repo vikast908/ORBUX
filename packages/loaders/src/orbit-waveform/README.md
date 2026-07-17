@@ -2,7 +2,7 @@
 
 # Orbit Waveform
 
-A waveform loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Waveform geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-waveform state="thinking"></orbux-orbit-waveform>

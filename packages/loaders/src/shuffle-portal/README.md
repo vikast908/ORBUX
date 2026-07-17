@@ -2,7 +2,7 @@
 
 # Shuffle Portal
 
-A portal loader with a shuffle motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Portal geometry driven by the shuffle motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-shuffle-portal state="thinking"></orbux-shuffle-portal>

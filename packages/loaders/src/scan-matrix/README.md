@@ -2,7 +2,7 @@
 
 # Scan Matrix
 
-A matrix loader with a scan motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Matrix geometry driven by the scan motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-scan-matrix state="thinking"></orbux-scan-matrix>

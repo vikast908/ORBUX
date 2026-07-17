@@ -2,7 +2,7 @@
 
 # Spiral Beads
 
-A beads loader with a spiral motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Beads geometry driven by the spiral motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-spiral-beads state="thinking"></orbux-spiral-beads>

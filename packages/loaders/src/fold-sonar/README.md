@@ -2,7 +2,7 @@
 
 # Fold Sonar
 
-A sonar loader with a fold motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Sonar geometry driven by the fold motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-fold-sonar state="thinking"></orbux-fold-sonar>

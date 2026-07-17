@@ -2,7 +2,7 @@
 
 # Orbit Sonar
 
-A sonar loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Sonar geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-sonar state="thinking"></orbux-orbit-sonar>

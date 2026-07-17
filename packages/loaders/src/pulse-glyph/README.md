@@ -2,7 +2,7 @@
 
 # Pulse Glyph
 
-A glyph loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Glyph geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-glyph state="thinking"></orbux-pulse-glyph>

@@ -2,7 +2,7 @@
 
 # Pulse Cascade
 
-A cascade loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Cascade geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-cascade state="thinking"></orbux-pulse-cascade>

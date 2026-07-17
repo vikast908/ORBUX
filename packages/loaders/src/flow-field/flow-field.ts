@@ -34,7 +34,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
 };
 
 /**
- * Flow Field — particles advected by a smooth pseudo-noise flow field, leaving
+ * Flow Field: particles advected by a smooth pseudo-noise flow field, leaving
  * short fading trails. Elegant generative motion that converges on `done` and
  * turns turbulent on `error`.
  */

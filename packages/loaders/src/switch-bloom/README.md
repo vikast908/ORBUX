@@ -2,7 +2,7 @@
 
 # Switch Bloom
 
-A bloom loader with a switch motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Bloom geometry driven by the switch motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-switch-bloom state="thinking"></orbux-switch-bloom>

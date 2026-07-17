@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Breathing Ring — a soft glowing ring that breathes while a dashed segment
+ * Breathing Ring: a soft glowing ring that breathes while a dashed segment
  * slowly rotates around it. Calm and meditative: slow when idle, brighter and
  * faster while streaming, the segment spins up while calling a tool, a solid
  * green ring on `done`, red on `error`.

@@ -4,7 +4,7 @@
   "name": "Pulse Glyph",
   "tag": "orbux-pulse-glyph",
   "tier": "css-svg",
-  "description": "A glyph structure animated with a distinct pulse motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Glyph geometry using pulse motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "pulse", "glyph", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

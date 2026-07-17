@@ -48,7 +48,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   error: { act: 0.55, a: [0.9, 0.32, 0.34], b: [0.98, 0.58, 0.4] },
 };
 
-/** Gradient Blob — a soft, gooey metaball with a dreamy pastel gradient. */
+/** Gradient Blob: a soft, gooey metaball with a dreamy pastel gradient. */
 export class OrbuxGradientBlob extends ShaderElement {
   #act = 0.5;
   #a: RGB = [0.42, 0.4, 0.95];

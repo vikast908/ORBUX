@@ -2,7 +2,7 @@
 
 # Orbit Filament
 
-A filament loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Filament geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-filament state="thinking"></orbux-orbit-filament>

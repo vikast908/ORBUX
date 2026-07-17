@@ -2,7 +2,7 @@
 
 # Switch Columns
 
-A columns loader with a switch motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Columns geometry driven by the switch motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-switch-columns state="thinking"></orbux-switch-columns>

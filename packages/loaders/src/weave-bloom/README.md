@@ -2,7 +2,7 @@
 
 # Weave Bloom
 
-A bloom loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Bloom geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-bloom state="thinking"></orbux-weave-bloom>

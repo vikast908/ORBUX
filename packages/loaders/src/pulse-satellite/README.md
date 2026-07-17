@@ -2,7 +2,7 @@
 
 # Pulse Satellite
 
-A satellite loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Satellite geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-satellite state="thinking"></orbux-pulse-satellite>

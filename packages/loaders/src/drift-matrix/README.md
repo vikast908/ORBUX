@@ -2,7 +2,7 @@
 
 # Drift Matrix
 
-A matrix loader with a drift motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Matrix geometry driven by the drift motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-drift-matrix state="thinking"></orbux-drift-matrix>

@@ -2,7 +2,7 @@
 
 # Orbit Prism
 
-A prism loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Prism geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-prism state="thinking"></orbux-orbit-prism>

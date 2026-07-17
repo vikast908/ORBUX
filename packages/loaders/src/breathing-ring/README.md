@@ -1,8 +1,7 @@
 # Breathing Ring
 
-A soft glowing ring that breathes while a dashed segment slowly rotates around it. Calm and
-meditative: slow when idle, brighter and faster while streaming, the segment spins up while calling a
-tool, a solid green ring on `done`, red on `error`.
+A glowing ring with a breathing scale cycle and a rotating dashed segment. It slows while idle,
+speeds up with activity, becomes green on `done`, and becomes red on `error`.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported

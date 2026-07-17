@@ -2,7 +2,7 @@
 
 # Orbit Beacon
 
-A beacon loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Beacon geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-beacon state="thinking"></orbux-orbit-beacon>

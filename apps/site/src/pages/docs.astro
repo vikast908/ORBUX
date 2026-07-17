@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Docs — OrbUX" description="How OrbUX loaders work: the agent state model, theming, and accessibility.">
+<Base title="Docs | OrbUX" description="How OrbUX loaders handle agent state, theming, and accessibility.">
   <section class="container prose">
     <header class="prose-header">
       <p class="eyebrow">Documentation</p>
-      <h1>Build a loader into any interface.</h1>
+      <h1>Use OrbUX in your interface.</h1>
       <p class="prose-lead">
-        One element, one state model, and no framework-specific wrapper. Start with a loader, then
-        shape its color, speed, and behavior around your product.
+        Register a custom element, set its state, and adjust it with attributes or CSS custom
+        properties. Framework wrappers are not required.
       </p>
     </header>
 
@@ -21,8 +21,8 @@ import Base from '../layouts/Base.astro';
 
     <h2>Quick start</h2>
     <p>
-      Install <code>@orbux/loaders</code>, register only the element you need, then drive its
-      <code>state</code>:
+      The packages are not on npm yet. This example documents the planned <code>0.1.0</code> package
+      interface. Register one element, then drive its <code>state</code>:
     </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
@@ -37,9 +37,8 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
 
     <h2>The agent state model</h2>
     <p>
-      This is what makes OrbUX loaders <em>AI</em> loaders rather than generic spinners. Set
-      <code>state</code> and the loader changes how it moves. The model is transport-agnostic — it
-      doesn't depend on any AI SDK.
+      The <code>state</code> attribute maps an agent lifecycle to visual behavior. The model is
+      transport-agnostic and does not depend on an AI SDK.
     </p>
     <table>
       <thead><tr><th>State</th><th>Meaning</th></tr></thead>
@@ -55,11 +54,11 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
     </table>
     <p>
       Loaders declare which states they distinguish; unsupported states fall back gracefully.
-      Use <code>progress</code> (0–1) for determinate loaders.
+      Use <code>progress</code> (0 to 1) for determinate loaders.
     </p>
 
     <h2>Theming</h2>
-    <p>Theme with CSS custom properties — no rebuild needed:</p>
+    <p>Theme with CSS custom properties. No rebuild is needed:</p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-theme">Copy</button>
       <pre id="doc-theme">{`orbux-pulse-orb {
@@ -76,7 +75,7 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
 
     <h2>Accessibility &amp; performance</h2>
     <ul>
-      <li>Respects <code>prefers-reduced-motion</code> (swaps to a minimal / static presentation).</li>
+      <li>Respects <code>prefers-reduced-motion</code> with a minimal or static presentation.</li>
       <li>Sets <code>role="status"</code>, <code>aria-busy</code>, and a state-derived label.</li>
       <li>Determinate loaders switch to <code>role="progressbar"</code> with percentage values.</li>
       <li>Auto-pauses when scrolled offscreen or the browser tab is hidden.</li>

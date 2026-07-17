@@ -2,7 +2,7 @@
 
 # Shuffle Prism
 
-A prism loader with a shuffle motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Prism geometry driven by the shuffle motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-shuffle-prism state="thinking"></orbux-shuffle-prism>

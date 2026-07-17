@@ -14,7 +14,7 @@ canvas { display: block; inline-size: 100%; block-size: 100%; }
  * Handles canvas creation, device-pixel-ratio scaling, resize, and the render
  * loop. Subclasses implement {@link Canvas2DElement.draw} (and optionally
  * `setup` / `onResize`). All drawing coordinates are in **logical (CSS)
- * pixels** — the context is pre-scaled by the device pixel ratio, so a loader
+ * pixels**: the context is pre-scaled by the device pixel ratio, so a loader
  * can treat `this.width` / `this.height` as its canvas size.
  *
  * By default a canvas loader only animates during active states. Override

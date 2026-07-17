@@ -2,7 +2,7 @@
 
 # Pulse Bloom
 
-A bloom loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Bloom geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-bloom state="thinking"></orbux-pulse-bloom>

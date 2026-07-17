@@ -2,7 +2,7 @@
 
 # Scan Filament
 
-A filament loader with a scan motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Filament geometry driven by the scan motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-scan-filament state="thinking"></orbux-scan-filament>

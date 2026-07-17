@@ -4,7 +4,7 @@
   "name": "Switch Sonar",
   "tag": "orbux-switch-sonar",
   "tier": "css-svg",
-  "description": "A sonar structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Sonar geometry using switch motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "switch", "sonar", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

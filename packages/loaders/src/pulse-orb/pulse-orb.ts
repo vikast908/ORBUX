@@ -1,7 +1,7 @@
 import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
 
 /**
- * Pulse Orb — a glowing, fluid, GPU-rendered orb. The signature OrbUX visual.
+ * Pulse Orb: a glowing, fluid, GPU-rendered orb. The signature OrbUX visual.
  *
  * Self-contained raw WebGL (no third-party library): a single full-screen quad
  * driven by a domain-warped fbm noise shader. State controls color, energy and
@@ -15,7 +15,7 @@ uniform vec2  uRes;
 uniform float uTime;
 uniform vec3  uColorA;
 uniform vec3  uColorB;
-uniform float uActivity;   // 0..1 — how energetic the surface is
+uniform float uActivity;   // 0..1: how energetic the surface is
 uniform float uState;
 uniform float uSpin;       // rotation speed
 uniform float uProgress;   // 0..1, or < 0 to hide the ring

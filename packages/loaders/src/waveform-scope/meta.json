@@ -4,7 +4,7 @@
   "name": "Waveform Scope",
   "tag": "orbux-waveform-scope",
   "tier": "canvas",
-  "description": "An oscilloscope trace whose amplitude, frequency and shape reflect state — sine, busy signal, stepped wave, green flatline, or red spikes.",
+  "description": "An oscilloscope trace whose amplitude, frequency and shape reflect state: sine, busy signal, stepped wave, green flatline, or red spikes.",
   "tags": ["waveform", "oscilloscope", "audio", "scope", "streaming"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

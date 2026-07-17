@@ -1,14 +1,14 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Pulse Dots — three breathing dots. The dependable, dependency-free
+ * Pulse Dots: three breathing dots. The dependable, dependency-free
  * "thinking" indicator. Pure CSS: no render loop, no dependencies.
  *
  * States it responds to:
- *   thinking / streaming / tool-calling — animated (faster while streaming)
- *   idle / waiting                      — slowed, calm
- *   done                                — settle to the accent color
- *   error                               — shake, desaturate to error color
+ *   thinking / streaming / tool-calling: animated (faster while streaming)
+ *   idle / waiting                     : slowed, calm
+ *   done                               : settle to the accent color
+ *   error                              : shake, desaturate to error color
  */
 const STYLES = /* css */ `
 :host {

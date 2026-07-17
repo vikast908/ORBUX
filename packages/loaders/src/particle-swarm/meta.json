@@ -4,7 +4,7 @@
   "name": "Particle Swarm",
   "tag": "orbux-particle-swarm",
   "tier": "canvas",
-  "description": "A cloud of glowing particles orbiting a core — they speed up, tighten, converge on done, and scatter on error.",
+  "description": "A cloud of glowing particles orbiting a core: they speed up, tighten, converge on done, and scatter on error.",
   "tags": ["particles", "canvas", "orbit", "generative", "energetic"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

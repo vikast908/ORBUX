@@ -4,7 +4,7 @@
   "name": "Switch Mesh",
   "tag": "orbux-switch-mesh",
   "tier": "css-svg",
-  "description": "A mesh structure animated with a distinct switch motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Mesh geometry using switch motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "switch", "mesh", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

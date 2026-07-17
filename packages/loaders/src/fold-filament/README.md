@@ -2,7 +2,7 @@
 
 # Fold Filament
 
-A filament loader with a fold motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Filament geometry driven by the fold motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-fold-filament state="thinking"></orbux-fold-filament>

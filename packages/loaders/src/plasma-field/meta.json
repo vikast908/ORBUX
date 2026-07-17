@@ -4,7 +4,7 @@
   "name": "Plasma Field",
   "tag": "orbux-plasma-field",
   "tier": "webgl",
-  "description": "A full-bleed layered-sine plasma, colored by theme and energized by state — great as a generating banner or background.",
+  "description": "A full-bleed layered-sine plasma for banners and backgrounds, with theme and state controls.",
   "tags": ["plasma", "background", "field", "generative", "webgl"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

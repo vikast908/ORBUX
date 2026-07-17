@@ -2,7 +2,7 @@
 
 # Pulse Matrix
 
-A matrix loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Matrix geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-matrix state="thinking"></orbux-pulse-matrix>

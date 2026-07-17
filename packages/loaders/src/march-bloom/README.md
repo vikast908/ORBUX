@@ -2,7 +2,7 @@
 
 # March Bloom
 
-A bloom loader with a march motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Bloom geometry driven by the march motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-march-bloom state="thinking"></orbux-march-bloom>

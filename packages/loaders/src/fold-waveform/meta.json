@@ -4,7 +4,7 @@
   "name": "Fold Waveform",
   "tag": "orbux-fold-waveform",
   "tier": "css-svg",
-  "description": "A waveform structure animated with a distinct fold motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Waveform geometry using fold motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "fold", "waveform", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

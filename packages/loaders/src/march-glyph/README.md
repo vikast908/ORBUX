@@ -2,7 +2,7 @@
 
 # March Glyph
 
-A glyph loader with a march motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Glyph geometry driven by the march motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-march-glyph state="thinking"></orbux-march-glyph>

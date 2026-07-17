@@ -7,7 +7,7 @@ interface Particle {
   radius: number; // 0..1 fraction of base radius
   speed: number;
   size: number;
-  tint: number; // 0 or 1 — which theme color
+  tint: number; // 0 or 1: which theme color
   wobble: number;
 }
 
@@ -29,7 +29,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
 };
 
 /**
- * Particle Swarm — a cloud of glowing particles orbiting a core. They speed up
+ * Particle Swarm: a cloud of glowing particles orbiting a core. They speed up
  * while streaming, tighten while calling a tool, converge into a bright point
  * on `done`, and scatter with a shake on `error`.
  */

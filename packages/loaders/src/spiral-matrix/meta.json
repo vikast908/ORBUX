@@ -4,7 +4,7 @@
   "name": "Spiral Matrix",
   "tag": "orbux-spiral-matrix",
   "tier": "css-svg",
-  "description": "A matrix structure animated with a distinct spiral motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Matrix geometry using spiral motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "spiral", "matrix", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

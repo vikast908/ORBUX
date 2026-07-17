@@ -2,7 +2,7 @@
 
 # Orbit Signal
 
-A signal loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Signal geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-signal state="thinking"></orbux-orbit-signal>

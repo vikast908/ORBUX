@@ -2,8 +2,26 @@
   "name": "@orbux/loaders",
   "version": "0.1.0",
   "type": "module",
-  "description": "The OrbUX loader collection — one self-contained folder per loader.",
+  "description": "State-aware loading animations built with Web Components, CSS, Canvas 2D, and WebGL.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vikast908/ORBUX.git",
+    "directory": "packages/loaders"
+  },
+  "bugs": {
+    "url": "https://github.com/vikast908/ORBUX/issues"
+  },
+  "homepage": "https://github.com/vikast908/ORBUX#readme",
+  "keywords": [
+    "web-components",
+    "loaders",
+    "loading-animation",
+    "agent-ui",
+    "css-animation",
+    "canvas",
+    "webgl"
+  ],
   "publishConfig": {
     "access": "public"
   },

@@ -4,7 +4,7 @@
   "name": "Orbit Glyph",
   "tag": "orbux-orbit-glyph",
   "tier": "css-svg",
-  "description": "A glyph structure animated with a distinct orbit motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Glyph geometry using orbit motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "orbit", "glyph", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

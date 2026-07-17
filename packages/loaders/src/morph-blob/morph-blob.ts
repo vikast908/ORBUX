@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Morph Blob — a gradient blob that fluidly morphs its shape while slowly
+ * Morph Blob: a gradient blob that fluidly morphs its shape while slowly
  * rotating. Faster and more energetic while streaming, blockier while calling a
  * tool, a smooth green circle on `done`, red and jittery on `error`.
  */

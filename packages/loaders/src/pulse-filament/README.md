@@ -2,7 +2,7 @@
 
 # Pulse Filament
 
-A filament loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Filament geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-filament state="thinking"></orbux-pulse-filament>

@@ -6,7 +6,7 @@ const TERMINAL_SCALES: Partial<Record<AgentState, readonly number[]>> = {
 };
 
 /**
- * Wave Bars — five equalizer bars bouncing in a wave. Tall and fast while
+ * Wave Bars: five equalizer bars bouncing in a wave. Tall and fast while
  * streaming, calm while idle, flat green on done, jagged red on error.
  */
 const STYLES = /* css */ `

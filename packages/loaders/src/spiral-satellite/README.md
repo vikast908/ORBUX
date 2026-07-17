@@ -2,7 +2,7 @@
 
 # Spiral Satellite
 
-A satellite loader with a spiral motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Satellite geometry driven by the spiral motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-spiral-satellite state="thinking"></orbux-spiral-satellite>

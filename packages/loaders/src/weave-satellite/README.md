@@ -2,7 +2,7 @@
 
 # Weave Satellite
 
-A satellite loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Satellite geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-satellite state="thinking"></orbux-weave-satellite>

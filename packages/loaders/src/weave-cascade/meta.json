@@ -4,7 +4,7 @@
   "name": "Weave Cascade",
   "tag": "orbux-weave-cascade",
   "tier": "css-svg",
-  "description": "A cascade structure animated with a distinct weave motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Cascade geometry using weave motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "weave", "cascade", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

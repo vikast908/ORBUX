@@ -2,7 +2,7 @@
 
 # Shuffle Mesh
 
-A mesh loader with a shuffle motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Mesh geometry driven by the shuffle motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-shuffle-mesh state="thinking"></orbux-shuffle-mesh>

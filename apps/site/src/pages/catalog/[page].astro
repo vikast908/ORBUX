@@ -43,12 +43,12 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     <h1>{registry.count} ways to communicate progress.</h1>
     <p class="catalog-lead">
       Twenty visual structures meet ten distinct motion topologies, alongside the original
-      handcrafted collection. Color, size, speed, and state stay as controls—not catalog variants.
+      handcrafted collection. Color, size, speed, and state stay as controls, not catalog variants.
     </p>
 
     <label class="catalog-jump">
       <span>Jump to a loader</span>
-      <input list="loader-names" type="search" placeholder="Search by name…" data-loader-jump />
+      <input list="loader-names" type="search" placeholder="Search by name" data-loader-jump />
     </label>
     <datalist id="loader-names">
       {loaders.map((loader) => <option value={loader.name} data-loader-id={loader.id}></option>)}
@@ -59,7 +59,7 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     <div class="section-head">
       <div>
         <p class="eyebrow">Page {page} of {pageCount}</p>
-        <h2 id="catalog-page-title">Loaders {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, registry.count)}</h2>
+        <h2 id="catalog-page-title">Loaders {(page - 1) * PAGE_SIZE + 1}-{Math.min(page * PAGE_SIZE, registry.count)}</h2>
       </div>
     </div>
 

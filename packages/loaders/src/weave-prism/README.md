@@ -2,7 +2,7 @@
 
 # Weave Prism
 
-A prism loader with a weave motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Prism geometry driven by the weave motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-weave-prism state="thinking"></orbux-weave-prism>

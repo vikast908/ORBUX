@@ -4,7 +4,7 @@
   "name": "Weave Columns",
   "tag": "orbux-weave-columns",
   "tier": "css-svg",
-  "description": "A columns structure animated with a distinct weave motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Columns geometry using weave motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "weave", "columns", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

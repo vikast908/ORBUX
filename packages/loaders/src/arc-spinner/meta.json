@@ -4,7 +4,7 @@
   "name": "Arc Spinner",
   "tag": "orbux-arc-spinner",
   "tier": "css-svg",
-  "description": "A rotating conic-gradient ring — indeterminate by default, or a determinate arc when progress is set.",
+  "description": "A conic-gradient ring that switches from continuous rotation to a determinate arc when progress is set.",
   "tags": ["spinner", "ring", "gradient", "progress"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": true,

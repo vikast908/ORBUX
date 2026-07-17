@@ -4,7 +4,7 @@
   "name": "Pulse Orb",
   "tag": "orbux-pulse-orb",
   "tier": "webgl",
-  "description": "A glowing, fluid, GPU-rendered orb — the signature OrbUX visual. Self-contained raw WebGL, no libraries.",
+  "description": "A fluid orb rendered with a raw WebGL fragment shader and state-driven color and motion.",
   "tags": ["orb", "glow", "fluid", "hero", "webgl", "premium"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": true,

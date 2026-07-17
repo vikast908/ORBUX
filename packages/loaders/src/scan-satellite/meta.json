@@ -4,7 +4,7 @@
   "name": "Scan Satellite",
   "tag": "orbux-scan-satellite",
   "tier": "css-svg",
-  "description": "A satellite structure animated with a distinct scan motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Satellite geometry using scan motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "scan", "satellite", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

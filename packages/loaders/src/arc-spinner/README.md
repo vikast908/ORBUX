@@ -1,6 +1,6 @@
 # Arc Spinner
 
-A rotating conic-gradient ring. Indeterminate by default; set `progress` (0–1) and it becomes a
+A rotating conic-gradient ring. Indeterminate by default; set `progress` (0 to 1) and it becomes a
 determinate arc filled to that fraction. Full green ring on done, red on error.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)

@@ -2,7 +2,7 @@
 
 # Fold Columns
 
-A columns loader with a fold motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Columns geometry driven by the fold motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-fold-columns state="thinking"></orbux-fold-columns>

@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@orbux/core';
 
 /**
- * Typing Caret — a chat-style "assistant is typing" indicator: a blinking text
+ * Typing Caret: a chat-style "assistant is typing" indicator: a blinking text
  * caret followed by three cascading dots. Steady while streaming, calmer while
  * thinking, a green check on `done`, red on `error`.
  */

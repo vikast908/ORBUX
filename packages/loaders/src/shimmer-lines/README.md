@@ -1,8 +1,7 @@
 # Shimmer Lines
 
-Three skeleton text lines with a diagonal highlight sweeping across them — the classic
-"generating a response" content-loading look. Sweeps fast while streaming, slow while thinking, and
-settles to a solid tint on done / error.
+Three skeleton text lines use a diagonal highlight while work is active. The sweep speeds up while
+streaming, slows while thinking, and settles to a solid tint on `done` or `error`.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported · **Placement:** block

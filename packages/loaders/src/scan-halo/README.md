@@ -2,7 +2,7 @@
 
 # Scan Halo
 
-A halo loader with a scan motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Halo geometry driven by the scan motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-scan-halo state="thinking"></orbux-scan-halo>

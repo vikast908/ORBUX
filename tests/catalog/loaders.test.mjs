@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import Ajv from 'ajv';
 import { Window } from 'happy-dom';
 
 const window = new Window({ url: 'https://orbux.test/' });
@@ -19,12 +20,20 @@ await import('../../packages/loaders/dist/index.js');
 const registry = JSON.parse(
   await readFile(new URL('../../registry/registry.json', import.meta.url)),
 );
+const registrySchema = JSON.parse(
+  await readFile(new URL('../../registry/registry.schema.json', import.meta.url)),
+);
 const recipeCatalog = JSON.parse(
   await readFile(new URL('../../packages/loaders/src/recipe-catalog.json', import.meta.url)),
 );
 const { defineGeneratedLoader, getGeneratedRecipe } = await import(
   '../../packages/loaders/dist/generated-loader.js'
 );
+
+test('registry matches its published schema', () => {
+  const validate = new Ajv({ allErrors: true }).compile(registrySchema);
+  assert.equal(validate(registry), true, JSON.stringify(validate.errors, null, 2));
+});
 
 test('every registry loader upgrades and honors the public state contract', () => {
   assert.equal(registry.loaders.length, 237);

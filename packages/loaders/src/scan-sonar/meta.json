@@ -4,7 +4,7 @@
   "name": "Scan Sonar",
   "tag": "orbux-scan-sonar",
   "tier": "css-svg",
-  "description": "A sonar structure animated with a distinct scan motion topology, with the complete OrbUX agent lifecycle.",
+  "description": "Sonar geometry using scan motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "scan", "sonar", "state-aware"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

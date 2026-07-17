@@ -2,7 +2,7 @@
 
 # Orbit Portal
 
-A portal loader with a orbit motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Portal geometry driven by the orbit motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-orbit-portal state="thinking"></orbux-orbit-portal>

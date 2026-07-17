@@ -2,7 +2,7 @@
 
 # Pulse Helix
 
-A helix loader with a pulse motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Helix geometry driven by the pulse motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-pulse-helix state="thinking"></orbux-pulse-helix>

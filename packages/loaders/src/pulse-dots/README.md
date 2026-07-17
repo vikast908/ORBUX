@@ -1,6 +1,6 @@
 # Pulse Dots
 
-Three breathing dots — the dependable, dependency-free "thinking" indicator.
+Three breathing dots form a small dependency-free thinking indicator.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
 - **Progress:** not supported

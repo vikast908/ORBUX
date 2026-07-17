@@ -2,7 +2,7 @@
 
 # Fold Cascade
 
-A cascade loader with a fold motion topology. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
+Cascade geometry driven by the fold motion recipe. Edit the catalog definition in `../recipe-catalog.json` and the shared implementation in `../generated-loader.ts`.
 
 ```html
 <orbux-fold-cascade state="thinking"></orbux-fold-cascade>
