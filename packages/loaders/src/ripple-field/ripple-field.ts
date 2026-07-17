@@ -1,4 +1,11 @@
-import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';
+import {
+  type AgentState,
+  Canvas2DElement,
+  clamp,
+  lerp,
+  noise1D,
+  type OrbuxFrameInfo,
+} from '@orbux/core';
 
 const TAU = Math.PI * 2;
 
@@ -32,10 +39,6 @@ export class OrbuxRippleField extends Canvas2DElement {
   #acc = 0;
   #cur: Tune = { ...STATE_TUNE.thinking };
 
-  protected override keepAnimating(): boolean {
-    return true;
-  }
-
   protected override setup(): void {
     this.#rings = [
       { radius: 0.18, width: this.#cur.width },
@@ -48,7 +51,8 @@ export class OrbuxRippleField extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = STATE_TUNE[info.state];
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#cur.rate = lerp(this.#cur.rate, t.rate, k);
     this.#cur.speed = lerp(this.#cur.speed, t.speed, k);
     this.#cur.width = lerp(this.#cur.width, t.width, k);
@@ -82,8 +86,9 @@ export class OrbuxRippleField extends Canvas2DElement {
 
     this.clear();
     ctx.lineCap = 'round';
-    for (const ring of this.#rings) {
-      const jitter = info.state === 'error' ? (Math.random() - 0.5) * maxR * 0.04 : 0;
+    for (const [index, ring] of this.#rings.entries()) {
+      const jitter =
+        info.state === 'error' ? noise1D(index + 1, info.elapsed * 10) * maxR * 0.02 : 0;
       ctx.beginPath();
       ctx.arc(cx + jitter, cy + jitter, ring.radius * maxR, 0, TAU);
       ctx.strokeStyle = ringColor;

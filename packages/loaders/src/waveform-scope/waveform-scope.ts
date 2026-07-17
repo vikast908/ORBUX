@@ -1,4 +1,4 @@
-import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';
+import { type AgentState, Canvas2DElement, lerp, noise1D, type OrbuxFrameInfo } from '@orbux/core';
 
 interface Tune {
   amp: number; // amplitude fraction
@@ -27,15 +27,12 @@ const STATE_TUNE: Record<AgentState, Tune> = {
 export class OrbuxWaveformScope extends Canvas2DElement {
   #cur: Tune = { ...STATE_TUNE.thinking };
 
-  protected override keepAnimating(): boolean {
-    return true;
-  }
-
   protected draw(info: OrbuxFrameInfo): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = STATE_TUNE[info.state];
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#cur.amp = lerp(this.#cur.amp, t.amp, k);
     this.#cur.freq = lerp(this.#cur.freq, t.freq, k);
     this.#cur.harm = lerp(this.#cur.harm, t.harm, k);
@@ -81,7 +78,9 @@ export class OrbuxWaveformScope extends Canvas2DElement {
       let v = Math.sin(phase);
       v += this.#cur.harm * Math.sin(phase * 2.3 + time * 2);
       if (this.#cur.square > 0) v = lerp(v, Math.sign(Math.sin(phase)), this.#cur.square);
-      if (this.#cur.erratic > 0) v += (Math.random() - 0.5) * this.#cur.erratic * 2;
+      if (this.#cur.erratic > 0) {
+        v += noise1D(i + 1, info.elapsed * 12) * this.#cur.erratic;
+      }
       // window the ends so the trace tapers to the axis
       const window = Math.sin(nx * Math.PI);
       const y = cy - v * this.#cur.amp * (h * 0.42) * window;

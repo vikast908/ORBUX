@@ -30,15 +30,22 @@ svg { inline-size: 100%; block-size: 100%; overflow: visible; }
 :host([data-state="tool-calling"]) { --_dur: 0.9s; }
 :host([data-state="idle"]),
 :host([data-state="waiting"])      { --_dur: 4.5s; }
+:host([data-state="idle"]) .comet,
+:host([data-state="waiting"]) .comet { animation: none; opacity: .42; }
 
-:host([data-state="done"]) .comet { opacity: 0; }
+:host([data-state="done"]) .comet { opacity: 0; animation:none; }
 :host([data-state="done"]) .track { stroke: var(--orbux-color-success, #22c55e); }
 
-:host([data-state="error"]) .comet { stroke: var(--orbux-color-error, #ef4444); filter: drop-shadow(0 0 5px var(--orbux-color-error, #ef4444)); }
+:host([data-state="error"]) .comet { stroke: var(--orbux-color-error, #ef4444); filter: drop-shadow(0 0 5px var(--orbux-color-error, #ef4444)); animation:orbux-comet-error 200ms ease-out 1; }
 :host([data-state="error"]) .track { stroke: color-mix(in srgb, var(--orbux-color-error, #ef4444) 30%, transparent); }
+@keyframes orbux-comet-error { to { stroke-dashoffset:-52; } }
+:host([data-settled="true"]) .comet { animation:none; }
 
 :host([data-paused="true"]) .comet { animation-play-state: paused; }
 :host([data-reduced-motion="true"]) .comet { animation: none !important; }
+:host([data-reduced-motion="true"][data-state="streaming"]) .comet { stroke-dasharray:72 228; }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .track { stroke-dasharray:18 8; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .comet { opacity:.35; }
 `;
 
 export class OrbuxCometTrack extends OrbuxElement {

@@ -47,6 +47,8 @@ const STYLES = /* css */ `
 :host([data-state="tool-calling"]) .dot { border-radius: 22%; }
 :host([data-state="idle"])         { --_dur: 3s; }
 :host([data-state="waiting"])      { --_dur: 2.4s; }
+:host([data-state="idle"]) .dot,
+:host([data-state="waiting"]) .dot { animation:none;opacity:.5;transform:scale(.7); }
 
 :host([data-state="done"]) .dot {
   animation: none;
@@ -54,7 +56,7 @@ const STYLES = /* css */ `
   opacity: 1;
   background: var(--orbux-color-success, #22c55e);
 }
-:host([data-state="done"]) .dots { animation: orbux-bloom 0.45s ease forwards; }
+:host([data-state="done"]) .dots { animation: orbux-bloom 220ms ease-out forwards; }
 
 :host([data-state="error"]) .dot {
   animation: none;
@@ -62,7 +64,8 @@ const STYLES = /* css */ `
   opacity: 0.95;
   background: var(--orbux-color-error, #ef4444);
 }
-:host([data-state="error"]) .dots { animation: orbux-shake 0.42s ease; }
+:host([data-state="error"]) .dots { animation: orbux-shake 200ms ease-out; }
+:host([data-settled="true"]) .dots { animation:none; }
 
 @keyframes orbux-bloom { from { transform: scale(0.7); } to { transform: scale(1); } }
 @keyframes orbux-shake {
@@ -79,6 +82,10 @@ const STYLES = /* css */ `
   opacity: 0.85;
 }
 :host([data-reduced-motion="true"]) .dots { animation: none !important; transform: none; }
+:host([data-reduced-motion="true"][data-state="thinking"]) .dot:nth-child(2) { transform: scale(.72); }
+:host([data-reduced-motion="true"][data-state="streaming"]) .dot { opacity: 1; }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .dot { border-radius: 22%; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .dot:nth-child(2) { opacity: .35; }
 `;
 
 export class OrbuxPulseDots extends OrbuxElement {

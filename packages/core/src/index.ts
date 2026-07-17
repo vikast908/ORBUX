@@ -1,6 +1,13 @@
 export { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
 export { Canvas2DElement } from './canvas-element.js';
-export { clamp, lerp, onReducedMotionChange, prefersReducedMotion } from './motion.js';
+export {
+  clamp,
+  damp,
+  lerp,
+  noise1D,
+  onReducedMotionChange,
+  prefersReducedMotion,
+} from './motion.js';
 export { parseColor, ShaderElement } from './shader-element.js';
 export {
   ACTIVE_STATES,

@@ -73,6 +73,10 @@ const STYLES = /* css */ `
 :host([data-state="tool-calling"]) { --_dur: 0.85s; --_inset: 20%; }
 :host([data-state="idle"])         { --_dur: 4.5s; }
 :host([data-state="waiting"])      { --_dur: 3.6s; }
+:host([data-state="idle"]) .orbit,
+:host([data-state="idle"]) .trail,
+:host([data-state="waiting"]) .orbit,
+:host([data-state="waiting"]) .trail { animation: none; }
 :host([data-state="idle"]) .stage,
 :host([data-state="waiting"]) .stage { opacity: 0.7; }
 
@@ -87,13 +91,14 @@ const STYLES = /* css */ `
 
 :host([data-state="error"]) .orbit { animation: none; }
 :host([data-state="error"]) .trail { opacity: 0; }
-:host([data-state="error"]) .stage { animation: orbux-orbit-jitter 0.4s ease-in-out infinite; }
+:host([data-state="error"]) .stage { animation: orbux-orbit-jitter 200ms ease-out 1; }
 :host([data-state="error"]) .ring { border-color: color-mix(in srgb, var(--orbux-color-error, #ef4444) 65%, transparent); }
 :host([data-state="error"]) .sat,
 :host([data-state="error"]) .core {
   background: var(--orbux-color-error, #ef4444);
   box-shadow: 0 0 10px var(--orbux-color-error, #ef4444);
 }
+:host([data-settled="true"]) .stage { animation:none; }
 
 /* ---- run state ---- */
 :host([data-paused="true"]) .orbit,
@@ -102,6 +107,9 @@ const STYLES = /* css */ `
 :host([data-reduced-motion="true"]) .orbit,
 :host([data-reduced-motion="true"]) .trail,
 :host([data-reduced-motion="true"]) .stage { animation: none !important; }
+:host([data-reduced-motion="true"][data-state="streaming"]) .trail { display:block;opacity:1; }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) { --_inset:20%; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .sat { opacity:.35; }
 `;
 
 export class OrbuxOrbitRing extends OrbuxElement {

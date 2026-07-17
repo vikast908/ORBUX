@@ -26,6 +26,30 @@ export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+/**
+ * Exponential interpolation with a time-based rate.
+ *
+ * Unlike a per-frame lerp, this produces the same result at 60 Hz and 144 Hz.
+ * `rate` is the response strength per second; larger values settle faster.
+ */
+export function damp(current: number, target: number, rate: number, dt: number): number {
+  if (dt <= 0) return current;
+  return lerp(current, target, 1 - Math.exp(-Math.max(0, rate) * dt));
+}
+
+/** Deterministic, smoothly interpolated one-dimensional noise in the range -1..1. */
+export function noise1D(seed: number, time: number): number {
+  const start = Math.floor(time);
+  const fraction = time - start;
+  const smooth = fraction * fraction * (3 - 2 * fraction);
+  return lerp(hashNoise(seed, start), hashNoise(seed, start + 1), smooth);
+}
+
+function hashNoise(seed: number, sample: number): number {
+  const value = Math.sin(sample * 12.9898 + seed * 78.233) * 43758.5453;
+  return (value - Math.floor(value)) * 2 - 1;
+}
+
 /** Clamp a number to a range. */
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));

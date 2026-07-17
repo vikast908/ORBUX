@@ -9,7 +9,8 @@
   },
   "sideEffects": true,
   "files": [
-    "dist"
+    "dist",
+    "preflight.css"
   ],
   "exports": {
     ".": {
@@ -27,6 +28,10 @@
     "./breathing-ring": {
       "types": "./dist/breathing-ring/breathing-ring.d.ts",
       "default": "./dist/breathing-ring/breathing-ring.js"
+    },
+    "./button-spinner": {
+      "types": "./dist/button-spinner/button-spinner.d.ts",
+      "default": "./dist/button-spinner/button-spinner.js"
     },
     "./comet-track": {
       "types": "./dist/comet-track/comet-track.d.ts",
@@ -80,6 +85,10 @@
       "types": "./dist/pulse-orb/pulse-orb.d.ts",
       "default": "./dist/pulse-orb/pulse-orb.js"
     },
+    "./progress-bar": {
+      "types": "./dist/progress-bar/progress-bar.d.ts",
+      "default": "./dist/progress-bar/progress-bar.js"
+    },
     "./radar-ping": {
       "types": "./dist/radar-ping/radar-ping.d.ts",
       "default": "./dist/radar-ping/radar-ping.js"
@@ -92,6 +101,11 @@
       "types": "./dist/shimmer-lines/shimmer-lines.d.ts",
       "default": "./dist/shimmer-lines/shimmer-lines.js"
     },
+    "./skeleton-stack": {
+      "types": "./dist/skeleton-stack/skeleton-stack.d.ts",
+      "default": "./dist/skeleton-stack/skeleton-stack.js"
+    },
+    "./preflight.css": "./preflight.css",
     "./typing-caret": {
       "types": "./dist/typing-caret/typing-caret.d.ts",
       "default": "./dist/typing-caret/typing-caret.js"

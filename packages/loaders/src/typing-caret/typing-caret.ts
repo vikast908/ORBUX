@@ -55,15 +55,20 @@ const STYLES = /* css */ `
 :host([data-state="idle"]) .dots,
 :host([data-state="waiting"]) .dots { opacity: 0.25; }
 :host([data-state="tool-calling"]) { --_dur: 0.9s; }
+:host([data-state="idle"]) .caret,
+:host([data-state="idle"]) .dots i,
+:host([data-state="waiting"]) .caret,
+:host([data-state="waiting"]) .dots i { animation:none; }
 
 :host([data-state="done"]) .typing { opacity: 0; transform: scale(0.97); }
 :host([data-state="done"]) .caret,
 :host([data-state="done"]) .dots i { animation: none; }
 :host([data-state="done"]) .check { opacity: 1; transform: scale(1); }
-:host([data-state="done"]) .check path { animation: orbux-draw 0.4s ease forwards; }
+:host([data-state="done"]) .check path { animation: orbux-draw 220ms ease-out forwards; }
 
 :host([data-state="error"]) .caret { background: var(--orbux-color-error, #ef4444); }
 :host([data-state="error"]) .dots i { background: var(--orbux-color-error, #ef4444); animation: none; transform: none; opacity: 0.9; }
+:host([data-settled="true"]) .check path { animation: none; stroke-dashoffset: 0; }
 
 :host([data-paused="true"]) .caret,
 :host([data-paused="true"]) .dots i { animation-play-state: paused; }
@@ -74,6 +79,9 @@ const STYLES = /* css */ `
 :host([data-reduced-motion="true"]) .typing,
 :host([data-reduced-motion="true"]) .check { transition: opacity 100ms ease-out; transform: none; }
 :host([data-reduced-motion="true"]) .check path { animation: none !important; stroke-dashoffset: 0; }
+:host([data-reduced-motion="true"][data-state="streaming"]) .dots { gap: 4%; }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .dots i { border-radius: 22%; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .caret { opacity: .35; }
 `;
 
 export class OrbuxTypingCaret extends OrbuxElement {

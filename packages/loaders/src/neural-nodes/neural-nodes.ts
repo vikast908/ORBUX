@@ -1,4 +1,4 @@
-import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';
+import { type AgentState, Canvas2DElement, lerp, noise1D, type OrbuxFrameInfo } from '@orbux/core';
 
 const TAU = Math.PI * 2;
 
@@ -45,10 +45,6 @@ export class OrbuxNeuralNodes extends Canvas2DElement {
   #spawnAcc = 0;
   #cur: Tune = { ...STATE_TUNE.thinking };
 
-  protected override keepAnimating(): boolean {
-    return true;
-  }
-
   protected override setup(): void {
     // 1 center node + 6 ring nodes
     this.#nodes = [{ x: 0.5, y: 0.5, glow: 0 }];
@@ -71,7 +67,8 @@ export class OrbuxNeuralNodes extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx || this.#nodes.length === 0) return;
     const t = STATE_TUNE[info.state];
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#cur.rate = lerp(this.#cur.rate, t.rate, k);
     this.#cur.speed = lerp(this.#cur.speed, t.speed, k);
     this.#cur.base = lerp(this.#cur.base, t.base, k);
@@ -131,7 +128,7 @@ export class OrbuxNeuralNodes extends Canvas2DElement {
       const a = this.#nodes[e.a];
       const b = this.#nodes[e.b];
       if (!a || !b) continue;
-      const flicker = info.state === 'error' && Math.random() < 0.12 ? 0 : 1;
+      const flicker = info.state === 'error' && noise1D(i + 1, info.elapsed * 9) > 0.72 ? 0 : 1;
       ctx.globalAlpha = this.#cur.base * flicker;
       ctx.strokeStyle = edgeColor;
       if (info.state === 'error') ctx.setLineDash([r * 0.03, r * 0.03]);

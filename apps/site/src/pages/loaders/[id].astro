@@ -80,11 +80,13 @@ const deps = Object.entries(loader.dependencies);
                 loader.supportsProgress && (
                   <tr>
                     <td><code>progress</code></td><td>number (0–1)</td>
-                    <td>Determinate progress; draws a ring.</td>
+                    <td>Determinate progress from 0 to 1.</td>
                   </tr>
                 )
               }
               <tr><td><code>size</code></td><td>CSS length</td><td>Overall square size.</td></tr>
+              <tr><td><code>--orbux-width</code></td><td>CSS length</td><td>Optional inline-size override.</td></tr>
+              <tr><td><code>--orbux-height</code></td><td>CSS length</td><td>Optional block-size override.</td></tr>
               <tr><td><code>speed</code></td><td>number</td><td>Animation speed multiplier (1 = default).</td></tr>
               <tr><td><code>label</code></td><td>string</td><td>Accessible label (defaults per state).</td></tr>
               <tr><td><code>paused</code></td><td>boolean</td><td>Freeze the animation.</td></tr>
@@ -92,7 +94,7 @@ const deps = Object.entries(loader.dependencies);
           </table>
           <p class="detail-note">
             Respects <code class="inline-code">prefers-reduced-motion</code>, exposes
-            <code class="inline-code">role="status"</code> with a live label, and auto-pauses when
+            status/progressbar semantics with a live label, and auto-pauses when
             offscreen or the tab is hidden.
           </p>
         </section>

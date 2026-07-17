@@ -33,6 +33,8 @@ const STYLES = /* css */ `
 :host([data-state="streaming"]) { --_dur: 0.85s; }
 :host([data-state="idle"]),
 :host([data-state="waiting"])   { --_dur: 2.6s; }
+:host([data-state="idle"]) .grid i,
+:host([data-state="waiting"]) .grid i { animation: none; opacity: .5; transform:scale(.7); }
 :host([data-state="tool-calling"]) { --_dur: 1s; }
 :host([data-state="tool-calling"]) .grid i {
   animation-delay: calc(var(--_dur) * var(--p, 0) * 0.5 * var(--orbux-speed-scale));
@@ -47,11 +49,19 @@ const STYLES = /* css */ `
 :host([data-state="error"]) { --_dur: 0.5s; }
 :host([data-state="error"]) .grid i {
   background: var(--orbux-color-error, #ef4444);
+  animation: none;
   animation-delay: 0s;
 }
+:host([data-state="error"]) .grid { animation:orbux-dg-error 200ms ease-out 1; }
+@keyframes orbux-dg-error { 35% { transform:translateX(-5%); } 70% { transform:translateX(5%); } }
+:host([data-settled="true"]) .grid { animation:none; }
 
 :host([data-paused="true"]) .grid i { animation-play-state: paused; }
 :host([data-reduced-motion="true"]) .grid i { animation: none !important; transform: none; opacity: 0.8; }
+:host([data-reduced-motion="true"][data-state="thinking"]) .grid i:nth-child(even) { opacity:.45; }
+:host([data-reduced-motion="true"][data-state="streaming"]) .grid i { opacity:1; }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .grid i { border-radius:22%; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .grid i:nth-child(n+7) { opacity:.25; }
 `;
 
 export class OrbuxDotGrid extends OrbuxElement {

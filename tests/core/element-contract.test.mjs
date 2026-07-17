@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { Window } from 'happy-dom';
+
+const window = new Window({ url: 'https://orbux.test/' });
+Object.assign(globalThis, {
+  window,
+  document: window.document,
+  HTMLElement: window.HTMLElement,
+  CustomEvent: window.CustomEvent,
+  customElements: window.customElements,
+  getComputedStyle: window.getComputedStyle.bind(window),
+  requestAnimationFrame: window.requestAnimationFrame.bind(window),
+  cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
+});
+
+const { OrbuxElement } = await import('../../packages/core/dist/index.js');
+
+class ContractLoader extends OrbuxElement {
+  build() {
+    this.shadowRoot.append(document.createElement('span'));
+  }
+}
+
+customElements.define('orbux-contract-loader', ContractLoader);
+
+class LoopContractLoader extends OrbuxElement {
+  usesRenderLoop = true;
+  staticRenders = 0;
+  build() {
+    this.shadowRoot.append(document.createElement('span'));
+  }
+  renderStatic() {
+    this.staticRenders++;
+  }
+}
+
+customElements.define('orbux-loop-contract-loader', LoopContractLoader);
+
+function mount() {
+  const element = document.createElement('orbux-contract-loader');
+  document.body.append(element);
+  return element;
+}
+
+test('reflects state activity through aria-busy', () => {
+  const element = mount();
+
+  element.state = 'thinking';
+  assert.equal(element.getAttribute('role'), 'status');
+  assert.equal(element.getAttribute('aria-busy'), 'true');
+
+  element.state = 'waiting';
+  assert.equal(element.getAttribute('aria-busy'), 'false');
+  element.remove();
+});
+
+test('uses determinate progressbar semantics only while progress is set', () => {
+  const element = mount();
+
+  element.progress = 0.42;
+  assert.equal(element.getAttribute('role'), 'progressbar');
+  assert.equal(element.getAttribute('aria-valuemin'), '0');
+  assert.equal(element.getAttribute('aria-valuemax'), '100');
+  assert.equal(element.getAttribute('aria-valuenow'), '42');
+
+  element.progress = null;
+  assert.equal(element.getAttribute('role'), 'status');
+  assert.equal(element.hasAttribute('aria-valuenow'), false);
+  element.remove();
+});
+
+test('does not overwrite consumer-owned role or live-region behavior', () => {
+  const element = mount();
+  element.setAttribute('role', 'img');
+  element.setAttribute('aria-live', 'assertive');
+
+  element.progress = 0.5;
+
+  assert.equal(element.getAttribute('role'), 'img');
+  assert.equal(element.getAttribute('aria-live'), 'assertive');
+  element.remove();
+});
+
+test('repaints a stopped render-loop loader when progress changes', () => {
+  const element = document.createElement('orbux-loop-contract-loader');
+  element.setAttribute('paused', '');
+  document.body.append(element);
+  const before = element.staticRenders;
+
+  element.progress = 0.75;
+
+  assert.ok(element.staticRenders > before);
+  element.remove();
+});
+
+test('offers an explicit theme refresh event contract', () => {
+  const element = mount();
+  let refreshes = 0;
+  element.addEventListener('orbux:themerefresh', () => refreshes++);
+
+  element.refreshTheme();
+
+  assert.equal(refreshes, 1);
+  element.remove();
+});
+
+test('marks terminal states settled after their one-shot transition', async () => {
+  const element = mount();
+  element.state = 'done';
+  assert.equal(element.hasAttribute('data-settled'), false);
+
+  await new Promise((resolve) => setTimeout(resolve, 270));
+
+  assert.equal(element.getAttribute('data-settled'), 'true');
+  element.remove();
+});

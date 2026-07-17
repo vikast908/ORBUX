@@ -16,7 +16,7 @@ import Base from '../layouts/Base.astro';
     <p>
       Every OrbUX loader is a standard Web Component. It works in React, Vue, Svelte, Angular, or
       plain HTML with no wrapper, and shares one contract regardless of whether it's drawn with CSS,
-      Canvas, WebGL, or Lottie.
+      Canvas, or WebGL. Lottie is a future tier, not a current runtime dependency.
     </p>
 
     <h2>Quick start</h2>
@@ -64,20 +64,30 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-theme">Copy</button>
       <pre id="doc-theme">{`orbux-pulse-orb {
   --orbux-size: 160px;
+  --orbux-width: 160px; /* optional rectangular override */
+  --orbux-height: 72px;
   --orbux-color: #6366f1;
   --orbux-color-2: #a855f7;
   --orbux-color-success: #22c55e;
   --orbux-color-error: #ef4444;
+  --orbux-color-progress: #38bdf8;
 }`}</pre>
     </div>
 
     <h2>Accessibility &amp; performance</h2>
     <ul>
       <li>Respects <code>prefers-reduced-motion</code> (swaps to a minimal / static presentation).</li>
-      <li>Sets <code>role="status"</code> with a live, state-derived <code>aria-label</code>.</li>
+      <li>Sets <code>role="status"</code>, <code>aria-busy</code>, and a state-derived label.</li>
+      <li>Determinate loaders switch to <code>role="progressbar"</code> with percentage values.</li>
       <li>Auto-pauses when scrolled offscreen or the browser tab is hidden.</li>
       <li>WebGL loaders clamp device-pixel-ratio and render a single static frame when paused.</li>
     </ul>
+    <p>
+      If a theme changes on an ancestor, call <code>loader.refreshTheme()</code> or dispatch
+      <code>orbux:themechange</code> on <code>window</code>. Import
+      <code>@orbux/loaders/preflight.css</code> to reserve loader dimensions before custom elements
+      upgrade.
+    </p>
 
     <h2>Framework notes</h2>
     <p>

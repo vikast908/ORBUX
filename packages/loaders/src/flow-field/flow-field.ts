@@ -1,4 +1,11 @@
-import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';
+import {
+  type AgentState,
+  Canvas2DElement,
+  clamp,
+  lerp,
+  noise1D,
+  type OrbuxFrameInfo,
+} from '@orbux/core';
 
 const TAU = Math.PI * 2;
 
@@ -6,6 +13,7 @@ interface Particle {
   x: number;
   y: number;
   tint: number;
+  seed: number;
 }
 
 interface Tune {
@@ -34,10 +42,6 @@ export class OrbuxFlowField extends Canvas2DElement {
   #particles: Particle[] = [];
   #cur: Tune = { ...STATE_TUNE.thinking };
 
-  protected override keepAnimating(): boolean {
-    return true;
-  }
-
   protected override setup(): void {
     this.#seed();
   }
@@ -51,6 +55,7 @@ export class OrbuxFlowField extends Canvas2DElement {
       x: Math.random() * this.width,
       y: Math.random() * this.height,
       tint: i % 2,
+      seed: i + 1,
     }));
   }
 
@@ -67,7 +72,8 @@ export class OrbuxFlowField extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = STATE_TUNE[info.state];
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#cur.speed = lerp(this.#cur.speed, t.speed, k);
     this.#cur.pull = lerp(this.#cur.pull, t.pull, k);
     this.#cur.turb = lerp(this.#cur.turb, t.turb, k);
@@ -105,8 +111,8 @@ export class OrbuxFlowField extends Canvas2DElement {
         vy += (0.5 - ny) * this.#cur.pull * 3;
       }
       if (this.#cur.turb > 0) {
-        vx += (Math.random() - 0.5) * this.#cur.turb * 2;
-        vy += (Math.random() - 0.5) * this.#cur.turb * 2;
+        vx += noise1D(p.seed, info.elapsed * 7) * this.#cur.turb;
+        vy += noise1D(p.seed + 1000, info.elapsed * 7) * this.#cur.turb;
       }
       p.x += vx * spd * info.dt;
       p.y += vy * spd * info.dt;

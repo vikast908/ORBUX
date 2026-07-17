@@ -1,0 +1,254 @@
+#!/usr/bin/env node
+import { spawn } from 'node:child_process';
+import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+
+const BASE_URL = process.env.ORBUX_BASE_URL ?? 'http://127.0.0.1:4321';
+const expectedLoaders = 25;
+const expectedWebgl = 6;
+const expectedProgress = 6;
+
+const chrome = await findChrome();
+await assertReachable(`${BASE_URL}/lab`);
+
+await runPass('normal', []);
+await runPass('reduced fallback', ['--disable-webgl', '--force-prefers-reduced-motion=reduce']);
+console.log('\x1b[32m✔ browser: loader lab contract verified\x1b[0m');
+
+async function runPass(name, extraArgs) {
+  const profile = await mkdtemp(path.join(os.tmpdir(), 'orbux-browser-'));
+  const child = spawn(
+    chrome,
+    [
+      '--headless=new',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--remote-debugging-port=0',
+      `--user-data-dir=${profile}`,
+      '--window-size=1440,1200',
+      ...extraArgs,
+    ],
+    { stdio: 'ignore', windowsHide: true },
+  );
+
+  try {
+    const port = await waitForPort(profile);
+    const target = await fetch(
+      `http://127.0.0.1:${port}/json/new?${encodeURIComponent(`${BASE_URL}/lab`)}`,
+      { method: 'PUT' },
+    ).then((response) => response.json());
+    const client = createClient(target.webSocketDebuggerUrl);
+    await client.ready;
+    const errors = [];
+    client.on('Runtime.exceptionThrown', (event) => {
+      errors.push(event.exceptionDetails?.text ?? 'Uncaught browser exception');
+    });
+    client.on('Runtime.consoleAPICalled', (event) => {
+      if (event.type === 'error') errors.push(event.args?.map((arg) => arg.value).join(' '));
+    });
+    await client.send('Runtime.enable');
+    await client.send('Page.enable');
+    await waitForDocument(client);
+
+    const result = await evaluate(
+      client,
+      `(async () => {
+        const elements = [...document.querySelectorAll('[data-lab-loader]')];
+        const progress = elements.filter((element) => element.hasAttribute('data-progress-capable'));
+        const states = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
+        const reflectedStates = {};
+        for (const state of states) {
+          for (const element of elements) element.setAttribute('state', state);
+          await new Promise((resolve) => setTimeout(resolve, 30));
+          reflectedStates[state] = elements.filter((element) => element.getAttribute('data-state') === state).length;
+        }
+        for (const element of progress) element.setAttribute('progress', '0.64');
+        for (const element of elements) element.setAttribute('state', 'done');
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        const settledDone = elements.filter((element) => element.getAttribute('data-settled') === 'true').length;
+        for (const element of elements) element.setAttribute('state', 'error');
+        window.dispatchEvent(new Event('orbux:themechange'));
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        let contextRecovery = null;
+        const glCanvas = elements.map((element) => element.shadowRoot?.querySelector('canvas[part="canvas"]')).find((canvas) => canvas?.getContext('webgl'));
+        const extension = glCanvas?.getContext('webgl')?.getExtension('WEBGL_lose_context');
+        if (extension) {
+          extension.loseContext();
+          await new Promise((resolve) => setTimeout(resolve, 60));
+          extension.restoreContext();
+          await new Promise((resolve) => setTimeout(resolve, 180));
+          contextRecovery = glCanvas.isConnected && glCanvas.getContext('webgl') != null;
+        }
+        return {
+          count: elements.length,
+          shadowCount: elements.filter((element) => element.shadowRoot?.childElementCount).length,
+          progressCount: progress.length,
+          progressAria: progress.filter((element) => element.getAttribute('role') === 'progressbar' && element.getAttribute('aria-valuenow') === '64').length,
+          reflectedStates,
+          settledDone,
+          settled: elements.filter((element) => element.getAttribute('data-settled') === 'true').length,
+          reduced: elements.filter((element) => element.getAttribute('data-reduced-motion') === 'true').length,
+          fallback: elements.filter((element) => element.shadowRoot?.querySelector('[part="fallback"]')).length,
+          canvasParts: elements.filter((element) => element.shadowRoot?.querySelector('canvas[part="canvas"]')).length,
+          contextRecovery,
+        };
+      })()`,
+    );
+
+    assert(
+      result.count === expectedLoaders,
+      `${name}: expected ${expectedLoaders} loaders, got ${result.count}`,
+    );
+    assert(
+      result.shadowCount === expectedLoaders,
+      `${name}: ${result.shadowCount} loaders rendered`,
+    );
+    assert(result.progressCount === expectedProgress, `${name}: progress metadata count drifted`);
+    assert(result.progressAria === expectedProgress, `${name}: determinate ARIA contract failed`);
+    assert(
+      Object.values(result.reflectedStates).every((count) => count === expectedLoaders),
+      `${name}: not every state reflected across the catalog`,
+    );
+    assert(result.settledDone === expectedLoaders, `${name}: done states did not settle`);
+    assert(result.settled === expectedLoaders, `${name}: terminal states did not settle`);
+    if (extraArgs.includes('--force-prefers-reduced-motion=reduce')) {
+      assert(result.reduced === expectedLoaders, `${name}: reduced motion was not reflected`);
+      assert(result.fallback === expectedWebgl, `${name}: WebGL fallbacks were not rendered`);
+    } else {
+      assert(result.canvasParts >= 5, `${name}: canvas parts are missing`);
+      assert(result.contextRecovery !== false, `${name}: WebGL context did not recover`);
+    }
+    assert(errors.length === 0, `${name}: ${errors.join('; ')}`);
+    client.close();
+    console.log(`  ✔ ${name}`);
+  } finally {
+    child.kill();
+    await delay(250);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        await rm(profile, { recursive: true, force: true });
+        break;
+      } catch (error) {
+        if (error?.code !== 'EBUSY' || attempt === 4) {
+          console.warn(`Could not remove temporary Chrome profile: ${error.message}`);
+          break;
+        }
+        await delay(200);
+      }
+    }
+  }
+}
+
+function createClient(url) {
+  const socket = new WebSocket(url);
+  let nextId = 1;
+  const pending = new Map();
+  const listeners = new Map();
+  const ready = new Promise((resolve, reject) => {
+    socket.addEventListener('open', resolve, { once: true });
+    socket.addEventListener('error', reject, { once: true });
+  });
+  socket.addEventListener('message', (message) => {
+    const payload = JSON.parse(message.data);
+    if (payload.id) {
+      const entry = pending.get(payload.id);
+      if (!entry) return;
+      pending.delete(payload.id);
+      if (payload.error) entry.reject(new Error(payload.error.message));
+      else entry.resolve(payload.result);
+      return;
+    }
+    for (const listener of listeners.get(payload.method) ?? []) listener(payload.params ?? {});
+  });
+  return {
+    ready,
+    send(method, params = {}) {
+      const id = nextId++;
+      socket.send(JSON.stringify({ id, method, params }));
+      return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+    },
+    on(method, listener) {
+      const entries = listeners.get(method) ?? [];
+      entries.push(listener);
+      listeners.set(method, entries);
+    },
+    close() {
+      socket.close();
+    },
+  };
+}
+
+async function evaluate(client, expression) {
+  const response = await client.send('Runtime.evaluate', {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (response.exceptionDetails) throw new Error(response.exceptionDetails.text);
+  return response.result.value;
+}
+
+async function waitForDocument(client) {
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const ready = await evaluate(
+      client,
+      'document.readyState === "complete" && customElements.get("orbux-pulse-dots") != null',
+    );
+    if (ready) return;
+    await delay(50);
+  }
+  throw new Error('Browser page did not become ready');
+}
+
+async function waitForPort(profile) {
+  const file = path.join(profile, 'DevToolsActivePort');
+  for (let attempt = 0; attempt < 100; attempt++) {
+    try {
+      const [port] = (await readFile(file, 'utf8')).split(/\r?\n/);
+      if (port) return Number(port);
+    } catch {}
+    await delay(50);
+  }
+  throw new Error('Chrome did not expose a DevTools port');
+}
+
+async function findChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    process.platform === 'win32'
+      ? path.join(process.env.PROGRAMFILES ?? '', 'Google/Chrome/Application/chrome.exe')
+      : null,
+    process.platform === 'win32'
+      ? path.join(process.env['PROGRAMFILES(X86)'] ?? '', 'Google/Chrome/Application/chrome.exe')
+      : null,
+    process.platform === 'win32'
+      ? path.join(process.env.LOCALAPPDATA ?? '', 'Google/Chrome/Application/chrome.exe')
+      : null,
+    process.platform === 'darwin'
+      ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+      : null,
+    process.platform === 'linux' ? '/usr/bin/google-chrome' : null,
+    process.platform === 'linux' ? '/usr/bin/chromium' : null,
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    try {
+      await access(candidate);
+      return candidate;
+    } catch {}
+  }
+  throw new Error('Chrome not found. Set CHROME_PATH to run browser verification.');
+}
+
+async function assertReachable(url) {
+  const response = await fetch(url);
+  assert(response.ok, `${url} returned ${response.status}`);
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}

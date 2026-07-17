@@ -1,4 +1,4 @@
-import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
 
 const FRAG = /* glsl */ `
 precision highp float;
@@ -7,7 +7,9 @@ uniform float uTime;
 uniform vec3  uColorA;   // highlight tint
 uniform vec3  uColorB;   // dark base metal
 uniform float uActivity;
+uniform float uState;
 uniform float uProgress;
+uniform vec3  uProgressColor;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){
@@ -35,11 +37,13 @@ void main(){
 
   vec3 outCol=col*body + uColorA*glow;
   float alpha=max(body,glow);
+  if(uState>3.5&&uState<4.5) alpha*=smoothstep(0.18,0.28,r);
+  if(uState>2.5&&uState<3.5) alpha*=0.78+0.22*step(0.3,abs(sin(atan(uv.y,uv.x)*4.0)));
   if(uProgress>=0.0){
-    float a01=(atan(uv.y,uv.x)+3.14159265)/6.2831853;
+    float a01=mod(atan(uv.x,uv.y)+6.2831853,6.2831853)/6.2831853;
     float ring=smoothstep(0.03,0.0,abs(r-0.96));
     float fill=ring*step(a01,uProgress);
-    outCol=mix(outCol, vec3(1.0), fill*0.9);
+    outCol=mix(outCol, uProgressColor, fill*0.9);
     alpha=max(alpha,fill);
   }
   gl_FragColor=vec4(outCol,alpha);
@@ -84,7 +88,8 @@ export class OrbuxLiquidMetal extends ShaderElement {
     } else {
       hi = this.cssColorRGB('--orbux-color', v.hi);
     }
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3.5;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#act = lerp(this.#act, v.act, k);
     for (let i = 0; i < 3; i++) this.#hi[i] = lerp(this.#hi[i] ?? 0, hi[i] ?? 0, k);
     gl.uniform3fv(this.uniform('uColorA'), this.#hi);

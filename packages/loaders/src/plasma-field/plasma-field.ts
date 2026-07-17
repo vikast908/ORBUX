@@ -1,4 +1,4 @@
-import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
 
 const FRAG = /* glsl */ `
 precision highp float;
@@ -7,6 +7,7 @@ uniform float uTime;
 uniform vec3  uColorA;
 uniform vec3  uColorB;
 uniform float uActivity;
+uniform float uState;
 
 void main(){
   vec2 p=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);
@@ -23,6 +24,8 @@ void main(){
   vec3 col=mix(uColorA, uColorB, m);
   col+=0.12*uActivity*sin(v*10.0);
   float vig=smoothstep(1.5,0.25,length(p));
+  if(uState>3.5&&uState<4.5) vig*=smoothstep(0.16,0.3,length(p));
+  if(uState>2.5&&uState<3.5) vig*=0.78+0.22*step(0.3,abs(sin(atan(p.y,p.x)*4.0)));
   gl_FragColor=vec4(col, vig);
 }
 `;
@@ -77,7 +80,8 @@ export class OrbuxPlasmaField extends ShaderElement {
       a = this.cssColorRGB('--orbux-color', v.a);
       b = this.cssColorRGB('--orbux-color-2', v.b);
     }
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3.5;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#act = lerp(this.#act, v.act, k);
     for (let i = 0; i < 3; i++) {
       this.#a[i] = lerp(this.#a[i] ?? 0, a[i] ?? 0, k);

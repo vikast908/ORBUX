@@ -25,6 +25,7 @@ function syncThemeControl(): void {
 
 syncThemeControl();
 themeQuery.addEventListener('change', syncThemeControl);
+themeQuery.addEventListener('change', () => window.dispatchEvent(new Event('orbux:themechange')));
 themeButton?.addEventListener('click', () => {
   const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
   document.documentElement.classList.add('is-theme-changing');
@@ -35,6 +36,7 @@ themeButton?.addEventListener('click', () => {
     // Keep the selected appearance for this page even if persistence is unavailable.
   }
   syncThemeControl();
+  window.dispatchEvent(new Event('orbux:themechange'));
   window.setTimeout(() => document.documentElement.classList.remove('is-theme-changing'), 260);
 });
 

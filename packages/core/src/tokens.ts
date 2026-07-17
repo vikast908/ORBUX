@@ -8,6 +8,10 @@
 export const ORBUX_TOKENS = {
   /** Overall square size of the loader (any CSS length). */
   size: '--orbux-size',
+  /** Inline size override for rectangular loaders. */
+  width: '--orbux-width',
+  /** Block size override for rectangular loaders. */
+  height: '--orbux-height',
   /** Animation speed multiplier (number, 1 = default). Set via the `speed` attribute. */
   speed: '--orbux-speed',
   /** Primary color. */
@@ -18,6 +22,8 @@ export const ORBUX_TOKENS = {
   success: '--orbux-color-success',
   /** Error color used for `error` cues. */
   error: '--orbux-color-error',
+  /** Color used by determinate progress indicators. */
+  progress: '--orbux-color-progress',
 } as const;
 
 export type OrbuxTokenName = (typeof ORBUX_TOKENS)[keyof typeof ORBUX_TOKENS];

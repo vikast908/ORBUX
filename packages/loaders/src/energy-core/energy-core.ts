@@ -1,4 +1,4 @@
-import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
 
 const FRAG = /* glsl */ `
 precision highp float;
@@ -7,7 +7,9 @@ uniform float uTime;
 uniform vec3  uColorA;   // outer / corona
 uniform vec3  uColorB;   // hot inner
 uniform float uActivity;
+uniform float uState;
 uniform float uProgress;
+uniform vec3  uProgressColor;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){
@@ -36,12 +38,14 @@ void main(){
   col+=vec3(core*0.85);
   float glow=smoothstep(1.25,0.0,r)*0.3*uActivity;
   float alpha=clamp(core + corona + glow, 0.0, 1.0);
+  if(uState>3.5&&uState<4.5) alpha*=smoothstep(0.16,0.27,r);
+  if(uState>2.5&&uState<3.5) alpha*=0.78+0.22*step(0.3,abs(sin(ang*4.0)));
 
   if(uProgress>=0.0){
-    float a01=(ang+3.14159265)/6.2831853;
+    float a01=mod(atan(uv.x,uv.y)+6.2831853,6.2831853)/6.2831853;
     float ring=smoothstep(0.03,0.0,abs(r-0.9));
     float f=ring*step(a01,uProgress);
-    col=mix(col, vec3(1.0), f*0.9);
+    col=mix(col, uProgressColor, f*0.9);
     alpha=max(alpha, f);
   }
   gl_FragColor=vec4(col, alpha);
@@ -95,7 +99,8 @@ export class OrbuxEnergyCore extends ShaderElement {
       a = this.cssColorRGB('--orbux-color', v.a);
       b = this.cssColorRGB('--orbux-color-2', v.b);
     }
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3.5;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#act = lerp(this.#act, v.act, k);
     for (let i = 0; i < 3; i++) {
       this.#a[i] = lerp(this.#a[i] ?? 0, a[i] ?? 0, k);

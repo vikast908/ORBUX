@@ -1,7 +1,10 @@
 import { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
 
 const CANVAS_STYLES = /* css */ `
-:host { inline-size: var(--orbux-size, 96px); block-size: var(--orbux-size, 96px); }
+:host {
+  inline-size: var(--orbux-width, var(--orbux-size, 96px));
+  block-size: var(--orbux-height, var(--orbux-size, 96px));
+}
 canvas { display: block; inline-size: 100%; block-size: 100%; }
 `;
 

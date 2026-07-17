@@ -1,4 +1,6 @@
 import { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
+import { damp } from './motion.js';
+import { AGENT_STATES } from './state.js';
 
 const VERT = /* glsl */ `
 attribute vec2 position;
@@ -6,7 +8,10 @@ void main() { gl_Position = vec4(position, 0.0, 1.0); }
 `;
 
 const GL_STYLES = /* css */ `
-:host { inline-size: var(--orbux-size, 140px); block-size: var(--orbux-size, 140px); }
+:host {
+  inline-size: var(--orbux-width, var(--orbux-size, 140px));
+  block-size: var(--orbux-height, var(--orbux-size, 140px));
+}
 canvas { display: block; inline-size: 100%; block-size: 100%; }
 `;
 
@@ -39,9 +44,24 @@ export abstract class ShaderElement extends OrbuxElement {
   #ro: ResizeObserver | null = null;
   #uniforms = new Map<string, WebGLUniformLocation | null>();
   #colorCache = new Map<string, [number, number, number] | null>();
+  #displayProgress = -1;
 
   protected build(): void {
     const canvas = document.createElement('canvas');
+    canvas.setAttribute('part', 'canvas');
+    canvas.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      this.gl = null;
+      this.program = null;
+      this.#uniforms.clear();
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      if (this.#initialiseContext(canvas)) {
+        this.#observeResize();
+        this.#resize();
+        this.renderStatic();
+      }
+    });
     const gl = (canvas.getContext('webgl', {
       alpha: true,
       premultipliedAlpha: false,
@@ -57,17 +77,7 @@ export abstract class ShaderElement extends OrbuxElement {
     this.gl = gl;
     this.program = program;
     this.#canvas = canvas;
-
-    gl.useProgram(program);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(program, 'position');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
+    this.#configureContext(gl, program);
 
     const style = document.createElement('style');
     style.textContent = GL_STYLES;
@@ -81,10 +91,21 @@ export abstract class ShaderElement extends OrbuxElement {
   #buildFallback(): void {
     this.usesRenderLoop = false;
     const style = document.createElement('style');
-    style.textContent = `:host{inline-size:var(--orbux-size,140px);block-size:var(--orbux-size,140px);}
-.fallback{inline-size:100%;block-size:100%;border-radius:50%;${this.fallbackBackground()}
-animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;}
+    style.textContent = `:host{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));--_orbux-progress-angle:0deg;}
+.fallback{position:relative;inline-size:100%;block-size:100%;border-radius:50%;${this.fallbackBackground()}
+animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;transition:filter 180ms ease,opacity 180ms ease;}
+.fallback::after{content:"";position:absolute;inset:-5%;border-radius:50%;background:conic-gradient(from -90deg,var(--orbux-color-progress,var(--orbux-color,#6366f1)) var(--_orbux-progress-angle),transparent 0);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);opacity:0}
+:host([data-determinate]) .fallback::after{opacity:1}
+:host([data-state="idle"]) .fallback{opacity:.72;filter:saturate(.65)}
+:host([data-state="streaming"]) .fallback{filter:saturate(1.25) brightness(1.08)}
+:host([data-state="tool-calling"]) .fallback{border-radius:36%;filter:hue-rotate(22deg)}
+:host([data-state="waiting"]) .fallback{opacity:.62;filter:saturate(.5)}
+:host([data-state="done"]) .fallback{background:var(--orbux-color-success,#22c55e);animation:orbux-fb-done 220ms ease-out 1}
+:host([data-state="error"]) .fallback{background:var(--orbux-color-error,#ef4444);animation:orbux-fb-error 200ms ease-out 1}
 @keyframes orbux-fb{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1);opacity:1}}
+@keyframes orbux-fb-done{50%{transform:scale(1.08)}}
+@keyframes orbux-fb-error{35%{transform:translateX(-4%)}70%{transform:translateX(4%)}}
+:host([data-settled="true"]) .fallback{animation:none}
 :host([data-paused="true"]) .fallback,:host([data-reduced-motion="true"]) .fallback{animation:none}`;
     const div = document.createElement('div');
     div.className = 'fallback';
@@ -118,7 +139,23 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;}
     const uTime = this.uniform('uTime');
     if (uTime) gl.uniform1f(uTime, this.time);
     const uProgress = this.uniform('uProgress');
-    if (uProgress) gl.uniform1f(uProgress, this.progress == null ? -1 : this.progress);
+    const targetProgress = this.progress ?? -1;
+    if (targetProgress < 0) this.#displayProgress = -1;
+    else if (this.#displayProgress < 0 || dt === 0 || targetProgress < this.#displayProgress) {
+      this.#displayProgress = targetProgress;
+    } else {
+      this.#displayProgress = damp(this.#displayProgress, targetProgress, 14, dt);
+    }
+    if (uProgress) gl.uniform1f(uProgress, this.#displayProgress);
+    const uState = this.uniform('uState');
+    if (uState) gl.uniform1f(uState, AGENT_STATES.indexOf(this.state));
+    const uProgressColor = this.uniform('uProgressColor');
+    if (uProgressColor) {
+      gl.uniform3fv(
+        uProgressColor,
+        this.cssColorRGB('--orbux-color-progress', this.cssColorRGB('--orbux-color', [1, 1, 1])),
+      );
+    }
     this.paint(gl, {
       dt,
       elapsed: this.time,
@@ -182,12 +219,14 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;}
     this.#colorCache.clear();
   }
 
+  protected override onProgressChange(progress: number | null): void {
+    this.toggleAttribute('data-determinate', progress != null);
+    this.style.setProperty('--_orbux-progress-angle', `${(progress ?? 0) * 360}deg`);
+    if (progress == null) this.#displayProgress = -1;
+  }
+
   // --------------------------------------------------------- subclass hooks
 
-  /** The orb should stay alive in every state (frozen looks broken). */
-  protected keepAnimating(): boolean {
-    return true;
-  }
   /** Multiplier applied to time advancement (e.g. speed up while streaming). */
   protected timeScale(_info: OrbuxFrameInfo): number {
     return 1;
@@ -202,6 +241,35 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;}
   protected abstract fragmentSource(): string;
   /** Set per-frame, state-driven uniforms. `uRes`/`uTime`/`uProgress` are already set. */
   protected abstract paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void;
+
+  #initialiseContext(canvas: HTMLCanvasElement): boolean {
+    const gl = (canvas.getContext('webgl', {
+      alpha: true,
+      premultipliedAlpha: false,
+      antialias: true,
+    }) ?? canvas.getContext('experimental-webgl', { alpha: true })) as WebGLRenderingContext | null;
+    const program = gl ? createProgram(gl, VERT, this.fragmentSource()) : null;
+    if (!gl || !program) return false;
+    this.gl = gl;
+    this.program = program;
+    this.#uniforms.clear();
+    this.#configureContext(gl, program);
+    this.setup(gl, program);
+    return true;
+  }
+
+  #configureContext(gl: WebGLRenderingContext, program: WebGLProgram): void {
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
+  }
 }
 
 /** Parse any CSS color string to normalized RGB using a 1x1 canvas. */

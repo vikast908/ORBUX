@@ -47,6 +47,8 @@ const STYLES = /* css */ `
 :host([data-state="tool-calling"]) { --_dur: 1.4s; }
 :host([data-state="idle"])         { --_dur: 3.4s; }
 :host([data-state="waiting"])      { --_dur: 3s; }
+:host([data-state="idle"]) .ring,
+:host([data-state="waiting"]) .ring { animation:none;transform:scale(.7);opacity:.25; }
 :host([data-state="idle"]) .stage,
 :host([data-state="waiting"]) .stage { opacity: 0.65; }
 
@@ -56,14 +58,16 @@ const STYLES = /* css */ `
   box-shadow: 0 0 14px var(--orbux-color-success, #22c55e);
 }
 
-:host([data-state="error"]) .ring { border-color: var(--orbux-color-error, #ef4444); }
-:host([data-state="error"]) .ring:nth-child(1) { animation-duration: calc(1.3s * var(--orbux-speed-scale)); }
-:host([data-state="error"]) .ring:nth-child(2) { animation-duration: calc(0.9s * var(--orbux-speed-scale)); }
-:host([data-state="error"]) .ring:nth-child(3) { animation-duration: calc(1.6s * var(--orbux-speed-scale)); }
+:host([data-state="error"]) .ring {
+  border-color: var(--orbux-color-error, #ef4444);
+  animation: orbux-ping-error 200ms ease-out 1;
+}
 :host([data-state="error"]) .dot {
   background: var(--orbux-color-error, #ef4444);
   box-shadow: 0 0 12px var(--orbux-color-error, #ef4444);
 }
+@keyframes orbux-ping-error { 40% { transform: scale(.58); opacity:.8; } 100% { transform:scale(.7);opacity:.3; } }
+:host([data-settled="true"]) .ring { animation: none; }
 
 /* ---- run state ---- */
 :host([data-paused="true"]) .ring { animation-play-state: paused; }
@@ -72,6 +76,9 @@ const STYLES = /* css */ `
   transform: scale(0.7);
   opacity: 0.3;
 }
+:host([data-reduced-motion="true"][data-state="streaming"]) .ring:nth-child(2) { transform:scale(.48); }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .ring { border-radius:24%; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .ring:nth-child(3) { opacity:.12; }
 `;
 
 export class OrbuxRadarPing extends OrbuxElement {

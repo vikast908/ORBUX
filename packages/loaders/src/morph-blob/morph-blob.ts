@@ -29,6 +29,8 @@ const STYLES = /* css */ `
 :host([data-state="streaming"]) { --_dur: 3s; }
 :host([data-state="idle"])      { --_dur: 12s; }
 :host([data-state="waiting"])   { --_dur: 10s; }
+:host([data-state="idle"]) .blob,
+:host([data-state="waiting"]) .blob { animation: none; opacity:.72; }
 :host([data-state="tool-calling"]) .blob { animation: orbux-rot calc(var(--_dur) * 0.8 * var(--orbux-speed-scale)) linear infinite; border-radius: 24%; }
 
 :host([data-state="done"]) .blob {
@@ -36,16 +38,15 @@ const STYLES = /* css */ `
   border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-success, #22c55e) 60%, white), var(--orbux-color-success, #22c55e));
   box-shadow: 0 0 20px color-mix(in srgb, var(--orbux-color-success, #22c55e) 55%, transparent);
-  transition: border-radius 0.4s ease;
+  transition: border-radius 220ms ease-out;
 }
 :host([data-state="error"]) { --_dur: 2s; }
 :host([data-state="error"]) .blob {
   background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--orbux-color-error, #ef4444) 55%, white), var(--orbux-color-error, #ef4444));
   box-shadow: 0 0 18px color-mix(in srgb, var(--orbux-color-error, #ef4444) 50%, transparent);
-  animation:
-    orbux-morph-spiky calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite,
-    orbux-rot calc(var(--_dur) * 1.2 * var(--orbux-speed-scale)) linear infinite;
+  animation: orbux-morph-spiky 200ms ease-out 1;
 }
+:host([data-settled="true"]) .blob { animation:none; }
 @keyframes orbux-morph-spiky {
   0%, 100% { border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%; }
   50%      { border-radius: 30% 70% 70% 30% / 40% 60% 40% 60%; }
@@ -53,6 +54,9 @@ const STYLES = /* css */ `
 
 :host([data-paused="true"]) .blob { animation-play-state: paused; }
 :host([data-reduced-motion="true"]) .blob { animation: none !important; border-radius: 46% 54% 58% 42% / 44% 48% 52% 56%; }
+:host([data-reduced-motion="true"][data-state="streaming"]) .blob { border-radius:38% 62% 38% 62%; }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .blob { border-radius:24%; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .blob { opacity:.65; }
 `;
 
 export class OrbuxMorphBlob extends OrbuxElement {

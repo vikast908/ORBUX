@@ -41,18 +41,28 @@ svg { inline-size: 100%; block-size: 100%; overflow: visible; }
 :host([data-state="thinking"])     { --_breath: 3.4s; --_spin: 3s; }
 :host([data-state="streaming"])    { --_breath: 2s;   --_spin: 2s; }
 :host([data-state="tool-calling"]) { --_breath: 3s;   --_spin: 1s; }
+:host([data-state="idle"]) .halo,
+:host([data-state="idle"]) .dash,
+:host([data-state="waiting"]) .halo,
+:host([data-state="waiting"]) .dash { animation: none; }
 
-:host([data-state="done"]) .halo { stroke: var(--orbux-color-success, #22c55e); animation-duration: calc(4s * var(--orbux-speed-scale)); }
+:host([data-state="done"]) .halo { stroke: var(--orbux-color-success, #22c55e); animation: orbux-terminal-bloom 220ms ease-out 1; }
 :host([data-state="done"]) .dash { display: none; }
 
 :host([data-state="error"]) { --_breath: 2.4s; }
-:host([data-state="error"]) .halo { stroke: var(--orbux-color-error, #ef4444); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--orbux-color-error, #ef4444) 55%, transparent)); }
-:host([data-state="error"]) .dash { stroke: var(--orbux-color-error, #ef4444); }
+:host([data-state="error"]) .halo { stroke: var(--orbux-color-error, #ef4444); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--orbux-color-error, #ef4444) 55%, transparent)); animation:orbux-terminal-error 200ms ease-out 1; }
+:host([data-state="error"]) .dash { stroke: var(--orbux-color-error, #ef4444); animation:none; }
+@keyframes orbux-terminal-bloom { 50% { transform:scale(1.08); } }
+@keyframes orbux-terminal-error { 35% { transform:translateX(-4%); } 70% { transform:translateX(4%); } }
+:host([data-settled="true"]) .halo { animation:none;transform:none;opacity:.9; }
 
 :host([data-paused="true"]) .halo,
 :host([data-paused="true"]) .dash { animation-play-state: paused; }
 :host([data-reduced-motion="true"]) .halo,
 :host([data-reduced-motion="true"]) .dash { animation: none !important; transform: none; opacity: 0.9; }
+:host([data-reduced-motion="true"][data-state="streaming"]) .dash { stroke-dasharray:42 58; }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .dash { stroke-dasharray:12 13; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .dash { opacity:.3; }
 `;
 
 export class OrbuxBreathingRing extends OrbuxElement {

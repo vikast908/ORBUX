@@ -37,10 +37,6 @@ export class OrbuxParticleSwarm extends Canvas2DElement {
   #particles: Particle[] = [];
   #cur: Tune = { ...STATE_TUNE.thinking };
 
-  protected override keepAnimating(): boolean {
-    return true;
-  }
-
   protected override setup(): void {
     this.#seed();
   }
@@ -65,7 +61,8 @@ export class OrbuxParticleSwarm extends Canvas2DElement {
     const ctx = this.ctx;
     if (!ctx) return;
     const tune = STATE_TUNE[info.state];
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#cur.orbit = lerp(this.#cur.orbit, tune.orbit, k);
     this.#cur.spread = lerp(this.#cur.spread, tune.spread, k);
     this.#cur.converge = lerp(this.#cur.converge, tune.converge, k);

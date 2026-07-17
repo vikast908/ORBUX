@@ -1,0 +1,85 @@
+---
+import { loaders } from '../data/registry';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Loader state lab — OrbUX" description="A regression surface for every OrbUX loader and agent state.">
+  <section class="container lab" data-lab>
+    <header class="lab-header">
+      <div>
+        <p class="eyebrow">Regression lab</p>
+        <h1>Every loader, one shared state.</h1>
+        <p>Use this surface to inspect state grammar, progress, terminal settling, and both appearances.</p>
+      </div>
+      <div class="lab-controls" aria-label="Loader state controls">
+        {['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'].map((state) => (
+          <button class="btn btn-ghost mini" type="button" data-lab-state={state}>{state}</button>
+        ))}
+        <label>Progress <input type="range" min="0" max="100" value="64" data-lab-progress /></label>
+        <button class="btn btn-ghost mini" type="button" data-lab-progress-toggle>Determinate</button>
+      </div>
+    </header>
+
+    <div class="lab-grid">
+      {loaders.map((loader) => {
+        const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
+        const previewStyle =
+          loader.id === 'progress-bar'
+            ? '--orbux-width:150px;--orbux-height:8px'
+            : loader.id === 'skeleton-stack'
+              ? '--orbux-width:150px;--orbux-height:56px'
+              : loader.id === 'button-spinner'
+                ? '--orbux-size:32px'
+                : '--orbux-size:72px';
+        return (
+          <article class="lab-card">
+            <div class="lab-stage">
+              <Tag
+                data-lab-loader
+                data-progress-capable={loader.supportsProgress ? '' : undefined}
+                state="thinking"
+                style={previewStyle}
+              />
+            </div>
+            <strong>{loader.name}</strong>
+            <span>{loader.tier}</span>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const scope = document.querySelector<HTMLElement>('[data-lab]');
+  const elements = [...document.querySelectorAll<HTMLElement>('[data-lab-loader]')];
+  let determinate = false;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-lab-state]')) {
+    button.addEventListener('click', () => {
+      const state = button.dataset.labState;
+      if (!state) return;
+      for (const element of elements) element.setAttribute('state', state);
+      scope?.setAttribute('data-current-state', state);
+    });
+  }
+
+  const range = document.querySelector<HTMLInputElement>('[data-lab-progress]');
+  const applyProgress = () => {
+    for (const element of elements) {
+      if (!element.hasAttribute('data-progress-capable')) continue;
+      if (determinate) element.setAttribute('progress', String(Number(range?.value ?? 0) / 100));
+      else element.removeAttribute('progress');
+    }
+  };
+  range?.addEventListener('input', applyProgress);
+  document.querySelector('[data-lab-progress-toggle]')?.addEventListener('click', (event) => {
+    determinate = !determinate;
+    (event.currentTarget as HTMLElement).textContent = determinate ? 'Indeterminate' : 'Determinate';
+    applyProgress();
+  });
+</script>
+
+<style>
+  .lab{padding-block:72px 100px}.lab-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,520px);gap:32px;align-items:end;margin-block-end:34px}.lab-header h1{font-size:clamp(2rem,5vw,4.8rem);letter-spacing:-.055em;line-height:.94;margin:.35rem 0 1rem}.lab-header p{color:var(--muted);max-width:62ch}.lab-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.lab-controls label{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.lab-card{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.lab-card strong{font-size:.9rem}.lab-card>span{font-size:.72rem;color:var(--muted)}.lab-stage{display:grid;place-items:center;min-block-size:150px;border-radius:12px;background:var(--surface-raised)}@media(max-width:760px){.lab-header{grid-template-columns:1fr}.lab-controls{justify-content:flex-start}}
+</style>

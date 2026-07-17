@@ -1,4 +1,4 @@
-import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
 
 const FRAG = /* glsl */ `
 precision highp float;
@@ -7,6 +7,7 @@ uniform float uTime;
 uniform vec3  uColorA;
 uniform vec3  uColorB;
 uniform float uActivity;
+uniform float uState;
 
 void main(){
   vec2 uv=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);
@@ -23,7 +24,10 @@ void main(){
   float grad=clamp(smoothstep(0.8,2.6,f),0.0,1.0);
   vec3 col=mix(uColorA, uColorB, grad);
   float glow=smoothstep(0.4,1.0,f)*0.3;
-  gl_FragColor=vec4(col*body + mix(uColorA,uColorB,0.5)*glow, clamp(body+glow*0.5,0.0,1.0));
+  float alpha=clamp(body+glow*0.5,0.0,1.0);
+  if(uState>3.5&&uState<4.5) alpha*=smoothstep(0.14,0.28,length(uv));
+  if(uState>2.5&&uState<3.5) alpha*=0.78+0.22*step(0.3,abs(sin(atan(uv.y,uv.x)*4.0)));
+  gl_FragColor=vec4(col*body + mix(uColorA,uColorB,0.5)*glow, alpha);
 }
 `;
 
@@ -74,7 +78,8 @@ export class OrbuxGradientBlob extends ShaderElement {
       a = this.cssColorRGB('--orbux-color', v.a);
       b = this.cssColorRGB('--orbux-color-2', v.b);
     }
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3.5;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#act = lerp(this.#act, v.act, k);
     for (let i = 0; i < 3; i++) {
       this.#a[i] = lerp(this.#a[i] ?? 0, a[i] ?? 0, k);

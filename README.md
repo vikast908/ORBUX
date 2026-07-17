@@ -8,7 +8,7 @@ From dependency-free CSS spinners to GPU-accelerated WebGL orbs — every loader
 framework-agnostic API and understands *agent state* (`thinking`, `streaming`, `tool-calling`,
 `done`, `error`).
 
-**22 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
+**25 loaders** · CSS/SVG · Canvas 2D · WebGL · zero runtime dependencies · MIT
 
 </div>
 
@@ -23,7 +23,7 @@ collection that spans **every rendering technique** and models the **agent lifec
 - **Framework-agnostic** — standard Web Components + CSS. Works in React, Vue, Svelte, Angular, or plain HTML.
 - **State-driven** — set `state="streaming"` and the loader responds.
 - **Copy-paste first** — browse the gallery, copy the code, own it. No runtime lock-in.
-- **Four tiers** — CSS/SVG · Canvas 2D · WebGL/shaders · Lottie.
+- **Three implemented tiers** — CSS/SVG · Canvas 2D · WebGL/shaders. Lottie remains a future tier.
 
 ## Quick start
 
@@ -52,10 +52,13 @@ Theme it with CSS custom properties — no rebuild:
 ```css
 orbux-pulse-orb {
   --orbux-size: 160px;
+  --orbux-width: 160px;
+  --orbux-height: 72px;
   --orbux-color: #6366f1;
   --orbux-color-2: #a855f7;
   --orbux-color-success: #22c55e;
   --orbux-color-error: #ef4444;
+  --orbux-color-progress: #38bdf8;
 }
 ```
 
@@ -63,13 +66,16 @@ orbux-pulse-orb {
 
 | Tier | Loaders |
 | --- | --- |
-| **CSS/SVG** (11) | Pulse Dots · Orbit Ring · Wave Bars · Shimmer Lines · Arc Spinner *(progress)* · Radar Ping · Morph Blob · Typing Caret · Dot Grid · Comet Track · Breathing Ring |
+| **CSS/SVG** (14) | Pulse Dots · Orbit Ring · Wave Bars · Shimmer Lines · Arc Spinner *(progress)* · Radar Ping · Morph Blob · Typing Caret · Dot Grid · Comet Track · Breathing Ring · Button Spinner · Progress Bar *(progress)* · Skeleton Stack |
 | **Canvas 2D** (5) | Particle Swarm · Neural Nodes · Ripple Field · Flow Field · Waveform Scope |
 | **WebGL** (6) | Pulse Orb · Aurora Orb · Liquid Metal · Plasma Field · Gradient Blob · Energy Core |
 
 Every loader reacts to all seven states, is themeable via `--orbux-*`, and inherits reduced-motion,
 `role="status"`, and offscreen auto-pause from the base classes. All are dependency-free (raw WebGL —
 no Three/OGL, no Lottie player).
+
+For layouts sensitive to upgrade timing, import `@orbux/loaders/preflight.css`. When theme tokens
+change on an ancestor, call `loader.refreshTheme()` or dispatch `orbux:themechange` on `window`.
 
 ## Repository layout
 

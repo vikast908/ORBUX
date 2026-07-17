@@ -1,4 +1,4 @@
-import { type AgentState, clamp, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
 
 const FRAG = /* glsl */ `
 precision highp float;
@@ -7,7 +7,9 @@ uniform float uTime;
 uniform vec3  uColorA;
 uniform vec3  uColorB;
 uniform float uActivity;
+uniform float uState;
 uniform float uProgress;
+uniform vec3  uProgressColor;
 
 void main() {
   vec2 uv = (gl_FragCoord.xy * 2.0 - uRes) / min(uRes.x, uRes.y);
@@ -32,11 +34,13 @@ void main() {
 
   vec3 outCol = col * body + mix(uColorA, uColorB, 0.5) * glow;
   float alpha = max(body, glow);
+  if (uState > 3.5 && uState < 4.5) alpha *= smoothstep(0.18, 0.28, r);
+  if (uState > 2.5 && uState < 3.5) alpha *= 0.78 + 0.22 * step(0.3, abs(sin(ang * 4.0)));
   if (uProgress >= 0.0) {
-    float a01 = (ang + 3.14159265) / 6.2831853;
+    float a01 = mod(atan(uv.x, uv.y) + 6.2831853, 6.2831853) / 6.2831853;
     float ring = smoothstep(0.03, 0.0, abs(r - 0.97));
     float fill = ring * step(a01, uProgress);
-    outCol = mix(outCol, vec3(1.0), fill * 0.9);
+    outCol = mix(outCol, uProgressColor, fill * 0.9);
     alpha = max(alpha, fill);
   }
 
@@ -96,7 +100,8 @@ export class OrbuxAuroraOrb extends ShaderElement {
       ta = this.cssColorRGB('--orbux-color', v.a);
       tb = this.cssColorRGB('--orbux-color-2', v.b);
     }
-    const k = info.dt === 0 ? 1 : clamp(info.dt * 3.5, 0, 1);
+    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3.5;
+    const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
     this.#act = lerp(this.#act, v.activity, k);
     for (let i = 0; i < 3; i++) {
       this.#a[i] = lerp(this.#a[i] ?? 0, ta[i] ?? 0, k);

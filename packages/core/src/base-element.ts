@@ -4,6 +4,7 @@ import {
   type AgentState,
   DEFAULT_STATE,
   STATE_LABELS,
+  TERMINAL_STATES,
   toAgentState,
 } from './state.js';
 
@@ -28,8 +29,8 @@ const BASE_STYLES = /* css */ `
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  inline-size: var(--orbux-size, 48px);
-  block-size: var(--orbux-size, 48px);
+  inline-size: var(--orbux-width, var(--orbux-size, 48px));
+  block-size: var(--orbux-height, var(--orbux-size, 48px));
   color: var(--orbux-color, #6366f1);
   contain: layout paint style;
   --orbux-speed-scale: 1;
@@ -59,6 +60,8 @@ export abstract class OrbuxElement extends HTMLElement {
     'paused',
     'class',
     'style',
+    'role',
+    'aria-live',
   ];
 
   /**
@@ -84,6 +87,12 @@ export abstract class OrbuxElement extends HTMLElement {
   #rafId = 0;
   #lastTime = 0;
   #elapsed = 0;
+  #settleDeadline = 0;
+  #settleTimer: ReturnType<typeof setTimeout> | null = null;
+
+  #autoRole = false;
+  #autoLive = false;
+  #syncingA11y = false;
 
   #io: IntersectionObserver | null = null;
   #cleanup: Array<() => void> = [];
@@ -109,6 +118,7 @@ export abstract class OrbuxElement extends HTMLElement {
     // tier caches before the loader samples its targets for the new state.
     this.onThemeChange();
     this.onStateChange(next, prev);
+    this.#beginTerminalSettle();
     this.#reconcileLoop();
     if (next !== prev && (next === 'done' || next === 'error')) {
       this.dispatchEvent(new CustomEvent(`orbux:${next}`, { bubbles: true, composed: true }));
@@ -120,7 +130,11 @@ export abstract class OrbuxElement extends HTMLElement {
   }
   set progress(value: number | null) {
     this.#progress = value == null || Number.isNaN(value) ? null : Math.min(1, Math.max(0, value));
-    if (this.#built) this.onProgressChange(this.#progress);
+    this.#syncA11y();
+    if (this.#built) {
+      this.onProgressChange(this.#progress);
+      this.#reconcileLoop();
+    }
   }
 
   get speed(): number {
@@ -135,7 +149,10 @@ export abstract class OrbuxElement extends HTMLElement {
   }
   set paused(value: boolean) {
     this.#paused = Boolean(value);
-    if (this.#built) this.#reconcileLoop();
+    if (this.#built) {
+      this.#beginTerminalSettle();
+      this.#reconcileLoop();
+    }
     this.#reflectRunState();
   }
 
@@ -161,8 +178,8 @@ export abstract class OrbuxElement extends HTMLElement {
       this.#built = true;
     }
 
-    if (!this.hasAttribute('role')) this.setAttribute('role', 'status');
-    if (!this.hasAttribute('aria-live')) this.setAttribute('aria-live', 'polite');
+    this.#autoRole = !this.hasAttribute('role');
+    this.#autoLive = !this.hasAttribute('aria-live');
     this.#syncA11y();
 
     this.#reducedMotion = prefersReducedMotion();
@@ -172,9 +189,14 @@ export abstract class OrbuxElement extends HTMLElement {
         this.#reducedMotion = reduced;
         this.setAttribute('data-reduced-motion', String(reduced));
         this.onReducedMotionChange(reduced);
+        this.#beginTerminalSettle();
         this.#reconcileLoop();
       }),
     );
+
+    const onThemeChange = (): void => this.refreshTheme();
+    window.addEventListener('orbux:themechange', onThemeChange);
+    this.#cleanup.push(() => window.removeEventListener('orbux:themechange', onThemeChange));
 
     if (!this.#explicitSpeed) this.#syncSpeedToken();
 
@@ -198,11 +220,13 @@ export abstract class OrbuxElement extends HTMLElement {
     this.onThemeChange();
     this.onStateChange(this.#state, this.#state);
     this.onProgressChange(this.#progress);
+    this.#beginTerminalSettle();
     this.#reconcileLoop();
   }
 
   disconnectedCallback(): void {
     this.#stopLoop();
+    this.#clearSettleTimer();
     this.#io?.disconnect();
     this.#io = null;
     for (const dispose of this.#cleanup) dispose();
@@ -241,6 +265,16 @@ export abstract class OrbuxElement extends HTMLElement {
         this.onThemeChange();
         this.#reconcileLoop();
         break;
+      case 'role':
+        if (this.#syncingA11y) break;
+        this.#autoRole = value == null;
+        this.#syncA11y();
+        break;
+      case 'aria-live':
+        if (this.#syncingA11y) break;
+        this.#autoLive = value == null;
+        this.#syncA11y();
+        break;
     }
   }
 
@@ -251,6 +285,7 @@ export abstract class OrbuxElement extends HTMLElement {
     if (this.#paused || this.#reducedMotion || !this.#visible) return false;
     if (typeof document !== 'undefined' && document.hidden) return false;
     if (ACTIVE_STATES.has(this.#state)) return true;
+    if (TERMINAL_STATES.has(this.#state) && performance.now() < this.#settleDeadline) return true;
     return this.keepAnimating(this.#state);
   }
 
@@ -282,7 +317,12 @@ export abstract class OrbuxElement extends HTMLElement {
         progress: this.#progress,
         speed: this.#speed,
       });
-      this.#rafId = requestAnimationFrame(tick);
+      if (this.#wantsAnimation()) {
+        this.#rafId = requestAnimationFrame(tick);
+      } else {
+        this.#rafId = 0;
+        if (this.usesRenderLoop) this.renderStatic();
+      }
     };
     this.#rafId = requestAnimationFrame(tick);
   }
@@ -301,8 +341,59 @@ export abstract class OrbuxElement extends HTMLElement {
   }
 
   #syncA11y(): void {
-    this.setAttribute('aria-label', this.label);
-    this.setAttribute('data-state', this.#state);
+    this.#syncingA11y = true;
+    try {
+      this.setAttribute('aria-label', this.label);
+      this.setAttribute('data-state', this.#state);
+      this.setAttribute('aria-busy', String(ACTIVE_STATES.has(this.#state)));
+
+      if (this.#progress != null) {
+        if (this.#autoRole) this.setAttribute('role', 'progressbar');
+        if (this.#autoLive) this.setAttribute('aria-live', 'off');
+        this.setAttribute('aria-valuemin', '0');
+        this.setAttribute('aria-valuemax', '100');
+        this.setAttribute('aria-valuenow', String(Math.round(this.#progress * 100)));
+      } else {
+        if (this.#autoRole) this.setAttribute('role', 'status');
+        if (this.#autoLive) this.setAttribute('aria-live', 'polite');
+        this.removeAttribute('aria-valuemin');
+        this.removeAttribute('aria-valuemax');
+        this.removeAttribute('aria-valuenow');
+      }
+    } finally {
+      this.#syncingA11y = false;
+    }
+  }
+
+  #beginTerminalSettle(): void {
+    this.#clearSettleTimer();
+    this.#settleDeadline = 0;
+    if (!TERMINAL_STATES.has(this.#state)) {
+      this.removeAttribute('data-settled');
+      return;
+    }
+
+    const duration =
+      this.#reducedMotion || this.#paused ? 0 : this.terminalSettleDuration(this.#state);
+    if (duration <= 0) {
+      this.setAttribute('data-settled', 'true');
+      return;
+    }
+
+    this.removeAttribute('data-settled');
+    this.#settleDeadline = performance.now() + duration;
+    this.#settleTimer = setTimeout(() => {
+      this.#settleTimer = null;
+      this.#settleDeadline = 0;
+      if (!TERMINAL_STATES.has(this.#state)) return;
+      this.setAttribute('data-settled', 'true');
+      this.#reconcileLoop();
+    }, duration);
+  }
+
+  #clearSettleTimer(): void {
+    if (this.#settleTimer != null) clearTimeout(this.#settleTimer);
+    this.#settleTimer = null;
   }
 
   #injectBaseStyles(): void {
@@ -324,6 +415,23 @@ export abstract class OrbuxElement extends HTMLElement {
     if (typeof getComputedStyle === 'undefined' || !this.isConnected) return;
     const token = Number.parseFloat(getComputedStyle(this).getPropertyValue('--orbux-speed'));
     this.#setSpeed(token, false);
+  }
+
+  /**
+   * Invalidate inherited theme tokens and redraw immediately.
+   * Theme controllers can either call this method or dispatch
+   * `orbux:themechange` on `window` after changing ancestor styles/classes.
+   */
+  refreshTheme(): void {
+    if (!this.#explicitSpeed) this.#syncSpeedToken();
+    this.onThemeChange();
+    if (this.#built) {
+      this.onStateChange(this.#state, this.#state);
+      this.onProgressChange(this.#progress);
+      if (this.usesRenderLoop) this.renderStatic();
+      this.#reconcileLoop();
+    }
+    this.dispatchEvent(new CustomEvent('orbux:themerefresh', { bubbles: true, composed: true }));
   }
 
   // -------------------------------------------------------- subclass overrides
@@ -348,6 +456,11 @@ export abstract class OrbuxElement extends HTMLElement {
 
   /** React when host classes or inline theme styles change. */
   protected onThemeChange(): void {}
+
+  /** Duration of the one-shot terminal transition before a loader becomes static. */
+  protected terminalSettleDuration(_state: AgentState): number {
+    return 240;
+  }
 
   /**
    * For non-active states, return `true` to keep the render loop running

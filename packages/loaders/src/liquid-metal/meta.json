@@ -17,7 +17,8 @@
     "--orbux-speed",
     "--orbux-color",
     "--orbux-color-success",
-    "--orbux-color-error"
+    "--orbux-color-error",
+    "--orbux-color-progress"
   ],
   "author": "OrbUX",
   "license": "MIT",

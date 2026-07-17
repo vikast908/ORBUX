@@ -45,6 +45,8 @@ const STYLES = /* css */ `
 :host([data-state="tool-calling"]) { --_dur: 0.7s;  --_min: 0.24; }
 :host([data-state="idle"])         { --_dur: 2.2s;  --_min: 0.5; }
 :host([data-state="waiting"])      { --_dur: 1.9s;  --_min: 0.55; }
+:host([data-state="idle"]) .bar,
+:host([data-state="waiting"]) .bar { animation:none;transform:scaleY(var(--_min)); }
 
 :host([data-state="done"]) .bar {
   background: var(--orbux-color-success, #22c55e);
@@ -60,6 +62,11 @@ const STYLES = /* css */ `
   transform: scaleY(0.6);
   transition: none;
 }
+:host([data-reduced-motion="true"][data-state="thinking"]) .bar:nth-child(3) { transform:scaleY(.82); }
+:host([data-reduced-motion="true"][data-state="streaming"]) .bar:nth-child(2),
+:host([data-reduced-motion="true"][data-state="streaming"]) .bar:nth-child(4) { transform:scaleY(.9); }
+:host([data-reduced-motion="true"][data-state="tool-calling"]) .bar { border-radius:2px; }
+:host([data-reduced-motion="true"][data-state="waiting"]) .bar { opacity:.48; }
 :host([data-reduced-motion="true"][data-state="done"]) .bar { transform: scaleY(0.42); }
 :host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(1) { transform: scaleY(0.5); }
 :host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(2) { transform: scaleY(0.95); }
