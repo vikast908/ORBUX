@@ -8,18 +8,25 @@ const tiersPresent = registry.tiers.filter((t) => loaders.some((l) => l.tier ===
 
 <Base>
   <section class="container hero">
-    <div>
-      <h1>AI loaders that <span class="grad">speak agent state</span>.</h1>
+    <div class="hero-copy">
+      <p class="eyebrow"><span aria-hidden="true"></span> Open-source interface components</p>
+      <h1>Loaders that understand your agent.</h1>
       <p class="lead">
-        One open-source home for every kind of agent loader — from dependency-free CSS spinners to
-        GPU-rendered WebGL orbs. Framework-agnostic Web Components. Copy-paste ready.
+        A considered collection of state-aware Web Components for AI products. From a quiet thought
+        to a successful handoff, every state communicates clearly.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#gallery">Browse the gallery</a>
-        <a class="btn btn-ghost" href="/docs">Read the docs</a>
+        <a class="btn btn-primary" href="#gallery">Explore all loaders</a>
+        <a class="btn btn-secondary" href="/docs">Get started <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-facts" aria-label="Library highlights">
+        <span><strong>{registry.count}</strong> loaders</span>
+        <span><strong>7</strong> agent states</span>
+        <span><strong>0</strong> framework lock-in</span>
       </div>
     </div>
-    <div class="hero-stage">
+    <div class="hero-stage" aria-label="Interactive Pulse Orb preview">
+      <span class="stage-caption">Live state preview</span>
       <orbux-pulse-orb data-orbux data-autocycle state="thinking" aria-live="off" style="--orbux-size:220px"
       ></orbux-pulse-orb>
       <span class="state-pill" data-state-pill>state = "thinking"</span>
@@ -29,12 +36,13 @@ const tiersPresent = registry.tiers.filter((t) => loaders.some((l) => l.tier ===
   <section class="container section" id="gallery">
     <div class="section-head">
       <div>
-        <h2>The collection</h2>
-        <p>{registry.count} loaders · framework-agnostic Web Components · state-driven</p>
+        <p class="eyebrow">Library</p>
+        <h2>Choose the right expression.</h2>
+        <p>Preview every state, then copy the source or tune it to your interface.</p>
       </div>
     </div>
 
-    <div class="filter-bar" data-filter-bar>
+    <div class="filter-bar" data-filter-bar aria-label="Filter loaders by rendering technology">
       <button class="chip is-active" data-filter-tier="all">All</button>
       {
         tiersPresent.map((t) => (

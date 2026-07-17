@@ -1,6 +1,43 @@
 // Registers every OrbUX custom element, then wires the gallery's interactions.
 import '@orbux/loaders';
 
+type Theme = 'light' | 'dark';
+
+const themeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+function currentTheme(): Theme {
+  const selected = document.documentElement.dataset.theme;
+  if (selected === 'light' || selected === 'dark') return selected;
+  return themeQuery.matches ? 'dark' : 'light';
+}
+
+function syncThemeControl(): void {
+  const current = currentTheme();
+  const next = current === 'dark' ? 'light' : 'dark';
+  if (!themeButton) return;
+  themeButton.dataset.themeCurrent = current;
+  themeButton.setAttribute('aria-label', `Use ${next} appearance`);
+  themeButton.setAttribute('title', `Use ${next} appearance`);
+  const label = themeButton.querySelector<HTMLElement>('[data-theme-label]');
+  if (label) label.textContent = `Use ${next} appearance`;
+}
+
+syncThemeControl();
+themeQuery.addEventListener('change', syncThemeControl);
+themeButton?.addEventListener('click', () => {
+  const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.classList.add('is-theme-changing');
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem('orbux-theme', next);
+  } catch {
+    // Keep the selected appearance for this page even if persistence is unavailable.
+  }
+  syncThemeControl();
+  window.setTimeout(() => document.documentElement.classList.remove('is-theme-changing'), 260);
+});
+
 function loaderIn(scope: ParentNode): HTMLElement | null {
   return scope.querySelector<HTMLElement>('[data-orbux]');
 }
@@ -112,14 +149,19 @@ for (const input of document.querySelectorAll<HTMLInputElement>('[data-control]'
   const scope = input.closest<HTMLElement>('[data-loader-scope]') ?? document;
   const loader = loaderIn(scope);
   const kind = input.dataset.control;
+  const value = input
+    .closest<HTMLElement>('.control-group')
+    ?.querySelector<HTMLOutputElement>('[data-control-value]');
   const apply = (): void => {
     if (!loader) return;
     switch (kind) {
       case 'size':
         loader.style.setProperty('--orbux-size', `${input.value}px`);
+        if (value) value.textContent = `${input.value}px`;
         break;
       case 'speed':
         loader.setAttribute('speed', input.value);
+        if (value) value.textContent = `${Number(input.value).toFixed(2).replace(/\.00$/, '')}×`;
         break;
       case 'color':
         loader.style.setProperty('--orbux-color', input.value);
@@ -129,6 +171,7 @@ for (const input of document.querySelectorAll<HTMLInputElement>('[data-control]'
         break;
       case 'progress':
         loader.setAttribute('progress', input.value);
+        if (value) value.textContent = `${Math.round(Number(input.value) * 100)}%`;
         break;
     }
   };

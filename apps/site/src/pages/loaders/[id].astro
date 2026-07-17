@@ -19,29 +19,39 @@ const deps = Object.entries(loader.dependencies);
 ---
 
 <Base title={`${loader.name} — OrbUX`} description={loader.description}>
-  <section class="container">
-    <a class="back-link" href="/#gallery">← All loaders</a>
+  <section class="container detail-page">
+    <a class="back-link" href="/#gallery"><span aria-hidden="true">←</span> All loaders</a>
+
+    <header class="detail-header">
+      <p class="eyebrow">{TIER_LABELS[loader.tier]} · {formatBytes(loader.sizeBytes)}</p>
+      <h1>{loader.name}</h1>
+      <p>{loader.description}</p>
+      <div class="tag-row">
+        {loader.tags.map((t) => <span class="tag">{t}</span>)}
+      </div>
+    </header>
 
     <div class="detail" data-loader-scope>
       <!-- left column -->
-      <div>
+      <div class="detail-content">
         <div class="detail-stage">
+          <span class="stage-caption">Interactive preview</span>
           <Tag data-orbux state={initialState} style={`--orbux-size:${initialSize}px`}></Tag>
         </div>
 
-        <div class="section" style="padding-top:2rem">
-          <h2 style="font-size:1.2rem;margin:0 0 0.8rem">Usage</h2>
+        <section class="detail-section">
+          <h2>Usage</h2>
           <div class="code-block">
             <button class="btn btn-ghost copy-btn mini" data-copy-target={`#usage-${loader.id}`}>
               Copy
             </button>
             <pre id={`usage-${loader.id}`}>{usage}</pre>
           </div>
-        </div>
+        </section>
 
-        <div class="section" style="padding-top:0.5rem">
-          <h2 style="font-size:1.2rem;margin:0 0 0.8rem">
-            Component source <span class="size" style="font-weight:400">({loader.files[0]})</span>
+        <section class="detail-section">
+          <h2>
+            Component source <span class="heading-note">{loader.files[0]}</span>
           </h2>
           <div class="code-block">
             <button class="btn btn-ghost copy-btn mini" data-copy-target={`#src-${loader.id}`}>
@@ -49,14 +59,14 @@ const deps = Object.entries(loader.dependencies);
             </button>
             <pre id={`src-${loader.id}`} style="max-height:520px">{source}</pre>
           </div>
-          <p style="color:var(--muted);font-size:0.85rem;margin-top:0.8rem">
+          <p class="detail-note">
             Depends on <code class="inline-code">@orbux/core</code>. Paste the source, add the base
             element, and set <code class="inline-code">state</code> from your agent code.
           </p>
-        </div>
+        </section>
 
-        <div class="section" style="padding-top:0.5rem">
-          <h2 style="font-size:1.2rem;margin:0 0 0.8rem">Attributes &amp; properties</h2>
+        <section class="detail-section">
+          <h2>Attributes &amp; properties</h2>
           <table class="prop-table">
             <thead>
               <tr><th>Name</th><th>Type</th><th>Description</th></tr>
@@ -80,16 +90,23 @@ const deps = Object.entries(loader.dependencies);
               <tr><td><code>paused</code></td><td>boolean</td><td>Freeze the animation.</td></tr>
             </tbody>
           </table>
-          <p style="color:var(--muted);font-size:0.85rem;margin-top:0.9rem">
+          <p class="detail-note">
             Respects <code class="inline-code">prefers-reduced-motion</code>, exposes
             <code class="inline-code">role="status"</code> with a live label, and auto-pauses when
             offscreen or the tab is hidden.
           </p>
-        </div>
+        </section>
       </div>
 
       <!-- right column: controls + meta -->
-      <aside>
+      <aside class="detail-sidebar">
+        <div class="inspector-heading">
+          <div>
+            <span class="eyebrow">Inspector</span>
+            <h2>Tune the preview</h2>
+          </div>
+          <span class="live-indicator"><span aria-hidden="true"></span> Live</span>
+        </div>
         <div class="controls">
           <div class="control-group">
             <span class="control-label">State</span>
@@ -105,19 +122,28 @@ const deps = Object.entries(loader.dependencies);
           </div>
 
           <div class="control-group">
-            <label for="loader-size">Size — <span class="inline-code">{initialSize}px</span></label>
+            <div class="control-row">
+              <label for="loader-size">Size</label>
+              <output for="loader-size" data-control-value>{initialSize}px</output>
+            </div>
             <input id="loader-size" type="range" min="32" max="280" value={initialSize} data-control="size" />
           </div>
 
           <div class="control-group">
-            <label for="loader-speed">Speed</label>
+            <div class="control-row">
+              <label for="loader-speed">Speed</label>
+              <output for="loader-speed" data-control-value>1×</output>
+            </div>
             <input id="loader-speed" type="range" min="0.25" max="3" step="0.05" value="1" data-control="speed" />
           </div>
 
           {
             loader.supportsProgress && (
               <div class="control-group">
-                <label for="loader-progress">Progress</label>
+                <div class="control-row">
+                  <label for="loader-progress">Progress</label>
+                  <output for="loader-progress" data-control-value>60%</output>
+                </div>
                 <input id="loader-progress" type="range" min="0" max="1" step="0.01" value="0.6" data-control="progress" />
               </div>
             )
@@ -137,7 +163,7 @@ const deps = Object.entries(loader.dependencies);
           }
         </div>
 
-        <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.4rem">
+        <div class="component-meta">
           <table class="prop-table">
             <tbody>
               <tr><th>Tier</th><td>{TIER_LABELS[loader.tier]}</td></tr>
@@ -150,9 +176,6 @@ const deps = Object.entries(loader.dependencies);
               <tr><th>License</th><td>{loader.license}</td></tr>
             </tbody>
           </table>
-          <div class="tag-row" style="margin-top:1rem">
-            {loader.tags.map((t) => <span class="tag">#{t}</span>)}
-          </div>
         </div>
       </aside>
     </div>

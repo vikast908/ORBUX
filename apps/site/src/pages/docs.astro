@@ -4,7 +4,15 @@ import Base from '../layouts/Base.astro';
 
 <Base title="Docs — OrbUX" description="How OrbUX loaders work: the agent state model, theming, and accessibility.">
   <section class="container prose">
-    <h1>Docs</h1>
+    <header class="prose-header">
+      <p class="eyebrow">Documentation</p>
+      <h1>Build a loader into any interface.</h1>
+      <p class="prose-lead">
+        One element, one state model, and no framework-specific wrapper. Start with a loader, then
+        shape its color, speed, and behavior around your product.
+      </p>
+    </header>
+
     <p>
       Every OrbUX loader is a standard Web Component. It works in React, Vue, Svelte, Angular, or
       plain HTML with no wrapper, and shares one contract regardless of whether it's drawn with CSS,
@@ -76,6 +84,6 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
       In React 19+, custom elements accept properties and attributes directly. In older React, pass
       <code>state</code> as an attribute (string). In Vue/Svelte/Angular, bind attributes as usual.
     </p>
-    <a class="back-link" href="/#gallery">← Back to the gallery</a>
+    <a class="back-link" href="/#gallery"><span aria-hidden="true">←</span> Back to the gallery</a>
   </section>
 </Base>

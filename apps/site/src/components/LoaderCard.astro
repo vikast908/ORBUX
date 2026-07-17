@@ -22,19 +22,24 @@ const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.s
   <div class="card-preview">
     <span class="tier-badge">{TIER_LABELS[loader.tier]}</span>
     <Tag data-orbux state={initialState} style={`--orbux-size:${previewSize}px`}></Tag>
+    <span class="preview-size">{formatBytes(loader.sizeBytes)}</span>
   </div>
 
   <div class="card-body">
     <div class="card-title">
-      <h3>{loader.name}</h3>
-      <span class="size">{formatBytes(loader.sizeBytes)}</span>
+      <h3><a href={`/loaders/${loader.id}`}>{loader.name}</a></h3>
     </div>
     <p class="card-desc">{loader.description}</p>
 
-    <div class="state-switch">
+    <div class="state-switch" aria-label={`Preview ${loader.name} state`}>
       {
         loader.states.map((state) => (
-          <button class:list={['state-btn', { 'is-active': state === initialState }]} data-set-state={state}>
+          <button
+            type="button"
+            class:list={['state-btn', { 'is-active': state === initialState }]}
+            data-set-state={state}
+            aria-label={`Set preview state to ${state}`}
+          >
             {state}
           </button>
         ))
@@ -42,8 +47,10 @@ const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.s
     </div>
 
     <div class="card-actions">
-      <a class="btn btn-ghost mini" href={`/loaders/${loader.id}`}>View →</a>
-      <button class="btn btn-primary mini" data-copy-target={`#code-${loader.id}`}>Copy source</button>
+      <a class="btn btn-secondary mini" href={`/loaders/${loader.id}`}>View details</a>
+      <button type="button" class="btn btn-quiet mini" data-copy-target={`#code-${loader.id}`}>
+        Copy source
+      </button>
     </div>
   </div>
 

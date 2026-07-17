@@ -10,6 +10,10 @@ const {
   title = 'OrbUX — AI & agent loaders',
   description = 'An open-source collection of AI / agent loaders — from CSS spinners to WebGL orbs — unified by one framework-agnostic API and a state-driven agent model.',
 } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const onDocs = pathname.startsWith('/docs');
+const onGallery = pathname === '/' || pathname.startsWith('/loaders');
 ---
 
 <!doctype html>
@@ -19,21 +23,47 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <script is:inline>
+      (() => {
+        try {
+          const theme = localStorage.getItem('orbux-theme');
+          if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        } catch {
+          // Storage can be unavailable in privacy-restricted contexts; system appearance still works.
+        }
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header">
-      <div class="container">
-        <a class="brand" href="/">
-          <span class="brand-orb" aria-hidden="true"></span>
-          OrbUX
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="OrbUX home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>OrbUX</span>
         </a>
-        <nav class="nav">
-          <a href="/#gallery">Gallery</a>
-          <a href="/docs">Docs</a>
-          <a class="ghbtn" href="https://github.com/vikast908/ORBUX" rel="noopener">GitHub ↗</a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="/#gallery" aria-current={onGallery ? 'page' : undefined}>Gallery</a>
+          <a href="/docs" aria-current={onDocs ? 'page' : undefined}>Docs</a>
+          <a class="github-link" href="https://github.com/vikast908/ORBUX" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch appearance">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.75"></circle>
+              <path d="M12 2.25v2M12 19.75v2M21.75 12h-2M4.25 12h-2M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4M18.9 18.9l-1.4-1.4M6.5 6.5 5.1 5.1"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"></path>
+            </svg>
+            <span class="sr-only" data-theme-label>Switch appearance</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -44,8 +74,9 @@ const {
 
     <footer class="site-footer">
       <div class="container">
-        <span>MIT © OrbUX contributors</span>
-        <span>The open-source home for AI / agent loaders.</span>
+        <a class="footer-brand" href="/">OrbUX</a>
+        <span>State-aware loaders for thoughtful AI interfaces.</span>
+        <span>Open source · MIT</span>
       </div>
     </footer>
 
