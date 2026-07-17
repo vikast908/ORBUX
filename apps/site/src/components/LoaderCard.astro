@@ -12,7 +12,13 @@ const source = primaryCode(loader);
 const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.states[0] ?? 'idle');
 ---
 
-<article class="card" data-card data-tier={loader.tier} data-loader-scope>
+<article
+  class="card"
+  data-card
+  data-tier={loader.tier}
+  data-loader-scope
+  style={`view-transition-name:loader-${loader.id}`}
+>
   <div class="card-preview">
     <span class="tier-badge">{TIER_LABELS[loader.tier]}</span>
     <Tag data-orbux state={initialState} style={`--orbux-size:${previewSize}px`}></Tag>

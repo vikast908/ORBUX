@@ -1,4 +1,9 @@
-import { OrbuxElement } from '@orbux/core';
+import { type AgentState, OrbuxElement } from '@orbux/core';
+
+const TERMINAL_SCALES: Partial<Record<AgentState, readonly number[]>> = {
+  done: [0.42, 0.42, 0.42, 0.42, 0.42],
+  error: [0.5, 0.95, 0.35, 0.8, 0.45],
+};
 
 /**
  * Wave Bars — five equalizer bars bouncing in a wave. Tall and fast while
@@ -21,6 +26,7 @@ const STYLES = /* css */ `
   transform: scaleY(var(--_min));
   background: linear-gradient(var(--orbux-color-2, #a855f7), var(--orbux-color, #6366f1));
   animation: orbux-wave calc(var(--_dur) * var(--orbux-speed-scale)) ease-in-out infinite;
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
 }
 .bar:nth-child(1) { animation-delay: calc(var(--_dur) * 0.0 * var(--orbux-speed-scale)); }
 .bar:nth-child(2) { animation-delay: calc(var(--_dur) * 0.12 * var(--orbux-speed-scale)); }
@@ -41,26 +47,31 @@ const STYLES = /* css */ `
 :host([data-state="waiting"])      { --_dur: 1.9s;  --_min: 0.55; }
 
 :host([data-state="done"]) .bar {
-  animation: none;
-  transform: scaleY(0.42);
   background: var(--orbux-color-success, #22c55e);
 }
 :host([data-state="error"]) .bar {
-  animation: none;
   background: var(--orbux-color-error, #ef4444);
 }
-:host([data-state="error"]) .bar:nth-child(1) { transform: scaleY(0.5); }
-:host([data-state="error"]) .bar:nth-child(2) { transform: scaleY(0.95); }
-:host([data-state="error"]) .bar:nth-child(3) { transform: scaleY(0.35); }
-:host([data-state="error"]) .bar:nth-child(4) { transform: scaleY(0.8); }
-:host([data-state="error"]) .bar:nth-child(5) { transform: scaleY(0.45); }
 
 /* ---- run state ---- */
 :host([data-paused="true"]) .bar { animation-play-state: paused; }
-:host([data-reduced-motion="true"]) .bar { animation: none !important; transform: scaleY(0.6); }
+:host([data-reduced-motion="true"]) .bar {
+  animation: none !important;
+  transform: scaleY(0.6);
+  transition: opacity 100ms ease-out;
+}
+:host([data-reduced-motion="true"][data-state="done"]) .bar { transform: scaleY(0.42); }
+:host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(1) { transform: scaleY(0.5); }
+:host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(2) { transform: scaleY(0.95); }
+:host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(3) { transform: scaleY(0.35); }
+:host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(4) { transform: scaleY(0.8); }
+:host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(5) { transform: scaleY(0.45); }
 `;
 
 export class OrbuxWaveBars extends OrbuxElement {
+  #bars: HTMLElement[] = [];
+  #settleFrame = 0;
+
   protected build(): void {
     const style = document.createElement('style');
     style.textContent = STYLES;
@@ -71,9 +82,43 @@ export class OrbuxWaveBars extends OrbuxElement {
       const bar = document.createElement('span');
       bar.className = 'bar';
       bar.setAttribute('part', 'bar');
+      this.#bars.push(bar);
       bars.appendChild(bar);
     }
     this.root.append(style, bars);
+  }
+
+  protected override onStateChange(next: AgentState): void {
+    if (this.#settleFrame) cancelAnimationFrame(this.#settleFrame);
+    this.#settleFrame = 0;
+    const scales = TERMINAL_SCALES[next];
+    if (!scales) {
+      for (const bar of this.#bars) {
+        bar.style.removeProperty('animation');
+        bar.style.removeProperty('transform');
+      }
+      return;
+    }
+
+    for (const bar of this.#bars) {
+      const current = getComputedStyle(bar).transform;
+      bar.style.transform = current === 'none' ? 'scaleY(1)' : current;
+      bar.style.animation = 'none';
+    }
+    if (this.reducedMotion) {
+      this.#applyScales(scales);
+      return;
+    }
+    this.#settleFrame = requestAnimationFrame(() => {
+      this.#settleFrame = 0;
+      if (this.state === next) this.#applyScales(scales);
+    });
+  }
+
+  #applyScales(scales: readonly number[]): void {
+    for (const [index, bar] of this.#bars.entries()) {
+      bar.style.transform = `scaleY(${scales[index] ?? 0.42})`;
+    }
   }
 }
 

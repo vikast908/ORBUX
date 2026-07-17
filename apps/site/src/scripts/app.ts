@@ -7,6 +7,22 @@ function loaderIn(scope: ParentNode): HTMLElement | null {
 
 const copyTimers = new WeakMap<HTMLElement, number>();
 
+function prepareCopyButton(button: HTMLElement): void {
+  if (button.querySelector('[data-copy-label]')) return;
+  const label = document.createElement('span');
+  label.dataset.copyLabel = '';
+  label.textContent = button.textContent?.trim() || 'Copy';
+  const status = document.createElement('span');
+  status.dataset.copyStatus = '';
+  status.setAttribute('aria-live', 'polite');
+  status.setAttribute('aria-hidden', 'true');
+  button.replaceChildren(label, status);
+}
+
+for (const button of document.querySelectorAll<HTMLElement>('[data-copy-target]')) {
+  prepareCopyButton(button);
+}
+
 async function copyText(source: string): Promise<void> {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(source);
@@ -18,13 +34,20 @@ async function copyText(source: string): Promise<void> {
 function showCopyResult(button: HTMLElement, message: string, success: boolean): void {
   const existing = copyTimers.get(button);
   if (existing != null) window.clearTimeout(existing);
-  button.dataset.copyLabel ??= button.textContent ?? 'Copy';
-  button.textContent = message;
+  prepareCopyButton(button);
+  const label = button.querySelector<HTMLElement>('[data-copy-label]');
+  const status = button.querySelector<HTMLElement>('[data-copy-status]');
+  if (!label || !status) return;
+  label.setAttribute('aria-hidden', 'true');
+  status.setAttribute('aria-hidden', 'false');
+  status.textContent = message;
+  button.classList.add('has-copy-result');
   button.classList.toggle('is-copied', success);
   button.classList.toggle('is-copy-error', !success);
   const timer = window.setTimeout(() => {
-    button.textContent = button.dataset.copyLabel ?? 'Copy';
-    button.classList.remove('is-copied', 'is-copy-error');
+    button.classList.remove('has-copy-result', 'is-copied', 'is-copy-error');
+    label.setAttribute('aria-hidden', 'false');
+    status.setAttribute('aria-hidden', 'true');
     copyTimers.delete(button);
   }, 1400);
   copyTimers.set(button, timer);
@@ -58,13 +81,23 @@ document.addEventListener('click', (event) => {
 const filterBar = document.querySelector<HTMLElement>('[data-filter-bar]');
 filterBar?.addEventListener('click', (event) => {
   const btn = (event.target as HTMLElement).closest<HTMLElement>('[data-filter-tier]');
-  if (!btn) return;
+  if (!btn || btn.classList.contains('is-active')) return;
   const tier = btn.dataset.filterTier ?? 'all';
-  for (const b of filterBar.querySelectorAll<HTMLElement>('[data-filter-tier]')) {
-    b.classList.toggle('is-active', b === btn);
-  }
-  for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
-    card.style.display = tier === 'all' || card.dataset.tier === tier ? '' : 'none';
+  const applyFilter = (): void => {
+    for (const b of filterBar.querySelectorAll<HTMLElement>('[data-filter-tier]')) {
+      b.classList.toggle('is-active', b === btn);
+    }
+    for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
+      card.style.display = tier === 'all' || card.dataset.tier === tier ? '' : 'none';
+    }
+  };
+  const transitionDocument = document as Document & {
+    startViewTransition?: (update: () => void) => unknown;
+  };
+  if (transitionDocument.startViewTransition) {
+    transitionDocument.startViewTransition(applyFilter);
+  } else {
+    applyFilter();
   }
 });
 

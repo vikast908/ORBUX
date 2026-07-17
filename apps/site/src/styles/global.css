@@ -143,7 +143,7 @@ a {
   border: 1px solid transparent;
   cursor: pointer;
   transition:
-    transform 0.12s,
+    transform 120ms ease-out,
     box-shadow 0.2s,
     border-color 0.2s,
     background 0.2s;
@@ -156,6 +156,12 @@ a {
 .btn-primary:hover {
   transform: translateY(-1px);
   box-shadow: 0 12px 36px -8px var(--accent-glow);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary:hover:active {
+  transform: translateY(-1px) scale(0.98);
 }
 .btn-ghost {
   border-color: var(--border-strong);
@@ -227,8 +233,15 @@ a {
   background: var(--surface);
   color: var(--muted);
   cursor: pointer;
-  transition: all 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s,
+    transform 120ms ease-out;
   font-family: inherit;
+}
+.chip:active {
+  transform: scale(0.98);
 }
 .chip:hover {
   color: var(--text);
@@ -245,6 +258,45 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.3rem;
+}
+@keyframes orbux-card-filter-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes orbux-card-filter-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes orbux-card-filter-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes orbux-card-filter-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(*) {
+  animation: orbux-card-filter-out 140ms ease-out both;
+}
+::view-transition-new(*) {
+  animation: orbux-card-filter-in 180ms ease-out both;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
 }
 .card {
   border: 1px solid var(--border);
@@ -328,7 +380,14 @@ a {
   background: var(--surface-2);
   color: var(--muted);
   cursor: pointer;
-  transition: all 0.13s;
+  transition:
+    color 0.13s,
+    border-color 0.13s,
+    background 0.13s,
+    transform 120ms ease-out;
+}
+.state-btn:active {
+  transform: scale(0.985);
 }
 .state-btn:hover {
   color: var(--text);
@@ -378,15 +437,39 @@ a {
   top: 0.6rem;
   right: 0.6rem;
 }
-.copy-btn.is-copied {
+[data-copy-target].is-copied {
   background: #16a34a;
   color: white;
   border-color: transparent;
 }
-.copy-btn.is-copy-error {
+[data-copy-target].is-copy-error {
   background: #b91c1c;
   color: white;
   border-color: transparent;
+}
+[data-copy-target] {
+  display: inline-grid;
+  place-items: center;
+}
+[data-copy-label],
+[data-copy-status] {
+  grid-area: 1 / 1;
+  transition:
+    opacity 80ms ease-out,
+    transform 80ms ease-out;
+}
+[data-copy-status] {
+  opacity: 0;
+  transform: translateY(2px);
+  transition-duration: 140ms;
+}
+[data-copy-target].has-copy-result [data-copy-label] {
+  opacity: 0;
+  transform: translateY(-2px);
+}
+[data-copy-target].has-copy-result [data-copy-status] {
+  opacity: 1;
+  transform: translateY(0);
 }
 .sr-only {
   position: absolute;
@@ -559,5 +642,39 @@ a {
   }
   .detail-stage {
     position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .chip,
+  .state-btn {
+    transition-duration: 80ms;
+  }
+  .btn:active,
+  .chip:active,
+  .state-btn:active {
+    transform: scale(0.995);
+  }
+  .btn-primary:hover:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+  ::view-transition-group(*) {
+    animation: none;
+  }
+  ::view-transition-old(*) {
+    animation: orbux-card-filter-fade-out 100ms ease-out both;
+  }
+  ::view-transition-new(*) {
+    animation: orbux-card-filter-fade-in 100ms ease-out both;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  [data-copy-label],
+  [data-copy-status] {
+    transition: opacity 80ms ease-out;
+    transform: none;
   }
 }
