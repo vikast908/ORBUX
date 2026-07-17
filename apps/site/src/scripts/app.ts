@@ -92,10 +92,16 @@ filterBar?.addEventListener('click', (event) => {
     }
   };
   const transitionDocument = document as Document & {
-    startViewTransition?: (update: () => void) => unknown;
+    startViewTransition?: Document['startViewTransition'];
   };
   if (transitionDocument.startViewTransition) {
-    transitionDocument.startViewTransition(applyFilter);
+    const transition = transitionDocument.startViewTransition(applyFilter);
+    void transition.ready.catch((error: unknown) => {
+      // Starting a new filter transition intentionally skips the previous one.
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        console.error('[orbux filter transition]', error);
+      }
+    });
   } else {
     applyFilter();
   }
