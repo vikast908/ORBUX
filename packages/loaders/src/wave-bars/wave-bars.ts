@@ -58,7 +58,7 @@ const STYLES = /* css */ `
 :host([data-reduced-motion="true"]) .bar {
   animation: none !important;
   transform: scaleY(0.6);
-  transition: opacity 100ms ease-out;
+  transition: none;
 }
 :host([data-reduced-motion="true"][data-state="done"]) .bar { transform: scaleY(0.42); }
 :host([data-reduced-motion="true"][data-state="error"]) .bar:nth-child(1) { transform: scaleY(0.5); }
@@ -71,6 +71,7 @@ const STYLES = /* css */ `
 export class OrbuxWaveBars extends OrbuxElement {
   #bars: HTMLElement[] = [];
   #settleFrame = 0;
+  #opacityBridges: Animation[] = [];
 
   protected build(): void {
     const style = document.createElement('style');
@@ -91,6 +92,8 @@ export class OrbuxWaveBars extends OrbuxElement {
   protected override onStateChange(next: AgentState): void {
     if (this.#settleFrame) cancelAnimationFrame(this.#settleFrame);
     this.#settleFrame = 0;
+    for (const animation of this.#opacityBridges) animation.cancel();
+    this.#opacityBridges = [];
     const scales = TERMINAL_SCALES[next];
     if (!scales) {
       for (const bar of this.#bars) {
@@ -107,6 +110,12 @@ export class OrbuxWaveBars extends OrbuxElement {
     }
     if (this.reducedMotion) {
       this.#applyScales(scales);
+      this.#opacityBridges = this.#bars.map((bar) =>
+        bar.animate([{ opacity: 0.72 }, { opacity: 1 }], {
+          duration: 100,
+          easing: 'ease-out',
+        }),
+      );
       return;
     }
     this.#settleFrame = requestAnimationFrame(() => {
@@ -119,6 +128,14 @@ export class OrbuxWaveBars extends OrbuxElement {
     for (const [index, bar] of this.#bars.entries()) {
       bar.style.transform = `scaleY(${scales[index] ?? 0.42})`;
     }
+  }
+
+  override disconnectedCallback(): void {
+    if (this.#settleFrame) cancelAnimationFrame(this.#settleFrame);
+    this.#settleFrame = 0;
+    for (const animation of this.#opacityBridges) animation.cancel();
+    this.#opacityBridges = [];
+    super.disconnectedCallback();
   }
 }
 
