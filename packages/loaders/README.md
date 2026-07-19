@@ -6,17 +6,12 @@ This package contains the full loader catalog across CSS, Canvas 2D, and WebGL t
 
 ## Install
 
-Packages are preparing for the first public release. Inside this monorepo after `pnpm install` and a workspace build:
-
-```js
-import '@orbux/loaders/pulse-orb';
-```
-
-Once published:
-
 ```bash
 npm install @orbux/loaders @orbux/core
 ```
+
+The package is prepared as `0.1.0` for the public `@orbux` scope. In this monorepo after a workspace
+build, the same imports work via `workspace:*` linking.
 
 ## Use
 
@@ -32,4 +27,18 @@ orb.state = 'thinking';
 @import "@orbux/loaders/preflight.css";
 ```
 
-The package is published from the `packages/loaders` workspace. Subpath exports map to each loader and `preflight.css`.
+```html
+<orbux-pulse-orb state="streaming" size="140px"></orbux-pulse-orb>
+```
+
+## Subpath exports
+
+Every loader is available as `@orbux/loaders/<id>` (for example `@orbux/loaders/ember-flame`). The package also exports `preflight.css` for layout stability before custom elements upgrade.
+
+## Standalone HTML
+
+The gallery build produces a self-contained HTML file per loader (`apps/site/public/orbux/<id>.html`) with the minified browser bundle inlined. Use **Download HTML** on any loader detail page, or open the file directly in a browser.
+
+## Workspace
+
+In this monorepo, after `pnpm install` and a package build, the same import paths work via `workspace:*` linking. The package is published from `packages/loaders`.

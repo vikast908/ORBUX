@@ -21,9 +21,13 @@ import Base from '../layouts/Base.astro';
 
     <h2>Quick start</h2>
     <p>
-      The packages are not on npm yet. This example documents the planned <code>0.1.0</code> package
-      interface. Register one element, then drive its <code>state</code>:
+      Packages target the <code>@orbux/*</code> npm scope at <code>0.1.0</code>. After publish (or
+      inside this monorepo after a workspace build), install and register one element:
     </p>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-install">Copy</button>
+      <pre id="doc-install">{`npm install @orbux/loaders @orbux/core`}</pre>
+    </div>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
       <pre id="doc-quickstart">{`import '@orbux/loaders/pulse-orb';
@@ -34,6 +38,15 @@ const orb = document.querySelector('orbux-pulse-orb');
 orb.state = 'streaming';
 orb.progress = 0.6; // determinate loaders only`}</pre>
     </div>
+
+    <h2>Standalone HTML</h2>
+    <p>
+      Every loader has a self-contained HTML demo with the browser bundle inlined. On a loader
+      detail page, use <strong>Download HTML</strong> or <strong>Copy HTML</strong>. No build step
+      is required — open the file in any modern browser. You can also open
+      <code>/orbux/&lt;id&gt;.html</code> from the gallery (for example
+      <a href="/orbux/pulse-orb.html"><code>/orbux/pulse-orb.html</code></a>).
+    </p>
 
     <h2>The agent state model</h2>
     <p>

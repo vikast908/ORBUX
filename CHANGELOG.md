@@ -4,34 +4,10 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-OrbUX has not published its first tagged release. Everything below is part of the upcoming `0.1.0`
-release.
+## [0.1.0] - 2026-07-19
 
-## [Unreleased]
-
-### Added
-
-- Standalone HTML demos for every loader (`/orbux/<id>.html`) with inlined browser bundles, plus Download HTML / Copy HTML actions on detail pages and cards.
-
-### Removed
-
-- Removed the `shadow-rise` signature loader from the catalog and packages.
-
-### Fixed
-
-- Renamed workspace packages to `@orbux/core` and `@orbux/loaders` so filters, installs, and publish paths match the documented API.
-- Preserved Orbux-owned `role` / `aria-live` across disconnect/reconnect so progress still switches to `progressbar`.
-- Set `data-paused` on tab visibility and offscreen pause so CSS loaders stop with Canvas/WebGL.
-- Kept Canvas/WebGL gentle motion alive in `idle` and `waiting` via `keepAnimating`.
-- Stopped empty WebGL rAF loops after context loss; dispose GL buffers/programs on disconnect.
-- Avoided clearing Canvas bitmaps on no-op ResizeObserver callbacks.
-- Fixed flow-field trail fade when `dt === 0` and kept done-state particles on-canvas.
-- Split weak CSS idle/waiting twins and strengthened stream/tool cues on several handcrafted loaders.
-- Softened awkward recipe motion×layout pairs (orbit/spiral on bars, fold on rings, scan on orbit).
-- Kept WebGL terminal colors dual-tone (theme success/error on primary, designed secondary retained).
-- Avoided forcing determinate progress on loader detail pages until the slider is moved.
-- Made `pnpm test:browser` self-host `apps/site/dist` when no gallery server is running.
-- Ran unit tests in CI; publish via pnpm so `workspace:*` is rewritten.
+Package version prepared for the first npm release of `@orbux/core` and `@orbux/loaders` (publish
+when the `@orbux` scope and npm credentials are available).
 
 ### Added
 
@@ -41,6 +17,8 @@ release.
   systems.
 - Registry-driven Astro gallery, loader detail pages, interactive controls, and motion lab.
 - Per-loader ESM browser bundles and package subpath exports.
+- Standalone HTML demos for every loader (`/orbux/<id>.html`) with inlined browser bundles, plus
+  Download HTML / Copy HTML actions on detail pages and cards.
 - Shared preflight styles for stable custom-element layout before upgrade.
 - Core accessibility behavior for status, progress, live regions, terminal events, and consumer-owned
   ARIA overrides.
@@ -52,6 +30,7 @@ release.
 
 ### Changed
 
+- Published workspace packages as `@orbux/core` and `@orbux/loaders` (public npm access).
 - Redesigned the gallery with adaptive light and dark appearance, stronger typography, and restrained
   interface motion.
 - Unified speed semantics and state behavior across CSS, Canvas, and WebGL loaders.
@@ -61,9 +40,24 @@ release.
 - Measured and exposed browser bundle sizes through the generated registry.
 - Replaced internal planning notes with a public roadmap and tightened repository, package, loader,
   and site descriptions.
+- Redesigned signature loaders (crimson-sigil, ember-flame, spectral-smoke) for cleaner visuals.
 
 ### Fixed
 
+- Preserved Orbux-owned `role` / `aria-live` across disconnect/reconnect so progress still switches to
+  `progressbar`.
+- Set `data-paused` on tab visibility and offscreen pause so CSS loaders stop with Canvas/WebGL.
+- Kept Canvas/WebGL gentle motion alive in `idle` and `waiting` via `keepAnimating`.
+- Stopped empty WebGL rAF loops after context loss; dispose GL buffers/programs on disconnect.
+- Avoided clearing Canvas bitmaps on no-op ResizeObserver callbacks.
+- Fixed flow-field trail fade when `dt === 0` and kept done-state particles on-canvas.
+- Split weak CSS idle/waiting twins and strengthened stream/tool cues on several handcrafted loaders.
+- Softened awkward recipe motion×layout pairs (orbit/spiral on bars, fold on rings, scan on orbit).
+- Kept WebGL terminal colors dual-tone (theme success/error on primary, designed secondary retained).
+- Avoided forcing determinate progress on loader detail pages until the slider is moved.
+- Made `pnpm test:browser` self-host `apps/site/dist` when no gallery server is running.
+- Ran unit tests in CI; publish via pnpm so `workspace:*` is rewritten.
+- Removed paint containment that clipped circular glows into square plates.
 - Restored visible typing-caret dots and determinate WebGL progress rings.
 - Prevented reduced-motion WebGL colors from becoming stale and gave static loaders meaningful paused
   compositions.
@@ -73,4 +67,8 @@ release.
 - Corrected package exports and browser copy snippets so documented installation paths resolve.
 - Hardened metadata validation, generated path handling, atomic registry writes, and site tag output.
 
-[Unreleased]: https://github.com/vikast908/ORBUX/commits/main
+### Removed
+
+- Removed the `shadow-rise` signature loader from the catalog and packages.
+
+[0.1.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.0

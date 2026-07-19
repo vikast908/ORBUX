@@ -2,7 +2,7 @@
 
 # OrbUX
 
-**Loaders for AI and agent interfaces, preparing for public release.**
+**Loaders for AI and agent interfaces.**
 
 OrbUX collects small CSS indicators, Canvas animations, and WebGL effects behind one Web Component
 API. Each loader responds to agent states such as `thinking`, `streaming`, `tool-calling`, `done`,
@@ -26,15 +26,22 @@ states one component contract across three rendering tiers.
 
 - **Framework-agnostic.** Standard Web Components work in React, Vue, Svelte, Angular, and plain HTML.
 - **State-driven.** Set `state="streaming"` and the loader changes its motion and presentation.
-- **Copy-paste friendly.** Import one package subpath or use the browser bundle for one loader.
+- **Copy-paste friendly.** Import one package subpath, use a browser bundle, or download a standalone HTML demo.
 - **Three rendering tiers.** CSS/SVG, Canvas 2D, and raw WebGL. Lottie is not implemented yet.
 
 ## Quick start
 
-The packages are not published to npm yet. The examples below document the planned `0.1.0` package
-interface and work inside this workspace after the packages are built.
+### Install from npm
 
-Register only the loader you need through its package subpath, then use the tag anywhere:
+Packages are versioned as `0.1.0` and ready to publish under `@orbux/*`. After the first npm
+release:
+
+```bash
+npm install @orbux/loaders @orbux/core
+```
+
+Until then, use this monorepo after `pnpm install` and a package build, or use the standalone HTML
+demos below. Register only the loader you need through its package subpath:
 
 ```js
 import '@orbux/loaders/pulse-orb';
@@ -69,6 +76,21 @@ orbux-pulse-orb {
   --orbux-speed: 1; /* optional; same as the speed attribute */
 }
 ```
+
+### Standalone HTML (no build)
+
+Every loader also ships as a self-contained HTML demo with the minified bundle inlined. From the
+gallery, open a loader’s detail page and use **Download HTML**, or grab a file after building
+browser demos:
+
+```bash
+pnpm browser-bundles
+# → apps/site/public/orbux/<id>.html  (open in any browser)
+# → apps/site/public/orbux/<id>.js    (ESM browser bundle)
+```
+
+Example once the site is running: `/orbux/pulse-orb.html` or **Download HTML** on
+`/loaders/pulse-orb`.
 
 ## The collection
 
@@ -119,13 +141,25 @@ pnpm install
 pnpm dev             # build the registry and run the gallery at localhost:4321
 pnpm registry        # regenerate registry/registry.json
 pnpm typecheck       # type-check core, loaders, and the Astro site
-pnpm browser-bundles # build /orbux/<id>.js modules for copy snippets
+pnpm browser-bundles # build /orbux/<id>.js + standalone /orbux/<id>.html demos
 pnpm site:build      # build the registry and static gallery
+pnpm test            # build packages and run contract/catalog tests
 pnpm new:loader <id> [css-svg|canvas|webgl|lottie]   # scaffold a new loader
+pnpm publish         # publish @orbux/core then @orbux/loaders (requires npm auth)
 ```
 
 Adding a loader: `pnpm new:loader my-loader canvas`, implement it, register it in
 `packages/loaders/src/index.ts`, then run `pnpm registry`. The gallery reads it automatically.
+
+### Packages
+
+| Package | Description |
+| --- | --- |
+| [`@orbux/core`](./packages/core) | Agent state model, base elements, motion, theming |
+| [`@orbux/loaders`](./packages/loaders) | Full loader catalog and per-loader subpath exports |
+
+Publish is automated on `v*` tags via [`.github/workflows/npm-publish.yml`](./.github/workflows/npm-publish.yml)
+when `NPM_TOKEN` is configured. Locally: `pnpm publish` after `npm login`.
 
 See [ROADMAP.md](./ROADMAP.md) for planned work and [CHANGELOG.md](./CHANGELOG.md) for shipped changes.
 

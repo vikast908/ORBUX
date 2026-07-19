@@ -16,10 +16,11 @@ in the changelog.
 ## First release
 
 - Publish the gallery at a verified domain and add it to the repository metadata.
-- Publish `@orbux/core` and `@orbux/loaders` from a controlled npm organization.
+- Create or claim the `@orbux` npm organization/scope, add `NPM_TOKEN` to GitHub secrets, then publish
+  `@orbux/core` and `@orbux/loaders` (`pnpm publish` or tag `v0.1.0`).
 - Test both packages from their packed tarballs in a clean sample application.
 - Document the supported browser range and package release policy.
-- Tag `v0.1.0` and publish release notes from the changelog.
+- Tag `v0.1.0` and publish release notes from the changelog once npm publish succeeds.
 
 ## Component work
 
