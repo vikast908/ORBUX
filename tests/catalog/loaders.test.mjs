@@ -44,7 +44,7 @@ test('registry matches its published schema', () => {
 });
 
 test('every registry loader upgrades and honors the public state contract', () => {
-  assert.equal(registry.loaders.length, 237);
+  assert.equal(registry.loaders.length, 236);
 
   for (const loader of registry.loaders) {
     assert.ok(customElements.get(loader.tag), `${loader.tag} is registered`);
@@ -69,7 +69,6 @@ test('signature loaders are handcrafted and structurally independent', () => {
     'cyber-glitch',
     'ember-flame',
     'frost-bloom',
-    'shadow-rise',
     'solar-flare',
     'spectral-smoke',
     'storm-sigil',

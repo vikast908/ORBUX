@@ -14,6 +14,7 @@ const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.s
 const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855f7' };
 const catalogPage = Math.floor(loaders.findIndex((entry) => entry.id === loader.id) / 45) + 1;
 const bundleUrl = new URL(`/orbux/${loader.id}.js`, Astro.site ?? Astro.url).href;
+const htmlDemoPath = `/orbux/${loader.id}.html`;
 const usage = `<script type="module" src="${bundleUrl}"></script>
 
 <${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
@@ -31,6 +32,26 @@ const deps = Object.entries(loader.dependencies);
       <div class="tag-row">
         {loader.tags.map((t) => <span class="tag">{t}</span>)}
       </div>
+      <div class="detail-header-actions export-actions">
+        <a
+          class="btn btn-primary mini"
+          href={htmlDemoPath}
+          download={`${loader.id}.html`}
+          data-download-html={loader.id}
+        >
+          Download HTML
+        </a>
+        <button
+          type="button"
+          class="btn btn-secondary mini"
+          data-copy-html={`/orbux/${loader.id}.html`}
+        >
+          Copy HTML
+        </button>
+        <a class="btn btn-ghost mini" href={`/orbux/${loader.id}.js`} download={`${loader.id}.js`}>
+          Download JS
+        </a>
+      </div>
     </header>
 
     <div class="detail" data-loader-scope>
@@ -47,12 +68,36 @@ const deps = Object.entries(loader.dependencies);
 
         <section class="detail-section">
           <h2>Usage</h2>
+          <div class="export-actions">
+            <a
+              class="btn btn-secondary mini"
+              href={htmlDemoPath}
+              download={`${loader.id}.html`}
+              data-download-html={loader.id}
+            >
+              Download HTML
+            </a>
+            <button
+              type="button"
+              class="btn btn-ghost mini"
+              data-copy-html={`/orbux/${loader.id}.html`}
+            >
+              Copy HTML
+            </button>
+            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#usage-${loader.id}`}>
+              Copy snippet
+            </button>
+          </div>
           <div class="code-block">
             <button class="btn btn-ghost copy-btn mini" data-copy-target={`#usage-${loader.id}`}>
               Copy
             </button>
             <pre id={`usage-${loader.id}`}>{usage}</pre>
           </div>
+          <p class="detail-note">
+            <strong>Download HTML</strong> is a self-contained file (loader + demo UI inlined). Open
+            it in a browser with no build step. The snippet below loads the hosted ESM bundle.
+          </p>
         </section>
 
         <section class="detail-section">
@@ -172,6 +217,23 @@ const deps = Object.entries(loader.dependencies);
         </div>
 
         <div class="component-meta">
+          <div class="export-actions detail-sidebar-export">
+            <a
+              class="btn btn-primary mini"
+              href={htmlDemoPath}
+              download={`${loader.id}.html`}
+              data-download-html={loader.id}
+            >
+              Download HTML
+            </a>
+            <button
+              type="button"
+              class="btn btn-ghost mini"
+              data-copy-html={`/orbux/${loader.id}.html`}
+            >
+              Copy HTML
+            </button>
+          </div>
           <table class="prop-table">
             <tbody>
               <tr><th>Tier</th><td>{TIER_LABELS[loader.tier]}</td></tr>
@@ -183,6 +245,10 @@ const deps = Object.entries(loader.dependencies);
                 <td>{deps.length ? deps.map(([n, v]) => `${n}@${v}`).join(', ') : 'None'}</td>
               </tr>
               <tr><th>License</th><td>{loader.license}</td></tr>
+              <tr>
+                <th>HTML demo</th>
+                <td><a href={htmlDemoPath} download={`${loader.id}.html`}>Download</a></td>
+              </tr>
             </tbody>
           </table>
         </div>

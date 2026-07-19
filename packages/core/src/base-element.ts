@@ -32,7 +32,10 @@ const BASE_STYLES = /* css */ `
   inline-size: var(--orbux-width, var(--orbux-size, 48px));
   block-size: var(--orbux-height, var(--orbux-size, 48px));
   color: var(--orbux-color, #6366f1);
-  contain: layout paint style;
+  /* layout + style only: paint containment clips soft glows/shadows to the
+     rectangular host box, which makes circular loaders look square. */
+  contain: layout style;
+  overflow: visible;
   --orbux-speed-scale: 1;
 }
 :host([hidden]) { display: none; }

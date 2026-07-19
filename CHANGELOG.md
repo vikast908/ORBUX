@@ -9,6 +9,14 @@ release.
 
 ## [Unreleased]
 
+### Added
+
+- Standalone HTML demos for every loader (`/orbux/<id>.html`) with inlined browser bundles, plus Download HTML / Copy HTML actions on detail pages and cards.
+
+### Removed
+
+- Removed the `shadow-rise` signature loader from the catalog and packages.
+
 ### Fixed
 
 - Renamed workspace packages to `@orbux/core` and `@orbux/loaders` so filters, installs, and publish paths match the documented API.
@@ -27,10 +35,10 @@ release.
 
 ### Added
 
-- 237 state-aware loaders across CSS/SVG, Canvas 2D, and WebGL tiers.
+- 236 state-aware loaders across CSS/SVG, Canvas 2D, and WebGL tiers.
 - 200 generated structural recipes composed from 20 forms and 10 motion topologies.
-- Twelve handcrafted signature loaders covering elemental, energy, shadow, cosmic, magic, and cyber
-  visual systems.
+- Eleven handcrafted signature loaders covering elemental, energy, cosmic, magic, and cyber visual
+  systems.
 - Registry-driven Astro gallery, loader detail pages, interactive controls, and motion lab.
 - Per-loader ESM browser bundles and package subpath exports.
 - Shared preflight styles for stable custom-element layout before upgrade.

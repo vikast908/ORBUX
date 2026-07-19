@@ -53,6 +53,14 @@ const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855
 
     <div class="card-actions">
       <a class="btn btn-secondary mini" href={`/loaders/${loader.id}`}>View details</a>
+      <a
+        class="btn btn-quiet mini"
+        href={`/orbux/${loader.id}.html`}
+        download={`${loader.id}.html`}
+        data-download-html={loader.id}
+      >
+        HTML
+      </a>
       <button type="button" class="btn btn-quiet mini" data-copy-target={`#code-${loader.id}`}>
         Copy source
       </button>

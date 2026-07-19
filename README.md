@@ -8,7 +8,7 @@ OrbUX collects small CSS indicators, Canvas animations, and WebGL effects behind
 API. Each loader responds to agent states such as `thinking`, `streaming`, `tool-calling`, `done`,
 and `error`.
 
-**237 loaders** · CSS/SVG · Canvas 2D · WebGL · no third-party runtime dependencies · MIT
+**236 loaders** · CSS/SVG · Canvas 2D · WebGL · no third-party runtime dependencies · MIT
 
 <br />
 
@@ -74,7 +74,7 @@ orbux-pulse-orb {
 
 | Tier | Loaders |
 | --- | --- |
-| **CSS/SVG** (226) | 26 handcrafted loaders, including 12 signature effects, plus 200 structural recipes built from 20 forms and 10 motion patterns |
+| **CSS/SVG** (225) | 25 handcrafted loaders, including 11 signature effects, plus 200 structural recipes built from 20 forms and 10 motion patterns |
 | **Canvas 2D** (5) | Particle Swarm · Neural Nodes · Ripple Field · Flow Field · Waveform Scope |
 | **WebGL** (6) | Pulse Orb · Aurora Orb · Liquid Metal · Plasma Field · Gradient Blob · Energy Core |
 
@@ -85,8 +85,8 @@ orbux-pulse-orb {
 The recipe catalog combines 20 structures with 10 motion patterns. State, size, speed, and color are
 component controls, not separate loaders.
 
-The signature loaders are written individually. They cover energy sigils, shadow effects, flame,
-smoke, water, ice, lightning, magic, cosmic, and cyber themes. Each has its own markup and motion.
+The signature loaders are written individually. They cover energy sigils, flame, smoke, water, ice,
+lightning, magic, cosmic, and cyber themes. Each has its own markup and motion.
 
 `packages/loaders/src/recipe-catalog.json` is the canonical recipe manifest. Run
 `pnpm catalog:generate` after changing it; generated adapter folders are marked and reconciled

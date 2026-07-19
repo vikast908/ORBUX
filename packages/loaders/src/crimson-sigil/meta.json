@@ -4,7 +4,7 @@
   "name": "Crimson Sigil",
   "tag": "orbux-crimson-sigil",
   "tier": "css-svg",
-  "description": "A crimson ocular sigil with rotating marks, a focused pupil, and state-driven energy effects.",
+  "description": "A clean ocular sigil with a soft rim, rotating iris sweep, and focused pupil.",
   "tags": ["signature", "anime-inspired", "ocular", "sigil", "energy"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,

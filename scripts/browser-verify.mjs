@@ -14,7 +14,7 @@ const registry = JSON.parse(
 );
 const expectedLoaders = registry.loaders.length;
 const expectedRecipes = 200;
-const expectedSignatures = 12;
+const expectedSignatures = 11;
 const expectedWebgl = registry.loaders.filter((loader) => loader.tier === 'webgl').length;
 const expectedProgress = registry.loaders.filter((loader) => loader.supportsProgress).length;
 

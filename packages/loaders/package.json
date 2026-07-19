@@ -616,10 +616,6 @@
       "types": "./dist/scan-waveform/scan-waveform.d.ts",
       "default": "./dist/scan-waveform/scan-waveform.js"
     },
-    "./shadow-rise": {
-      "types": "./dist/shadow-rise/shadow-rise.d.ts",
-      "default": "./dist/shadow-rise/shadow-rise.js"
-    },
     "./shimmer-lines": {
       "types": "./dist/shimmer-lines/shimmer-lines.d.ts",
       "default": "./dist/shimmer-lines/shimmer-lines.js"

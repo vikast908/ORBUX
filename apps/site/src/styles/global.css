@@ -753,6 +753,28 @@ a {
   animation: orbux-card-filter-in 180ms ease-out both;
 }
 
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.detail-header-actions {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+.detail-sidebar-export {
+  margin-bottom: 1rem;
+}
+
+.detail-sidebar-export .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+}
+
 /* Code and copy feedback */
 .code-block {
   position: relative;

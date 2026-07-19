@@ -5,8 +5,14 @@ const CANVAS_STYLES = /* css */ `
 :host {
   inline-size: var(--orbux-width, var(--orbux-size, 96px));
   block-size: var(--orbux-height, var(--orbux-size, 96px));
+  overflow: visible;
 }
-canvas { display: block; inline-size: 100%; block-size: 100%; }
+canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+}
 `;
 
 /**

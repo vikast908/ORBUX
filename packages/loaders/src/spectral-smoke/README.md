@@ -1,12 +1,12 @@
 # Spectral Smoke
 
-Layered translucent smoke curls that drift upward with soft spectral depth.
+Soft rising smoke wisps — pure atmospheric plumes, no rings or spinner ornaments.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
-- **Motion:** transform and opacity only; includes reduced-motion compositions
+- **Motion:** transform and opacity with soft blur; reduced-motion static haze
 
 ```html
 <orbux-spectral-smoke state="thinking"></orbux-spectral-smoke>
 ```
 
-Use `--orbux-color` and `--orbux-color-2` to retheme the signature palette. Terminal states use the shared success and error tokens.
+Theme with `--orbux-color` and `--orbux-color-2`. Terminal states use shared success and error tokens.

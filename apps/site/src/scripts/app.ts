@@ -106,6 +106,22 @@ document.addEventListener('click', (event) => {
     return;
   }
 
+  const copyHtmlBtn = target.closest<HTMLElement>('[data-copy-html]');
+  if (copyHtmlBtn) {
+    const url = copyHtmlBtn.dataset.copyHtml ?? '';
+    void fetch(url)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.text();
+      })
+      .then((html) => copyText(html))
+      .then(
+        () => showCopyResult(copyHtmlBtn, 'Copied!', true),
+        () => showCopyResult(copyHtmlBtn, 'Copy failed', false),
+      );
+    return;
+  }
+
   const copyBtn = target.closest<HTMLElement>('[data-copy-target]');
   if (copyBtn) {
     const source = document.querySelector(copyBtn.dataset.copyTarget ?? '')?.textContent ?? '';
@@ -114,6 +130,40 @@ document.addEventListener('click', (event) => {
       () => showCopyResult(copyBtn, 'Copy failed', false),
     );
   }
+});
+
+// Prepare dual-label feedback on HTML copy buttons (same as copy-target buttons).
+for (const button of document.querySelectorAll<HTMLElement>('[data-copy-html]')) {
+  prepareCopyButton(button);
+}
+
+// Force a real file download for HTML demos (some browsers navigate instead of
+// saving when the `download` attribute is ignored).
+document.addEventListener('click', (event) => {
+  const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('[data-download-html]');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  const filename = link.getAttribute('download') || `${link.dataset.downloadHtml ?? 'loader'}.html`;
+  if (!href) return;
+  event.preventDefault();
+  void fetch(href)
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.blob();
+    })
+    .then((blob) => {
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    })
+    .catch(() => {
+      window.open(href, '_blank', 'noopener,noreferrer');
+    });
 });
 
 // --- tier filter ---

@@ -11,8 +11,14 @@ const GL_STYLES = /* css */ `
 :host {
   inline-size: var(--orbux-width, var(--orbux-size, 140px));
   block-size: var(--orbux-height, var(--orbux-size, 140px));
+  overflow: visible;
 }
-canvas { display: block; inline-size: 100%; block-size: 100%; }
+canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+}
 `;
 
 /**

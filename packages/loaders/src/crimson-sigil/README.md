@@ -1,6 +1,6 @@
 # Crimson Sigil
 
-A crimson ocular sigil built from rotating marks, a focused pupil, and state-driven energy effects.
+A clean ocular sigil: soft rim, rotating iris sweep, and a focused pupil. Designed for restraint — clear silhouette at small sizes, theme tokens only, transform/opacity motion.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions
@@ -9,4 +9,4 @@ A crimson ocular sigil built from rotating marks, a focused pupil, and state-dri
 <orbux-crimson-sigil state="thinking"></orbux-crimson-sigil>
 ```
 
-Use `--orbux-color` and `--orbux-color-2` to retheme the signature palette. Terminal states use the shared success and error tokens.
+Use `--orbux-color` and `--orbux-color-2` to retheme. Terminal states use shared success and error tokens.

@@ -4,7 +4,7 @@
   "name": "Ember Flame",
   "tag": "orbux-ember-flame",
   "tier": "css-svg",
-  "description": "A multi-tongue flame with rising embers and state-driven intensity.",
+  "description": "Layered fire with a hot core, soft outer glow, and rising sparks.",
   "tags": ["signature", "elemental", "fire", "flame", "embers"],
   "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
   "supportsProgress": false,
