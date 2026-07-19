@@ -10,6 +10,10 @@ and `error`.
 
 **237 loaders** · CSS/SVG · Canvas 2D · WebGL · no third-party runtime dependencies · MIT
 
+<br />
+
+<img src="docs/images/hero-preview.png" alt="OrbUX gallery hero with a live Pulse Orb preview cycling agent states" width="900" />
+
 </div>
 
 ---
@@ -72,6 +76,10 @@ orbux-pulse-orb {
 | **CSS/SVG** (226) | 26 handcrafted loaders, including 12 signature effects, plus 200 structural recipes built from 20 forms and 10 motion patterns |
 | **Canvas 2D** (5) | Particle Swarm · Neural Nodes · Ripple Field · Flow Field · Waveform Scope |
 | **WebGL** (6) | Pulse Orb · Aurora Orb · Liquid Metal · Plasma Field · Gradient Blob · Energy Core |
+
+<p align="center">
+  <img src="docs/images/gallery-handcrafted.png" alt="Handcrafted OrbUX loaders with tier filters and agent state controls" width="900" />
+</p>
 
 The recipe catalog combines 20 structures with 10 motion patterns. State, size, speed, and color are
 component controls, not separate loaders.
