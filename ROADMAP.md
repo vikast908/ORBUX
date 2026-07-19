@@ -15,13 +15,15 @@ in the changelog.
 
 ## First release
 
+- [x] Keep publishing under `@vikast908/core` and `@vikast908/loaders` (Plan A; live on npm —
+  product tags stay `orbux-*`).
+- [x] Publish `@vikast908/*@0.1.1` with a correct loaders → core dependency (not `workspace:*` /
+  `@orbux/core`).
+- [x] Add `NPM_TOKEN` (Automation token with 2FA bypass) so tagged releases publish via
+  [npm-publish.yml](./.github/workflows/npm-publish.yml).
+- [x] Deprecate broken `@vikast908/loaders@0.1.0` so installs warn consumers toward `0.1.1+`.
+- [x] Smoke-test install of `@vikast908/core@0.1.1` + `@vikast908/loaders@0.1.1` in a clean app.
 - Publish the gallery at a verified domain and add it to the repository metadata.
-- Keep publishing under `@vikast908/core` and `@vikast908/loaders` (Plan A; already the live npm
-  scope — product tags stay `orbux-*`).
-- Publish `@vikast908/*@0.1.1` so consumers leave the broken `loaders@0.1.0` dependency behind
-  (requires `NPM_TOKEN` in Actions or a local `npm login` + `pnpm publish`).
-- Add `NPM_TOKEN` to GitHub Actions secrets so tagged releases publish automatically.
-- Test both packages from their packed tarballs in a clean sample application.
 - Document the supported browser range and package release policy.
 
 ## Component work

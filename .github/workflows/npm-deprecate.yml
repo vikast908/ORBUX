@@ -1,0 +1,40 @@
+name: Deprecate npm version
+
+# One-off / rare ops: deprecate a published version that consumers should not use.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Package name (e.g. @vikast908/loaders)"
+        required: true
+        type: string
+      version:
+        description: "Version range to deprecate (e.g. 0.1.0)"
+        required: true
+        type: string
+      message:
+        description: "Deprecation message shown on install"
+        required: true
+        type: string
+
+jobs:
+  deprecate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Deprecate package version
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          pkg="${{ inputs.package }}"
+          ver="${{ inputs.version }}"
+          msg="${{ inputs.message }}"
+          echo "Deprecating ${pkg}@${ver}"
+          npm deprecate "${pkg}@${ver}" "${msg}"
+          echo "Done."
