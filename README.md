@@ -33,12 +33,22 @@ states one component contract across three rendering tiers.
 
 ### Install from npm
 
+Packages ship under the **`@vikast908`** scope (product tags stay `orbux-*`):
+
+| Package | npm |
+| --- | --- |
+| `@vikast908/core` | [npmjs.com/package/@vikast908/core](https://www.npmjs.com/package/@vikast908/core) |
+| `@vikast908/loaders` | [npmjs.com/package/@vikast908/loaders](https://www.npmjs.com/package/@vikast908/loaders) |
+
 ```bash
-npm install @vikast908/loaders @vikast908/core
+npm install @vikast908/loaders@0.1.1 @vikast908/core@0.1.1
 ```
 
-Packages are published as **`@vikast908/core`** and **`@vikast908/loaders`** (product tags stay
-`orbux-*`). Latest workspace release is `0.1.1`. Register only the loader you need:
+**Use `0.1.1` or newer.** `@vikast908/loaders@0.1.0` was published with a broken dependency
+(`@orbux/core@workspace:*`) and will not install cleanly. Prefer `0.1.1+`, a local monorepo
+checkout, or the standalone HTML demos below until your package manager resolves `0.1.1`.
+
+Register only the loader you need:
 
 ```js
 import '@vikast908/loaders/pulse-orb';

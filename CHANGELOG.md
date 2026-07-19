@@ -10,13 +10,23 @@ Align monorepo package names with npm (`@vikast908/*`) and fix the published loa
 
 ### Fixed
 
-- Restored package names to `@vikast908/core` and `@vikast908/loaders` to match the live npm packages.
-- Documented install paths and gallery HTML downloads for the `@vikast908` scope.
+- Restored package names to `@vikast908/core` and `@vikast908/loaders` to match the live npm packages
+  (Plan A — permanent public scope; product tags remain `orbux-*`).
+- Documented install paths and gallery HTML downloads for the `@vikast908` scope; pin installs to
+  `0.1.1+` and warn that `0.1.0` loaders is broken.
+- Gallery docs and detail pages show npm install + `@vikast908/loaders/<id>` import snippets.
 - `pnpm publish` rewrites `workspace:*` so consumers no longer see a broken monorepo protocol.
+- Loaders package dependency is `@vikast908/core` (not `@orbux/core`).
 
 ## [0.1.0] - 2026-07-17
 
 First npm release of `@vikast908/core` and `@vikast908/loaders`.
+
+### Known issues
+
+- **Do not use `@vikast908/loaders@0.1.0`.** It was published with
+  `dependencies["@orbux/core"] = "workspace:*"`, which is not installable outside this monorepo.
+  Upgrade to `0.1.1+` (or use standalone HTML demos / a monorepo checkout).
 
 ### Added
 

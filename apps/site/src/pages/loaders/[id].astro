@@ -15,6 +15,10 @@ const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855
 const catalogPage = Math.floor(loaders.findIndex((entry) => entry.id === loader.id) / 45) + 1;
 const bundleUrl = new URL(`/orbux/${loader.id}.js`, Astro.site ?? Astro.url).href;
 const htmlDemoPath = `/orbux/${loader.id}.html`;
+const npmInstall = `npm install @vikast908/loaders@0.1.1 @vikast908/core@0.1.1`;
+const npmUsage = `import '@vikast908/loaders/${loader.id}';
+
+<${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
 const usage = `<script type="module" src="${bundleUrl}"></script>
 
 <${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
@@ -84,20 +88,37 @@ const deps = Object.entries(loader.dependencies);
             >
               Copy HTML
             </button>
-            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#usage-${loader.id}`}>
-              Copy snippet
+            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#npm-usage-${loader.id}`}>
+              Copy npm snippet
             </button>
           </div>
+          <p class="detail-note">
+            Packages are <code class="inline-code">@vikast908/core</code> and
+            <code class="inline-code">@vikast908/loaders</code>. Prefer <strong>0.1.1+</strong>
+            (0.1.0 loaders is broken on npm).
+          </p>
+          <div class="code-block">
+            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#npm-install-${loader.id}`}>
+              Copy
+            </button>
+            <pre id={`npm-install-${loader.id}`}>{npmInstall}</pre>
+          </div>
+          <div class="code-block">
+            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#npm-usage-${loader.id}`}>
+              Copy
+            </button>
+            <pre id={`npm-usage-${loader.id}`}>{npmUsage}</pre>
+          </div>
+          <p class="detail-note">
+            Browser-only alternative: <strong>Download HTML</strong> (self-contained) or load the
+            hosted ESM bundle:
+          </p>
           <div class="code-block">
             <button class="btn btn-ghost copy-btn mini" data-copy-target={`#usage-${loader.id}`}>
               Copy
             </button>
             <pre id={`usage-${loader.id}`}>{usage}</pre>
           </div>
-          <p class="detail-note">
-            <strong>Download HTML</strong> is a self-contained file (loader + demo UI inlined). Open
-            it in a browser with no build step. The snippet below loads the hosted ESM bundle.
-          </p>
         </section>
 
         <section class="detail-section">

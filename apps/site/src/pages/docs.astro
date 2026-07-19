@@ -21,12 +21,14 @@ import Base from '../layouts/Base.astro';
 
     <h2>Quick start</h2>
     <p>
-      Install from npm (packages are <code>@vikast908/core</code> and
-      <code>@vikast908/loaders</code>), then register one element:
+      Install from npm under the permanent <code>@vikast908</code> scope
+      (<code>@vikast908/core</code> and <code>@vikast908/loaders</code>). Product custom-element tags
+      stay <code>orbux-*</code>. Use <strong>0.1.1 or newer</strong> — loaders <code>0.1.0</code>
+      shipped with a broken dependency and will not install cleanly.
     </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-install">Copy</button>
-      <pre id="doc-install">{`npm install @vikast908/loaders @vikast908/core`}</pre>
+      <pre id="doc-install">{`npm install @vikast908/loaders@0.1.1 @vikast908/core@0.1.1`}</pre>
     </div>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
@@ -38,6 +40,10 @@ const orb = document.querySelector('orbux-pulse-orb');
 orb.state = 'streaming';
 orb.progress = 0.6; // determinate loaders only`}</pre>
     </div>
+    <p class="detail-note">
+      No npm yet? Use <strong>Download HTML</strong> on any loader detail page for a self-contained
+      demo, or clone this monorepo and run <code>pnpm install &amp;&amp; pnpm dev</code>.
+    </p>
 
     <h2>Standalone HTML</h2>
     <p>
