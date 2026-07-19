@@ -47,11 +47,15 @@ const STYLES = /* css */ `
 /* ---- states ---- */
 :host([data-state="thinking"])     { --_dur: 1.8s; }
 :host([data-state="streaming"])    { --_dur: 0.9s; }
+:host([data-state="streaming"]) .line:nth-child(3) { inline-size: 82%; }
 :host([data-state="tool-calling"]) { --_dur: 1.2s; }
+:host([data-state="tool-calling"]) .line { border-radius: 2px; }
 :host([data-state="idle"])         { --_dur: 3s; }
 :host([data-state="waiting"])      { --_dur: 2.6s; }
-:host([data-state="idle"]) .line::after,
-:host([data-state="waiting"]) .line::after { animation:none; }
+:host([data-state="idle"]) .line::after { animation:none; opacity:0; }
+:host([data-state="idle"]) .line { opacity: .55; }
+:host([data-state="waiting"]) .line::after { animation:none; transform: translateX(40%); opacity: .55; }
+:host([data-state="waiting"]) .line:nth-child(2) { opacity: .45; }
 
 :host([data-state="done"]) .line {
   background: color-mix(in srgb, var(--orbux-color-success, #22c55e) 55%, transparent);

@@ -44,13 +44,16 @@ const STYLES = /* css */ `
 /* ---- states ---- */
 :host([data-state="thinking"])     { --_dur: 2s; }
 :host([data-state="streaming"])    { --_dur: 1.1s; }
+:host([data-state="streaming"]) .ring { border-style: solid; border-width: 2.5px; }
 :host([data-state="tool-calling"]) { --_dur: 1.4s; }
+:host([data-state="tool-calling"]) .ring { border-radius: 28%; border-style: dashed; animation-timing-function: steps(4, end); }
 :host([data-state="idle"])         { --_dur: 3.4s; }
 :host([data-state="waiting"])      { --_dur: 3s; }
-:host([data-state="idle"]) .ring,
-:host([data-state="waiting"]) .ring { animation:none;transform:scale(.7);opacity:.25; }
-:host([data-state="idle"]) .stage,
-:host([data-state="waiting"]) .stage { opacity: 0.65; }
+:host([data-state="idle"]) .ring { animation:none;transform:scale(.55);opacity:.18; }
+:host([data-state="idle"]) .stage { opacity: 0.5; }
+:host([data-state="waiting"]) .ring { animation:none;transform:scale(.82);opacity:.4; }
+:host([data-state="waiting"]) .ring:nth-child(2) { opacity: .22; }
+:host([data-state="waiting"]) .stage { opacity: 0.82; }
 
 :host([data-state="done"]) .ring { animation: none; opacity: 0; }
 :host([data-state="done"]) .dot {

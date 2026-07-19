@@ -27,11 +27,24 @@ const STYLES = /* css */ `
 /* ---- states ---- */
 :host([data-state="thinking"])  { --_dur: 6s; }
 :host([data-state="streaming"]) { --_dur: 3s; }
+:host([data-state="streaming"]) .blob { filter: saturate(1.2) brightness(1.06); }
 :host([data-state="idle"])      { --_dur: 12s; }
 :host([data-state="waiting"])   { --_dur: 10s; }
-:host([data-state="idle"]) .blob,
-:host([data-state="waiting"]) .blob { animation: none; opacity:.72; }
-:host([data-state="tool-calling"]) .blob { animation: orbux-rot calc(var(--_dur) * 0.8 * var(--orbux-speed-scale)) linear infinite; border-radius: 24%; }
+:host([data-state="idle"]) .blob {
+  animation: none;
+  opacity: .52;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+}
+:host([data-state="waiting"]) .blob {
+  animation: none;
+  opacity: .82;
+  border-radius: 55% 45% 38% 62% / 62% 51% 49% 38%;
+  transform: scale(.92);
+}
+:host([data-state="tool-calling"]) .blob {
+  animation: orbux-rot calc(var(--_dur) * 0.8 * var(--orbux-speed-scale)) steps(6, end) infinite;
+  border-radius: 24%;
+}
 
 :host([data-state="done"]) .blob {
   animation: none;

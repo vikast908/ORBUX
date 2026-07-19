@@ -66,6 +66,7 @@ orbux-pulse-orb {
   --orbux-color-success: #22c55e;
   --orbux-color-error: #ef4444;
   --orbux-color-progress: #38bdf8;
+  --orbux-speed: 1; /* optional; same as the speed attribute */
 }
 ```
 

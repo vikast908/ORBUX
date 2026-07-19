@@ -1,4 +1,5 @@
 import { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
+import type { AgentState } from './state.js';
 
 const CANVAS_STYLES = /* css */ `
 :host {
@@ -17,9 +18,8 @@ canvas { display: block; inline-size: 100%; block-size: 100%; }
  * pixels**: the context is pre-scaled by the device pixel ratio, so a loader
  * can treat `this.width` / `this.height` as its canvas size.
  *
- * By default a canvas loader only animates during active states. Override
- * {@link OrbuxElement.keepAnimating} to return `true` if it should stay alive
- * in every state (the base still pauses it when offscreen / reduced-motion).
+ * Canvas loaders keep gentle motion in `idle` and `waiting`. The base still
+ * pauses when offscreen, reduced-motion, or the tab is hidden.
  */
 export abstract class Canvas2DElement extends OrbuxElement {
   protected usesRenderLoop = true;
@@ -61,11 +61,20 @@ export abstract class Canvas2DElement extends OrbuxElement {
     this.dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
     this.width = Math.max(1, this.clientWidth);
     this.height = Math.max(1, this.clientHeight);
-    canvas.width = Math.round(this.width * this.dpr);
-    canvas.height = Math.round(this.height * this.dpr);
+    const nextW = Math.round(this.width * this.dpr);
+    const nextH = Math.round(this.height * this.dpr);
+    const sizeChanged = canvas.width !== nextW || canvas.height !== nextH;
+    if (sizeChanged) {
+      canvas.width = nextW;
+      canvas.height = nextH;
+    }
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    this.onResize();
+    if (sizeChanged) this.onResize();
     if (this.#ready) this.#paint(0);
+  }
+
+  protected override keepAnimating(state: AgentState): boolean {
+    return state === 'idle' || state === 'waiting';
   }
 
   #paint(dt: number): void {

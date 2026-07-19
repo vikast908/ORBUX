@@ -1,6 +1,6 @@
 import { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
 import { damp } from './motion.js';
-import { AGENT_STATES } from './state.js';
+import { AGENT_STATES, type AgentState } from './state.js';
 
 const VERT = /* glsl */ `
 attribute vec2 position;
@@ -45,21 +45,27 @@ export abstract class ShaderElement extends OrbuxElement {
   #uniforms = new Map<string, WebGLUniformLocation | null>();
   #colorCache = new Map<string, [number, number, number] | null>();
   #displayProgress = -1;
+  #buffer: WebGLBuffer | null = null;
+  #contextReady = false;
 
   protected build(): void {
     const canvas = document.createElement('canvas');
     canvas.setAttribute('part', 'canvas');
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
+      this.#disposeGlResources(false);
       this.gl = null;
       this.program = null;
+      this.#contextReady = false;
       this.#uniforms.clear();
+      this.reconcileLoop();
     });
     canvas.addEventListener('webglcontextrestored', () => {
       if (this.#initialiseContext(canvas)) {
         this.#observeResize();
         this.#resize();
         this.renderStatic();
+        this.reconcileLoop();
       }
     });
     const gl = (canvas.getContext('webgl', {
@@ -78,6 +84,7 @@ export abstract class ShaderElement extends OrbuxElement {
     this.program = program;
     this.#canvas = canvas;
     this.#configureContext(gl, program);
+    this.#contextReady = true;
 
     const style = document.createElement('style');
     style.textContent = GL_STYLES;
@@ -90,6 +97,7 @@ export abstract class ShaderElement extends OrbuxElement {
 
   #buildFallback(): void {
     this.usesRenderLoop = false;
+    this.#contextReady = false;
     const style = document.createElement('style');
     style.textContent = `:host{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));--_orbux-progress-angle:0deg;}
 .fallback{position:relative;inline-size:100%;block-size:100%;border-radius:50%;${this.fallbackBackground()}
@@ -175,6 +183,14 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
     this.#render(0);
   }
 
+  protected override keepAnimating(state: AgentState): boolean {
+    return state === 'idle' || state === 'waiting';
+  }
+
+  protected override renderLoopReady(): boolean {
+    return this.#contextReady && this.gl != null && this.program != null;
+  }
+
   override connectedCallback(): void {
     super.connectedCallback();
     this.#observeResize();
@@ -184,12 +200,32 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
     super.disconnectedCallback();
     this.#ro?.disconnect();
     this.#ro = null;
+    this.#disposeGlResources(true);
+    this.gl = null;
+    this.program = null;
+    this.#contextReady = false;
+    this.#uniforms.clear();
   }
 
   #observeResize(): void {
     if (this.#ro || !this.#canvas || typeof ResizeObserver === 'undefined') return;
     this.#ro = new ResizeObserver(() => this.#resize());
     this.#ro.observe(this);
+  }
+
+  #disposeGlResources(deleteProgram: boolean): void {
+    const gl = this.gl;
+    if (!gl) {
+      this.#buffer = null;
+      return;
+    }
+    if (this.#buffer) {
+      gl.deleteBuffer(this.#buffer);
+      this.#buffer = null;
+    }
+    if (deleteProgram && this.program) {
+      gl.deleteProgram(this.program);
+    }
   }
 
   // --------------------------------------------------------------- utilities
@@ -243,24 +279,35 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
   protected abstract paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void;
 
   #initialiseContext(canvas: HTMLCanvasElement): boolean {
+    this.#disposeGlResources(true);
+    this.program = null;
     const gl = (canvas.getContext('webgl', {
       alpha: true,
       premultipliedAlpha: false,
       antialias: true,
     }) ?? canvas.getContext('experimental-webgl', { alpha: true })) as WebGLRenderingContext | null;
     const program = gl ? createProgram(gl, VERT, this.fragmentSource()) : null;
-    if (!gl || !program) return false;
+    if (!gl || !program) {
+      this.#contextReady = false;
+      return false;
+    }
     this.gl = gl;
     this.program = program;
     this.#uniforms.clear();
     this.#configureContext(gl, program);
+    this.#contextReady = true;
     this.setup(gl, program);
     return true;
   }
 
   #configureContext(gl: WebGLRenderingContext, program: WebGLProgram): void {
     gl.useProgram(program);
+    if (this.#buffer) {
+      gl.deleteBuffer(this.#buffer);
+      this.#buffer = null;
+    }
     const buffer = gl.createBuffer();
+    this.#buffer = buffer;
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(program, 'position');
@@ -312,14 +359,26 @@ function createShader(gl: WebGLRenderingContext, type: number, source: string): 
 function createProgram(gl: WebGLRenderingContext, vert: string, frag: string): WebGLProgram | null {
   const vs = createShader(gl, gl.VERTEX_SHADER, vert);
   const fs = createShader(gl, gl.FRAGMENT_SHADER, frag);
-  if (!vs || !fs) return null;
+  if (!vs || !fs) {
+    if (vs) gl.deleteShader(vs);
+    if (fs) gl.deleteShader(fs);
+    return null;
+  }
   const program = gl.createProgram();
-  if (!program) return null;
+  if (!program) {
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    return null;
+  }
   gl.attachShader(program, vs);
   gl.attachShader(program, fs);
   gl.linkProgram(program);
+  // Shaders can be deleted after a successful link; detach first for cleanliness.
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     console.warn('[orbux program]', gl.getProgramInfoLog(program));
+    gl.deleteProgram(program);
     return null;
   }
   return program;

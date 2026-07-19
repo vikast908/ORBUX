@@ -187,14 +187,23 @@ await writeFile(
   'utf8',
 );
 
+// Rebuild exports from the live catalog only so deleted handcrafted loaders
+// cannot leave stale subpath advertisements.
+const nextExports = {
+  '.': {
+    types: './dist/index.d.ts',
+    default: './dist/index.js',
+  },
+  './preflight.css': './preflight.css',
+};
 for (const { id } of catalog) {
-  packageJson.exports[`./${id}`] = {
+  nextExports[`./${id}`] = {
     types: `./dist/${id}/${id}.d.ts`,
     default: `./dist/${id}/${id}.js`,
   };
 }
 packageJson.exports = Object.fromEntries(
-  Object.entries(packageJson.exports).sort(([a], [b]) => a.localeCompare(b)),
+  Object.entries(nextExports).sort(([a], [b]) => a.localeCompare(b)),
 );
 await writeFile(PACKAGE_FILE, `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8');
 

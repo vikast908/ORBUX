@@ -37,6 +37,9 @@
     "test": "pnpm --filter @orbux/core build && pnpm --filter @orbux/loaders build && node --test tests/core/*.test.mjs tests/catalog/*.test.mjs",
     "test:browser": "node scripts/browser-verify.mjs",
     "typecheck": "turbo run typecheck",
+    "publish:core": "pnpm --filter @orbux/core publish --access public",
+    "publish:loaders": "pnpm --filter @orbux/loaders publish --access public",
+    "publish": "pnpm publish:core && pnpm publish:loaders",
     "new:loader": "node scripts/new-loader.mjs",
     "format": "biome format --write .",
     "lint": "biome check ."

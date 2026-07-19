@@ -7,7 +7,7 @@
  * Creates packages/loaders/src/<id>/ with a starter component, meta.json and
  * README, and reminds you to register it in src/index.ts.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -225,8 +225,21 @@ await writeFile(path.join(folder, `${id}.ts`), component, { flag: 'wx' }).catch(
 await writeFile(path.join(folder, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);
 await writeFile(path.join(folder, 'README.md'), readme);
 
+// Register the package subpath so `@orbux/loaders/<id>` resolves after build.
+const packageFile = path.join(ROOT, 'packages', 'loaders', 'package.json');
+const packageJson = JSON.parse(await readFile(packageFile, 'utf8'));
+packageJson.exports[`./${id}`] = {
+  types: `./dist/${id}/${id}.d.ts`,
+  default: `./dist/${id}/${id}.js`,
+};
+packageJson.exports = Object.fromEntries(
+  Object.entries(packageJson.exports).sort(([a], [b]) => a.localeCompare(b)),
+);
+await writeFile(packageFile, `${JSON.stringify(packageJson, null, 2)}\n`);
+
 console.log(`\x1b[32m✔ created packages/loaders/src/${id}/\x1b[0m`);
 console.log('  Next steps:');
 console.log(`    1. Add  import './${id}/${id}.js';  to packages/loaders/src/index.ts`);
 console.log(`    2. Also export { ${className} } from './${id}/${id}.js';`);
 console.log('    3. Implement the loader, then run  pnpm registry');
+console.log(`    4. Package export ./${id} was added to packages/loaders/package.json`);

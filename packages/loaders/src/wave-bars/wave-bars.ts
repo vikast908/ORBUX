@@ -50,10 +50,13 @@ const STYLES = /* css */ `
 
 :host([data-state="done"]) .bar {
   background: var(--orbux-color-success, #22c55e);
+  animation: none;
 }
 :host([data-state="error"]) .bar {
   background: var(--orbux-color-error, #ef4444);
+  animation: none;
 }
+:host([data-settled="true"]) .bar { animation: none; }
 
 /* ---- run state ---- */
 :host([data-paused="true"]) .bar { animation-play-state: paused; }

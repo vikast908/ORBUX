@@ -5,8 +5,8 @@ import { OrbuxElement } from '@orbux/core';
  * "thinking" indicator. Pure CSS: no render loop, no dependencies.
  *
  * States it responds to:
- *   thinking / streaming / tool-calling: animated (faster while streaming)
- *   idle / waiting                     : slowed, calm
+ *   thinking / streaming / tool-calling: animated (faster while streaming; square while tool-calling)
+ *   idle / waiting                     : static poses (waiting keeps more presence)
  *   done                               : settle to the accent color
  *   error                              : shake, desaturate to error color
  */
@@ -47,8 +47,9 @@ const STYLES = /* css */ `
 :host([data-state="tool-calling"]) .dot { border-radius: 22%; }
 :host([data-state="idle"])         { --_dur: 3s; }
 :host([data-state="waiting"])      { --_dur: 2.4s; }
-:host([data-state="idle"]) .dot,
-:host([data-state="waiting"]) .dot { animation:none;opacity:.5;transform:scale(.7); }
+:host([data-state="idle"]) .dot { animation:none;opacity:.4;transform:scale(.62); }
+:host([data-state="waiting"]) .dot { animation:none;opacity:.78;transform:scale(.78); }
+:host([data-state="waiting"]) .dot:nth-child(even) { opacity:.3; }
 
 :host([data-state="done"]) .dot {
   animation: none;

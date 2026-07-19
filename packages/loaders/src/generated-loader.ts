@@ -140,6 +140,8 @@ const LAYOUT_STYLES: Record<Layout, string> = {
   bars: /* css */ `
 .stage{display:flex;align-items:center;justify-content:center;gap:7%;padding:12%}.piece{position:relative;inline-size:9%;block-size:72%;border-radius:999px;transform-origin:center}
 :host([data-form="waveform"]) .piece{inline-size:7%;block-size:calc(28% + var(--_i) * 7%)}
+/* orbit/spiral keyframes fight flex bar layout — fall back to pulse motion */
+:host([data-motion="orbit"]) .piece,:host([data-motion="spiral"]) .piece{animation-name:orbux-recipe-pulse;animation-timing-function:var(--_ease-in-out)}
 `,
   grid: /* css */ `
 .stage{grid-template-columns:repeat(3,1fr);gap:9%;padding:17%}.piece{inline-size:100%;aspect-ratio:1;border-radius:50%}
@@ -149,18 +151,26 @@ const LAYOUT_STYLES: Record<Layout, string> = {
   orbit: /* css */ `
 .stage::before{content:"";position:absolute;inset:18%;border:1px solid color-mix(in srgb,var(--orbux-color,#6366f1) 28%,transparent);border-radius:50%}.piece{position:absolute;inset:42%;border-radius:50%;transform-origin:center 400%}
 :host([data-form="tracer"]) .piece:first-child{inset:18%;background:transparent;border:2px solid color-mix(in srgb,var(--orbux-color,#6366f1) 32%,transparent);box-shadow:none}
+/* scan slides absolute satellites through the center — use pulse instead */
+:host([data-motion="scan"]) .piece{animation-name:orbux-recipe-pulse;animation-timing-function:var(--_ease-in-out)}
 `,
   petals: /* css */ `.piece{position:absolute;inset:24% 40%;border-radius:80% 20% 70% 30%;transform-origin:50% 100%;rotate:var(--_angle)}`,
   prism: /* css */ `.piece{position:absolute;inline-size:48%;aspect-ratio:1;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.68}.piece:nth-child(2){rotate:120deg}.piece:nth-child(3){rotate:240deg}`,
   rings: /* css */ `
 .piece{position:absolute;inset:calc(12% + var(--_i) * 9%);border-radius:50%;background:transparent;border:2px solid var(--orbux-color,#6366f1);box-shadow:0 0 8px color-mix(in srgb,var(--orbux-color-2,#a855f7) 42%,transparent)}
 :host([data-form="halo"]) .piece{border-inline-start-color:transparent;border-block-end-color:var(--orbux-color-2,#a855f7)}:host([data-form="portal"]) .piece:nth-child(even){border-style:dashed}
+/* fold scaleX collapses empty rings — pulse opacity instead */
+:host([data-motion="fold"]) .piece{animation-name:orbux-recipe-pulse;transform-origin:center}
 `,
   signal: /* css */ `
 .stage{display:flex;align-items:flex-end;justify-content:center;gap:7%;padding:20% 15%}.piece{position:relative;inline-size:9%;block-size:calc(25% + var(--_i) * 11%);border-radius:999px;transform-origin:center bottom}
 :host([data-form="beacon"]) .stage{align-items:center}:host([data-form="beacon"]) .piece{position:absolute;inline-size:7%;block-size:34%;transform-origin:50% 145%;rotate:var(--_angle)}
+:host([data-motion="orbit"]) .piece,:host([data-motion="spiral"]) .piece{animation-name:orbux-recipe-pulse;animation-timing-function:var(--_ease-in-out)}
 `,
-  thread: /* css */ `.stage{display:flex;flex-direction:column;justify-content:center;gap:9%;padding:12%}.piece{position:relative;inline-size:calc(100% - var(--_i) * 7%);block-size:5%;border-radius:999px;transform-origin:left center}`,
+  thread: /* css */ `
+.stage{display:flex;flex-direction:column;justify-content:center;gap:9%;padding:12%}.piece{position:relative;inline-size:calc(100% - var(--_i) * 7%);block-size:5%;border-radius:999px;transform-origin:left center}
+:host([data-motion="orbit"]) .piece,:host([data-motion="spiral"]) .piece{animation-name:orbux-recipe-pulse;animation-timing-function:var(--_ease-in-out)}
+`,
 };
 
 const validLayouts = new Set<Layout>(Object.keys(LAYOUT_STYLES) as Layout[]);

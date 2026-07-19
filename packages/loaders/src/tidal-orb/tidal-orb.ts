@@ -13,8 +13,10 @@ const STYLES = /* css */ `
 :host([data-state="streaming"]) { --_dur:1.2s; }
 :host([data-state="tool-calling"]) .wave { animation-timing-function:steps(8,end); }
 :host([data-state="idle"]) .wave,:host([data-state="waiting"]) .wave,:host([data-state="idle"]) .bubble,:host([data-state="waiting"]) .bubble { animation:none; }
-:host([data-state="idle"]) .tidal { opacity:.52; }
+:host([data-state="idle"]) .tidal { opacity:.48; }
+:host([data-state="waiting"]) .tidal { opacity:.82; }
 :host([data-state="waiting"]) .wave { transform:rotate(18deg); }
+:host([data-state="waiting"]) .bubble:nth-child(even) { opacity:.25; }
 :host([data-state="done"]) { --_tone:var(--orbux-color-success,#22c55e);--_tone-2:#86efac; }
 :host([data-state="error"]) { --_tone:var(--orbux-color-error,#ef4444);--_tone-2:#fb7185; }
 :host([data-state="done"]) .wave,:host([data-state="error"]) .wave,:host([data-state="done"]) .bubble,:host([data-state="error"]) .bubble { animation:none; }

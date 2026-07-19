@@ -9,6 +9,22 @@ release.
 
 ## [Unreleased]
 
+### Fixed
+
+- Renamed workspace packages to `@orbux/core` and `@orbux/loaders` so filters, installs, and publish paths match the documented API.
+- Preserved Orbux-owned `role` / `aria-live` across disconnect/reconnect so progress still switches to `progressbar`.
+- Set `data-paused` on tab visibility and offscreen pause so CSS loaders stop with Canvas/WebGL.
+- Kept Canvas/WebGL gentle motion alive in `idle` and `waiting` via `keepAnimating`.
+- Stopped empty WebGL rAF loops after context loss; dispose GL buffers/programs on disconnect.
+- Avoided clearing Canvas bitmaps on no-op ResizeObserver callbacks.
+- Fixed flow-field trail fade when `dt === 0` and kept done-state particles on-canvas.
+- Split weak CSS idle/waiting twins and strengthened stream/tool cues on several handcrafted loaders.
+- Softened awkward recipe motion×layout pairs (orbit/spiral on bars, fold on rings, scan on orbit).
+- Kept WebGL terminal colors dual-tone (theme success/error on primary, designed secondary retained).
+- Avoided forcing determinate progress on loader detail pages until the slider is moved.
+- Made `pnpm test:browser` self-host `apps/site/dist` when no gallery server is running.
+- Ran unit tests in CI; publish via pnpm so `workspace:*` is rewritten.
+
 ### Added
 
 - 237 state-aware loaders across CSS/SVG, Canvas 2D, and WebGL tiers.

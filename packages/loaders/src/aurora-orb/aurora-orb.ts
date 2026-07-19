@@ -92,10 +92,10 @@ export class OrbuxAuroraOrb extends ShaderElement {
     let tb = v.b;
     if (info.state === 'done') {
       ta = this.cssColorRGB('--orbux-color-success', v.a);
-      tb = this.cssColorRGB('--orbux-color-success', v.b);
+      tb = v.b;
     } else if (info.state === 'error') {
       ta = this.cssColorRGB('--orbux-color-error', v.a);
-      tb = this.cssColorRGB('--orbux-color-error', v.b);
+      tb = v.b;
     } else {
       ta = this.cssColorRGB('--orbux-color', v.a);
       tb = this.cssColorRGB('--orbux-color-2', v.b);

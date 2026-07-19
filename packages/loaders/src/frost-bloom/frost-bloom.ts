@@ -13,10 +13,12 @@ const STYLES = /* css */ `
 @keyframes orbux-frost-error { 35% { transform:translateX(-4%); } 70% { transform:translateX(4%); } }
 :host([data-state="streaming"]) { --_dur:1.4s; }
 :host([data-state="tool-calling"]) .frost { animation-timing-function:steps(8,end); }
-:host([data-state="tool-calling"]) .crystal { border-radius:22%; }
+:host([data-state="tool-calling"]) .crystal { clip-path:polygon(50% 8%,92% 28%,92% 72%,50% 92%,8% 72%,8% 28%); transform:scale(.9); }
 :host([data-state="idle"]) .frost,:host([data-state="waiting"]) .frost,:host([data-state="idle"]) .crystal,:host([data-state="waiting"]) .crystal { animation:none; }
-:host([data-state="idle"]) .frost { opacity:.52; }
+:host([data-state="idle"]) .frost { opacity:.48; }
+:host([data-state="waiting"]) .frost { opacity:.82; }
 :host([data-state="waiting"]) .crystal { transform:scale(.82); }
+:host([data-state="waiting"]) .arm:nth-child(even) { opacity:.28; }
 :host([data-state="done"]) { --_tone:var(--orbux-color-success,#22c55e);--_tone-2:#dcfce7; }
 :host([data-state="error"]) { --_tone:var(--orbux-color-error,#ef4444);--_tone-2:#fee2e2; }
 :host([data-state="done"]) .frost,:host([data-state="error"]) .frost,:host([data-state="done"]) .crystal,:host([data-state="error"]) .crystal { animation:none; }

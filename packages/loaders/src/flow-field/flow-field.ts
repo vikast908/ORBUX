@@ -29,7 +29,8 @@ const STATE_TUNE: Record<AgentState, Tune> = {
   streaming: { speed: 1.2, pull: 0, turb: 0, fade: 0.16 },
   'tool-calling': { speed: 0.9, pull: 0.12, turb: 0, fade: 0.14 },
   waiting: { speed: 0.3, pull: 0, turb: 0, fade: 0.07 },
-  done: { speed: 0.5, pull: 0.6, turb: 0, fade: 0.12 },
+  // pull stays under the wrap threshold so particles remain on-canvas when settled
+  done: { speed: 0.45, pull: 0.28, turb: 0, fade: 0.12 },
   error: { speed: 0.8, pull: 0, turb: 0.8, fade: 0.14 },
 };
 
@@ -95,7 +96,12 @@ export class OrbuxFlowField extends Canvas2DElement {
 
     // fade previous frame (keeps transparency, leaves trails)
     ctx.globalCompositeOperation = 'destination-out';
-    const fadeAlpha = 1 - (1 - this.#cur.fade) ** (info.dt * 60);
+    // Static frames (pause / reduced-motion / offscreen) pass dt === 0; apply a
+    // single meaningful fade so trails do not freeze as opaque smudges.
+    const fadeAlpha =
+      info.dt <= 0
+        ? Math.min(0.92, Math.max(0.12, this.#cur.fade * 6))
+        : 1 - (1 - this.#cur.fade) ** (info.dt * 60);
     ctx.fillStyle = `rgba(0,0,0,${fadeAlpha})`;
     ctx.fillRect(0, 0, w, h);
 

@@ -42,9 +42,9 @@ svg { inline-size: 100%; block-size: 100%; overflow: visible; }
 :host([data-state="streaming"])    { --_breath: 2s;   --_spin: 2s; }
 :host([data-state="tool-calling"]) { --_breath: 3s;   --_spin: 1s; }
 :host([data-state="idle"]) .halo,
-:host([data-state="idle"]) .dash,
-:host([data-state="waiting"]) .halo,
-:host([data-state="waiting"]) .dash { animation: none; }
+:host([data-state="idle"]) .dash { animation: none; opacity: .48; }
+:host([data-state="waiting"]) .halo { animation: none; opacity: .82; }
+:host([data-state="waiting"]) .dash { animation: none; opacity: .35; stroke-dashoffset: 28; }
 
 :host([data-state="done"]) .halo { stroke: var(--orbux-color-success, #22c55e); animation: orbux-terminal-bloom 220ms ease-out 1; }
 :host([data-state="done"]) .dash { display: none; }

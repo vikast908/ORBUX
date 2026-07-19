@@ -81,7 +81,8 @@ export abstract class OrbuxElement extends HTMLElement {
   #paused = false;
 
   #reducedMotion = false;
-  #visible = true;
+  /** False until IntersectionObserver reports (avoids offscreen rAF work). */
+  #visible = typeof IntersectionObserver === 'undefined';
   #built = false;
 
   #rafId = 0;
@@ -92,6 +93,8 @@ export abstract class OrbuxElement extends HTMLElement {
 
   #autoRole = false;
   #autoLive = false;
+  /** Ownership of role/aria-live is resolved once on first connect. */
+  #a11yOwnershipResolved = false;
   #syncingA11y = false;
 
   #io: IntersectionObserver | null = null;
@@ -178,8 +181,13 @@ export abstract class OrbuxElement extends HTMLElement {
       this.#built = true;
     }
 
-    this.#autoRole = !this.hasAttribute('role');
-    this.#autoLive = !this.hasAttribute('aria-live');
+    // Resolve ARIA ownership only on first connect so reconnect does not treat
+    // Orbux-written role/aria-live as consumer-owned.
+    if (!this.#a11yOwnershipResolved) {
+      this.#autoRole = !this.hasAttribute('role');
+      this.#autoLive = !this.hasAttribute('aria-live');
+      this.#a11yOwnershipResolved = true;
+    }
     this.#syncA11y();
 
     this.#reducedMotion = prefersReducedMotion();
@@ -201,6 +209,8 @@ export abstract class OrbuxElement extends HTMLElement {
     if (!this.#explicitSpeed) this.#syncSpeedToken();
 
     if (typeof IntersectionObserver !== 'undefined') {
+      // Assume offscreen until the first observer callback.
+      this.#visible = false;
       this.#io = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) this.#visible = entry.isIntersecting;
@@ -210,9 +220,14 @@ export abstract class OrbuxElement extends HTMLElement {
         { threshold: 0 },
       );
       this.#io.observe(this);
+    } else {
+      this.#visible = true;
     }
 
-    const onVisibility = (): void => this.#reconcileLoop();
+    const onVisibility = (): void => {
+      this.#reconcileLoop();
+      this.#reflectRunState();
+    };
     document.addEventListener('visibilitychange', onVisibility);
     this.#cleanup.push(() => document.removeEventListener('visibilitychange', onVisibility));
 
@@ -221,6 +236,7 @@ export abstract class OrbuxElement extends HTMLElement {
     this.onStateChange(this.#state, this.#state);
     this.onProgressChange(this.#progress);
     this.#beginTerminalSettle();
+    this.#reflectRunState();
     this.#reconcileLoop();
   }
 
@@ -282,11 +298,17 @@ export abstract class OrbuxElement extends HTMLElement {
 
   #wantsAnimation(): boolean {
     if (!this.usesRenderLoop || !this.#built) return false;
+    if (!this.renderLoopReady()) return false;
     if (this.#paused || this.#reducedMotion || !this.#visible) return false;
     if (typeof document !== 'undefined' && document.hidden) return false;
     if (ACTIVE_STATES.has(this.#state)) return true;
     if (TERMINAL_STATES.has(this.#state) && performance.now() < this.#settleDeadline) return true;
     return this.keepAnimating(this.#state);
+  }
+
+  /** Subclasses may call this after changing readiness (e.g. WebGL context restore). */
+  protected reconcileLoop(): void {
+    this.#reconcileLoop();
   }
 
   #reconcileLoop(): void {
@@ -296,7 +318,7 @@ export abstract class OrbuxElement extends HTMLElement {
       this.#stopLoop();
       // Draw a single frame so canvas/WebGL loaders don't show a blank surface
       // while paused, offscreen, or in reduced-motion mode.
-      if (this.usesRenderLoop && this.#built) this.renderStatic();
+      if (this.usesRenderLoop && this.#built && this.renderLoopReady()) this.renderStatic();
     }
   }
 
@@ -465,8 +487,17 @@ export abstract class OrbuxElement extends HTMLElement {
   /**
    * For non-active states, return `true` to keep the render loop running
    * (e.g. a WebGL orb that stays gently alive while `idle`). Defaults to false.
+   * Canvas/WebGL bases override this for idle/waiting calm motion.
    */
   protected keepAnimating(_state: AgentState): boolean {
     return false;
+  }
+
+  /**
+   * Gate for the rAF loop. Return false when the render surface is unavailable
+   * (e.g. WebGL context lost) so the loop does not spin empty frames.
+   */
+  protected renderLoopReady(): boolean {
+    return true;
   }
 }

@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
+import { createReadStream, existsSync, statSync } from 'node:fs';
 import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE_URL = process.env.ORBUX_BASE_URL ?? 'http://127.0.0.1:4321';
 const registry = JSON.parse(
   await readFile(new URL('../registry/registry.json', import.meta.url), 'utf8'),
@@ -15,11 +19,15 @@ const expectedWebgl = registry.loaders.filter((loader) => loader.tier === 'webgl
 const expectedProgress = registry.loaders.filter((loader) => loader.supportsProgress).length;
 
 const chrome = await findChrome();
-await assertReachable(`${BASE_URL}/lab`);
+const stopServer = await ensureServer(`${BASE_URL}/lab`);
 
-await runPass('normal', []);
-await runPass('reduced fallback', ['--disable-webgl', '--force-prefers-reduced-motion=reduce']);
-console.log('\x1b[32m✔ browser: loader lab contract verified\x1b[0m');
+try {
+  await runPass('normal', []);
+  await runPass('reduced fallback', ['--disable-webgl', '--force-prefers-reduced-motion=reduce']);
+  console.log('\x1b[32m✔ browser: loader lab contract verified\x1b[0m');
+} finally {
+  await stopServer?.();
+}
 
 async function runPass(name, extraArgs) {
   const profile = await mkdtemp(path.join(os.tmpdir(), 'orbux-browser-'));
@@ -355,6 +363,68 @@ async function findChrome() {
 async function assertReachable(url) {
   const response = await fetch(url);
   assert(response.ok, `${url} returned ${response.status}`);
+}
+
+async function ensureServer(labUrl) {
+  try {
+    await assertReachable(labUrl);
+    return null;
+  } catch {
+    // Fall through and host the built site.
+  }
+
+  const dist = path.join(ROOT, 'apps', 'site', 'dist');
+  if (!existsSync(path.join(dist, 'lab', 'index.html'))) {
+    throw new Error(
+      `Gallery not reachable at ${labUrl} and apps/site/dist is missing. Run \`pnpm site:build\` or \`pnpm dev\` first.`,
+    );
+  }
+
+  const url = new URL(labUrl);
+  const port = Number(url.port || 4321);
+  const host = url.hostname || '127.0.0.1';
+  const server = http.createServer((req, res) => {
+    try {
+      const reqPath = decodeURIComponent((req.url ?? '/').split('?')[0] || '/');
+      let filePath = path.join(dist, reqPath);
+      if (reqPath.endsWith('/')) filePath = path.join(filePath, 'index.html');
+      else if (!path.extname(filePath) && existsSync(`${filePath}/index.html`)) {
+        filePath = path.join(filePath, 'index.html');
+      } else if (!path.extname(filePath) && existsSync(`${filePath}.html`)) {
+        filePath = `${filePath}.html`;
+      }
+      if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      const ext = path.extname(filePath).toLowerCase();
+      const types = {
+        '.html': 'text/html; charset=utf-8',
+        '.js': 'text/javascript; charset=utf-8',
+        '.css': 'text/css; charset=utf-8',
+        '.svg': 'image/svg+xml',
+        '.json': 'application/json',
+        '.map': 'application/json',
+      };
+      res.writeHead(200, { 'Content-Type': types[ext] ?? 'application/octet-stream' });
+      createReadStream(filePath).pipe(res);
+    } catch (error) {
+      res.writeHead(500);
+      res.end(String(error));
+    }
+  });
+
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, resolve);
+  });
+  console.log(`  · started local gallery at ${url.origin} from apps/site/dist`);
+  await assertReachable(labUrl);
+  return () =>
+    new Promise((resolve) => {
+      server.close(() => resolve());
+    });
 }
 
 function assert(condition, message) {

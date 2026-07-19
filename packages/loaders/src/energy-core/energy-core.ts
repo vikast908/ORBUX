@@ -91,10 +91,10 @@ export class OrbuxEnergyCore extends ShaderElement {
     let b = v.b;
     if (info.state === 'done') {
       a = this.cssColorRGB('--orbux-color-success', v.a);
-      b = this.cssColorRGB('--orbux-color-success', v.b);
+      b = v.b;
     } else if (info.state === 'error') {
       a = this.cssColorRGB('--orbux-color-error', v.a);
-      b = this.cssColorRGB('--orbux-color-error', v.b);
+      b = v.b;
     } else {
       a = this.cssColorRGB('--orbux-color', v.a);
       b = this.cssColorRGB('--orbux-color-2', v.b);

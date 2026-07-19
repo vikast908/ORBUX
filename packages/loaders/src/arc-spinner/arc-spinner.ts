@@ -32,10 +32,19 @@ const STYLES = /* css */ `
 :host([data-state="thinking"])     { --_dur: 1.1s; }
 :host([data-state="streaming"])    { --_dur: 0.7s; }
 :host([data-state="tool-calling"]) { --_dur: 0.9s; }
+:host([data-state="tool-calling"]) .ring { border-radius: 28%; animation-timing-function: steps(8, end); }
 :host([data-state="idle"])         { --_dur: 2.6s; }
 :host([data-state="waiting"])      { --_dur: 2.2s; }
-:host([data-state="idle"]) .ring,
-:host([data-state="waiting"]) .ring { animation: none; }
+:host([data-state="idle"]) .ring { animation: none; opacity: .48; transform: rotate(28deg); }
+:host([data-state="waiting"]) .ring {
+  animation: none;
+  opacity: .78;
+  transform: rotate(-18deg);
+  background: conic-gradient(from 0deg,
+    transparent 0 38%,
+    color-mix(in srgb, var(--orbux-color, #6366f1) 70%, transparent) 38% 72%,
+    transparent 72%);
+}
 
 /* ---- determinate (progress set) ---- */
 :host([data-determinate]) .ring {

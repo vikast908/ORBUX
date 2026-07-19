@@ -27,11 +27,15 @@ svg { inline-size: 100%; block-size: 100%; overflow: visible; }
 /* ---- states ---- */
 :host([data-state="thinking"])     { --_dur: 2.4s; }
 :host([data-state="streaming"])    { --_dur: 1.5s; }
+:host([data-state="streaming"]) .comet { stroke-dasharray: 64 236; }
 :host([data-state="tool-calling"]) { --_dur: 0.9s; }
+:host([data-state="tool-calling"]) .comet { stroke-dasharray: 18 48; animation-timing-function: steps(12, end); }
+:host([data-state="tool-calling"]) .track { stroke-dasharray: 12 10; }
 :host([data-state="idle"]),
 :host([data-state="waiting"])      { --_dur: 4.5s; }
-:host([data-state="idle"]) .comet,
-:host([data-state="waiting"]) .comet { animation: none; opacity: .42; }
+:host([data-state="idle"]) .comet { animation: none; opacity: .32; stroke-dashoffset: -40; }
+:host([data-state="waiting"]) .comet { animation: none; opacity: .72; stroke-dashoffset: -120; }
+:host([data-state="waiting"]) .track { opacity: .85; }
 
 :host([data-state="done"]) .comet { opacity: 0; animation:none; }
 :host([data-state="done"]) .track { stroke: var(--orbux-color-success, #22c55e); }

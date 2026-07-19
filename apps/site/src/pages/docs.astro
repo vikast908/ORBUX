@@ -70,6 +70,7 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
   --orbux-color-success: #22c55e;
   --orbux-color-error: #ef4444;
   --orbux-color-progress: #38bdf8;
+  --orbux-speed: 1; /* optional; same as the speed attribute */
 }`}</pre>
     </div>
 
@@ -78,7 +79,7 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
       <li>Respects <code>prefers-reduced-motion</code> with a minimal or static presentation.</li>
       <li>Sets <code>role="status"</code>, <code>aria-busy</code>, and a state-derived label.</li>
       <li>Determinate loaders switch to <code>role="progressbar"</code> with percentage values.</li>
-      <li>Auto-pauses when scrolled offscreen or the browser tab is hidden.</li>
+      <li>Auto-pauses CSS and rAF motion when scrolled offscreen or the browser tab is hidden (<code>data-paused</code>).</li>
       <li>WebGL loaders clamp device-pixel-ratio and render a single static frame when paused.</li>
     </ul>
     <p>

@@ -4,7 +4,8 @@ const STYLES = /* css */ `
 :host{inline-size:var(--orbux-width,var(--orbux-size,20px));block-size:var(--orbux-height,var(--orbux-size,20px));color:var(--orbux-color,currentColor)}
 .spinner{position:relative;inline-size:100%;block-size:100%;border:2px solid color-mix(in srgb,currentColor 22%,transparent);border-block-start-color:currentColor;border-radius:50%;animation:orbux-button-spin calc(.72s * var(--orbux-speed-scale)) linear infinite}
 @keyframes orbux-button-spin{to{transform:rotate(1turn)}}
-:host([data-state="idle"]) .spinner,:host([data-state="waiting"]) .spinner{animation:none;opacity:.55}
+:host([data-state="idle"]) .spinner{animation:none;opacity:.42}
+:host([data-state="waiting"]) .spinner{animation:none;opacity:.72;border-style:dashed}
 :host([data-state="streaming"]) .spinner{animation-duration:calc(.48s * var(--orbux-speed-scale))}
 :host([data-state="tool-calling"]) .spinner{border-radius:28%;animation-timing-function:steps(4,end)}
 :host([data-state="done"]) .spinner,:host([data-state="error"]) .spinner{border:0;animation:none}

@@ -125,10 +125,10 @@ export class OrbuxPulseOrb extends ShaderElement {
     let colorB = target.colorB;
     if (info.state === 'done') {
       colorA = this.cssColorRGB('--orbux-color-success', target.colorA);
-      colorB = this.cssColorRGB('--orbux-color-success', target.colorB);
+      colorB = target.colorB;
     } else if (info.state === 'error') {
       colorA = this.cssColorRGB('--orbux-color-error', target.colorA);
-      colorB = this.cssColorRGB('--orbux-color-error', target.colorB);
+      colorB = target.colorB;
     } else {
       colorA = this.cssColorRGB('--orbux-color', target.colorA);
       colorB = this.cssColorRGB('--orbux-color-2', target.colorB);

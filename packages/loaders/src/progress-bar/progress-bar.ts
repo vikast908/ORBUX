@@ -8,7 +8,8 @@ const STYLES = /* css */ `
 @keyframes orbux-bar-flow{to{transform:translateX(340%)}}
 :host([data-state="streaming"]:not([data-determinate])) .fill{animation-duration:calc(.72s * var(--orbux-speed-scale))}
 :host([data-state="tool-calling"]) .track{border-radius:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--orbux-color,#6366f1) 18%,transparent) 0 10px,transparent 10px 13px)}
-:host([data-state="waiting"]) .fill,:host([data-state="idle"]) .fill{animation-play-state:paused;opacity:.55}
+:host([data-state="idle"]) .fill{animation-play-state:paused;opacity:.4}
+:host([data-state="waiting"]) .fill{animation-play-state:paused;opacity:.75;inline-size:28%}
 :host([data-state="done"]) .fill{animation:none;inline-size:100%;transform:none;background:var(--orbux-color-success,#22c55e)}
 :host([data-state="error"]) .fill{animation:orbux-bar-error 200ms ease-out 1;inline-size:100%;transform:none;background:var(--orbux-color-error,#ef4444)}
 @keyframes orbux-bar-error{35%{translate:-2%}70%{translate:2%}}

@@ -178,7 +178,10 @@ for (const input of document.querySelectorAll<HTMLInputElement>('[data-control]'
     }
   };
   input.addEventListener('input', apply);
-  apply();
+  // Progress defaults to indeterminate on first paint; only apply when the user
+  // moves the slider (or when the control is not a progress input).
+  if (kind !== 'progress') apply();
+  else if (value) value.textContent = 'off';
 }
 
 // --- hero auto-cycle ---

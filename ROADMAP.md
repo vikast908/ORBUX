@@ -9,7 +9,7 @@ in the changelog.
 - Scan the full Git history and CI logs for credentials and private data.
 - Enable GitHub Private Vulnerability Reporting and test the reporting flow.
 - Establish the confidential conduct-reporting address required by the Code of Conduct.
-- Run build, lint, unit, catalog, and browser verification in CI.
+- Run browser verification in CI (unit/catalog tests already run with build and lint).
 - Review loader names, visuals, source, and assets for licensing and trademark concerns.
 - Add repository rules for `main` after the visibility change.
 

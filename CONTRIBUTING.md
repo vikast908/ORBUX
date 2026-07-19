@@ -87,8 +87,8 @@ executable before running it.
 | `pnpm registry` | Validate metadata and regenerate `registry/registry.json` |
 | `pnpm browser-bundles` | Build browser modules used by copy-paste examples |
 | `pnpm typecheck` | Type-check core, loaders, and site |
-| `pnpm test` | Build packages and run Node contract/catalog tests |
-| `pnpm test:browser` | Verify a running gallery in Chromium; requires a server described below |
+| `pnpm test` | Build `@orbux/core` + `@orbux/loaders`, then run Node contract/catalog tests |
+| `pnpm test:browser` | Verify the gallery lab in Chromium (uses a running server, or hosts `apps/site/dist`) |
 | `pnpm lint` | Run Biome checks |
 | `pnpm format` | Format supported files with Biome |
 | `pnpm build` | Validate the registry and build the workspace |
@@ -122,7 +122,7 @@ Then:
 
 1. Implement the visual using the generated tier-appropriate base class.
 2. Add both the import and named export to `packages/loaders/src/index.ts`.
-3. Add the package subpath export to `packages/loaders/package.json`.
+3. Confirm the package subpath export in `packages/loaders/package.json` (scaffolded by `pnpm new:loader`).
 4. Complete `meta.json`; remove every placeholder and list only tokens the loader reads.
 5. Document the loader's purpose, tier, theming, progress behavior, and reduced-motion composition.
 6. Run `pnpm registry` and include the regenerated registry in the pull request.

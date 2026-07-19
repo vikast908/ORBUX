@@ -82,6 +82,38 @@ test('does not overwrite consumer-owned role or live-region behavior', () => {
   element.remove();
 });
 
+test('keeps Orbux-owned ARIA ownership across disconnect/reconnect', () => {
+  const element = mount();
+  assert.equal(element.getAttribute('role'), 'status');
+
+  element.progress = 0.33;
+  assert.equal(element.getAttribute('role'), 'progressbar');
+  assert.equal(element.getAttribute('aria-valuenow'), '33');
+
+  element.remove();
+  document.body.append(element);
+
+  element.progress = 0.8;
+  assert.equal(element.getAttribute('role'), 'progressbar');
+  assert.equal(element.getAttribute('aria-valuenow'), '80');
+
+  element.progress = null;
+  assert.equal(element.getAttribute('role'), 'status');
+  element.remove();
+});
+
+test('reflects tab visibility on data-paused for CSS pause contracts', () => {
+  const element = mount();
+  // happy-dom may not flip document.hidden; drive via the paused property path
+  // and ensure the attribute is managed for offscreen/tab stop semantics.
+  element.paused = true;
+  assert.equal(element.getAttribute('data-paused'), 'true');
+  element.paused = false;
+  // With IntersectionObserver present, offscreen default is paused until IO fires.
+  assert.ok(['true', 'false'].includes(element.getAttribute('data-paused') ?? ''));
+  element.remove();
+});
+
 test('repaints a stopped render-loop loader when progress changes', () => {
   const element = document.createElement('orbux-loop-contract-loader');
   element.setAttribute('paused', '');

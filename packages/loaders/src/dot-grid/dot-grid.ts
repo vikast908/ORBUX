@@ -3,7 +3,7 @@ import { OrbuxElement } from '@orbux/core';
 /**
  * Dot Grid: a 3×3 grid of dots doing a diagonal wave ripple. Faster while
  * streaming, a checkerboard pulse while calling a tool, all-green on `done`,
- * red flicker on `error`.
+ * staggered red snap on `error`.
  */
 const STYLES = /* css */ `
 :host { --_dur: 1.4s; }
@@ -31,13 +31,17 @@ const STYLES = /* css */ `
 /* ---- states ---- */
 :host([data-state="thinking"])  { --_dur: 1.4s; }
 :host([data-state="streaming"]) { --_dur: 0.85s; }
+:host([data-state="streaming"]) .grid i { border-radius: 35%; }
 :host([data-state="idle"]),
 :host([data-state="waiting"])   { --_dur: 2.6s; }
-:host([data-state="idle"]) .grid i,
-:host([data-state="waiting"]) .grid i { animation: none; opacity: .5; transform:scale(.7); }
+:host([data-state="idle"]) .grid i { animation: none; opacity: .38; transform:scale(.55); }
+:host([data-state="waiting"]) .grid i { animation: none; opacity: .72; transform:scale(.78); }
+:host([data-state="waiting"]) .grid i:nth-child(even) { opacity: .28; }
 :host([data-state="tool-calling"]) { --_dur: 1s; }
 :host([data-state="tool-calling"]) .grid i {
+  border-radius: 22%;
   animation-delay: calc(var(--_dur) * var(--p, 0) * 0.5 * var(--orbux-speed-scale));
+  animation-timing-function: steps(2, end);
 }
 
 :host([data-state="done"]) .grid i {
@@ -49,12 +53,19 @@ const STYLES = /* css */ `
 :host([data-state="error"]) { --_dur: 0.5s; }
 :host([data-state="error"]) .grid i {
   background: var(--orbux-color-error, #ef4444);
-  animation: none;
-  animation-delay: 0s;
+  animation: orbux-dg-flicker 220ms ease-out 1;
+  animation-delay: calc(var(--d, 0) * 28ms);
+}
+@keyframes orbux-dg-flicker {
+  0%, 100% { opacity: 1; transform: scale(0.9); }
+  35% { opacity: 0.25; transform: scale(0.45); }
+  70% { opacity: 1; transform: scale(1.05); }
 }
 :host([data-state="error"]) .grid { animation:orbux-dg-error 200ms ease-out 1; }
 @keyframes orbux-dg-error { 35% { transform:translateX(-5%); } 70% { transform:translateX(5%); } }
-:host([data-settled="true"]) .grid { animation:none; }
+:host([data-settled="true"]) .grid,
+:host([data-settled="true"]) .grid i { animation:none; }
+:host([data-settled="true"][data-state="error"]) .grid i { opacity: 1; transform: scale(0.9); }
 
 :host([data-paused="true"]) .grid i { animation-play-state: paused; }
 :host([data-reduced-motion="true"]) .grid i { animation: none !important; transform: none; opacity: 0.8; }

@@ -100,8 +100,8 @@ const deps = Object.entries(loader.dependencies);
           </table>
           <p class="detail-note">
             Respects <code class="inline-code">prefers-reduced-motion</code>, exposes
-            status/progressbar semantics with a live label, and auto-pauses when
-            offscreen or the tab is hidden.
+            status/progressbar semantics with a live label, and auto-pauses (sets
+            <code class="inline-code">data-paused</code>) when offscreen or the tab is hidden.
           </p>
         </section>
       </div>
@@ -150,9 +150,9 @@ const deps = Object.entries(loader.dependencies);
               <div class="control-group">
                 <div class="control-row">
                   <label for="loader-progress">Progress</label>
-                  <output for="loader-progress" data-control-value>60%</output>
+                  <output for="loader-progress" data-control-value>off</output>
                 </div>
-                <input id="loader-progress" type="range" min="0" max="1" step="0.01" value="0.6" data-control="progress" />
+                <input id="loader-progress" type="range" min="0" max="1" step="0.01" value="0" data-control="progress" />
               </div>
             )
           }
