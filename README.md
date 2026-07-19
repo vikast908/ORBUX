@@ -2,7 +2,7 @@
 
 # OrbUX
 
-**MIT-licensed loaders for AI and agent interfaces, preparing for public release.**
+**Loaders for AI and agent interfaces, preparing for public release.**
 
 OrbUX collects small CSS indicators, Canvas animations, and WebGL effects behind one Web Component
 API. Each loader responds to agent states such as `thinking`, `streaming`, `tool-calling`, `done`,
