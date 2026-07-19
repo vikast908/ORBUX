@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 const STYLES = /* css */ `
 :host{inline-size:var(--orbux-width,var(--orbux-size,160px));block-size:var(--orbux-height,8px);--_p:0}

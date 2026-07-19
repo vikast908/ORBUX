@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Typing Caret: a chat-style "assistant is typing" indicator: a blinking text

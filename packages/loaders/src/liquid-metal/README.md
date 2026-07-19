@@ -3,7 +3,7 @@
 A reflective, chrome-like orb with sharp specular streaks that ripple with activity. Tinted by your
 theme colors; supports a `progress` ring.
 
-- **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** supported
 - **Fallback:** CSS gradient orb when WebGL is unavailable
 

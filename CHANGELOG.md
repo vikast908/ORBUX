@@ -4,10 +4,19 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - 2026-07-19
+## [0.1.1] - 2026-07-19
 
-Package version prepared for the first npm release of `@orbux/core` and `@orbux/loaders` (publish
-when the `@orbux` scope and npm credentials are available).
+Align monorepo package names with npm (`@vikast908/*`) and fix the published loaders dependency.
+
+### Fixed
+
+- Restored package names to `@vikast908/core` and `@vikast908/loaders` to match the live npm packages.
+- Documented install paths and gallery HTML downloads for the `@vikast908` scope.
+- `pnpm publish` rewrites `workspace:*` so consumers no longer see a broken monorepo protocol.
+
+## [0.1.0] - 2026-07-17
+
+First npm release of `@vikast908/core` and `@vikast908/loaders`.
 
 ### Added
 
@@ -30,7 +39,6 @@ when the `@orbux` scope and npm credentials are available).
 
 ### Changed
 
-- Published workspace packages as `@orbux/core` and `@orbux/loaders` (public npm access).
 - Redesigned the gallery with adaptive light and dark appearance, stronger typography, and restrained
   interface motion.
 - Unified speed semantics and state behavior across CSS, Canvas, and WebGL loaders.
@@ -71,4 +79,5 @@ when the `@orbux` scope and npm credentials are available).
 
 - Removed the `shadow-rise` signature loader from the catalog and packages.
 
+[0.1.1]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.1
 [0.1.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.0

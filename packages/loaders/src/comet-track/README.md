@@ -3,7 +3,7 @@
 A bright comet with a trailing tail tracing a rounded-square track. Fast while calling a tool, medium
 while streaming, parked on an accent-green track on `done`, red on `error`.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 
 ```html

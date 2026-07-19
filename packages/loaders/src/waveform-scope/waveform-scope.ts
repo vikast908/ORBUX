@@ -1,4 +1,10 @@
-import { type AgentState, Canvas2DElement, lerp, noise1D, type OrbuxFrameInfo } from '@orbux/core';
+import {
+  type AgentState,
+  Canvas2DElement,
+  lerp,
+  noise1D,
+  type OrbuxFrameInfo,
+} from '@vikast908/core';
 
 interface Tune {
   amp: number; // amplitude fraction

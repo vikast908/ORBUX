@@ -3,7 +3,7 @@
 A gradient blob that fluidly morphs its shape while slowly rotating. Faster while streaming, blockier
 while calling a tool, a smooth green circle on `done`, red and jittery on `error`.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 
 ```html

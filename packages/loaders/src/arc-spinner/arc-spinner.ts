@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Arc Spinner: a rotating conic-gradient ring. Indeterminate by default; if a

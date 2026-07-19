@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Crimson Sigil: a clean ocular mark — soft rim, rotating iris sweep, and a

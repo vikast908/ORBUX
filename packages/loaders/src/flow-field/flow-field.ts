@@ -5,7 +5,7 @@ import {
   lerp,
   noise1D,
   type OrbuxFrameInfo,
-} from '@orbux/core';
+} from '@vikast908/core';
 
 const TAU = Math.PI * 2;
 

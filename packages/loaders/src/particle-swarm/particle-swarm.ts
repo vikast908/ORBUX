@@ -1,4 +1,10 @@
-import { type AgentState, Canvas2DElement, clamp, lerp, type OrbuxFrameInfo } from '@orbux/core';
+import {
+  type AgentState,
+  Canvas2DElement,
+  clamp,
+  lerp,
+  type OrbuxFrameInfo,
+} from '@vikast908/core';
 
 const TAU = Math.PI * 2;
 

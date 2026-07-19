@@ -3,7 +3,7 @@
 A small network graph with pulses of light traveling along its edges. Pulse rate and speed rise with
 activity; the graph glows green on `done` and flickers red on `error`.
 
-- **Tier:** Canvas 2D · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** Canvas 2D · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 - **Best for:** a "reasoning" indicator with a technical, connected feel
 

@@ -1,4 +1,4 @@
-import { type AgentState, OrbuxElement } from '@orbux/core';
+import { type AgentState, OrbuxElement } from '@vikast908/core';
 
 const TERMINAL_SCALES: Partial<Record<AgentState, readonly number[]>> = {
   done: [0.42, 0.42, 0.42, 0.42, 0.42],

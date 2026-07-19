@@ -10,7 +10,7 @@
   "supportsProgress": false,
   "placement": ["background", "block"],
   "dependencies": {},
-  "internalDeps": ["@orbux/core"],
+  "internalDeps": ["@vikast908/core"],
   "files": ["plasma-field.ts"],
   "cssVars": [
     "--orbux-size",

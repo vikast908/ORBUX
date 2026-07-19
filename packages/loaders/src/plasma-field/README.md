@@ -3,7 +3,7 @@
 A full-bleed layered-sine plasma controlled by theme and state. It can be used as a compact loader,
 wide banner, or animated background.
 
-- **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 - **Placement:** background, block
 - **Fallback:** CSS gradient when WebGL is unavailable

@@ -3,7 +3,7 @@
 Concentric rings expanding outward from a bright core, like a sonar ping. Pings faster and more
 often while streaming, calms to a steady green core on done, and goes irregular red on error.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 
 ```html

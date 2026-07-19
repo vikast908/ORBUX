@@ -1,6 +1,6 @@
 {
-  "name": "@orbux/loaders",
-  "version": "0.1.0",
+  "name": "@vikast908/loaders",
+  "version": "0.1.1",
   "type": "module",
   "description": "State-aware loading animations built with Web Components, CSS, Canvas 2D, and WebGL.",
   "license": "MIT",
@@ -987,7 +987,7 @@
     "prepublishOnly": "pnpm build"
   },
   "dependencies": {
-    "@orbux/core": "workspace:*"
+    "@vikast908/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.2"

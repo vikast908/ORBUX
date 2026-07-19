@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Shimmer Lines: three skeleton text lines with a diagonal highlight sweeping

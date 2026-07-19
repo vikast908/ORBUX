@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Dot Grid: a 3×3 grid of dots doing a diagonal wave ripple. Faster while

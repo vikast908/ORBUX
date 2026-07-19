@@ -10,7 +10,7 @@
   "supportsProgress": false,
   "placement": ["block"],
   "dependencies": {},
-  "internalDeps": ["@orbux/core"],
+  "internalDeps": ["@vikast908/core"],
   "files": ["flow-field.ts"],
   "cssVars": [
     "--orbux-size",

@@ -38,8 +38,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build package
-        run: pnpm --dir ${{ matrix.package }} build
+      - name: Build packages
+        # Always build core first so loaders can resolve @vikast908/core types/dist.
+        run: |
+          pnpm --filter @vikast908/core build
+          pnpm --filter @vikast908/loaders build
 
       - name: Publish package
         # pnpm rewrites workspace:* protocol ranges for the published tarball.

@@ -33,19 +33,16 @@ states one component contract across three rendering tiers.
 
 ### Install from npm
 
-Packages are versioned as `0.1.0` and ready to publish under `@orbux/*`. After the first npm
-release:
-
 ```bash
-npm install @orbux/loaders @orbux/core
+npm install @vikast908/loaders @vikast908/core
 ```
 
-Until then, use this monorepo after `pnpm install` and a package build, or use the standalone HTML
-demos below. Register only the loader you need through its package subpath:
+Packages are published as **`@vikast908/core`** and **`@vikast908/loaders`** (product tags stay
+`orbux-*`). Latest workspace release is `0.1.1`. Register only the loader you need:
 
 ```js
-import '@orbux/loaders/pulse-orb';
-import '@orbux/loaders/pulse-dots';
+import '@vikast908/loaders/pulse-orb';
+import '@vikast908/loaders/pulse-dots';
 ```
 
 ```html
@@ -118,17 +115,17 @@ Every loader reacts to all seven states, is themeable through `--orbux-*`, and i
 `role="status"`, and offscreen pause behavior from the base classes. Loader runtime code has no
 third-party dependencies. The WebGL loaders use the browser API directly.
 
-For layouts sensitive to upgrade timing, import `@orbux/loaders/preflight.css`. When theme tokens
+For layouts sensitive to upgrade timing, import `@vikast908/loaders/preflight.css`. When theme tokens
 change on an ancestor, call `loader.refreshTheme()` or dispatch `orbux:themechange` on `window`.
 
 ## Repository layout
 
 ```
-packages/core      # @orbux/core: state model + base classes
+packages/core      # @vikast908/core: state model + base classes
                    #   OrbuxElement (contract, a11y, reduced-motion, pause),
                    #   Canvas2DElement (canvas + DPR + loop),
                    #   ShaderElement (full-screen fragment-shader boilerplate)
-packages/loaders   # @orbux/loaders: one folder per loader
+packages/loaders   # @vikast908/loaders: one folder per loader
 registry/          # metadata schema and generated gallery registry
 apps/site          # Astro gallery and documentation
 scripts/           # registry, catalog, bundle, and scaffolding tools
@@ -145,7 +142,7 @@ pnpm browser-bundles # build /orbux/<id>.js + standalone /orbux/<id>.html demos
 pnpm site:build      # build the registry and static gallery
 pnpm test            # build packages and run contract/catalog tests
 pnpm new:loader <id> [css-svg|canvas|webgl|lottie]   # scaffold a new loader
-pnpm publish         # publish @orbux/core then @orbux/loaders (requires npm auth)
+pnpm publish         # publish @vikast908/core then @vikast908/loaders (requires npm auth)
 ```
 
 Adding a loader: `pnpm new:loader my-loader canvas`, implement it, register it in
@@ -155,8 +152,8 @@ Adding a loader: `pnpm new:loader my-loader canvas`, implement it, register it i
 
 | Package | Description |
 | --- | --- |
-| [`@orbux/core`](./packages/core) | Agent state model, base elements, motion, theming |
-| [`@orbux/loaders`](./packages/loaders) | Full loader catalog and per-loader subpath exports |
+| [`@vikast908/core`](./packages/core) | Agent state model, base elements, motion, theming |
+| [`@vikast908/loaders`](./packages/loaders) | Full loader catalog and per-loader subpath exports |
 
 Publish is automated on `v*` tags via [`.github/workflows/npm-publish.yml`](./.github/workflows/npm-publish.yml)
 when `NPM_TOKEN` is configured. Locally: `pnpm publish` after `npm login`.

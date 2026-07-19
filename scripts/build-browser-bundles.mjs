@@ -54,7 +54,7 @@ await build({
   target: 'es2022',
   minify: true,
   sourcemap: true,
-  alias: { '@orbux/core': CORE_ENTRY },
+  alias: { '@vikast908/core': CORE_ENTRY },
   logLevel: 'warning',
 });
 

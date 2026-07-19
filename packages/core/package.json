@@ -1,6 +1,6 @@
 {
-  "name": "@orbux/core",
-  "version": "0.1.0",
+  "name": "@vikast908/core",
+  "version": "0.1.1",
   "type": "module",
   "description": "Shared foundation for OrbUX loaders: agent state model, base custom element, theming tokens, and accessibility/motion helpers.",
   "license": "MIT",

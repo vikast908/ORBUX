@@ -3,7 +3,7 @@
 A sphere of flowing aurora ribbons. Color and energy shift with state; supports a `progress` ring.
 Built on the shared `ShaderElement` base with a fragment shader and a small `paint()` method.
 
-- **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** supported
 - **Best for:** hero / block placement; a calmer, more organic alternative to Pulse Orb
 - **Fallback:** animated CSS gradient orb when WebGL is unavailable

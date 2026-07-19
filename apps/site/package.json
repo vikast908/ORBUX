@@ -14,8 +14,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@orbux/core": "workspace:*",
-    "@orbux/loaders": "workspace:*"
+    "@vikast908/core": "workspace:*",
+    "@vikast908/loaders": "workspace:*"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

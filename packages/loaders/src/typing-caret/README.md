@@ -3,7 +3,7 @@
 A blinking caret followed by three cascading dots. It remains steady while streaming, slows while
 thinking, resolves to a green check on `done`, and becomes red on `error`.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 - **Best for:** inline placement inside a chat message
 

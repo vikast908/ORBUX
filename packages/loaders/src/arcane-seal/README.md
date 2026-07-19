@@ -2,7 +2,7 @@
 
 A layered ritual seal with counter-rotating runes, geometric wards, and a luminous spell core.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions
 
 ```html

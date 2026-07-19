@@ -2,7 +2,7 @@
 
 A fractured cyber frame with stepped displacement, scan-line motion, and chromatic pixel artifacts.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions
 
 ```html

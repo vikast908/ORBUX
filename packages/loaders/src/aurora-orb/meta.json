@@ -10,7 +10,7 @@
   "supportsProgress": true,
   "placement": ["block", "background"],
   "dependencies": {},
-  "internalDeps": ["@orbux/core"],
+  "internalDeps": ["@vikast908/core"],
   "files": ["aurora-orb.ts"],
   "cssVars": [
     "--orbux-size",

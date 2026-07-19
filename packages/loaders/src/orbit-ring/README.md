@@ -3,7 +3,7 @@
 A thin ring with a satellite dot orbiting a glowing core. Its motion tightens and
 speeds up while calling a tool, leaves a faint comet arc while streaming, and parks (green) on done.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 
 ```html

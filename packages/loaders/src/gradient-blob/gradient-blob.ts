@@ -1,4 +1,4 @@
-import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@vikast908/core';
 
 const FRAG = /* glsl */ `
 precision highp float;

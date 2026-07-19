@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   vite: {
     // Workspace loader packages ship TypeScript source; let Vite transpile them.
-    ssr: { noExternal: ['@orbux/core', '@orbux/loaders'] },
+    ssr: { noExternal: ['@vikast908/core', '@vikast908/loaders'] },
     resolve: {
       alias: [
         {
@@ -13,17 +13,17 @@ export default defineConfig({
           replacement: fileURLToPath(new URL('../../registry/registry.json', import.meta.url)),
         },
         {
-          find: '@orbux/core',
+          find: '@vikast908/core',
           replacement: fileURLToPath(new URL('../../packages/core/src/index.ts', import.meta.url)),
         },
         {
-          find: '@orbux/loaders/preflight.css',
+          find: '@vikast908/loaders/preflight.css',
           replacement: fileURLToPath(
             new URL('../../packages/loaders/preflight.css', import.meta.url),
           ),
         },
         {
-          find: '@orbux/loaders',
+          find: '@vikast908/loaders',
           replacement: fileURLToPath(
             new URL('../../packages/loaders/src/index.ts', import.meta.url),
           ),

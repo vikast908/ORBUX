@@ -1,5 +1,5 @@
 // Registers every OrbUX custom element, then wires the gallery's interactions.
-import '@orbux/loaders';
+import '@vikast908/loaders';
 
 type Theme = 'light' | 'dark';
 

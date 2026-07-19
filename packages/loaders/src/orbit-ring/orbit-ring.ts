@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Orbit Ring: a thin ring with a satellite dot orbiting a glowing core.

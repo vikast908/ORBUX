@@ -2,7 +2,7 @@
 
 A soft metaball with a pastel gradient that changes movement and intensity with state.
 
-- **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 - **Fallback:** CSS gradient orb when WebGL is unavailable
 

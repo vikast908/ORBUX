@@ -3,7 +3,7 @@
 A glowing, fluid, GPU-rendered orb is the signature OrbUX visual. A single full-screen quad driven
 by a domain-warped fbm noise shader. It uses raw WebGL with no third-party library.
 
-- **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** supported (`progress` draws a ring)
 - **Best for:** hero / block placement, a central "the agent is alive" focal point
 - **Fallback:** degrades to an animated CSS gradient orb where WebGL is unavailable

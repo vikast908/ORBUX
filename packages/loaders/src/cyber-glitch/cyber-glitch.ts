@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 const STYLES = /* css */ `
 :host { --_tone:var(--orbux-color,#22d3ee);--_tone-2:var(--orbux-color-2,#f43f5e);--_dur:1.15s; }

@@ -3,7 +3,7 @@
 A 3×3 grid of dots doing a diagonal wave ripple. Faster while streaming, a checkerboard pulse while
 calling a tool, all-green on `done`, red flicker on `error`.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 
 ```html

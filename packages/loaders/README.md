@@ -1,4 +1,4 @@
-# @orbux/loaders
+# @vikast908/loaders
 
 OrbUX loaders for agent and AI interfaces.
 
@@ -7,24 +7,24 @@ This package contains the full loader catalog across CSS, Canvas 2D, and WebGL t
 ## Install
 
 ```bash
-npm install @orbux/loaders @orbux/core
+npm install @vikast908/loaders @vikast908/core
 ```
 
-The package is prepared as `0.1.0` for the public `@orbux` scope. In this monorepo after a workspace
-build, the same imports work via `workspace:*` linking.
+Published on npm as `@vikast908/loaders` (depends on `@vikast908/core`). In this monorepo after a
+workspace build, the same imports work via `workspace:*` linking.
 
 ## Use
 
 ```js
-import '@orbux/loaders/pulse-orb';
-import '@orbux/loaders/pulse-dots';
+import '@vikast908/loaders/pulse-orb';
+import '@vikast908/loaders/pulse-dots';
 
 const orb = document.querySelector('orbux-pulse-orb');
 orb.state = 'thinking';
 ```
 
 ```css
-@import "@orbux/loaders/preflight.css";
+@import "@vikast908/loaders/preflight.css";
 ```
 
 ```html
@@ -33,7 +33,7 @@ orb.state = 'thinking';
 
 ## Subpath exports
 
-Every loader is available as `@orbux/loaders/<id>` (for example `@orbux/loaders/ember-flame`). The package also exports `preflight.css` for layout stability before custom elements upgrade.
+Every loader is available as `@vikast908/loaders/<id>` (for example `@vikast908/loaders/ember-flame`). The package also exports `preflight.css` for layout stability before custom elements upgrade.
 
 ## Standalone HTML
 

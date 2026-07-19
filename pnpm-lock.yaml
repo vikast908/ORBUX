@@ -29,10 +29,10 @@ importers:
 
   apps/site:
     dependencies:
-      '@orbux/core':
+      '@vikast908/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@orbux/loaders':
+      '@vikast908/loaders':
         specifier: workspace:*
         version: link:../../packages/loaders
     devDependencies:
@@ -51,7 +51,7 @@ importers:
 
   packages/loaders:
     dependencies:
-      '@orbux/core':
+      '@vikast908/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

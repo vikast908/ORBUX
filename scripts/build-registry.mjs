@@ -136,7 +136,7 @@ async function measureBrowserBundles(entryPoints) {
     format: 'esm',
     platform: 'browser',
     target: 'es2022',
-    alias: { '@orbux/core': CORE_ENTRY },
+    alias: { '@vikast908/core': CORE_ENTRY },
     logLevel: 'silent',
   });
   const sizes = new Map();

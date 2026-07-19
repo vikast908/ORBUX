@@ -2,7 +2,7 @@
 
 A dark event horizon wrapped in an elliptical accretion disk, orbital traces, and distant stars.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions
 
 ```html

@@ -10,7 +10,7 @@
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},
-  "internalDeps": ["@orbux/core"],
+  "internalDeps": ["@vikast908/core"],
   "files": ["orbit-mesh.ts"],
   "cssVars": [
     "--orbux-size",

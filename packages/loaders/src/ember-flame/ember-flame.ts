@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Ember Flame: layered fire with a hot core, mid and outer tongues, soft glow,

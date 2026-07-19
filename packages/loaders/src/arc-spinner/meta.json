@@ -10,7 +10,7 @@
   "supportsProgress": true,
   "placement": ["inline", "block"],
   "dependencies": {},
-  "internalDeps": ["@orbux/core"],
+  "internalDeps": ["@vikast908/core"],
   "files": ["arc-spinner.ts"],
   "cssVars": [
     "--orbux-size",

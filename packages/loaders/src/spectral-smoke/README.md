@@ -2,7 +2,7 @@
 
 Soft rising smoke wisps — pure atmospheric plumes, no rings or spinner ornaments.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Motion:** transform and opacity with soft blur; reduced-motion static haze
 
 ```html

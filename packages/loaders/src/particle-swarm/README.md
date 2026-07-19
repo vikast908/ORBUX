@@ -3,7 +3,7 @@
 A cloud of glowing particles orbiting a core. They speed up while streaming, tighten while calling a
 tool, converge into a bright point on `done`, and scatter with a shake on `error`.
 
-- **Tier:** Canvas 2D · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** Canvas 2D · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 - **Best for:** a lively block-level "the agent is working" focal point
 

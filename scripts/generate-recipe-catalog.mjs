@@ -150,7 +150,7 @@ declare global {
       supportsProgress: false,
       placement: ['inline', 'block'],
       dependencies: {},
-      internalDeps: ['@orbux/core'],
+      internalDeps: ['@vikast908/core'],
       files: [`${id}.ts`],
       cssVars: [
         '--orbux-size',

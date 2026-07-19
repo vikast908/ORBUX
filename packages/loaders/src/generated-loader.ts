@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 import { recipeCatalog } from './recipe-catalog.generated.js';
 
 type Motion = (typeof recipeCatalog.motions)[number];

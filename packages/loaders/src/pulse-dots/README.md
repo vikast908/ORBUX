@@ -2,7 +2,7 @@
 
 Three breathing dots form a small dependency-free thinking indicator.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 - **Best for:** inline "assistant is thinking" cues next to text
 

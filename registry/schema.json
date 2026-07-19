@@ -50,7 +50,7 @@
     "internalDeps": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "OrbUX workspace packages this loader relies on (e.g. @orbux/core)."
+      "description": "OrbUX workspace packages this loader relies on (e.g. @vikast908/core)."
     },
     "files": {
       "type": "array",

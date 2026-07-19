@@ -1,4 +1,4 @@
-import { OrbuxElement } from '@orbux/core';
+import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Spectral Smoke: soft rising wisps only — no rings or spinner ornaments.

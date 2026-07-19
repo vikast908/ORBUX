@@ -2,7 +2,7 @@
 
 A radiant star core surrounded by breathing rays, a rotating corona, and a looping prominence.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions
 
 ```html

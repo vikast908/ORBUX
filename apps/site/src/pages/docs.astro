@@ -21,16 +21,16 @@ import Base from '../layouts/Base.astro';
 
     <h2>Quick start</h2>
     <p>
-      Packages target the <code>@orbux/*</code> npm scope at <code>0.1.0</code>. After publish (or
-      inside this monorepo after a workspace build), install and register one element:
+      Install from npm (packages are <code>@vikast908/core</code> and
+      <code>@vikast908/loaders</code>), then register one element:
     </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-install">Copy</button>
-      <pre id="doc-install">{`npm install @orbux/loaders @orbux/core`}</pre>
+      <pre id="doc-install">{`npm install @vikast908/loaders @vikast908/core`}</pre>
     </div>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
-      <pre id="doc-quickstart">{`import '@orbux/loaders/pulse-orb';
+      <pre id="doc-quickstart">{`import '@vikast908/loaders/pulse-orb';
 
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
 
@@ -98,7 +98,7 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
     <p>
       If a theme changes on an ancestor, call <code>loader.refreshTheme()</code> or dispatch
       <code>orbux:themechange</code> on <code>window</code>. Import
-      <code>@orbux/loaders/preflight.css</code> to reserve loader dimensions before custom elements
+      <code>@vikast908/loaders/preflight.css</code> to reserve loader dimensions before custom elements
       upgrade.
     </p>
 

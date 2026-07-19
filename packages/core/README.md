@@ -1,24 +1,23 @@
-# @orbux/core
+# @vikast908/core
 
 Shared foundation for OrbUX loaders.
 
-This package provides the agent-state model, base custom element classes, motion helpers, and theme token plumbing used by `@orbux/loaders`.
+This package provides the agent-state model, base custom element classes, motion helpers, and theme token plumbing used by `@vikast908/loaders`.
 
 ## Install
 
 ```bash
-npm install @orbux/core
+npm install @vikast908/core
 ```
 
-The package is prepared as `0.1.0` for the public `@orbux` scope. In this monorepo after
-`pnpm install` and `pnpm --filter @orbux/core build`, the same import path works via workspace
-linking.
+Published on npm as `@vikast908/core`. In this monorepo after `pnpm install` and
+`pnpm --filter @vikast908/core build`, the same import path works via workspace linking.
 
 ## Use
 
 ```js
-import { OrbuxElement, Canvas2DElement, ShaderElement } from '@orbux/core';
-import { AGENT_STATES, type AgentState } from '@orbux/core';
+import { OrbuxElement, Canvas2DElement, ShaderElement } from '@vikast908/core';
+import { AGENT_STATES, type AgentState } from '@vikast908/core';
 ```
 
 ## Public surface

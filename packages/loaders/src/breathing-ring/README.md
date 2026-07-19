@@ -3,7 +3,7 @@
 A glowing ring with a breathing scale cycle and a rotating dashed segment. It slows while idle,
 speeds up with activity, becomes green on `done`, and becomes red on `error`.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 
 ```html

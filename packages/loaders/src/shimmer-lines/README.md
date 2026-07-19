@@ -3,7 +3,7 @@
 Three skeleton text lines use a diagonal highlight while work is active. The sweep speeds up while
 streaming, slows while thinking, and settles to a solid tint on `done` or `error`.
 
-- **Tier:** CSS/SVG · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported · **Placement:** block
 
 ```html

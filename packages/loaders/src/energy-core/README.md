@@ -3,7 +3,7 @@
 A pulsing hot core with a turbulent corona of flares. Intense while streaming, unstable red on
 `error`, calm green on `done`. Supports a `progress` ring.
 
-- **Tier:** WebGL · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** supported
 - **Fallback:** CSS radial gradient when WebGL is unavailable
 

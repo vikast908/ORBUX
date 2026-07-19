@@ -10,7 +10,7 @@
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},
-  "internalDeps": ["@orbux/core"],
+  "internalDeps": ["@vikast908/core"],
   "files": ["wave-bars.ts"],
   "cssVars": [
     "--orbux-size",

@@ -41,7 +41,7 @@ const name = id
 const folder = path.join(ROOT, 'packages', 'loaders', 'src', id);
 
 function cssComponent() {
-  return `import { OrbuxElement } from '@orbux/core';
+  return `import { OrbuxElement } from '@vikast908/core';
 
 const STYLES = /* css */ \`
 .stage {
@@ -79,7 +79,7 @@ declare global {
 }
 
 function canvasComponent() {
-  return `import { Canvas2DElement, type OrbuxFrameInfo } from '@orbux/core';
+  return `import { Canvas2DElement, type OrbuxFrameInfo } from '@vikast908/core';
 
 export class ${className} extends Canvas2DElement {
   protected draw(_info: OrbuxFrameInfo): void {
@@ -107,7 +107,7 @@ declare global {
 }
 
 function webglComponent() {
-  return `import { type OrbuxFrameInfo, ShaderElement } from '@orbux/core';
+  return `import { type OrbuxFrameInfo, ShaderElement } from '@vikast908/core';
 
 const FRAGMENT = /* glsl */ \`
 precision highp float;
@@ -147,7 +147,7 @@ declare global {
 }
 
 function lottieComponent() {
-  return `import { OrbuxElement } from '@orbux/core';
+  return `import { OrbuxElement } from '@vikast908/core';
 
 export class ${className} extends OrbuxElement {
   protected build(): void {
@@ -191,7 +191,7 @@ const meta = {
   supportsProgress: false,
   placement: ['block'],
   dependencies: {},
-  internalDeps: ['@orbux/core'],
+  internalDeps: ['@vikast908/core'],
   files: [`${id}.ts`],
   cssVars: [
     '--orbux-size',
@@ -210,7 +210,7 @@ const readme = `# ${name}
 
 TODO: describe ${name}.
 
-- **Tier:** ${tier} · **Dependencies:** none (extends \`@orbux/core\`)
+- **Tier:** ${tier} · **Dependencies:** none (extends \`@vikast908/core\`)
 
 \`\`\`html
 <${tag} state="thinking"></${tag}>
@@ -225,7 +225,7 @@ await writeFile(path.join(folder, `${id}.ts`), component, { flag: 'wx' }).catch(
 await writeFile(path.join(folder, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);
 await writeFile(path.join(folder, 'README.md'), readme);
 
-// Register the package subpath so `@orbux/loaders/<id>` resolves after build.
+// Register the package subpath so `@vikast908/loaders/<id>` resolves after build.
 const packageFile = path.join(ROOT, 'packages', 'loaders', 'package.json');
 const packageJson = JSON.parse(await readFile(packageFile, 'utf8'));
 packageJson.exports[`./${id}`] = {

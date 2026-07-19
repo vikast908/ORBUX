@@ -10,7 +10,7 @@
   "supportsProgress": false,
   "placement": ["inline"],
   "dependencies": {},
-  "internalDeps": ["@orbux/core"],
+  "internalDeps": ["@vikast908/core"],
   "files": ["typing-caret.ts"],
   "cssVars": [
     "--orbux-size",

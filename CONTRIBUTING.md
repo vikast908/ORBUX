@@ -29,7 +29,7 @@ Contributions should preserve the qualities that make loaders interchangeable:
 3. **Reduced motion is a design state.** It must remain useful and legible, not blank or stale.
 4. **Motion communicates.** Prefer changes that explain activity, progress, success, or failure over
    ornamental movement.
-5. **Dependency-free loaders.** Loader runtime code should use the platform and `@orbux/core` unless
+5. **Dependency-free loaders.** Loader runtime code should use the platform and `@vikast908/core` unless
    a dependency is discussed and approved first.
 6. **Original visual work.** Inspiration is welcome; copied artwork, logos, characters, proprietary
    symbols, or misleading brand references are not.
@@ -87,7 +87,7 @@ executable before running it.
 | `pnpm registry` | Validate metadata and regenerate `registry/registry.json` |
 | `pnpm browser-bundles` | Build browser modules used by copy-paste examples |
 | `pnpm typecheck` | Type-check core, loaders, and site |
-| `pnpm test` | Build `@orbux/core` + `@orbux/loaders`, then run Node contract/catalog tests |
+| `pnpm test` | Build `@vikast908/core` + `@vikast908/loaders`, then run Node contract/catalog tests |
 | `pnpm test:browser` | Verify the gallery lab in Chromium (uses a running server, or hosts `apps/site/dist`) |
 | `pnpm lint` | Run Biome checks |
 | `pnpm format` | Format supported files with Biome |

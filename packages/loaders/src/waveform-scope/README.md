@@ -4,7 +4,7 @@ An oscilloscope trace whose amplitude, frequency and shape reflect state: a gent
 thinking, a busy signal while streaming, a stepped wave while calling a tool, a green flatline on
 `done`, and red spikes on `error`.
 
-- **Tier:** Canvas 2D · **Dependencies:** none (extends `@orbux/core`)
+- **Tier:** Canvas 2D · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** not supported
 - **Best for:** inline or wide block placement; a lively "listening / generating" signal
 
