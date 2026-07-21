@@ -13,6 +13,12 @@ const GL_STYLES = /* css */ `
   block-size: var(--orbux-height, var(--orbux-size, 140px));
   overflow: visible;
 }
+/* Keep the visual at this tier's default size when the show-label caption
+   switches the host to auto sizing (the base frame rule falls back to 48px). */
+:host([show-label]) .orbux-frame {
+  inline-size: var(--orbux-width, var(--orbux-size, 140px));
+  block-size: var(--orbux-height, var(--orbux-size, 140px));
+}
 canvas {
   display: block;
   inline-size: 100%;
@@ -107,6 +113,7 @@ export abstract class ShaderElement extends OrbuxElement {
     this.#contextReady = false;
     const style = document.createElement('style');
     style.textContent = `:host{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));--_orbux-progress-angle:0deg;}
+:host([show-label]) .orbux-frame{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));}
 .fallback{position:relative;inline-size:100%;block-size:100%;border-radius:50%;${this.fallbackBackground()}
 animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;transition:filter 180ms ease,opacity 180ms ease;}
 .fallback::after{content:"";position:absolute;inset:-5%;border-radius:50%;background:conic-gradient(from -90deg,var(--orbux-color-progress,var(--orbux-color,#6366f1)) var(--_orbux-progress-angle),transparent 0);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);opacity:0}
@@ -133,8 +140,12 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
     const canvas = this.#canvas;
     if (!gl || !canvas) return;
     const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
-    const w = Math.max(1, Math.round(this.clientWidth * dpr));
-    const h = Math.max(1, Math.round(this.clientHeight * dpr));
+    // Measure the canvas box rather than the host so the optional `show-label`
+    // caption can share the host without distorting the shader's resolution.
+    const cssW = canvas.clientWidth || this.clientWidth;
+    const cssH = canvas.clientHeight || this.clientHeight;
+    const w = Math.max(1, Math.round(cssW * dpr));
+    const h = Math.max(1, Math.round(cssH * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -177,6 +188,7 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
       state: this.state,
       progress: this.progress,
       speed: this.speed,
+      activity: this.activity,
     });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

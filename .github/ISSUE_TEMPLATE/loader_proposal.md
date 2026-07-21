@@ -37,6 +37,7 @@ assignees: ""
 | `waiting` | |
 | `done` | |
 | `error` | |
+| `cancelled` | |
 
 ## Reduced motion
 

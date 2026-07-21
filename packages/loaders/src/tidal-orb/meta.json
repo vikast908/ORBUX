@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A glassy water sphere with layered rotating currents and buoyant bubbles.",
   "tags": ["signature", "elemental", "water", "liquid", "orb"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

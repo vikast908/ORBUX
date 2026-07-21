@@ -17,6 +17,7 @@ const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855
   class="card"
   data-card
   data-tier={loader.tier}
+  data-usecases={(loader.useCases ?? []).join(' ')}
   data-loader-scope
   style={`view-transition-name:loader-${loader.id}`}
 >

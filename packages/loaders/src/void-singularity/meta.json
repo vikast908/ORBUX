@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A dark event horizon wrapped in an elliptical accretion disk, orbital traces, and distant stars.",
   "tags": ["signature", "cosmic", "black-hole", "space", "gravity"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

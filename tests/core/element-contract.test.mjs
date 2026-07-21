@@ -147,3 +147,84 @@ test('marks terminal states settled after their one-shot transition', async () =
   assert.equal(element.getAttribute('data-settled'), 'true');
   element.remove();
 });
+
+test('cancelled is a terminal state that settles and stops activity', async () => {
+  const element = mount();
+  element.state = 'cancelled';
+  assert.equal(element.getAttribute('data-state'), 'cancelled');
+  assert.equal(element.getAttribute('aria-busy'), 'false');
+  assert.equal(element.hasAttribute('data-settled'), false);
+
+  await new Promise((resolve) => setTimeout(resolve, 270));
+
+  assert.equal(element.getAttribute('data-settled'), 'true');
+  element.remove();
+});
+
+test('emits orbux:statechange for every transition and terminal events', () => {
+  const element = mount();
+  const changes = [];
+  element.addEventListener('orbux:statechange', (event) => changes.push(event.detail));
+  let cancelled = 0;
+  let done = 0;
+  element.addEventListener('orbux:cancelled', () => cancelled++);
+  element.addEventListener('orbux:done', () => done++);
+
+  element.state = 'streaming';
+  element.state = 'cancelled';
+  element.state = 'done';
+
+  assert.deepEqual(changes, [
+    { state: 'streaming', previous: 'thinking' },
+    { state: 'cancelled', previous: 'streaming' },
+    { state: 'done', previous: 'cancelled' },
+  ]);
+  assert.equal(cancelled, 1);
+  assert.equal(done, 1);
+
+  // No event when the state does not actually change.
+  const before = changes.length;
+  element.state = 'done';
+  assert.equal(changes.length, before);
+  element.remove();
+});
+
+test('quiet suppresses the live region while keeping the accessible name', () => {
+  const element = mount();
+  assert.equal(element.getAttribute('aria-live'), 'polite');
+
+  element.quiet = true;
+  assert.equal(element.getAttribute('aria-live'), 'off');
+  element.state = 'tool-calling';
+  assert.equal(element.getAttribute('aria-label'), 'Running a tool');
+
+  element.quiet = false;
+  assert.equal(element.getAttribute('aria-live'), 'polite');
+  element.remove();
+});
+
+test('debounces active-state announcements but announces terminals at once', () => {
+  const element = mount();
+  // Mounts in `thinking`; the first name is set immediately.
+  assert.equal(element.getAttribute('aria-label'), 'Thinking');
+
+  // Rapid active churn should not overwrite the announced name synchronously.
+  element.state = 'streaming';
+  assert.equal(element.getAttribute('aria-label'), 'Thinking');
+
+  // Terminal outcomes announce immediately.
+  element.state = 'done';
+  assert.equal(element.getAttribute('aria-label'), 'Done');
+  element.remove();
+});
+
+test('pulse() raises the decaying activity signal', () => {
+  const element = mount();
+  assert.equal(element.activity, 0);
+
+  element.pulse();
+  assert.ok(element.activity > 0);
+  assert.equal(element.hasAttribute('data-pulsing'), true);
+  assert.ok(Number.parseFloat(element.style.getPropertyValue('--orbux-activity')) > 0);
+  element.remove();
+});

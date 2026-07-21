@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A charged lightning seal with radial bolts, a segmented storm ring, and an electric core.",
   "tags": ["signature", "elemental", "lightning", "storm", "sigil"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

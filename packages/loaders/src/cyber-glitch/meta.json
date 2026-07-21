@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A fractured cyber frame with stepped displacement, scan-line motion, and chromatic pixel artifacts.",
   "tags": ["signature", "cyber", "glitch", "pixel", "technology"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

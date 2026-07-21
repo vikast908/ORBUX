@@ -4,14 +4,56 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-07-21
 
-Recipe-catalog motion overhaul: every one of the 200 generated recipes now animates, stays inside
-its host box, and renders a distinct motion per layout. WebGL and canvas loaders lose their alpha
-fringe and trail artifacts.
+Agentic contract additions — a user-cancel state, a general state-change event, screen-reader
+announcement debouncing, an optional data-activity signal, visible labels, and SDK adapters — plus a
+recipe-catalog motion overhaul so every one of the 200 generated recipes animates distinctly and
+stays inside its host box.
+
+### Added
+
+- **`cancelled` state.** An eighth agent state for a user-initiated stop (a Stop button, an aborted
+  request), rendered as a neutral, quiet halt — not a success or failure cue. Themeable via
+  `--orbux-color-cancelled`. Terminal states are now `done`, `error`, and `cancelled`.
+- **`orbux:statechange` event.** Fires on every transition with `detail: { state, previous }`, so
+  surrounding UI can follow the loader without duplicating state. Terminal states also emit
+  `orbux:done` / `orbux:error` / `orbux:cancelled`.
+- **Debounced announcements + `quiet`.** Rapid active-state churn is coalesced into a single
+  screen-reader announcement; terminal states announce immediately. The new `quiet` attribute
+  silences the live region when a nearby status message already narrates the agent.
+- **`pulse()` activity signal.** Call `loader.pulse()` per streamed token to make data-driven loaders
+  (Waveform Scope, Wave Bars) track real throughput. Exposes a decaying `--orbux-activity` (0–1) to
+  CSS and `info.activity` to Canvas/WebGL loaders.
+- **`show-label`.** Opt-in visible caption beneath any loader, styleable via `::part(label)` and
+  `--orbux-label-*`. Canvas/WebGL loaders now measure their own canvas box so the caption never
+  distorts them.
+- **`@vikast908/core/adapters`.** A tree-shakeable entry point mapping the Vercel AI SDK, AG-UI, and
+  OpenAI streaming onto the state model, plus `bindAbort` (abort → `cancelled`).
+- **Use-case gallery facet + recipe matrix.** Loaders carry a `useCases` field (chat, inline, button,
+  message, showcase, ambient, voice, progress) that drives the catalog's primary filter; the 200
+  recipes get a dedicated form×motion matrix browser at `/matrix`, and handcrafted loaders sort first
+  in the catalog.
+- Framework (React/Vue/Svelte), SSR/upgrade-timing, and CDN usage examples in the docs.
+- Browser verification now runs in CI and covers the `cancelled` terminal state and its event.
+
+### Changed
+
+- The empty Lottie tier is no longer advertised (filter chip and `new:loader` option removed) until a
+  Lottie loader actually ships; it remains valid in the schema.
 
 ### Fixed
 
+- **`flow-field` reading as a hard-edged square tile on light backgrounds.** Particle trails
+  clipped at the canvas bounds; a per-frame radial `destination-in` mask now contains the field
+  (and its persistent trail buffer) to a soft-edged inscribed circle.
+- **WebGL loaders reading as squares on light backgrounds.** Every orb shader now forces alpha to 0
+  by the inscribed circle (glows previously bled to the canvas edges), `liquid-metal` no longer bakes
+  its body falloff into the color channel (the dark square-ish fringe), and `plasma-field` is now a
+  circular plasma disc instead of a soft-cornered square.
+- **`show-label` shrinking default-sized loaders.** The caption frame now mirrors each tier's and
+  loader's own default size chain (canvas 96px, WebGL 140px, button-spinner 20px, progress-bar
+  160×8, skeleton-stack 180×72) instead of collapsing everything to the 48px base fallback.
 - **Recipes that never moved.** Layout fallbacks retargeted `animation-name` to keyframes that were
   only installed with the `pulse` motion, leaving 14 recipes completely static (`fold-halo/portal/
   ripple/sonar`, `scan-satellite/tracer/vortex`, `orbit-beacon/signal/waveform`,
@@ -133,5 +175,6 @@ First npm release of `@vikast908/core` and `@vikast908/loaders`.
 
 - Removed the `shadow-rise` signature loader from the catalog and packages.
 
+[0.2.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.2.0
 [0.1.1]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.1
 [0.1.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.0

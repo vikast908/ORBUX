@@ -1,4 +1,8 @@
-export { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
+export {
+  OrbuxElement,
+  type OrbuxFrameInfo,
+  type OrbuxStateChangeDetail,
+} from './base-element.js';
 export { Canvas2DElement } from './canvas-element.js';
 export {
   clamp,

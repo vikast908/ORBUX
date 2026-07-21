@@ -15,7 +15,7 @@ const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855
 const catalogPage = Math.floor(loaders.findIndex((entry) => entry.id === loader.id) / 45) + 1;
 const bundleUrl = new URL(`/orbux/${loader.id}.js`, Astro.site ?? Astro.url).href;
 const htmlDemoPath = `/orbux/${loader.id}.html`;
-const npmInstall = `npm install @vikast908/loaders@0.1.1 @vikast908/core@0.1.1`;
+const npmInstall = `npm install @vikast908/loaders@0.2.0 @vikast908/core@0.2.0`;
 const npmUsage = `import '@vikast908/loaders/${loader.id}';
 
 <${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
@@ -94,7 +94,7 @@ const deps = Object.entries(loader.dependencies);
           </div>
           <p class="detail-note">
             Packages are <code class="inline-code">@vikast908/core</code> and
-            <code class="inline-code">@vikast908/loaders</code>. Prefer <strong>0.1.1+</strong>
+            <code class="inline-code">@vikast908/loaders</code>. Prefer <strong>0.2.0+</strong>
             (0.1.0 loaders is broken on npm).
           </p>
           <div class="code-block">
@@ -146,7 +146,7 @@ const deps = Object.entries(loader.dependencies);
             <tbody>
               <tr>
                 <td><code>state</code></td><td>AgentState</td>
-                <td>idle · thinking · streaming · tool-calling · waiting · done · error</td>
+                <td>idle · thinking · streaming · tool-calling · waiting · done · error · cancelled</td>
               </tr>
               {
                 loader.supportsProgress && (
@@ -162,12 +162,20 @@ const deps = Object.entries(loader.dependencies);
               <tr><td><code>speed</code></td><td>number</td><td>Animation speed multiplier (1 = default).</td></tr>
               <tr><td><code>label</code></td><td>string</td><td>Accessible label (defaults per state).</td></tr>
               <tr><td><code>paused</code></td><td>boolean</td><td>Freeze the animation.</td></tr>
+              <tr><td><code>quiet</code></td><td>boolean</td><td>Silence the ARIA live region (name stays current).</td></tr>
+              <tr><td><code>show-label</code></td><td>boolean</td><td>Render a visible caption beneath the loader.</td></tr>
+              <tr><td><code>pulse()</code></td><td>method</td><td>Feed a data-activity burst (e.g. per streamed token).</td></tr>
             </tbody>
           </table>
           <p class="detail-note">
             Respects <code class="inline-code">prefers-reduced-motion</code>, exposes
-            status/progressbar semantics with a live label, and auto-pauses (sets
-            <code class="inline-code">data-paused</code>) when offscreen or the tab is hidden.
+            status/progressbar semantics with a debounced live label, and auto-pauses (sets
+            <code class="inline-code">data-paused</code>) when offscreen or the tab is hidden. Emits
+            <code class="inline-code">orbux:statechange</code> plus
+            <code class="inline-code">orbux:done</code> /
+            <code class="inline-code">orbux:error</code> /
+            <code class="inline-code">orbux:cancelled</code>. Map an agent SDK on with
+            <code class="inline-code">@vikast908/core/adapters</code>.
           </p>
         </section>
       </div>

@@ -36,6 +36,9 @@ void main() {
   // channel must stay unweighted or the halo composites twice as dark
   vec3 outCol = mix(mix(uColorA, uColorB, 0.5), col, body);
   float alpha = max(body, glow);
+  // contain the halo to the inscribed circle: alpha must reach 0 by r = 1.0 or
+  // the square canvas reads as a tinted tile on light backgrounds
+  alpha *= 1.0 - smoothstep(0.92, 1.0, r);
   if (uState > 3.5 && uState < 4.5) alpha *= smoothstep(0.18, 0.28, r);
   if (uState > 2.5 && uState < 3.5) alpha *= 0.78 + 0.22 * step(0.3, abs(sin(ang * 4.0)));
   if (uProgress >= 0.0) {
@@ -65,6 +68,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   waiting: { activity: 0.2, a: [0.28, 0.32, 0.52], b: [0.4, 0.55, 0.68] },
   done: { activity: 0.28, a: [0.13, 0.7, 0.42], b: [0.5, 0.92, 0.6] },
   error: { activity: 0.55, a: [0.82, 0.2, 0.3], b: [0.95, 0.55, 0.35] },
+  cancelled: { activity: 0.16, a: [0.5, 0.55, 0.62], b: [0.62, 0.67, 0.74] },
 };
 
 /**

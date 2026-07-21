@@ -122,13 +122,18 @@ const COMMON_STYLES = /* css */ `
 :host([data-state="waiting"]) .piece:nth-child(even) { opacity:.24; }
 
 :host([data-state="done"]) .piece,
-:host([data-state="error"]) .piece { animation:none; }
+:host([data-state="error"]) .piece,
+:host([data-state="cancelled"]) .piece { animation:none; }
 :host([data-state="done"]) .piece { background:var(--orbux-color-success,#22c55e);border-color:var(--orbux-color-success,#22c55e); }
 :host([data-state="error"]) .piece { background:var(--orbux-color-error,#ef4444);border-color:var(--orbux-color-error,#ef4444); }
+/* User-initiated stop: neutral, no success/failure color, quietly settled. */
+:host([data-state="cancelled"]) .piece { background:var(--orbux-color-cancelled,#94a3b8);border-color:var(--orbux-color-cancelled,#94a3b8); }
 :host([data-state="done"]) .stage { animation:orbux-recipe-done 220ms var(--_ease-out) 1; }
 :host([data-state="error"]) .stage { animation:orbux-recipe-error 200ms var(--_ease-out) 1; }
+:host([data-state="cancelled"]) .stage { animation:orbux-recipe-cancel 200ms var(--_ease-out) 1; }
 @keyframes orbux-recipe-done { 50% { transform:scale(1.055); } }
 @keyframes orbux-recipe-error { 35% { transform:translateX(-4%); } 70% { transform:translateX(4%); } }
+@keyframes orbux-recipe-cancel { 55% { transform:scale(.955); } }
 :host([data-settled="true"]) .stage { animation:none; }
 
 :host([data-paused="true"]) .piece { animation-play-state:paused; }

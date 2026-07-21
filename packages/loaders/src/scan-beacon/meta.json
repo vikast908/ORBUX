@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "Beacon geometry using scan motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "scan", "beacon", "state-aware"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "inline", "voice"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},
@@ -20,7 +30,8 @@
     "--orbux-color",
     "--orbux-color-2",
     "--orbux-color-success",
-    "--orbux-color-error"
+    "--orbux-color-error",
+    "--orbux-color-cancelled"
   ],
   "author": "OrbUX",
   "license": "MIT",

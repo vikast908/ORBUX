@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A 3×3 grid of dots doing a diagonal wave ripple: faster while streaming, a checkerboard pulse for tools, all-green on done.",
   "tags": ["grid", "dots", "wave", "minimal"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "inline"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

@@ -2,6 +2,7 @@ import { OrbuxElement } from '@vikast908/core';
 
 const STYLES = /* css */ `
 :host{inline-size:var(--orbux-width,var(--orbux-size,160px));block-size:var(--orbux-height,8px);--_p:0}
+:host([show-label]) .orbux-frame{inline-size:var(--orbux-width,var(--orbux-size,160px));block-size:var(--orbux-height,8px)}
 .track{position:relative;overflow:hidden;inline-size:100%;block-size:100%;min-block-size:4px;border-radius:999px;background:color-mix(in srgb,var(--orbux-color,#6366f1) 16%,transparent)}
 .fill{position:absolute;inset:0;transform-origin:left center;background:var(--orbux-color-progress,var(--orbux-color,#6366f1));transform:scaleX(var(--_p));transition:transform 120ms ease-out;border-radius:inherit}
 :host(:not([data-determinate])) .fill{inline-size:42%;transform:translateX(-110%);animation:orbux-bar-flow calc(1.15s * var(--orbux-speed-scale)) ease-in-out infinite}

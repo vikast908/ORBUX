@@ -5,8 +5,8 @@
 **Loaders for AI and agent interfaces.**
 
 OrbUX collects small CSS indicators, Canvas animations, and WebGL effects behind one Web Component
-API. Each loader responds to agent states such as `thinking`, `streaming`, `tool-calling`, `done`,
-and `error`.
+API. Each loader responds to agent states such as `thinking`, `streaming`, `tool-calling`,
+`waiting`, `done`, `error`, and `cancelled`.
 
 **236 loaders** · CSS/SVG · Canvas 2D · WebGL · no third-party runtime dependencies · MIT
 
@@ -41,12 +41,11 @@ Packages ship under the **`@vikast908`** scope (product tags stay `orbux-*`):
 | `@vikast908/loaders` | [npmjs.com/package/@vikast908/loaders](https://www.npmjs.com/package/@vikast908/loaders) |
 
 ```bash
-npm install @vikast908/loaders@0.1.1 @vikast908/core@0.1.1
+npm install @vikast908/loaders@0.2.0 @vikast908/core@0.2.0
 ```
 
-**Use `0.1.1` or newer.** `@vikast908/loaders@0.1.0` was published with a broken dependency
-(`@orbux/core@workspace:*`) and will not install cleanly. Prefer `0.1.1+`, a local monorepo
-checkout, or the standalone HTML demos below until your package manager resolves `0.1.1`.
+**Use `0.2.0` or newer.** (`@vikast908/loaders@0.1.0` shipped with a broken dependency and is
+deprecated on npm — avoid it.)
 
 Register only the loader you need:
 
@@ -64,8 +63,19 @@ Drive it from your agent code:
 
 ```js
 const orb = document.querySelector('orbux-pulse-orb');
-orb.state = 'tool-calling';   // idle | thinking | streaming | tool-calling | waiting | done | error
+orb.state = 'tool-calling';   // idle | thinking | streaming | tool-calling | waiting | done | error | cancelled
 orb.progress = 0.6;           // optional 0..1 for determinate loaders
+orb.pulse();                  // optional: call per streamed token to track real throughput
+```
+
+Listen for transitions, or map an SDK onto the state model with the optional, tree-shakeable
+`@vikast908/core/adapters` (Vercel AI SDK, AG-UI, OpenAI streaming, abort → `cancelled`):
+
+```js
+orb.addEventListener('orbux:statechange', (e) => console.log(e.detail.previous, '→', e.detail.state));
+
+import { fromVercelStatus } from '@vikast908/core/adapters';
+orb.state = fromVercelStatus(status, { hasMessages: messages.length > 0 });
 ```
 
 Theme it with CSS custom properties. No rebuild is needed:
@@ -79,6 +89,7 @@ orbux-pulse-orb {
   --orbux-color-2: #a855f7;
   --orbux-color-success: #22c55e;
   --orbux-color-error: #ef4444;
+  --orbux-color-cancelled: #94a3b8; /* neutral stop cue */
   --orbux-color-progress: #38bdf8;
   --orbux-speed: 1; /* optional; same as the speed attribute */
 }
@@ -98,6 +109,17 @@ pnpm browser-bundles
 
 Example once the site is running: `/orbux/pulse-orb.html` or **Download HTML** on
 `/loaders/pulse-orb`.
+
+### No build (CDN)
+
+Load a single loader straight from a CDN as an ES module — no bundler, no install:
+
+```html
+<script type="module">
+  import 'https://esm.sh/@vikast908/loaders@0.2.0/pulse-orb';
+</script>
+<orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
+```
 
 ## The collection
 
@@ -124,7 +146,7 @@ lightning, magic, cosmic, and cyber themes. Each has its own markup and motion.
 `pnpm catalog:generate` after changing it; generated adapter folders are marked and reconciled
 automatically. Catalog sizes are measured from minified browser bundles and displayed gzip-compressed.
 
-Every loader reacts to all seven states, is themeable through `--orbux-*`, and inherits reduced-motion,
+Every loader reacts to all eight states, is themeable through `--orbux-*`, and inherits reduced-motion,
 `role="status"`, and offscreen pause behavior from the base classes. Loader runtime code has no
 third-party dependencies. The WebGL loaders use the browser API directly.
 

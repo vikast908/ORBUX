@@ -16,10 +16,12 @@ const ROOT = path.resolve(__dirname, '..');
 
 const id = process.argv[2];
 const tier = process.argv[3] ?? 'css-svg';
-const VALID_TIERS = ['css-svg', 'canvas', 'webgl', 'lottie'];
+// `lottie` is intentionally omitted until a Lottie loader actually ships (see
+// ROADMAP). Re-add it here and in the registry tiers when that happens.
+const VALID_TIERS = ['css-svg', 'canvas', 'webgl'];
 
 if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
-  console.error('Usage: pnpm new:loader <kebab-id> [css-svg|canvas|webgl|lottie]');
+  console.error('Usage: pnpm new:loader <kebab-id> [css-svg|canvas|webgl]');
   process.exit(1);
 }
 if (!VALID_TIERS.includes(tier)) {
@@ -146,38 +148,8 @@ declare global {
 `;
 }
 
-function lottieComponent() {
-  return `import { OrbuxElement } from '@vikast908/core';
-
-export class ${className} extends OrbuxElement {
-  protected build(): void {
-    const stage = document.createElement('div');
-    stage.setAttribute('part', 'stage');
-    stage.textContent = 'TODO: mount and drive your Lottie renderer here.';
-    this.root.append(stage);
-  }
-}
-
-if (typeof customElements !== 'undefined' && !customElements.get('${tag}')) {
-  customElements.define('${tag}', ${className});
-}
-
-declare global {
-  interface HTMLElementTagNameMap {
-    '${tag}': ${className};
-  }
-}
-`;
-}
-
 const component =
-  tier === 'canvas'
-    ? canvasComponent()
-    : tier === 'webgl'
-      ? webglComponent()
-      : tier === 'lottie'
-        ? lottieComponent()
-        : cssComponent();
+  tier === 'canvas' ? canvasComponent() : tier === 'webgl' ? webglComponent() : cssComponent();
 
 const meta = {
   $schema: '../../../../registry/schema.json',

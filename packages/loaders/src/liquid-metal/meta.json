@@ -6,7 +6,17 @@
   "tier": "webgl",
   "description": "A reflective, chrome-like orb with sharp specular streaks that ripple with activity; supports a progress ring.",
   "tags": ["orb", "metal", "chrome", "liquid", "webgl", "premium"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
   "supportsProgress": true,
   "placement": ["block"],
   "dependencies": {},

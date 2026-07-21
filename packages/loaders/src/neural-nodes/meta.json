@@ -6,7 +6,17 @@
   "tier": "canvas",
   "description": "A network graph with pulses of light traveling its edges: pulse rate rises with activity; glows green on done, flickers red on error.",
   "tags": ["neural", "graph", "nodes", "network", "reasoning"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["block"],
   "dependencies": {},

@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "Soft rising smoke wisps that billow upward — pure atmosphere, no spinner ornaments.",
   "tags": ["signature", "elemental", "smoke", "mist", "atmospheric"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

@@ -33,6 +33,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
   // pull stays under the wrap threshold so particles remain on-canvas when settled
   done: { speed: 0.45, pull: 0.28, turb: 0, fade: 0.12 },
   error: { speed: 0.8, pull: 0, turb: 0.8, fade: 0.14 },
+  cancelled: { speed: 0.25, pull: 0.2, turb: 0, fade: 0.14 },
 };
 
 /**
@@ -43,6 +44,8 @@ const STATE_TUNE: Record<AgentState, Tune> = {
 export class OrbuxFlowField extends Canvas2DElement {
   #particles: Particle[] = [];
   #cur: Tune = { ...STATE_TUNE.thinking };
+  #mask: CanvasGradient | null = null;
+  #maskKey = '';
 
   protected override setup(): void {
     this.#seed();
@@ -157,9 +160,27 @@ export class OrbuxFlowField extends Canvas2DElement {
       ctx.fill();
     }
 
-    ctx.globalCompositeOperation = 'source-over';
+    // Contain the field to the inscribed circle: without this, trails clip at
+    // the canvas bounds and the loader reads as a hard-edged square tile on
+    // light backgrounds. The interior stays at alpha 1, so applying the mask to
+    // the persistent trail buffer every frame is stable; only the rim fades.
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'destination-in';
+    const maskKey = `${w}:${h}`;
+    if (!this.#mask || this.#maskKey !== maskKey) {
+      const radius = Math.min(w, h) / 2;
+      const mask = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, radius);
+      mask.addColorStop(0, 'rgba(0,0,0,1)');
+      mask.addColorStop(0.82, 'rgba(0,0,0,1)');
+      mask.addColorStop(1, 'rgba(0,0,0,0)');
+      this.#mask = mask;
+      this.#maskKey = maskKey;
+    }
+    ctx.fillStyle = this.#mask;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.globalCompositeOperation = 'source-over';
   }
 }
 

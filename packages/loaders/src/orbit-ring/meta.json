@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A thin ring with a satellite dot orbiting a glowing core: mechanical and precise, it tightens while calling a tool.",
   "tags": ["ring", "orbit", "satellite", "mechanical", "dependency-free"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "inline", "showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

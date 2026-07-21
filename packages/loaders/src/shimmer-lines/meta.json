@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "Three skeleton text lines with a diagonal highlight and state-specific terminal styling.",
   "tags": ["skeleton", "shimmer", "text", "streaming", "dependency-free"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["message"],
   "supportsProgress": false,
   "placement": ["block"],
   "dependencies": {},

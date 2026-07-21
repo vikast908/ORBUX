@@ -18,6 +18,11 @@ const STYLES = /* css */ `
   justify-content: center;
   inline-size: 100%;
   block-size: 100%;
+  /* Data-activity (pulse()) briefly lifts the whole equalizer, so the bars can
+     track real token throughput instead of only a fixed timer. */
+  transform: scaleY(calc(1 + var(--orbux-activity, 0) * 0.2));
+  transform-origin: center;
+  transition: transform 120ms ease-out;
 }
 .bar {
   inline-size: 11%;
@@ -54,6 +59,10 @@ const STYLES = /* css */ `
 }
 :host([data-state="error"]) .bar {
   background: var(--orbux-color-error, #ef4444);
+  animation: none;
+}
+:host([data-state="cancelled"]) .bar {
+  background: var(--orbux-color-cancelled, #94a3b8);
   animation: none;
 }
 :host([data-settled="true"]) .bar { animation: none; }

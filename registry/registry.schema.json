@@ -20,7 +20,16 @@
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "enum": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"]
+        "enum": [
+          "idle",
+          "thinking",
+          "streaming",
+          "tool-calling",
+          "waiting",
+          "done",
+          "error",
+          "cancelled"
+        ]
       }
     },
     "loaders": {
@@ -59,7 +68,32 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": {
-            "enum": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"]
+            "enum": [
+              "idle",
+              "thinking",
+              "streaming",
+              "tool-calling",
+              "waiting",
+              "done",
+              "error",
+              "cancelled"
+            ]
+          }
+        },
+        "useCases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "chat",
+              "inline",
+              "button",
+              "message",
+              "showcase",
+              "ambient",
+              "voice",
+              "progress"
+            ]
           }
         },
         "supportsProgress": { "type": "boolean" },

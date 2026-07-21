@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A radiant star core surrounded by breathing rays, a rotating corona, and a looping prominence.",
   "tags": ["signature", "cosmic", "sun", "fire", "energy"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

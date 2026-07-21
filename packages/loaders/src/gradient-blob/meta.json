@@ -6,7 +6,17 @@
   "tier": "webgl",
   "description": "A soft metaball with a pastel gradient that changes movement and intensity with state.",
   "tags": ["blob", "gradient", "gooey", "soft", "webgl"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
   "supportsProgress": false,
   "placement": ["block"],
   "dependencies": {},

@@ -6,7 +6,17 @@
   "tier": "canvas",
   "description": "An oscilloscope trace whose amplitude, frequency and shape reflect state: sine, busy signal, stepped wave, green flatline, or red spikes.",
   "tags": ["waveform", "oscilloscope", "audio", "scope", "streaming"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "voice"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

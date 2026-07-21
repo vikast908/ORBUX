@@ -9,7 +9,7 @@ in the changelog.
 - Scan the full Git history and CI logs for credentials and private data.
 - Enable GitHub Private Vulnerability Reporting and test the reporting flow.
 - Establish the confidential conduct-reporting address required by the Code of Conduct.
-- Run browser verification in CI (unit/catalog tests already run with build and lint).
+- [x] Run browser verification in CI (unit/catalog tests already run with build and lint).
 - Review loader names, visuals, source, and assets for licensing and trademark concerns.
 - Add repository rules for `main` after the visibility change.
 
@@ -38,8 +38,8 @@ in the changelog.
 
 ## Developer experience
 
-- Add focused examples for React, Vue, Svelte, and plain HTML.
-- Document server rendering and custom-element upgrade behavior.
+- [x] Add focused examples for React, Vue, Svelte, and plain HTML.
+- [x] Document server rendering and custom-element upgrade behavior.
 - Build a small CLI only after package installation and copy-paste workflows are stable.
 - Consider a Lottie tier only when an authored animation justifies the runtime cost.
 

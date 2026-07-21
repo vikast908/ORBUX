@@ -12,7 +12,7 @@ import Base from '../layouts/Base.astro';
         <p>Use this surface to inspect state grammar, progress, terminal settling, and both appearances.</p>
       </div>
       <div class="lab-controls" aria-label="Loader state controls">
-        {['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'].map((state) => (
+        {['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error', 'cancelled'].map((state) => (
           <button class="btn btn-ghost mini" type="button" data-lab-state={state}>{state}</button>
         ))}
         <label>Progress <input type="range" min="0" max="100" value="64" data-lab-progress /></label>

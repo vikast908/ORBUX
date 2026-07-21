@@ -13,11 +13,65 @@ const LOADERS_DIR = path.join(ROOT, 'packages', 'loaders', 'src');
 const OUT_FILE = path.join(ROOT, 'registry', 'registry.json');
 const SCHEMA_FILE = path.join(ROOT, 'registry', 'schema.json');
 const CORE_ENTRY = path.join(ROOT, 'packages', 'core', 'src', 'index.ts');
-const VALID_TIERS = ['css-svg', 'canvas', 'webgl', 'lottie'];
-const VALID_STATES = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
+// `lottie` stays a valid tier in the schema for the future, but the registry
+// does not advertise it while no Lottie loader ships (an empty filter reads as
+// broken). Re-add it here the moment a Lottie loader lands.
+const VALID_TIERS = ['css-svg', 'canvas', 'webgl'];
+const VALID_STATES = [
+  'idle',
+  'thinking',
+  'streaming',
+  'tool-calling',
+  'waiting',
+  'done',
+  'error',
+  'cancelled',
+];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
+}
+
+/**
+ * Where a loader fits in an interface. This is the gallery's primary filter —
+ * a builder cares "is this for a chat message or a button?" far more than
+ * "is it Canvas or CSS?". Authored `useCases` in meta.json always win; this
+ * derives a sensible default from tier, tags, and placement when absent.
+ */
+function deriveUseCases(meta) {
+  if (Array.isArray(meta.useCases) && meta.useCases.length > 0) return meta.useCases;
+  const cases = new Set();
+  const tags = new Set(meta.tags ?? []);
+  const id = meta.id;
+  const has = (...needles) => needles.some((n) => id.includes(n));
+
+  if (meta.supportsProgress || has('progress')) cases.add('progress');
+  if ((meta.placement ?? []).includes('background') || tags.has('background')) cases.add('ambient');
+  if (has('button') || tags.has('button')) cases.add('button');
+  if (
+    has('skeleton', 'shimmer', 'typing', 'caret') ||
+    tags.has('skeleton') ||
+    tags.has('placeholder')
+  )
+    cases.add('message');
+  if (
+    has('wave', 'waveform', 'scope', 'sonar', 'signal', 'radar') ||
+    tags.has('audio') ||
+    tags.has('voice')
+  )
+    cases.add('voice');
+  if (meta.tier === 'webgl' || meta.tier === 'canvas' || tags.has('signature'))
+    cases.add('showcase');
+  if (tags.has('recipe') || tags.has('generated-recipe')) {
+    cases.add('chat');
+    cases.add('inline');
+  }
+  // Every loader is at home inline in an assistant turn; use that as the floor.
+  if (cases.size === 0) {
+    cases.add('chat');
+    cases.add('inline');
+  }
+  return [...cases];
 }
 
 function safeSourcePath(folder, file, dir) {
@@ -85,6 +139,7 @@ async function main() {
     loaders.push({
       ...publishableMeta,
       tags: meta.tags ?? [],
+      useCases: deriveUseCases(meta),
       supportsProgress: meta.supportsProgress ?? false,
       placement: meta.placement ?? ['block'],
       dependencies: meta.dependencies ?? {},

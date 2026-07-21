@@ -29,6 +29,20 @@ const assert = (condition, message) => {
 };
 const formatInlineList = (values) => `[${values.map((value) => JSON.stringify(value)).join(', ')}]`;
 
+// Which interface slots each structural layout is best suited to. Drives the
+// gallery's primary (use-case) filter for the 200 generated recipes.
+const LAYOUT_USE_CASES = {
+  beads: ['chat', 'inline'],
+  bars: ['chat', 'inline', 'voice'],
+  grid: ['chat', 'inline'],
+  orbit: ['chat', 'showcase'],
+  petals: ['chat', 'showcase'],
+  prism: ['chat', 'showcase'],
+  rings: ['chat', 'showcase'],
+  signal: ['chat', 'inline', 'voice'],
+  thread: ['chat', 'inline', 'voice'],
+};
+
 const formatMeta = (meta) => `{
   "$schema": ${JSON.stringify(meta.$schema)},
   "id": ${JSON.stringify(meta.id)},
@@ -37,7 +51,8 @@ const formatMeta = (meta) => `{
   "tier": ${JSON.stringify(meta.tier)},
   "description": ${JSON.stringify(meta.description)},
   "tags": ${formatInlineList(meta.tags)},
-  "states": ${formatInlineList(meta.states)},
+  "states": ${JSON.stringify(meta.states, null, 2).replaceAll('\n', '\n  ')},
+  "useCases": ${formatInlineList(meta.useCases)},
   "supportsProgress": ${meta.supportsProgress},
   "placement": ${formatInlineList(meta.placement)},
   "dependencies": {},
@@ -146,7 +161,17 @@ declare global {
       tier: 'css-svg',
       description: `${title(form.id)} geometry using ${motion} motion with state-specific transitions.`,
       tags: ['recipe', 'generated-recipe', motion, form.id, 'state-aware'],
-      states: ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'],
+      states: [
+        'idle',
+        'thinking',
+        'streaming',
+        'tool-calling',
+        'waiting',
+        'done',
+        'error',
+        'cancelled',
+      ],
+      useCases: LAYOUT_USE_CASES[form.layout] ?? ['chat', 'inline'],
       supportsProgress: false,
       placement: ['inline', 'block'],
       dependencies: {},
@@ -161,6 +186,7 @@ declare global {
         '--orbux-color-2',
         '--orbux-color-success',
         '--orbux-color-error',
+        '--orbux-color-cancelled',
       ],
       author: 'OrbUX',
       license: 'MIT',

@@ -32,6 +32,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
   waiting: { orbit: 0.16, spread: 1.05, converge: 0, jitter: 0 },
   done: { orbit: 0.3, spread: 0.5, converge: 0.85, jitter: 0 },
   error: { orbit: 0.35, spread: 1.2, converge: 0, jitter: 1 },
+  cancelled: { orbit: 0.18, spread: 0.6, converge: 0.7, jitter: 0 },
 };
 
 /**

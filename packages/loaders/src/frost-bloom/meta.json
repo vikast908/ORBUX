@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A crystalline snow bloom with branching ice arms and a faceted pulsing core.",
   "tags": ["signature", "elemental", "ice", "crystal", "snowflake"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

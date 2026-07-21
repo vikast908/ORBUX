@@ -64,6 +64,9 @@ void main() {
   // channel must stay unweighted or the halo composites twice as dark
   vec3 outCol = mix(mix(uColorA, uColorB, 0.5), col, body);
   float alpha = max(body, glow);
+  // contain the halo to the inscribed circle: alpha must reach 0 by r = 1.0 or
+  // the square canvas reads as a tinted tile on light backgrounds
+  alpha *= 1.0 - smoothstep(0.92, 1.0, r);
   if (uState > 3.5 && uState < 4.5) alpha *= smoothstep(0.18, 0.28, r);
   if (uState > 2.5 && uState < 3.5) alpha *= 0.78 + 0.22 * step(0.3, abs(sin(atan(uv.y, uv.x) * 4.0)));
 
@@ -100,6 +103,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   waiting: { activity: 0.2, spin: 0.06, colorA: [0.3, 0.34, 0.5], colorB: [0.5, 0.52, 0.72] },
   done: { activity: 0.25, spin: 0.1, colorA: [0.13, 0.7, 0.4], colorB: [0.4, 0.9, 0.55] },
   error: { activity: 0.55, spin: 0.02, colorA: [0.85, 0.2, 0.25], colorB: [0.95, 0.5, 0.32] },
+  cancelled: { activity: 0.14, spin: 0.05, colorA: [0.5, 0.55, 0.63], colorB: [0.62, 0.67, 0.74] },
 };
 
 export class OrbuxPulseOrb extends ShaderElement {

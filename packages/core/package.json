@@ -1,6 +1,6 @@
 {
   "name": "@vikast908/core",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "description": "Shared foundation for OrbUX loaders: agent state model, base custom element, theming tokens, and accessibility/motion helpers.",
   "license": "MIT",
@@ -31,6 +31,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./adapters": {
+      "types": "./dist/adapters.d.ts",
+      "default": "./dist/adapters.js"
     }
   },
   "scripts": {

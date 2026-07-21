@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A gradient blob that fluidly morphs and rotates: energetic while streaming, blockier for tools, a smooth green circle on done.",
   "tags": ["blob", "morph", "organic", "gradient"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A configurable text skeleton with composited shimmer and static reduced-motion state cues.",
   "tags": ["skeleton", "content", "text", "configurable"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["message"],
   "supportsProgress": false,
   "placement": ["block"],
   "dependencies": {},

@@ -35,8 +35,13 @@ void main(){
   float body=smoothstep(0.92,0.6,r);
   float glow=smoothstep(1.2,0.0,r)*0.28*uActivity;
 
-  vec3 outCol=col*body + uColorA*glow;
+  // straight-alpha output: alpha alone carries the falloff. Weighting the
+  // color by body/glow as well composites the rim twice as dark (a dark
+  // square-ish fringe on light backgrounds).
+  vec3 outCol=mix(uColorA, col, body);
   float alpha=max(body,glow);
+  // contain the halo to the inscribed circle so the square canvas never tints
+  alpha*=1.0-smoothstep(0.92,1.0,r);
   if(uState>3.5&&uState<4.5) alpha*=smoothstep(0.18,0.28,r);
   if(uState>2.5&&uState<3.5) alpha*=0.78+0.22*step(0.3,abs(sin(atan(uv.y,uv.x)*4.0)));
   if(uProgress>=0.0){
@@ -61,6 +66,7 @@ const STATE_HI: Record<AgentState, { act: number; hi: RGB }> = {
   waiting: { act: 0.22, hi: [0.46, 0.5, 0.72] },
   done: { act: 0.3, hi: [0.32, 0.92, 0.52] },
   error: { act: 0.55, hi: [1.0, 0.36, 0.36] },
+  cancelled: { act: 0.16, hi: [0.62, 0.67, 0.74] },
 };
 
 /** Liquid Metal: a reflective, chrome-like orb with sharp specular streaks. */
