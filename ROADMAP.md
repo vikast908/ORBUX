@@ -15,7 +15,7 @@ in the changelog.
 
 ## First release
 
-- [x] Keep publishing under `@vikast908/core` and `@vikast908/loaders` (Plan A; live on npm —
+- [x] Keep publishing under `@vikast908/core` and `@vikast908/loaders` (Plan A; live on npm,
   product tags stay `orbux-*`).
 - [x] Publish `@vikast908/*@0.1.1` with a correct loaders → core dependency (not `workspace:*` /
   `@orbux/core`).

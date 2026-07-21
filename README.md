@@ -29,6 +29,10 @@ states one component contract across three rendering tiers.
 - **Copy-paste friendly.** Import one package subpath, use a browser bundle, or download a standalone HTML demo.
 - **Three rendering tiers.** CSS/SVG, Canvas 2D, and raw WebGL. Lottie is not implemented yet.
 
+<p align="center">
+  <img src="docs/images/loader-inspector.png" alt="OrbUX loader detail page showing a WebGL Pulse Orb and the inspector with idle, thinking, streaming, tool-calling, waiting, done, error, and cancelled state controls" width="900" />
+</p>
+
 ## Quick start
 
 ### Install from npm
@@ -45,7 +49,7 @@ npm install @vikast908/loaders@0.2.0 @vikast908/core@0.2.0
 ```
 
 **Use `0.2.0` or newer.** (`@vikast908/loaders@0.1.0` shipped with a broken dependency and is
-deprecated on npm — avoid it.)
+deprecated on npm, so avoid it.)
 
 Register only the loader you need:
 
@@ -112,7 +116,7 @@ Example once the site is running: `/orbux/pulse-orb.html` or **Download HTML** o
 
 ### No build (CDN)
 
-Load a single loader straight from a CDN as an ES module — no bundler, no install:
+Load a single loader straight from a CDN as an ES module, with no bundler or install step:
 
 ```html
 <script type="module">
@@ -130,14 +134,18 @@ Load a single loader straight from a CDN as an ES module — no bundler, no inst
 | **WebGL** (6) | Pulse Orb · Aurora Orb · Liquid Metal · Plasma Field · Gradient Blob · Energy Core |
 
 <p align="center">
-  <img src="docs/images/gallery-handcrafted.png" alt="Handcrafted OrbUX loaders with tier filters and agent state controls" width="900" />
+  <img src="docs/images/use-case-gallery.png" alt="OrbUX catalog filtered by use case and rendering tier, with per-loader state controls" width="900" />
 </p>
 
 The recipe catalog combines 20 structures with 10 motion patterns. State, size, speed, and color are
-component controls, not separate loaders. Each motion is rendered per layout — orbit revolves dots
+component controls, not separate loaders. Each motion is rendered per layout: orbit revolves dots
 around a ring but sways bars in a traveling wave, fold squashes solid pieces on the X axis but folds
-concentric rings flat — so no two recipes animate identically, and every recipe stays inside its
+concentric rings flat, so no two recipes animate identically, and every recipe stays inside its
 host box.
+
+<p align="center">
+  <img src="docs/images/recipe-matrix.png" alt="The 200 structural recipes shown as a matrix of 20 forms down and 10 motion patterns across" width="900" />
+</p>
 
 The signature loaders are written individually. They cover energy sigils, flame, smoke, water, ice,
 lightning, magic, cosmic, and cyber themes. Each has its own markup and motion.

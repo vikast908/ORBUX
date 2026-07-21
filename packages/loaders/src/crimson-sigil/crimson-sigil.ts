@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@vikast908/core';
 
 /**
- * Crimson Sigil: a clean ocular mark — soft rim, rotating iris sweep, and a
+ * Crimson Sigil: a clean ocular mark, soft rim, rotating iris sweep, and a
  * focused pupil. Restraint over ornament: theme tokens only, transform/opacity
  * motion, crisp state language.
  */
@@ -34,7 +34,7 @@ const STYLES = /* css */ `
   transition: border-color 180ms var(--_ease-out), box-shadow 180ms var(--_ease-out), opacity 160ms ease;
 }
 
-/* Rotating energy sweep — single clear motion language */
+/* Rotating energy sweep, single clear motion language */
 .iris {
   position: absolute;
   inset: 16%;
@@ -51,7 +51,7 @@ const STYLES = /* css */ `
   animation: orbux-crimson-spin calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;
 }
 
-/* Focused core — no hardcoded black; theme-aware dark */
+/* Focused core, no hardcoded black; theme-aware dark */
 .pupil {
   position: absolute;
   inset: 34%;

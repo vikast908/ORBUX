@@ -4,17 +4,19 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
 ## [0.2.0] - 2026-07-21
 
-Agentic contract additions — a user-cancel state, a general state-change event, screen-reader
-announcement debouncing, an optional data-activity signal, visible labels, and SDK adapters — plus a
+Agentic contract additions: a user-cancel state, a general state-change event, screen-reader
+announcement debouncing, an optional data-activity signal, visible labels, and SDK adapters, plus a
 recipe-catalog motion overhaul so every one of the 200 generated recipes animates distinctly and
 stays inside its host box.
 
 ### Added
 
 - **`cancelled` state.** An eighth agent state for a user-initiated stop (a Stop button, an aborted
-  request), rendered as a neutral, quiet halt — not a success or failure cue. Themeable via
+  request), rendered as a neutral, quiet halt, not a success or failure cue. Themeable via
   `--orbux-color-cancelled`. Terminal states are now `done`, `error`, and `cancelled`.
 - **`orbux:statechange` event.** Fires on every transition with `detail: { state, previous }`, so
   surrounding UI can follow the loader without duplicating state. Terminal states also emit
@@ -97,7 +99,7 @@ Align monorepo package names with npm (`@vikast908/*`) and fix the published loa
 ### Fixed
 
 - Restored package names to `@vikast908/core` and `@vikast908/loaders` to match the live npm packages
-  (Plan A — permanent public scope; product tags remain `orbux-*`).
+  (Plan A: permanent public scope; product tags remain `orbux-*`).
 - Documented install paths and gallery HTML downloads for the `@vikast908` scope; pin installs to
   `0.1.1+` and warn that `0.1.0` loaders is broken.
 - Gallery docs and detail pages show npm install + `@vikast908/loaders/<id>` import snippets.

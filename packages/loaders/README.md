@@ -11,7 +11,7 @@ npm install @vikast908/loaders@0.2.0 @vikast908/core@0.2.0
 ```
 
 Published on npm as **`@vikast908/loaders`** (depends on **`@vikast908/core`**). Prefer `0.2.0` or
-newer — `0.1.0` incorrectly listed `@orbux/core@workspace:*` and does not install cleanly. In this
+newer. `0.1.0` incorrectly listed `@orbux/core@workspace:*` and does not install cleanly. In this
 monorepo after a workspace build, the same imports work via `workspace:*` linking.
 
 ## Use

@@ -167,7 +167,7 @@ const LAYOUT_STYLES: Record<Layout, string> = {
   bars: /* css */ `
 .stage{display:flex;align-items:center;justify-content:center;gap:7%;padding:12%}.piece{position:relative;inline-size:9%;block-size:72%;border-radius:999px;transform-origin:center;--_amp:.7;--_swing:.5}
 :host([data-form="waveform"]) .piece{inline-size:7%;block-size:calc(28% + var(--_i) * 7%)}
-/* revolving offsets fight flex bar layout — orbit becomes a circular sway and
+/* revolving offsets fight flex bar layout, orbit becomes a circular sway and
    spiral a staggered scaleY helix wave */
 :host([data-motion="orbit"]) .piece{animation-name:orbux-recipe-sway;animation-timing-function:linear}
 :host([data-motion="spiral"]) .piece{animation-name:orbux-recipe-equalize;animation-timing-function:var(--_ease-in-out)}
@@ -176,7 +176,7 @@ const LAYOUT_STYLES: Record<Layout, string> = {
 .stage{grid-template-columns:repeat(3,1fr);gap:9%;padding:17%}.piece{inline-size:100%;aspect-ratio:1;border-radius:50%;--_radius:-65%}
 :host([data-form="mesh"]) .piece{border-radius:22%;background:transparent;border:2px solid var(--orbux-color,#6366f1);box-shadow:none}
 :host([data-form="glyph"]) .stage{grid-template-columns:repeat(2,1fr);padding:22%;rotate:45deg}:host([data-form="glyph"]) .piece{border-radius:18%}
-/* staggered circling reads as a scattered grid — revolve in unison instead */
+/* staggered circling reads as a scattered grid, revolve in unison instead */
 :host([data-motion="orbit"]) .piece{animation-delay:0s}
 `,
   orbit: /* css */ `
@@ -197,9 +197,9 @@ const LAYOUT_STYLES: Record<Layout, string> = {
   rings: /* css */ `
 .piece{position:absolute;inset:calc(12% + var(--_i) * 9%);border-radius:50%;background:transparent;border:2px solid var(--orbux-color,#6366f1);box-shadow:0 0 8px color-mix(in srgb,var(--orbux-color-2,#a855f7) 42%,transparent);--_amp:.35;--_scale:.88;--_swing:.6}
 :host([data-form="halo"]) .piece{border-inline-start-color:transparent;border-block-end-color:var(--orbux-color-2,#a855f7)}:host([data-form="portal"]) .piece:nth-child(even){border-style:dashed}
-/* fold scaleX collapses empty rings — fold flat on the Y axis instead */
+/* fold scaleX collapses empty rings, fold flat on the Y axis instead */
 :host([data-motion="fold"]) .piece{animation-name:orbux-recipe-fold-y}
-/* revolving offsets shred concentric rings — spin them in place, opening an
+/* revolving offsets shred concentric rings, spin them in place, opening an
    arc gap on the uniform circles so the rotation reads */
 :host([data-motion="orbit"]) .piece{animation-name:orbux-recipe-spin;animation-timing-function:linear}
 :host([data-motion="orbit"][data-form="sonar"]) .piece,

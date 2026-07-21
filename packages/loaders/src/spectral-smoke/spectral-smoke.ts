@@ -1,7 +1,7 @@
 import { OrbuxElement } from '@vikast908/core';
 
 /**
- * Spectral Smoke: soft rising wisps only — no rings or spinner ornaments.
+ * Spectral Smoke: soft rising wisps only, no rings or spinner ornaments.
  * Layered translucent plumes that billow and drift upward.
  */
 const STYLES = /* css */ `
@@ -20,7 +20,7 @@ const STYLES = /* css */ `
   overflow: hidden;
 }
 
-/* Soft source haze at the bottom — not a hard shape */
+/* Soft source haze at the bottom, not a hard shape */
 .source {
   position: absolute;
   inset-inline: 18%;
@@ -38,7 +38,7 @@ const STYLES = /* css */ `
   animation: orbux-smoke-source calc(2.4s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;
 }
 
-/* Elongated soft plumes — smoke columns, never circular loaders */
+/* Elongated soft plumes, smoke columns, never circular loaders */
 .wisp {
   position: absolute;
   inset-inline-start: var(--_x);
@@ -187,7 +187,7 @@ export class OrbuxSpectralSmoke extends OrbuxElement {
     smoke.className = 'smoke';
     smoke.setAttribute('part', 'smoke');
 
-    // Tall soft columns at staggered positions — pure smoke, no rings.
+    // Tall soft columns at staggered positions, pure smoke, no rings.
     const wisps = [
       {
         i: 0,

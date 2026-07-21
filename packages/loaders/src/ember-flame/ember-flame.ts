@@ -2,7 +2,7 @@ import { OrbuxElement } from '@vikast908/core';
 
 /**
  * Ember Flame: layered fire with a hot core, mid and outer tongues, soft glow,
- * and rising sparks. Organic sway — not cardboard clip-path cutouts.
+ * and rising sparks. Organic sway, not cardboard clip-path cutouts.
  */
 const STYLES = /* css */ `
 :host {
@@ -21,13 +21,13 @@ const STYLES = /* css */ `
   display: grid;
   place-items: end center;
   overflow: visible;
-  /* keep the screen-blended layers compositing against each other only —
+  /* keep the screen-blended layers compositing against each other only,
      without this the blend samples the page background and the core/tip
      wash out to white on light themes */
   isolation: isolate;
 }
 
-/* Soft ground heat — not a hard drop-shadow plate */
+/* Soft ground heat, not a hard drop-shadow plate */
 .glow {
   position: absolute;
   inset-inline: 12%;
@@ -55,7 +55,7 @@ const STYLES = /* css */ `
   will-change: transform, opacity;
 }
 
-/* Cool outer envelope — soft, slightly blurred edge */
+/* Cool outer envelope, soft, slightly blurred edge */
 .outer {
   inline-size: 52%;
   block-size: 72%;
@@ -70,7 +70,7 @@ const STYLES = /* css */ `
   animation: orbux-ember-sway-a calc(var(--_dur) * 1.15 * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;
 }
 
-/* Mid body — hotter, tighter */
+/* Mid body, hotter, tighter */
 .mid {
   inline-size: 38%;
   block-size: 62%;
@@ -88,7 +88,7 @@ const STYLES = /* css */ `
   mix-blend-mode: screen;
 }
 
-/* Hot core — white-yellow heart of the fire */
+/* Hot core, white-yellow heart of the fire */
 .core {
   inline-size: 24%;
   block-size: 48%;

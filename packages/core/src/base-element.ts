@@ -277,7 +277,7 @@ export abstract class OrbuxElement extends HTMLElement {
   }
 
   /**
-   * Register a burst of real activity — call it once per streamed token or
+   * Register a burst of real activity, call it once per streamed token or
    * chunk to make a loader visibly track throughput instead of animating on a
    * fixed timer. `intensity` (0..1) accumulates and then decays smoothly.
    */

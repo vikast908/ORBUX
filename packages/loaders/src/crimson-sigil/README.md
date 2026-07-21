@@ -1,6 +1,6 @@
 # Crimson Sigil
 
-A clean ocular sigil: soft rim, rotating iris sweep, and a focused pupil. Designed for restraint — clear silhouette at small sizes, theme tokens only, transform/opacity motion.
+A clean ocular sigil: soft rim, rotating iris sweep, and a focused pupil. Designed for restraint: clear silhouette at small sizes, theme tokens only, transform/opacity motion.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Motion:** transform and opacity only; includes reduced-motion compositions

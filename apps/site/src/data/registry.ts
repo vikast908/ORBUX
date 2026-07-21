@@ -60,7 +60,7 @@ export const TIER_LABELS: Record<Tier, string> = {
   lottie: 'Lottie',
 };
 
-/** Where a loader fits in an interface — the gallery's primary filter. */
+/** Where a loader fits in an interface, the gallery's primary filter. */
 export const USE_CASE_LABELS: Record<UseCase, string> = {
   chat: 'Chat / assistant turn',
   inline: 'Inline & compact',

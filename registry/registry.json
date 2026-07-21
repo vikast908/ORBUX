@@ -425,12 +425,12 @@
       "license": "MIT",
       "version": "0.1.0",
       "sourceDir": "packages/loaders/src/crimson-sigil",
-      "sizeBytes": 6633,
+      "sizeBytes": 6624,
       "code": {
-        "crimson-sigil.ts": "import { OrbuxElement } from '@vikast908/core';\n\n/**\n * Crimson Sigil: a clean ocular mark — soft rim, rotating iris sweep, and a\n * focused pupil. Restraint over ornament: theme tokens only, transform/opacity\n * motion, crisp state language.\n */\nconst STYLES = /* css */ `\n:host {\n  --_tone: var(--orbux-color, #ef3340);\n  --_tone-2: var(--orbux-color-2, #fb7185);\n  --_dur: 2.8s;\n  --_ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --_ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n}\n\n.sigil {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n  display: grid;\n  place-items: center;\n}\n\n/* Soft outer glow via box-shadow (cheaper than filter: drop-shadow on the host) */\n.rim {\n  position: absolute;\n  inset: 10%;\n  border-radius: 50%;\n  border: 2px solid color-mix(in srgb, var(--_tone) 55%, transparent);\n  box-shadow:\n    0 0 0 1px color-mix(in srgb, var(--_tone-2) 18%, transparent),\n    0 0 14px color-mix(in srgb, var(--_tone) 32%, transparent);\n  transition: border-color 180ms var(--_ease-out), box-shadow 180ms var(--_ease-out), opacity 160ms ease;\n}\n\n/* Rotating energy sweep — single clear motion language */\n.iris {\n  position: absolute;\n  inset: 16%;\n  border-radius: 50%;\n  background: conic-gradient(\n    from 0deg,\n    transparent 0 58%,\n    color-mix(in srgb, var(--_tone) 35%, transparent) 72%,\n    var(--_tone-2) 88%,\n    transparent 100%\n  );\n  -webkit-mask: radial-gradient(farthest-side, #0000 62%, #000 64%);\n  mask: radial-gradient(farthest-side, #0000 62%, #000 64%);\n  animation: orbux-crimson-spin calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;\n}\n\n/* Focused core — no hardcoded black; theme-aware dark */\n.pupil {\n  position: absolute;\n  inset: 34%;\n  border-radius: 50%;\n  background:\n    radial-gradient(\n      circle at 34% 30%,\n      color-mix(in srgb, var(--_tone-2) 55%, white) 0 10%,\n      transparent 18%\n    ),\n    radial-gradient(\n      circle at 50% 55%,\n      color-mix(in srgb, var(--_tone) 22%, transparent) 0 42%,\n      color-mix(in srgb, var(--_tone) 55%, #0a0a0b) 70%,\n      color-mix(in srgb, var(--_tone) 35%, #050506) 100%\n    );\n  box-shadow:\n    inset 0 0 0 1.5px color-mix(in srgb, var(--_tone) 45%, transparent),\n    0 0 10px color-mix(in srgb, var(--_tone) 28%, transparent);\n  transition:\n    border-radius 180ms var(--_ease-out),\n    transform 180ms var(--_ease-out),\n    box-shadow 180ms var(--_ease-out),\n    opacity 160ms ease;\n}\n\n/* Subtle breathing on the pupil while active */\n.glint {\n  position: absolute;\n  inset: 38%;\n  border-radius: 50%;\n  background: radial-gradient(\n    circle at 32% 28%,\n    color-mix(in srgb, white 55%, transparent),\n    transparent 55%\n  );\n  opacity: 0.55;\n  animation: orbux-crimson-breathe calc(1.6s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  pointer-events: none;\n}\n\n@keyframes orbux-crimson-spin {\n  to { transform: rotate(1turn); }\n}\n@keyframes orbux-crimson-breathe {\n  0%, 100% { opacity: 0.35; transform: scale(0.96); }\n  50% { opacity: 0.7; transform: scale(1); }\n}\n@keyframes orbux-crimson-done {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.06); }\n  100% { transform: scale(1); }\n}\n@keyframes orbux-crimson-error {\n  0%, 100% { transform: translateX(0); }\n  30% { transform: translateX(-3%); }\n  60% { transform: translateX(3%); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"]) { --_dur: 2.8s; }\n:host([data-state=\"streaming\"]) { --_dur: 1.4s; }\n:host([data-state=\"streaming\"]) .rim {\n  border-color: color-mix(in srgb, var(--_tone) 78%, transparent);\n  box-shadow:\n    0 0 0 1px color-mix(in srgb, var(--_tone-2) 35%, transparent),\n    0 0 18px color-mix(in srgb, var(--_tone) 48%, transparent);\n}\n:host([data-state=\"streaming\"]) .glint {\n  animation-duration: calc(0.9s * var(--orbux-speed-scale));\n}\n\n:host([data-state=\"tool-calling\"]) { --_dur: 1.1s; }\n:host([data-state=\"tool-calling\"]) .iris {\n  animation-timing-function: steps(8, end);\n  animation-direction: reverse;\n}\n:host([data-state=\"tool-calling\"]) .pupil {\n  border-radius: 26%;\n}\n\n:host([data-state=\"idle\"]) .iris,\n:host([data-state=\"idle\"]) .glint { animation: none; }\n:host([data-state=\"idle\"]) .sigil { opacity: 0.5; }\n:host([data-state=\"idle\"]) .iris { opacity: 0.35; transform: rotate(24deg); }\n\n:host([data-state=\"waiting\"]) .iris,\n:host([data-state=\"waiting\"]) .glint { animation: none; }\n:host([data-state=\"waiting\"]) .sigil { opacity: 0.82; }\n:host([data-state=\"waiting\"]) .pupil { transform: scale(0.9); opacity: 0.88; }\n:host([data-state=\"waiting\"]) .iris { opacity: 0.55; transform: rotate(-18deg); }\n\n:host([data-state=\"done\"]) {\n  --_tone: var(--orbux-color-success, #22c55e);\n  --_tone-2: #86efac;\n}\n:host([data-state=\"error\"]) {\n  --_tone: var(--orbux-color-error, #ef4444);\n  --_tone-2: #fda4af;\n}\n:host([data-state=\"done\"]) .iris,\n:host([data-state=\"error\"]) .iris,\n:host([data-state=\"done\"]) .glint,\n:host([data-state=\"error\"]) .glint { animation: none; }\n:host([data-state=\"done\"]) .sigil { animation: orbux-crimson-done 220ms var(--_ease-out) 1; }\n:host([data-state=\"error\"]) .sigil { animation: orbux-crimson-error 200ms var(--_ease-out) 1; }\n:host([data-settled=\"true\"]) .sigil { animation: none; }\n\n:host([data-paused=\"true\"]) .iris,\n:host([data-paused=\"true\"]) .glint { animation-play-state: paused; }\n\n:host([data-reduced-motion=\"true\"]) .iris,\n:host([data-reduced-motion=\"true\"]) .glint { animation: none !important; }\n:host([data-reduced-motion=\"true\"][data-state=\"thinking\"]) .iris {\n  opacity: 0.75;\n  transform: rotate(40deg);\n}\n:host([data-reduced-motion=\"true\"][data-state=\"streaming\"]) .rim {\n  border-width: 3px;\n}\n:host([data-reduced-motion=\"true\"][data-state=\"tool-calling\"]) .pupil {\n  border-radius: 26%;\n}\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .pupil {\n  transform: scale(0.9);\n  opacity: 0.7;\n}\n`;\n\nexport class OrbuxCrimsonSigil extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const sigil = document.createElement('div');\n    sigil.className = 'sigil';\n    sigil.setAttribute('part', 'sigil');\n    sigil.innerHTML =\n      '<span class=\"rim\" part=\"rim\"></span>' +\n      '<span class=\"iris\" part=\"iris\"></span>' +\n      '<span class=\"pupil\" part=\"pupil\"></span>' +\n      '<span class=\"glint\" part=\"glint\" aria-hidden=\"true\"></span>';\n    this.root.append(style, sigil);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-crimson-sigil')) {\n  customElements.define('orbux-crimson-sigil', OrbuxCrimsonSigil);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-crimson-sigil': OrbuxCrimsonSigil;\n  }\n}\n"
+        "crimson-sigil.ts": "import { OrbuxElement } from '@vikast908/core';\n\n/**\n * Crimson Sigil: a clean ocular mark, soft rim, rotating iris sweep, and a\n * focused pupil. Restraint over ornament: theme tokens only, transform/opacity\n * motion, crisp state language.\n */\nconst STYLES = /* css */ `\n:host {\n  --_tone: var(--orbux-color, #ef3340);\n  --_tone-2: var(--orbux-color-2, #fb7185);\n  --_dur: 2.8s;\n  --_ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --_ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n}\n\n.sigil {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n  display: grid;\n  place-items: center;\n}\n\n/* Soft outer glow via box-shadow (cheaper than filter: drop-shadow on the host) */\n.rim {\n  position: absolute;\n  inset: 10%;\n  border-radius: 50%;\n  border: 2px solid color-mix(in srgb, var(--_tone) 55%, transparent);\n  box-shadow:\n    0 0 0 1px color-mix(in srgb, var(--_tone-2) 18%, transparent),\n    0 0 14px color-mix(in srgb, var(--_tone) 32%, transparent);\n  transition: border-color 180ms var(--_ease-out), box-shadow 180ms var(--_ease-out), opacity 160ms ease;\n}\n\n/* Rotating energy sweep, single clear motion language */\n.iris {\n  position: absolute;\n  inset: 16%;\n  border-radius: 50%;\n  background: conic-gradient(\n    from 0deg,\n    transparent 0 58%,\n    color-mix(in srgb, var(--_tone) 35%, transparent) 72%,\n    var(--_tone-2) 88%,\n    transparent 100%\n  );\n  -webkit-mask: radial-gradient(farthest-side, #0000 62%, #000 64%);\n  mask: radial-gradient(farthest-side, #0000 62%, #000 64%);\n  animation: orbux-crimson-spin calc(var(--_dur) * var(--orbux-speed-scale)) linear infinite;\n}\n\n/* Focused core, no hardcoded black; theme-aware dark */\n.pupil {\n  position: absolute;\n  inset: 34%;\n  border-radius: 50%;\n  background:\n    radial-gradient(\n      circle at 34% 30%,\n      color-mix(in srgb, var(--_tone-2) 55%, white) 0 10%,\n      transparent 18%\n    ),\n    radial-gradient(\n      circle at 50% 55%,\n      color-mix(in srgb, var(--_tone) 22%, transparent) 0 42%,\n      color-mix(in srgb, var(--_tone) 55%, #0a0a0b) 70%,\n      color-mix(in srgb, var(--_tone) 35%, #050506) 100%\n    );\n  box-shadow:\n    inset 0 0 0 1.5px color-mix(in srgb, var(--_tone) 45%, transparent),\n    0 0 10px color-mix(in srgb, var(--_tone) 28%, transparent);\n  transition:\n    border-radius 180ms var(--_ease-out),\n    transform 180ms var(--_ease-out),\n    box-shadow 180ms var(--_ease-out),\n    opacity 160ms ease;\n}\n\n/* Subtle breathing on the pupil while active */\n.glint {\n  position: absolute;\n  inset: 38%;\n  border-radius: 50%;\n  background: radial-gradient(\n    circle at 32% 28%,\n    color-mix(in srgb, white 55%, transparent),\n    transparent 55%\n  );\n  opacity: 0.55;\n  animation: orbux-crimson-breathe calc(1.6s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  pointer-events: none;\n}\n\n@keyframes orbux-crimson-spin {\n  to { transform: rotate(1turn); }\n}\n@keyframes orbux-crimson-breathe {\n  0%, 100% { opacity: 0.35; transform: scale(0.96); }\n  50% { opacity: 0.7; transform: scale(1); }\n}\n@keyframes orbux-crimson-done {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.06); }\n  100% { transform: scale(1); }\n}\n@keyframes orbux-crimson-error {\n  0%, 100% { transform: translateX(0); }\n  30% { transform: translateX(-3%); }\n  60% { transform: translateX(3%); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"]) { --_dur: 2.8s; }\n:host([data-state=\"streaming\"]) { --_dur: 1.4s; }\n:host([data-state=\"streaming\"]) .rim {\n  border-color: color-mix(in srgb, var(--_tone) 78%, transparent);\n  box-shadow:\n    0 0 0 1px color-mix(in srgb, var(--_tone-2) 35%, transparent),\n    0 0 18px color-mix(in srgb, var(--_tone) 48%, transparent);\n}\n:host([data-state=\"streaming\"]) .glint {\n  animation-duration: calc(0.9s * var(--orbux-speed-scale));\n}\n\n:host([data-state=\"tool-calling\"]) { --_dur: 1.1s; }\n:host([data-state=\"tool-calling\"]) .iris {\n  animation-timing-function: steps(8, end);\n  animation-direction: reverse;\n}\n:host([data-state=\"tool-calling\"]) .pupil {\n  border-radius: 26%;\n}\n\n:host([data-state=\"idle\"]) .iris,\n:host([data-state=\"idle\"]) .glint { animation: none; }\n:host([data-state=\"idle\"]) .sigil { opacity: 0.5; }\n:host([data-state=\"idle\"]) .iris { opacity: 0.35; transform: rotate(24deg); }\n\n:host([data-state=\"waiting\"]) .iris,\n:host([data-state=\"waiting\"]) .glint { animation: none; }\n:host([data-state=\"waiting\"]) .sigil { opacity: 0.82; }\n:host([data-state=\"waiting\"]) .pupil { transform: scale(0.9); opacity: 0.88; }\n:host([data-state=\"waiting\"]) .iris { opacity: 0.55; transform: rotate(-18deg); }\n\n:host([data-state=\"done\"]) {\n  --_tone: var(--orbux-color-success, #22c55e);\n  --_tone-2: #86efac;\n}\n:host([data-state=\"error\"]) {\n  --_tone: var(--orbux-color-error, #ef4444);\n  --_tone-2: #fda4af;\n}\n:host([data-state=\"done\"]) .iris,\n:host([data-state=\"error\"]) .iris,\n:host([data-state=\"done\"]) .glint,\n:host([data-state=\"error\"]) .glint { animation: none; }\n:host([data-state=\"done\"]) .sigil { animation: orbux-crimson-done 220ms var(--_ease-out) 1; }\n:host([data-state=\"error\"]) .sigil { animation: orbux-crimson-error 200ms var(--_ease-out) 1; }\n:host([data-settled=\"true\"]) .sigil { animation: none; }\n\n:host([data-paused=\"true\"]) .iris,\n:host([data-paused=\"true\"]) .glint { animation-play-state: paused; }\n\n:host([data-reduced-motion=\"true\"]) .iris,\n:host([data-reduced-motion=\"true\"]) .glint { animation: none !important; }\n:host([data-reduced-motion=\"true\"][data-state=\"thinking\"]) .iris {\n  opacity: 0.75;\n  transform: rotate(40deg);\n}\n:host([data-reduced-motion=\"true\"][data-state=\"streaming\"]) .rim {\n  border-width: 3px;\n}\n:host([data-reduced-motion=\"true\"][data-state=\"tool-calling\"]) .pupil {\n  border-radius: 26%;\n}\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .pupil {\n  transform: scale(0.9);\n  opacity: 0.7;\n}\n`;\n\nexport class OrbuxCrimsonSigil extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const sigil = document.createElement('div');\n    sigil.className = 'sigil';\n    sigil.setAttribute('part', 'sigil');\n    sigil.innerHTML =\n      '<span class=\"rim\" part=\"rim\"></span>' +\n      '<span class=\"iris\" part=\"iris\"></span>' +\n      '<span class=\"pupil\" part=\"pupil\"></span>' +\n      '<span class=\"glint\" part=\"glint\" aria-hidden=\"true\"></span>';\n    this.root.append(style, sigil);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-crimson-sigil')) {\n  customElements.define('orbux-crimson-sigil', OrbuxCrimsonSigil);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-crimson-sigil': OrbuxCrimsonSigil;\n  }\n}\n"
       },
-      "bundleBytes": 16288,
-      "gzipBytes": 5065
+      "bundleBytes": 16276,
+      "gzipBytes": 5059
     },
     {
       "id": "cyber-glitch",
@@ -610,8 +610,8 @@
       "code": {
         "drift-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Beacon: beacon geometry driven by the drift motion recipe. */\nexport const OrbuxDriftBeacon = defineGeneratedLoader('drift-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-beacon': InstanceType<typeof OrbuxDriftBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-beads",
@@ -671,8 +671,8 @@
       "code": {
         "drift-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Beads: beads geometry driven by the drift motion recipe. */\nexport const OrbuxDriftBeads = defineGeneratedLoader('drift-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-beads': InstanceType<typeof OrbuxDriftBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-bloom",
@@ -732,8 +732,8 @@
       "code": {
         "drift-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Bloom: bloom geometry driven by the drift motion recipe. */\nexport const OrbuxDriftBloom = defineGeneratedLoader('drift-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-bloom': InstanceType<typeof OrbuxDriftBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-cascade",
@@ -793,8 +793,8 @@
       "code": {
         "drift-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Cascade: cascade geometry driven by the drift motion recipe. */\nexport const OrbuxDriftCascade = defineGeneratedLoader('drift-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-cascade': InstanceType<typeof OrbuxDriftCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-columns",
@@ -855,8 +855,8 @@
       "code": {
         "drift-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Columns: columns geometry driven by the drift motion recipe. */\nexport const OrbuxDriftColumns = defineGeneratedLoader('drift-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-columns': InstanceType<typeof OrbuxDriftColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-filament",
@@ -917,8 +917,8 @@
       "code": {
         "drift-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Filament: filament geometry driven by the drift motion recipe. */\nexport const OrbuxDriftFilament = defineGeneratedLoader('drift-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-filament': InstanceType<typeof OrbuxDriftFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-glyph",
@@ -978,8 +978,8 @@
       "code": {
         "drift-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Glyph: glyph geometry driven by the drift motion recipe. */\nexport const OrbuxDriftGlyph = defineGeneratedLoader('drift-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-glyph': InstanceType<typeof OrbuxDriftGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-halo",
@@ -1039,8 +1039,8 @@
       "code": {
         "drift-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Halo: halo geometry driven by the drift motion recipe. */\nexport const OrbuxDriftHalo = defineGeneratedLoader('drift-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-halo': InstanceType<typeof OrbuxDriftHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7660
     },
     {
       "id": "drift-helix",
@@ -1100,8 +1100,8 @@
       "code": {
         "drift-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Helix: helix geometry driven by the drift motion recipe. */\nexport const OrbuxDriftHelix = defineGeneratedLoader('drift-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-helix': InstanceType<typeof OrbuxDriftHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7668
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "drift-matrix",
@@ -1161,8 +1161,8 @@
       "code": {
         "drift-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Matrix: matrix geometry driven by the drift motion recipe. */\nexport const OrbuxDriftMatrix = defineGeneratedLoader('drift-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-matrix': InstanceType<typeof OrbuxDriftMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-mesh",
@@ -1222,8 +1222,8 @@
       "code": {
         "drift-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Mesh: mesh geometry driven by the drift motion recipe. */\nexport const OrbuxDriftMesh = defineGeneratedLoader('drift-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-mesh': InstanceType<typeof OrbuxDriftMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7662
     },
     {
       "id": "drift-portal",
@@ -1283,8 +1283,8 @@
       "code": {
         "drift-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Portal: portal geometry driven by the drift motion recipe. */\nexport const OrbuxDriftPortal = defineGeneratedLoader('drift-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-portal': InstanceType<typeof OrbuxDriftPortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-prism",
@@ -1344,8 +1344,8 @@
       "code": {
         "drift-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Prism: prism geometry driven by the drift motion recipe. */\nexport const OrbuxDriftPrism = defineGeneratedLoader('drift-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-prism': InstanceType<typeof OrbuxDriftPrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-ripple",
@@ -1405,8 +1405,8 @@
       "code": {
         "drift-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Ripple: ripple geometry driven by the drift motion recipe. */\nexport const OrbuxDriftRipple = defineGeneratedLoader('drift-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-ripple': InstanceType<typeof OrbuxDriftRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-satellite",
@@ -1466,8 +1466,8 @@
       "code": {
         "drift-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Satellite: satellite geometry driven by the drift motion recipe. */\nexport const OrbuxDriftSatellite = defineGeneratedLoader('drift-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-satellite': InstanceType<typeof OrbuxDriftSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-signal",
@@ -1528,8 +1528,8 @@
       "code": {
         "drift-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Signal: signal geometry driven by the drift motion recipe. */\nexport const OrbuxDriftSignal = defineGeneratedLoader('drift-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-signal': InstanceType<typeof OrbuxDriftSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-sonar",
@@ -1589,8 +1589,8 @@
       "code": {
         "drift-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Sonar: sonar geometry driven by the drift motion recipe. */\nexport const OrbuxDriftSonar = defineGeneratedLoader('drift-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-sonar': InstanceType<typeof OrbuxDriftSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-tracer",
@@ -1650,8 +1650,8 @@
       "code": {
         "drift-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Tracer: tracer geometry driven by the drift motion recipe. */\nexport const OrbuxDriftTracer = defineGeneratedLoader('drift-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-tracer': InstanceType<typeof OrbuxDriftTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "drift-vortex",
@@ -1711,8 +1711,8 @@
       "code": {
         "drift-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Vortex: vortex geometry driven by the drift motion recipe. */\nexport const OrbuxDriftVortex = defineGeneratedLoader('drift-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-vortex': InstanceType<typeof OrbuxDriftVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "drift-waveform",
@@ -1773,8 +1773,8 @@
       "code": {
         "drift-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Drift Waveform: waveform geometry driven by the drift motion recipe. */\nexport const OrbuxDriftWaveform = defineGeneratedLoader('drift-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-drift-waveform': InstanceType<typeof OrbuxDriftWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "ember-flame",
@@ -1832,12 +1832,12 @@
       "license": "MIT",
       "version": "0.1.0",
       "sourceDir": "packages/loaders/src/ember-flame",
-      "sizeBytes": 11615,
+      "sizeBytes": 11597,
       "code": {
-        "ember-flame.ts": "import { OrbuxElement } from '@vikast908/core';\n\n/**\n * Ember Flame: layered fire with a hot core, mid and outer tongues, soft glow,\n * and rising sparks. Organic sway — not cardboard clip-path cutouts.\n */\nconst STYLES = /* css */ `\n:host {\n  --_tone: var(--orbux-color, #f97316);\n  --_tone-2: var(--orbux-color-2, #facc15);\n  --_hot: color-mix(in srgb, var(--_tone-2) 55%, white);\n  --_dur: 0.95s;\n  --_ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --_ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n}\n\n.flame {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n  display: grid;\n  place-items: end center;\n  overflow: visible;\n  /* keep the screen-blended layers compositing against each other only —\n     without this the blend samples the page background and the core/tip\n     wash out to white on light themes */\n  isolation: isolate;\n}\n\n/* Soft ground heat — not a hard drop-shadow plate */\n.glow {\n  position: absolute;\n  inset-inline: 12%;\n  inset-block-end: 2%;\n  block-size: 28%;\n  border-radius: 50%;\n  background: radial-gradient(\n    ellipse at center,\n    color-mix(in srgb, var(--_tone) 55%, transparent) 0%,\n    color-mix(in srgb, var(--_tone-2) 22%, transparent) 45%,\n    transparent 72%\n  );\n  opacity: 0.85;\n  animation: orbux-ember-glow calc(1.1s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n}\n\n/* Shared teardrop volume: pointed top, wide base */\n.tongue {\n  position: absolute;\n  inset-inline-start: 50%;\n  inset-block-end: 10%;\n  transform: translateX(-50%);\n  transform-origin: 50% 100%;\n  border-radius: 50% 50% 42% 42% / 68% 68% 28% 28%;\n  will-change: transform, opacity;\n}\n\n/* Cool outer envelope — soft, slightly blurred edge */\n.outer {\n  inline-size: 52%;\n  block-size: 72%;\n  background: radial-gradient(\n    ellipse 70% 90% at 50% 78%,\n    color-mix(in srgb, var(--_tone) 88%, transparent) 0 38%,\n    color-mix(in srgb, var(--_tone) 45%, transparent) 62%,\n    transparent 78%\n  );\n  filter: blur(1.2px);\n  opacity: 0.92;\n  animation: orbux-ember-sway-a calc(var(--_dur) * 1.15 * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n}\n\n/* Mid body — hotter, tighter */\n.mid {\n  inline-size: 38%;\n  block-size: 62%;\n  background: radial-gradient(\n    ellipse 65% 85% at 48% 72%,\n    var(--_tone-2) 0 22%,\n    var(--_tone) 48%,\n    color-mix(in srgb, var(--_tone) 35%, transparent) 72%,\n    transparent 86%\n  );\n  filter: blur(0.4px);\n  opacity: 0.95;\n  animation: orbux-ember-sway-b calc(var(--_dur) * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  animation-delay: calc(-0.12s * var(--orbux-speed-scale));\n  mix-blend-mode: screen;\n}\n\n/* Hot core — white-yellow heart of the fire */\n.core {\n  inline-size: 24%;\n  block-size: 48%;\n  background: radial-gradient(\n    ellipse 60% 80% at 50% 70%,\n    white 0 12%,\n    var(--_hot) 28%,\n    var(--_tone-2) 55%,\n    color-mix(in srgb, var(--_tone) 40%, transparent) 78%,\n    transparent 92%\n  );\n  opacity: 0.98;\n  animation: orbux-ember-sway-c calc(var(--_dur) * 0.85 * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  animation-delay: calc(-0.22s * var(--orbux-speed-scale));\n  mix-blend-mode: screen;\n}\n\n/* Small tip lick above the core */\n.tip {\n  inline-size: 14%;\n  block-size: 28%;\n  inset-block-end: 48%;\n  background: radial-gradient(\n    ellipse at 50% 80%,\n    color-mix(in srgb, var(--_hot) 80%, white) 0 30%,\n    color-mix(in srgb, var(--_tone-2) 55%, transparent) 60%,\n    transparent 85%\n  );\n  filter: blur(0.6px);\n  opacity: 0.9;\n  animation: orbux-ember-tip calc(var(--_dur) * 0.7 * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  mix-blend-mode: screen;\n}\n\n/* Rising sparks */\n.spark {\n  position: absolute;\n  inset-inline-start: calc(32% + var(--_x));\n  inset-block-end: 22%;\n  inline-size: calc(3.5% + var(--_s, 0%));\n  aspect-ratio: 1;\n  border-radius: 50%;\n  background: radial-gradient(circle at 40% 35%, white, var(--_tone-2) 45%, transparent 75%);\n  opacity: 0;\n  animation: orbux-ember-lift calc((1.15s + var(--_i) * 0.07s) * var(--orbux-speed-scale)) var(--_ease-out) infinite;\n  animation-delay: calc(var(--_i) * -0.18s * var(--orbux-speed-scale));\n  pointer-events: none;\n}\n\n@keyframes orbux-ember-sway-a {\n  0%, 100% { transform: translateX(-50%) scale(0.94, 1) rotate(-4deg); opacity: 0.78; }\n  40% { transform: translateX(-50%) scale(1.04, 0.96) rotate(5deg); opacity: 1; }\n  70% { transform: translateX(-50%) scale(0.97, 1.02) rotate(-2deg); opacity: 0.9; }\n}\n@keyframes orbux-ember-sway-b {\n  0%, 100% { transform: translateX(-50%) scale(0.96, 1.02) rotate(3deg); }\n  50% { transform: translateX(-50%) scale(1.05, 0.94) rotate(-5deg); }\n}\n@keyframes orbux-ember-sway-c {\n  0%, 100% { transform: translateX(-50%) scale(0.92, 1.04) rotate(-2deg); opacity: 0.88; }\n  50% { transform: translateX(-50%) scale(1.06, 0.92) rotate(3deg); opacity: 1; }\n}\n@keyframes orbux-ember-tip {\n  0%, 100% { transform: translateX(-50%) scale(0.85, 1) rotate(-8deg); opacity: 0.55; }\n  50% { transform: translateX(-50%) scale(1.1, 0.88) rotate(10deg); opacity: 1; }\n}\n@keyframes orbux-ember-glow {\n  0%, 100% { transform: scaleX(0.92); opacity: 0.65; }\n  50% { transform: scaleX(1.06); opacity: 0.95; }\n}\n@keyframes orbux-ember-lift {\n  0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }\n  12% { opacity: 0.95; }\n  100% { transform: translateY(-520%) translateX(var(--_drift, 40%)) scale(0.35); opacity: 0; }\n}\n@keyframes orbux-ember-done {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.06); }\n  100% { transform: scale(1); }\n}\n@keyframes orbux-ember-error {\n  0%, 100% { transform: translateX(0); }\n  30% { transform: translateX(-3%); }\n  60% { transform: translateX(3%); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"]) { --_dur: 0.95s; }\n:host([data-state=\"streaming\"]) { --_dur: 0.55s; }\n:host([data-state=\"streaming\"]) .glow {\n  opacity: 1;\n  filter: blur(0.5px);\n}\n:host([data-state=\"streaming\"]) .outer,\n:host([data-state=\"streaming\"]) .mid,\n:host([data-state=\"streaming\"]) .core {\n  filter: saturate(1.15) brightness(1.06);\n}\n\n/* Mechanical “tool” feel without cardboard steps on organic fire */\n:host([data-state=\"tool-calling\"]) { --_dur: 0.72s; }\n:host([data-state=\"tool-calling\"]) .outer { animation-duration: calc(0.55s * var(--orbux-speed-scale)); }\n:host([data-state=\"tool-calling\"]) .mid { animation-duration: calc(0.42s * var(--orbux-speed-scale)); }\n:host([data-state=\"tool-calling\"]) .tip { animation-duration: calc(0.35s * var(--orbux-speed-scale)); }\n\n:host([data-state=\"idle\"]) .outer,\n:host([data-state=\"idle\"]) .mid,\n:host([data-state=\"idle\"]) .core,\n:host([data-state=\"idle\"]) .tip,\n:host([data-state=\"idle\"]) .glow,\n:host([data-state=\"idle\"]) .spark { animation: none; }\n:host([data-state=\"idle\"]) .flame { opacity: 0.48; }\n:host([data-state=\"idle\"]) .outer { transform: translateX(-50%) scale(0.88, 0.82); opacity: 0.55; }\n:host([data-state=\"idle\"]) .mid { transform: translateX(-50%) scale(0.9, 0.85); }\n:host([data-state=\"idle\"]) .core { transform: translateX(-50%) scale(0.92, 0.88); opacity: 0.7; }\n:host([data-state=\"idle\"]) .tip { opacity: 0.25; transform: translateX(-50%) scale(0.8); }\n:host([data-state=\"idle\"]) .glow { opacity: 0.35; transform: scaleX(0.85); }\n\n:host([data-state=\"waiting\"]) .outer,\n:host([data-state=\"waiting\"]) .mid,\n:host([data-state=\"waiting\"]) .core,\n:host([data-state=\"waiting\"]) .tip,\n:host([data-state=\"waiting\"]) .glow,\n:host([data-state=\"waiting\"]) .spark { animation: none; }\n:host([data-state=\"waiting\"]) .flame { opacity: 0.82; }\n:host([data-state=\"waiting\"]) .outer { transform: translateX(-50%) scale(0.92, 0.78); opacity: 0.7; }\n:host([data-state=\"waiting\"]) .mid { transform: translateX(-50%) scale(0.94, 0.8); }\n:host([data-state=\"waiting\"]) .core { transform: translateX(-50%) scale(0.9, 0.82); opacity: 0.85; }\n:host([data-state=\"waiting\"]) .tip { opacity: 0.4; transform: translateX(-50%) scale(0.75) rotate(-6deg); }\n:host([data-state=\"waiting\"]) .glow { opacity: 0.55; }\n\n:host([data-state=\"done\"]) {\n  --_tone: var(--orbux-color-success, #22c55e);\n  --_tone-2: #bbf7d0;\n  --_hot: #ecfdf5;\n}\n:host([data-state=\"error\"]) {\n  --_tone: var(--orbux-color-error, #ef4444);\n  --_tone-2: #fbbf24;\n  --_hot: #fff7ed;\n}\n:host([data-state=\"done\"]) .outer,\n:host([data-state=\"error\"]) .outer,\n:host([data-state=\"done\"]) .mid,\n:host([data-state=\"error\"]) .mid,\n:host([data-state=\"done\"]) .core,\n:host([data-state=\"error\"]) .core,\n:host([data-state=\"done\"]) .tip,\n:host([data-state=\"error\"]) .tip,\n:host([data-state=\"done\"]) .glow,\n:host([data-state=\"error\"]) .glow,\n:host([data-state=\"done\"]) .spark,\n:host([data-state=\"error\"]) .spark { animation: none; }\n:host([data-state=\"done\"]) .flame { animation: orbux-ember-done 220ms var(--_ease-out) 1; }\n:host([data-state=\"error\"]) .flame { animation: orbux-ember-error 200ms var(--_ease-out) 1; }\n:host([data-settled=\"true\"]) .flame { animation: none; }\n\n:host([data-paused=\"true\"]) .outer,\n:host([data-paused=\"true\"]) .mid,\n:host([data-paused=\"true\"]) .core,\n:host([data-paused=\"true\"]) .tip,\n:host([data-paused=\"true\"]) .glow,\n:host([data-paused=\"true\"]) .spark { animation-play-state: paused; }\n\n:host([data-reduced-motion=\"true\"]) .outer,\n:host([data-reduced-motion=\"true\"]) .mid,\n:host([data-reduced-motion=\"true\"]) .core,\n:host([data-reduced-motion=\"true\"]) .tip,\n:host([data-reduced-motion=\"true\"]) .glow,\n:host([data-reduced-motion=\"true\"]) .spark { animation: none !important; }\n:host([data-reduced-motion=\"true\"]) .outer { transform: translateX(-50%); opacity: 0.85; }\n:host([data-reduced-motion=\"true\"]) .mid { transform: translateX(-50%); }\n:host([data-reduced-motion=\"true\"]) .core { transform: translateX(-50%); }\n:host([data-reduced-motion=\"true\"]) .tip { transform: translateX(-50%); opacity: 0.7; }\n:host([data-reduced-motion=\"true\"][data-state=\"streaming\"]) .glow { opacity: 1; }\n:host([data-reduced-motion=\"true\"][data-state=\"tool-calling\"]) .outer { transform: translateX(-50%) scale(1.05, 0.92); }\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .outer,\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .mid,\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .core {\n  transform: translateX(-50%) scale(0.92, 0.8);\n  opacity: 0.7;\n}\n:host([data-reduced-motion=\"true\"][data-state=\"idle\"]) .flame { opacity: 0.5; }\n`;\n\nexport class OrbuxEmberFlame extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const flame = document.createElement('div');\n    flame.className = 'flame';\n    flame.setAttribute('part', 'flame');\n    const sparks = [\n      { i: 0, x: '0%', s: '0%', drift: '28%' },\n      { i: 1, x: '18%', s: '1%', drift: '-22%' },\n      { i: 2, x: '8%', s: '0%', drift: '48%' },\n      { i: 3, x: '28%', s: '1.5%', drift: '-36%' },\n      { i: 4, x: '12%', s: '0%', drift: '18%' },\n    ];\n    flame.innerHTML =\n      '<span class=\"glow\" part=\"glow\"></span>' +\n      '<span class=\"tongue outer\" part=\"outer\"></span>' +\n      '<span class=\"tongue mid\" part=\"mid\"></span>' +\n      '<span class=\"tongue core\" part=\"core\"></span>' +\n      '<span class=\"tongue tip\" part=\"tip\"></span>' +\n      sparks\n        .map(\n          (s) =>\n            `<i class=\"spark\" style=\"--_i:${s.i};--_x:${s.x};--_s:${s.s};--_drift:${s.drift}\" part=\"spark\"></i>`,\n        )\n        .join('');\n    this.root.append(style, flame);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-ember-flame')) {\n  customElements.define('orbux-ember-flame', OrbuxEmberFlame);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-ember-flame': OrbuxEmberFlame;\n  }\n}\n"
+        "ember-flame.ts": "import { OrbuxElement } from '@vikast908/core';\n\n/**\n * Ember Flame: layered fire with a hot core, mid and outer tongues, soft glow,\n * and rising sparks. Organic sway, not cardboard clip-path cutouts.\n */\nconst STYLES = /* css */ `\n:host {\n  --_tone: var(--orbux-color, #f97316);\n  --_tone-2: var(--orbux-color-2, #facc15);\n  --_hot: color-mix(in srgb, var(--_tone-2) 55%, white);\n  --_dur: 0.95s;\n  --_ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --_ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n}\n\n.flame {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n  display: grid;\n  place-items: end center;\n  overflow: visible;\n  /* keep the screen-blended layers compositing against each other only,\n     without this the blend samples the page background and the core/tip\n     wash out to white on light themes */\n  isolation: isolate;\n}\n\n/* Soft ground heat, not a hard drop-shadow plate */\n.glow {\n  position: absolute;\n  inset-inline: 12%;\n  inset-block-end: 2%;\n  block-size: 28%;\n  border-radius: 50%;\n  background: radial-gradient(\n    ellipse at center,\n    color-mix(in srgb, var(--_tone) 55%, transparent) 0%,\n    color-mix(in srgb, var(--_tone-2) 22%, transparent) 45%,\n    transparent 72%\n  );\n  opacity: 0.85;\n  animation: orbux-ember-glow calc(1.1s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n}\n\n/* Shared teardrop volume: pointed top, wide base */\n.tongue {\n  position: absolute;\n  inset-inline-start: 50%;\n  inset-block-end: 10%;\n  transform: translateX(-50%);\n  transform-origin: 50% 100%;\n  border-radius: 50% 50% 42% 42% / 68% 68% 28% 28%;\n  will-change: transform, opacity;\n}\n\n/* Cool outer envelope, soft, slightly blurred edge */\n.outer {\n  inline-size: 52%;\n  block-size: 72%;\n  background: radial-gradient(\n    ellipse 70% 90% at 50% 78%,\n    color-mix(in srgb, var(--_tone) 88%, transparent) 0 38%,\n    color-mix(in srgb, var(--_tone) 45%, transparent) 62%,\n    transparent 78%\n  );\n  filter: blur(1.2px);\n  opacity: 0.92;\n  animation: orbux-ember-sway-a calc(var(--_dur) * 1.15 * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n}\n\n/* Mid body, hotter, tighter */\n.mid {\n  inline-size: 38%;\n  block-size: 62%;\n  background: radial-gradient(\n    ellipse 65% 85% at 48% 72%,\n    var(--_tone-2) 0 22%,\n    var(--_tone) 48%,\n    color-mix(in srgb, var(--_tone) 35%, transparent) 72%,\n    transparent 86%\n  );\n  filter: blur(0.4px);\n  opacity: 0.95;\n  animation: orbux-ember-sway-b calc(var(--_dur) * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  animation-delay: calc(-0.12s * var(--orbux-speed-scale));\n  mix-blend-mode: screen;\n}\n\n/* Hot core, white-yellow heart of the fire */\n.core {\n  inline-size: 24%;\n  block-size: 48%;\n  background: radial-gradient(\n    ellipse 60% 80% at 50% 70%,\n    white 0 12%,\n    var(--_hot) 28%,\n    var(--_tone-2) 55%,\n    color-mix(in srgb, var(--_tone) 40%, transparent) 78%,\n    transparent 92%\n  );\n  opacity: 0.98;\n  animation: orbux-ember-sway-c calc(var(--_dur) * 0.85 * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  animation-delay: calc(-0.22s * var(--orbux-speed-scale));\n  mix-blend-mode: screen;\n}\n\n/* Small tip lick above the core */\n.tip {\n  inline-size: 14%;\n  block-size: 28%;\n  inset-block-end: 48%;\n  background: radial-gradient(\n    ellipse at 50% 80%,\n    color-mix(in srgb, var(--_hot) 80%, white) 0 30%,\n    color-mix(in srgb, var(--_tone-2) 55%, transparent) 60%,\n    transparent 85%\n  );\n  filter: blur(0.6px);\n  opacity: 0.9;\n  animation: orbux-ember-tip calc(var(--_dur) * 0.7 * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n  mix-blend-mode: screen;\n}\n\n/* Rising sparks */\n.spark {\n  position: absolute;\n  inset-inline-start: calc(32% + var(--_x));\n  inset-block-end: 22%;\n  inline-size: calc(3.5% + var(--_s, 0%));\n  aspect-ratio: 1;\n  border-radius: 50%;\n  background: radial-gradient(circle at 40% 35%, white, var(--_tone-2) 45%, transparent 75%);\n  opacity: 0;\n  animation: orbux-ember-lift calc((1.15s + var(--_i) * 0.07s) * var(--orbux-speed-scale)) var(--_ease-out) infinite;\n  animation-delay: calc(var(--_i) * -0.18s * var(--orbux-speed-scale));\n  pointer-events: none;\n}\n\n@keyframes orbux-ember-sway-a {\n  0%, 100% { transform: translateX(-50%) scale(0.94, 1) rotate(-4deg); opacity: 0.78; }\n  40% { transform: translateX(-50%) scale(1.04, 0.96) rotate(5deg); opacity: 1; }\n  70% { transform: translateX(-50%) scale(0.97, 1.02) rotate(-2deg); opacity: 0.9; }\n}\n@keyframes orbux-ember-sway-b {\n  0%, 100% { transform: translateX(-50%) scale(0.96, 1.02) rotate(3deg); }\n  50% { transform: translateX(-50%) scale(1.05, 0.94) rotate(-5deg); }\n}\n@keyframes orbux-ember-sway-c {\n  0%, 100% { transform: translateX(-50%) scale(0.92, 1.04) rotate(-2deg); opacity: 0.88; }\n  50% { transform: translateX(-50%) scale(1.06, 0.92) rotate(3deg); opacity: 1; }\n}\n@keyframes orbux-ember-tip {\n  0%, 100% { transform: translateX(-50%) scale(0.85, 1) rotate(-8deg); opacity: 0.55; }\n  50% { transform: translateX(-50%) scale(1.1, 0.88) rotate(10deg); opacity: 1; }\n}\n@keyframes orbux-ember-glow {\n  0%, 100% { transform: scaleX(0.92); opacity: 0.65; }\n  50% { transform: scaleX(1.06); opacity: 0.95; }\n}\n@keyframes orbux-ember-lift {\n  0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }\n  12% { opacity: 0.95; }\n  100% { transform: translateY(-520%) translateX(var(--_drift, 40%)) scale(0.35); opacity: 0; }\n}\n@keyframes orbux-ember-done {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.06); }\n  100% { transform: scale(1); }\n}\n@keyframes orbux-ember-error {\n  0%, 100% { transform: translateX(0); }\n  30% { transform: translateX(-3%); }\n  60% { transform: translateX(3%); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"]) { --_dur: 0.95s; }\n:host([data-state=\"streaming\"]) { --_dur: 0.55s; }\n:host([data-state=\"streaming\"]) .glow {\n  opacity: 1;\n  filter: blur(0.5px);\n}\n:host([data-state=\"streaming\"]) .outer,\n:host([data-state=\"streaming\"]) .mid,\n:host([data-state=\"streaming\"]) .core {\n  filter: saturate(1.15) brightness(1.06);\n}\n\n/* Mechanical “tool” feel without cardboard steps on organic fire */\n:host([data-state=\"tool-calling\"]) { --_dur: 0.72s; }\n:host([data-state=\"tool-calling\"]) .outer { animation-duration: calc(0.55s * var(--orbux-speed-scale)); }\n:host([data-state=\"tool-calling\"]) .mid { animation-duration: calc(0.42s * var(--orbux-speed-scale)); }\n:host([data-state=\"tool-calling\"]) .tip { animation-duration: calc(0.35s * var(--orbux-speed-scale)); }\n\n:host([data-state=\"idle\"]) .outer,\n:host([data-state=\"idle\"]) .mid,\n:host([data-state=\"idle\"]) .core,\n:host([data-state=\"idle\"]) .tip,\n:host([data-state=\"idle\"]) .glow,\n:host([data-state=\"idle\"]) .spark { animation: none; }\n:host([data-state=\"idle\"]) .flame { opacity: 0.48; }\n:host([data-state=\"idle\"]) .outer { transform: translateX(-50%) scale(0.88, 0.82); opacity: 0.55; }\n:host([data-state=\"idle\"]) .mid { transform: translateX(-50%) scale(0.9, 0.85); }\n:host([data-state=\"idle\"]) .core { transform: translateX(-50%) scale(0.92, 0.88); opacity: 0.7; }\n:host([data-state=\"idle\"]) .tip { opacity: 0.25; transform: translateX(-50%) scale(0.8); }\n:host([data-state=\"idle\"]) .glow { opacity: 0.35; transform: scaleX(0.85); }\n\n:host([data-state=\"waiting\"]) .outer,\n:host([data-state=\"waiting\"]) .mid,\n:host([data-state=\"waiting\"]) .core,\n:host([data-state=\"waiting\"]) .tip,\n:host([data-state=\"waiting\"]) .glow,\n:host([data-state=\"waiting\"]) .spark { animation: none; }\n:host([data-state=\"waiting\"]) .flame { opacity: 0.82; }\n:host([data-state=\"waiting\"]) .outer { transform: translateX(-50%) scale(0.92, 0.78); opacity: 0.7; }\n:host([data-state=\"waiting\"]) .mid { transform: translateX(-50%) scale(0.94, 0.8); }\n:host([data-state=\"waiting\"]) .core { transform: translateX(-50%) scale(0.9, 0.82); opacity: 0.85; }\n:host([data-state=\"waiting\"]) .tip { opacity: 0.4; transform: translateX(-50%) scale(0.75) rotate(-6deg); }\n:host([data-state=\"waiting\"]) .glow { opacity: 0.55; }\n\n:host([data-state=\"done\"]) {\n  --_tone: var(--orbux-color-success, #22c55e);\n  --_tone-2: #bbf7d0;\n  --_hot: #ecfdf5;\n}\n:host([data-state=\"error\"]) {\n  --_tone: var(--orbux-color-error, #ef4444);\n  --_tone-2: #fbbf24;\n  --_hot: #fff7ed;\n}\n:host([data-state=\"done\"]) .outer,\n:host([data-state=\"error\"]) .outer,\n:host([data-state=\"done\"]) .mid,\n:host([data-state=\"error\"]) .mid,\n:host([data-state=\"done\"]) .core,\n:host([data-state=\"error\"]) .core,\n:host([data-state=\"done\"]) .tip,\n:host([data-state=\"error\"]) .tip,\n:host([data-state=\"done\"]) .glow,\n:host([data-state=\"error\"]) .glow,\n:host([data-state=\"done\"]) .spark,\n:host([data-state=\"error\"]) .spark { animation: none; }\n:host([data-state=\"done\"]) .flame { animation: orbux-ember-done 220ms var(--_ease-out) 1; }\n:host([data-state=\"error\"]) .flame { animation: orbux-ember-error 200ms var(--_ease-out) 1; }\n:host([data-settled=\"true\"]) .flame { animation: none; }\n\n:host([data-paused=\"true\"]) .outer,\n:host([data-paused=\"true\"]) .mid,\n:host([data-paused=\"true\"]) .core,\n:host([data-paused=\"true\"]) .tip,\n:host([data-paused=\"true\"]) .glow,\n:host([data-paused=\"true\"]) .spark { animation-play-state: paused; }\n\n:host([data-reduced-motion=\"true\"]) .outer,\n:host([data-reduced-motion=\"true\"]) .mid,\n:host([data-reduced-motion=\"true\"]) .core,\n:host([data-reduced-motion=\"true\"]) .tip,\n:host([data-reduced-motion=\"true\"]) .glow,\n:host([data-reduced-motion=\"true\"]) .spark { animation: none !important; }\n:host([data-reduced-motion=\"true\"]) .outer { transform: translateX(-50%); opacity: 0.85; }\n:host([data-reduced-motion=\"true\"]) .mid { transform: translateX(-50%); }\n:host([data-reduced-motion=\"true\"]) .core { transform: translateX(-50%); }\n:host([data-reduced-motion=\"true\"]) .tip { transform: translateX(-50%); opacity: 0.7; }\n:host([data-reduced-motion=\"true\"][data-state=\"streaming\"]) .glow { opacity: 1; }\n:host([data-reduced-motion=\"true\"][data-state=\"tool-calling\"]) .outer { transform: translateX(-50%) scale(1.05, 0.92); }\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .outer,\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .mid,\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .core {\n  transform: translateX(-50%) scale(0.92, 0.8);\n  opacity: 0.7;\n}\n:host([data-reduced-motion=\"true\"][data-state=\"idle\"]) .flame { opacity: 0.5; }\n`;\n\nexport class OrbuxEmberFlame extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const flame = document.createElement('div');\n    flame.className = 'flame';\n    flame.setAttribute('part', 'flame');\n    const sparks = [\n      { i: 0, x: '0%', s: '0%', drift: '28%' },\n      { i: 1, x: '18%', s: '1%', drift: '-22%' },\n      { i: 2, x: '8%', s: '0%', drift: '48%' },\n      { i: 3, x: '28%', s: '1.5%', drift: '-36%' },\n      { i: 4, x: '12%', s: '0%', drift: '18%' },\n    ];\n    flame.innerHTML =\n      '<span class=\"glow\" part=\"glow\"></span>' +\n      '<span class=\"tongue outer\" part=\"outer\"></span>' +\n      '<span class=\"tongue mid\" part=\"mid\"></span>' +\n      '<span class=\"tongue core\" part=\"core\"></span>' +\n      '<span class=\"tongue tip\" part=\"tip\"></span>' +\n      sparks\n        .map(\n          (s) =>\n            `<i class=\"spark\" style=\"--_i:${s.i};--_x:${s.x};--_s:${s.s};--_drift:${s.drift}\" part=\"spark\"></i>`,\n        )\n        .join('');\n    this.root.append(style, flame);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-ember-flame')) {\n  customElements.define('orbux-ember-flame', OrbuxEmberFlame);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-ember-flame': OrbuxEmberFlame;\n  }\n}\n"
       },
-      "bundleBytes": 21152,
-      "gzipBytes": 5971
+      "bundleBytes": 21122,
+      "gzipBytes": 5963
     },
     {
       "id": "energy-core",
@@ -2013,8 +2013,8 @@
       "code": {
         "fold-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Beacon: beacon geometry driven by the fold motion recipe. */\nexport const OrbuxFoldBeacon = defineGeneratedLoader('fold-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-beacon': InstanceType<typeof OrbuxFoldBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-beads",
@@ -2074,8 +2074,8 @@
       "code": {
         "fold-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Beads: beads geometry driven by the fold motion recipe. */\nexport const OrbuxFoldBeads = defineGeneratedLoader('fold-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-beads': InstanceType<typeof OrbuxFoldBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-bloom",
@@ -2135,8 +2135,8 @@
       "code": {
         "fold-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Bloom: bloom geometry driven by the fold motion recipe. */\nexport const OrbuxFoldBloom = defineGeneratedLoader('fold-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-bloom': InstanceType<typeof OrbuxFoldBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-cascade",
@@ -2196,8 +2196,8 @@
       "code": {
         "fold-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Cascade: cascade geometry driven by the fold motion recipe. */\nexport const OrbuxFoldCascade = defineGeneratedLoader('fold-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-cascade': InstanceType<typeof OrbuxFoldCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-columns",
@@ -2258,8 +2258,8 @@
       "code": {
         "fold-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Columns: columns geometry driven by the fold motion recipe. */\nexport const OrbuxFoldColumns = defineGeneratedLoader('fold-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-columns': InstanceType<typeof OrbuxFoldColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-filament",
@@ -2320,8 +2320,8 @@
       "code": {
         "fold-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Filament: filament geometry driven by the fold motion recipe. */\nexport const OrbuxFoldFilament = defineGeneratedLoader('fold-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-filament': InstanceType<typeof OrbuxFoldFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7670
+      "bundleBytes": 26853,
+      "gzipBytes": 7662
     },
     {
       "id": "fold-glyph",
@@ -2381,8 +2381,8 @@
       "code": {
         "fold-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Glyph: glyph geometry driven by the fold motion recipe. */\nexport const OrbuxFoldGlyph = defineGeneratedLoader('fold-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-glyph': InstanceType<typeof OrbuxFoldGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-halo",
@@ -2442,8 +2442,8 @@
       "code": {
         "fold-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Halo: halo geometry driven by the fold motion recipe. */\nexport const OrbuxFoldHalo = defineGeneratedLoader('fold-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-halo': InstanceType<typeof OrbuxFoldHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26869,
-      "gzipBytes": 7669
+      "bundleBytes": 26845,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-helix",
@@ -2503,8 +2503,8 @@
       "code": {
         "fold-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Helix: helix geometry driven by the fold motion recipe. */\nexport const OrbuxFoldHelix = defineGeneratedLoader('fold-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-helix': InstanceType<typeof OrbuxFoldHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7660
     },
     {
       "id": "fold-matrix",
@@ -2564,8 +2564,8 @@
       "code": {
         "fold-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Matrix: matrix geometry driven by the fold motion recipe. */\nexport const OrbuxFoldMatrix = defineGeneratedLoader('fold-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-matrix': InstanceType<typeof OrbuxFoldMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-mesh",
@@ -2625,8 +2625,8 @@
       "code": {
         "fold-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Mesh: mesh geometry driven by the fold motion recipe. */\nexport const OrbuxFoldMesh = defineGeneratedLoader('fold-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-mesh': InstanceType<typeof OrbuxFoldMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26869,
-      "gzipBytes": 7670
+      "bundleBytes": 26845,
+      "gzipBytes": 7662
     },
     {
       "id": "fold-portal",
@@ -2686,8 +2686,8 @@
       "code": {
         "fold-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Portal: portal geometry driven by the fold motion recipe. */\nexport const OrbuxFoldPortal = defineGeneratedLoader('fold-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-portal': InstanceType<typeof OrbuxFoldPortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-prism",
@@ -2747,8 +2747,8 @@
       "code": {
         "fold-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Prism: prism geometry driven by the fold motion recipe. */\nexport const OrbuxFoldPrism = defineGeneratedLoader('fold-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-prism': InstanceType<typeof OrbuxFoldPrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7662
     },
     {
       "id": "fold-ripple",
@@ -2808,8 +2808,8 @@
       "code": {
         "fold-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Ripple: ripple geometry driven by the fold motion recipe. */\nexport const OrbuxFoldRipple = defineGeneratedLoader('fold-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-ripple': InstanceType<typeof OrbuxFoldRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-satellite",
@@ -2869,8 +2869,8 @@
       "code": {
         "fold-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Satellite: satellite geometry driven by the fold motion recipe. */\nexport const OrbuxFoldSatellite = defineGeneratedLoader('fold-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-satellite': InstanceType<typeof OrbuxFoldSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7670
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-signal",
@@ -2931,8 +2931,8 @@
       "code": {
         "fold-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Signal: signal geometry driven by the fold motion recipe. */\nexport const OrbuxFoldSignal = defineGeneratedLoader('fold-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-signal': InstanceType<typeof OrbuxFoldSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-sonar",
@@ -2992,8 +2992,8 @@
       "code": {
         "fold-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Sonar: sonar geometry driven by the fold motion recipe. */\nexport const OrbuxFoldSonar = defineGeneratedLoader('fold-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-sonar': InstanceType<typeof OrbuxFoldSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-tracer",
@@ -3053,8 +3053,8 @@
       "code": {
         "fold-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Tracer: tracer geometry driven by the fold motion recipe. */\nexport const OrbuxFoldTracer = defineGeneratedLoader('fold-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-tracer': InstanceType<typeof OrbuxFoldTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "fold-vortex",
@@ -3114,8 +3114,8 @@
       "code": {
         "fold-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Vortex: vortex geometry driven by the fold motion recipe. */\nexport const OrbuxFoldVortex = defineGeneratedLoader('fold-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-vortex': InstanceType<typeof OrbuxFoldVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "fold-waveform",
@@ -3176,8 +3176,8 @@
       "code": {
         "fold-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Fold Waveform: waveform geometry driven by the fold motion recipe. */\nexport const OrbuxFoldWaveform = defineGeneratedLoader('fold-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-fold-waveform': InstanceType<typeof OrbuxFoldWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "frost-bloom",
@@ -3416,8 +3416,8 @@
       "code": {
         "march-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Beacon: beacon geometry driven by the march motion recipe. */\nexport const OrbuxMarchBeacon = defineGeneratedLoader('march-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-beacon': InstanceType<typeof OrbuxMarchBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "march-beads",
@@ -3477,8 +3477,8 @@
       "code": {
         "march-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Beads: beads geometry driven by the march motion recipe. */\nexport const OrbuxMarchBeads = defineGeneratedLoader('march-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-beads': InstanceType<typeof OrbuxMarchBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "march-bloom",
@@ -3538,8 +3538,8 @@
       "code": {
         "march-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Bloom: bloom geometry driven by the march motion recipe. */\nexport const OrbuxMarchBloom = defineGeneratedLoader('march-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-bloom': InstanceType<typeof OrbuxMarchBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "march-cascade",
@@ -3599,8 +3599,8 @@
       "code": {
         "march-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Cascade: cascade geometry driven by the march motion recipe. */\nexport const OrbuxMarchCascade = defineGeneratedLoader('march-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-cascade': InstanceType<typeof OrbuxMarchCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "march-columns",
@@ -3661,8 +3661,8 @@
       "code": {
         "march-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Columns: columns geometry driven by the march motion recipe. */\nexport const OrbuxMarchColumns = defineGeneratedLoader('march-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-columns': InstanceType<typeof OrbuxMarchColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "march-filament",
@@ -3723,8 +3723,8 @@
       "code": {
         "march-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Filament: filament geometry driven by the march motion recipe. */\nexport const OrbuxMarchFilament = defineGeneratedLoader('march-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-filament': InstanceType<typeof OrbuxMarchFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "march-glyph",
@@ -3784,8 +3784,8 @@
       "code": {
         "march-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Glyph: glyph geometry driven by the march motion recipe. */\nexport const OrbuxMarchGlyph = defineGeneratedLoader('march-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-glyph': InstanceType<typeof OrbuxMarchGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "march-halo",
@@ -3845,8 +3845,8 @@
       "code": {
         "march-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Halo: halo geometry driven by the march motion recipe. */\nexport const OrbuxMarchHalo = defineGeneratedLoader('march-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-halo': InstanceType<typeof OrbuxMarchHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7660
     },
     {
       "id": "march-helix",
@@ -3906,8 +3906,8 @@
       "code": {
         "march-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Helix: helix geometry driven by the march motion recipe. */\nexport const OrbuxMarchHelix = defineGeneratedLoader('march-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-helix': InstanceType<typeof OrbuxMarchHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7668
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "march-matrix",
@@ -3967,8 +3967,8 @@
       "code": {
         "march-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Matrix: matrix geometry driven by the march motion recipe. */\nexport const OrbuxMarchMatrix = defineGeneratedLoader('march-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-matrix': InstanceType<typeof OrbuxMarchMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "march-mesh",
@@ -4028,8 +4028,8 @@
       "code": {
         "march-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Mesh: mesh geometry driven by the march motion recipe. */\nexport const OrbuxMarchMesh = defineGeneratedLoader('march-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-mesh': InstanceType<typeof OrbuxMarchMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "march-portal",
@@ -4089,8 +4089,8 @@
       "code": {
         "march-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Portal: portal geometry driven by the march motion recipe. */\nexport const OrbuxMarchPortal = defineGeneratedLoader('march-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-portal': InstanceType<typeof OrbuxMarchPortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "march-prism",
@@ -4150,8 +4150,8 @@
       "code": {
         "march-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Prism: prism geometry driven by the march motion recipe. */\nexport const OrbuxMarchPrism = defineGeneratedLoader('march-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-prism': InstanceType<typeof OrbuxMarchPrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "march-ripple",
@@ -4211,8 +4211,8 @@
       "code": {
         "march-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Ripple: ripple geometry driven by the march motion recipe. */\nexport const OrbuxMarchRipple = defineGeneratedLoader('march-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-ripple': InstanceType<typeof OrbuxMarchRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "march-satellite",
@@ -4272,8 +4272,8 @@
       "code": {
         "march-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Satellite: satellite geometry driven by the march motion recipe. */\nexport const OrbuxMarchSatellite = defineGeneratedLoader('march-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-satellite': InstanceType<typeof OrbuxMarchSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7661
     },
     {
       "id": "march-signal",
@@ -4334,8 +4334,8 @@
       "code": {
         "march-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Signal: signal geometry driven by the march motion recipe. */\nexport const OrbuxMarchSignal = defineGeneratedLoader('march-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-signal': InstanceType<typeof OrbuxMarchSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "march-sonar",
@@ -4395,8 +4395,8 @@
       "code": {
         "march-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Sonar: sonar geometry driven by the march motion recipe. */\nexport const OrbuxMarchSonar = defineGeneratedLoader('march-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-sonar': InstanceType<typeof OrbuxMarchSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "march-tracer",
@@ -4456,8 +4456,8 @@
       "code": {
         "march-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Tracer: tracer geometry driven by the march motion recipe. */\nexport const OrbuxMarchTracer = defineGeneratedLoader('march-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-tracer': InstanceType<typeof OrbuxMarchTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "march-vortex",
@@ -4517,8 +4517,8 @@
       "code": {
         "march-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Vortex: vortex geometry driven by the march motion recipe. */\nexport const OrbuxMarchVortex = defineGeneratedLoader('march-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-vortex': InstanceType<typeof OrbuxMarchVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "march-waveform",
@@ -4579,8 +4579,8 @@
       "code": {
         "march-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** March Waveform: waveform geometry driven by the march motion recipe. */\nexport const OrbuxMarchWaveform = defineGeneratedLoader('march-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-march-waveform': InstanceType<typeof OrbuxMarchWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "morph-blob",
@@ -4754,8 +4754,8 @@
       "code": {
         "orbit-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Beacon: beacon geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitBeacon = defineGeneratedLoader('orbit-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-beacon': InstanceType<typeof OrbuxOrbitBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-beads",
@@ -4815,8 +4815,8 @@
       "code": {
         "orbit-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Beads: beads geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitBeads = defineGeneratedLoader('orbit-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-beads': InstanceType<typeof OrbuxOrbitBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-bloom",
@@ -4876,8 +4876,8 @@
       "code": {
         "orbit-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Bloom: bloom geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitBloom = defineGeneratedLoader('orbit-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-bloom': InstanceType<typeof OrbuxOrbitBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-cascade",
@@ -4937,8 +4937,8 @@
       "code": {
         "orbit-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Cascade: cascade geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitCascade = defineGeneratedLoader('orbit-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-cascade': InstanceType<typeof OrbuxOrbitCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-columns",
@@ -4999,8 +4999,8 @@
       "code": {
         "orbit-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Columns: columns geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitColumns = defineGeneratedLoader('orbit-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-columns': InstanceType<typeof OrbuxOrbitColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "orbit-filament",
@@ -5061,8 +5061,8 @@
       "code": {
         "orbit-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Filament: filament geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitFilament = defineGeneratedLoader('orbit-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-filament': InstanceType<typeof OrbuxOrbitFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-glyph",
@@ -5122,8 +5122,8 @@
       "code": {
         "orbit-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Glyph: glyph geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitGlyph = defineGeneratedLoader('orbit-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-glyph': InstanceType<typeof OrbuxOrbitGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-halo",
@@ -5183,8 +5183,8 @@
       "code": {
         "orbit-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Halo: halo geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitHalo = defineGeneratedLoader('orbit-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-halo': InstanceType<typeof OrbuxOrbitHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7668
+      "bundleBytes": 26847,
+      "gzipBytes": 7660
     },
     {
       "id": "orbit-helix",
@@ -5244,8 +5244,8 @@
       "code": {
         "orbit-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Helix: helix geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitHelix = defineGeneratedLoader('orbit-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-helix': InstanceType<typeof OrbuxOrbitHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7668
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "orbit-matrix",
@@ -5305,8 +5305,8 @@
       "code": {
         "orbit-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Matrix: matrix geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitMatrix = defineGeneratedLoader('orbit-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-matrix': InstanceType<typeof OrbuxOrbitMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-mesh",
@@ -5366,8 +5366,8 @@
       "code": {
         "orbit-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Mesh: mesh geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitMesh = defineGeneratedLoader('orbit-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-mesh': InstanceType<typeof OrbuxOrbitMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-portal",
@@ -5427,8 +5427,8 @@
       "code": {
         "orbit-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Portal: portal geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitPortal = defineGeneratedLoader('orbit-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-portal': InstanceType<typeof OrbuxOrbitPortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "orbit-prism",
@@ -5488,8 +5488,8 @@
       "code": {
         "orbit-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Prism: prism geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitPrism = defineGeneratedLoader('orbit-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-prism': InstanceType<typeof OrbuxOrbitPrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-ring",
@@ -5608,8 +5608,8 @@
       "code": {
         "orbit-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Ripple: ripple geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitRipple = defineGeneratedLoader('orbit-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-ripple': InstanceType<typeof OrbuxOrbitRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-satellite",
@@ -5669,8 +5669,8 @@
       "code": {
         "orbit-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Satellite: satellite geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitSatellite = defineGeneratedLoader('orbit-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-satellite': InstanceType<typeof OrbuxOrbitSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-signal",
@@ -5731,8 +5731,8 @@
       "code": {
         "orbit-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Signal: signal geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitSignal = defineGeneratedLoader('orbit-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-signal': InstanceType<typeof OrbuxOrbitSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-sonar",
@@ -5792,8 +5792,8 @@
       "code": {
         "orbit-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Sonar: sonar geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitSonar = defineGeneratedLoader('orbit-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-sonar': InstanceType<typeof OrbuxOrbitSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "orbit-tracer",
@@ -5853,8 +5853,8 @@
       "code": {
         "orbit-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Tracer: tracer geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitTracer = defineGeneratedLoader('orbit-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-tracer': InstanceType<typeof OrbuxOrbitTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "orbit-vortex",
@@ -5914,8 +5914,8 @@
       "code": {
         "orbit-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Vortex: vortex geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitVortex = defineGeneratedLoader('orbit-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-vortex': InstanceType<typeof OrbuxOrbitVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "orbit-waveform",
@@ -5976,8 +5976,8 @@
       "code": {
         "orbit-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Orbit Waveform: waveform geometry driven by the orbit motion recipe. */\nexport const OrbuxOrbitWaveform = defineGeneratedLoader('orbit-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-orbit-waveform': InstanceType<typeof OrbuxOrbitWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "particle-swarm",
@@ -6211,8 +6211,8 @@
       "code": {
         "pulse-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Beacon: beacon geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseBeacon = defineGeneratedLoader('pulse-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-beacon': InstanceType<typeof OrbuxPulseBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-beads",
@@ -6272,8 +6272,8 @@
       "code": {
         "pulse-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Beads: beads geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseBeads = defineGeneratedLoader('pulse-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-beads': InstanceType<typeof OrbuxPulseBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-bloom",
@@ -6333,8 +6333,8 @@
       "code": {
         "pulse-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Bloom: bloom geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseBloom = defineGeneratedLoader('pulse-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-bloom': InstanceType<typeof OrbuxPulseBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-cascade",
@@ -6394,8 +6394,8 @@
       "code": {
         "pulse-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Cascade: cascade geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseCascade = defineGeneratedLoader('pulse-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-cascade': InstanceType<typeof OrbuxPulseCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-columns",
@@ -6456,8 +6456,8 @@
       "code": {
         "pulse-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Columns: columns geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseColumns = defineGeneratedLoader('pulse-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-columns': InstanceType<typeof OrbuxPulseColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-dots",
@@ -6576,8 +6576,8 @@
       "code": {
         "pulse-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Filament: filament geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseFilament = defineGeneratedLoader('pulse-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-filament': InstanceType<typeof OrbuxPulseFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7670
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-glyph",
@@ -6637,8 +6637,8 @@
       "code": {
         "pulse-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Glyph: glyph geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseGlyph = defineGeneratedLoader('pulse-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-glyph': InstanceType<typeof OrbuxPulseGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-halo",
@@ -6698,8 +6698,8 @@
       "code": {
         "pulse-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Halo: halo geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseHalo = defineGeneratedLoader('pulse-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-halo': InstanceType<typeof OrbuxPulseHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7660
     },
     {
       "id": "pulse-helix",
@@ -6759,8 +6759,8 @@
       "code": {
         "pulse-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Helix: helix geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseHelix = defineGeneratedLoader('pulse-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-helix': InstanceType<typeof OrbuxPulseHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "pulse-matrix",
@@ -6820,8 +6820,8 @@
       "code": {
         "pulse-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Matrix: matrix geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseMatrix = defineGeneratedLoader('pulse-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-matrix': InstanceType<typeof OrbuxPulseMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-mesh",
@@ -6881,8 +6881,8 @@
       "code": {
         "pulse-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Mesh: mesh geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseMesh = defineGeneratedLoader('pulse-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-mesh': InstanceType<typeof OrbuxPulseMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7662
     },
     {
       "id": "pulse-orb",
@@ -7002,8 +7002,8 @@
       "code": {
         "pulse-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Portal: portal geometry driven by the pulse motion recipe. */\nexport const OrbuxPulsePortal = defineGeneratedLoader('pulse-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-portal': InstanceType<typeof OrbuxPulsePortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-prism",
@@ -7063,8 +7063,8 @@
       "code": {
         "pulse-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Prism: prism geometry driven by the pulse motion recipe. */\nexport const OrbuxPulsePrism = defineGeneratedLoader('pulse-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-prism': InstanceType<typeof OrbuxPulsePrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-ripple",
@@ -7124,8 +7124,8 @@
       "code": {
         "pulse-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Ripple: ripple geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseRipple = defineGeneratedLoader('pulse-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-ripple': InstanceType<typeof OrbuxPulseRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-satellite",
@@ -7185,8 +7185,8 @@
       "code": {
         "pulse-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Satellite: satellite geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseSatellite = defineGeneratedLoader('pulse-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-satellite': InstanceType<typeof OrbuxPulseSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-signal",
@@ -7247,8 +7247,8 @@
       "code": {
         "pulse-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Signal: signal geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseSignal = defineGeneratedLoader('pulse-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-signal': InstanceType<typeof OrbuxPulseSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-sonar",
@@ -7308,8 +7308,8 @@
       "code": {
         "pulse-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Sonar: sonar geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseSonar = defineGeneratedLoader('pulse-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-sonar': InstanceType<typeof OrbuxPulseSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-tracer",
@@ -7369,8 +7369,8 @@
       "code": {
         "pulse-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Tracer: tracer geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseTracer = defineGeneratedLoader('pulse-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-tracer': InstanceType<typeof OrbuxPulseTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "pulse-vortex",
@@ -7430,8 +7430,8 @@
       "code": {
         "pulse-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Vortex: vortex geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseVortex = defineGeneratedLoader('pulse-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-vortex': InstanceType<typeof OrbuxPulseVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "pulse-waveform",
@@ -7492,8 +7492,8 @@
       "code": {
         "pulse-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Pulse Waveform: waveform geometry driven by the pulse motion recipe. */\nexport const OrbuxPulseWaveform = defineGeneratedLoader('pulse-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-pulse-waveform': InstanceType<typeof OrbuxPulseWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "radar-ping",
@@ -7670,8 +7670,8 @@
       "code": {
         "scan-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Beacon: beacon geometry driven by the scan motion recipe. */\nexport const OrbuxScanBeacon = defineGeneratedLoader('scan-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-beacon': InstanceType<typeof OrbuxScanBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-beads",
@@ -7731,8 +7731,8 @@
       "code": {
         "scan-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Beads: beads geometry driven by the scan motion recipe. */\nexport const OrbuxScanBeads = defineGeneratedLoader('scan-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-beads': InstanceType<typeof OrbuxScanBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7662
     },
     {
       "id": "scan-bloom",
@@ -7792,8 +7792,8 @@
       "code": {
         "scan-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Bloom: bloom geometry driven by the scan motion recipe. */\nexport const OrbuxScanBloom = defineGeneratedLoader('scan-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-bloom': InstanceType<typeof OrbuxScanBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7662
     },
     {
       "id": "scan-cascade",
@@ -7853,8 +7853,8 @@
       "code": {
         "scan-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Cascade: cascade geometry driven by the scan motion recipe. */\nexport const OrbuxScanCascade = defineGeneratedLoader('scan-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-cascade': InstanceType<typeof OrbuxScanCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-columns",
@@ -7915,8 +7915,8 @@
       "code": {
         "scan-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Columns: columns geometry driven by the scan motion recipe. */\nexport const OrbuxScanColumns = defineGeneratedLoader('scan-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-columns': InstanceType<typeof OrbuxScanColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-filament",
@@ -7977,8 +7977,8 @@
       "code": {
         "scan-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Filament: filament geometry driven by the scan motion recipe. */\nexport const OrbuxScanFilament = defineGeneratedLoader('scan-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-filament': InstanceType<typeof OrbuxScanFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7670
+      "bundleBytes": 26853,
+      "gzipBytes": 7662
     },
     {
       "id": "scan-glyph",
@@ -8038,8 +8038,8 @@
       "code": {
         "scan-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Glyph: glyph geometry driven by the scan motion recipe. */\nexport const OrbuxScanGlyph = defineGeneratedLoader('scan-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-glyph': InstanceType<typeof OrbuxScanGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-halo",
@@ -8099,8 +8099,8 @@
       "code": {
         "scan-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Halo: halo geometry driven by the scan motion recipe. */\nexport const OrbuxScanHalo = defineGeneratedLoader('scan-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-halo': InstanceType<typeof OrbuxScanHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26869,
-      "gzipBytes": 7669
+      "bundleBytes": 26845,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-helix",
@@ -8160,8 +8160,8 @@
       "code": {
         "scan-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Helix: helix geometry driven by the scan motion recipe. */\nexport const OrbuxScanHelix = defineGeneratedLoader('scan-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-helix': InstanceType<typeof OrbuxScanHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7660
     },
     {
       "id": "scan-matrix",
@@ -8221,8 +8221,8 @@
       "code": {
         "scan-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Matrix: matrix geometry driven by the scan motion recipe. */\nexport const OrbuxScanMatrix = defineGeneratedLoader('scan-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-matrix': InstanceType<typeof OrbuxScanMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7662
     },
     {
       "id": "scan-mesh",
@@ -8282,8 +8282,8 @@
       "code": {
         "scan-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Mesh: mesh geometry driven by the scan motion recipe. */\nexport const OrbuxScanMesh = defineGeneratedLoader('scan-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-mesh': InstanceType<typeof OrbuxScanMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26869,
-      "gzipBytes": 7670
+      "bundleBytes": 26845,
+      "gzipBytes": 7662
     },
     {
       "id": "scan-portal",
@@ -8343,8 +8343,8 @@
       "code": {
         "scan-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Portal: portal geometry driven by the scan motion recipe. */\nexport const OrbuxScanPortal = defineGeneratedLoader('scan-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-portal': InstanceType<typeof OrbuxScanPortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-prism",
@@ -8404,8 +8404,8 @@
       "code": {
         "scan-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Prism: prism geometry driven by the scan motion recipe. */\nexport const OrbuxScanPrism = defineGeneratedLoader('scan-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-prism': InstanceType<typeof OrbuxScanPrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7670
+      "bundleBytes": 26847,
+      "gzipBytes": 7662
     },
     {
       "id": "scan-ripple",
@@ -8465,8 +8465,8 @@
       "code": {
         "scan-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Ripple: ripple geometry driven by the scan motion recipe. */\nexport const OrbuxScanRipple = defineGeneratedLoader('scan-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-ripple': InstanceType<typeof OrbuxScanRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-satellite",
@@ -8526,8 +8526,8 @@
       "code": {
         "scan-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Satellite: satellite geometry driven by the scan motion recipe. */\nexport const OrbuxScanSatellite = defineGeneratedLoader('scan-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-satellite': InstanceType<typeof OrbuxScanSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-signal",
@@ -8588,8 +8588,8 @@
       "code": {
         "scan-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Signal: signal geometry driven by the scan motion recipe. */\nexport const OrbuxScanSignal = defineGeneratedLoader('scan-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-signal': InstanceType<typeof OrbuxScanSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-sonar",
@@ -8649,8 +8649,8 @@
       "code": {
         "scan-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Sonar: sonar geometry driven by the scan motion recipe. */\nexport const OrbuxScanSonar = defineGeneratedLoader('scan-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-sonar': InstanceType<typeof OrbuxScanSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-tracer",
@@ -8710,8 +8710,8 @@
       "code": {
         "scan-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Tracer: tracer geometry driven by the scan motion recipe. */\nexport const OrbuxScanTracer = defineGeneratedLoader('scan-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-tracer': InstanceType<typeof OrbuxScanTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "scan-vortex",
@@ -8771,8 +8771,8 @@
       "code": {
         "scan-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Vortex: vortex geometry driven by the scan motion recipe. */\nexport const OrbuxScanVortex = defineGeneratedLoader('scan-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-vortex': InstanceType<typeof OrbuxScanVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "scan-waveform",
@@ -8833,8 +8833,8 @@
       "code": {
         "scan-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Scan Waveform: waveform geometry driven by the scan motion recipe. */\nexport const OrbuxScanWaveform = defineGeneratedLoader('scan-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-scan-waveform': InstanceType<typeof OrbuxScanWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "shimmer-lines",
@@ -8951,8 +8951,8 @@
       "code": {
         "shuffle-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Beacon: beacon geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleBeacon = defineGeneratedLoader('shuffle-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-beacon': InstanceType<typeof OrbuxShuffleBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-beads",
@@ -9012,8 +9012,8 @@
       "code": {
         "shuffle-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Beads: beads geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleBeads = defineGeneratedLoader('shuffle-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-beads': InstanceType<typeof OrbuxShuffleBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-bloom",
@@ -9073,8 +9073,8 @@
       "code": {
         "shuffle-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Bloom: bloom geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleBloom = defineGeneratedLoader('shuffle-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-bloom': InstanceType<typeof OrbuxShuffleBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-cascade",
@@ -9134,8 +9134,8 @@
       "code": {
         "shuffle-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Cascade: cascade geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleCascade = defineGeneratedLoader('shuffle-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-cascade': InstanceType<typeof OrbuxShuffleCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-columns",
@@ -9196,8 +9196,8 @@
       "code": {
         "shuffle-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Columns: columns geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleColumns = defineGeneratedLoader('shuffle-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-columns': InstanceType<typeof OrbuxShuffleColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7660
     },
     {
       "id": "shuffle-filament",
@@ -9258,8 +9258,8 @@
       "code": {
         "shuffle-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Filament: filament geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleFilament = defineGeneratedLoader('shuffle-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-filament': InstanceType<typeof OrbuxShuffleFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26883,
-      "gzipBytes": 7669
+      "bundleBytes": 26859,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-glyph",
@@ -9319,8 +9319,8 @@
       "code": {
         "shuffle-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Glyph: glyph geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleGlyph = defineGeneratedLoader('shuffle-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-glyph': InstanceType<typeof OrbuxShuffleGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-halo",
@@ -9380,8 +9380,8 @@
       "code": {
         "shuffle-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Halo: halo geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleHalo = defineGeneratedLoader('shuffle-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-halo': InstanceType<typeof OrbuxShuffleHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "shuffle-helix",
@@ -9441,8 +9441,8 @@
       "code": {
         "shuffle-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Helix: helix geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleHelix = defineGeneratedLoader('shuffle-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-helix': InstanceType<typeof OrbuxShuffleHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "shuffle-matrix",
@@ -9502,8 +9502,8 @@
       "code": {
         "shuffle-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Matrix: matrix geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleMatrix = defineGeneratedLoader('shuffle-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-matrix': InstanceType<typeof OrbuxShuffleMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-mesh",
@@ -9563,8 +9563,8 @@
       "code": {
         "shuffle-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Mesh: mesh geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleMesh = defineGeneratedLoader('shuffle-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-mesh': InstanceType<typeof OrbuxShuffleMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-portal",
@@ -9624,8 +9624,8 @@
       "code": {
         "shuffle-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Portal: portal geometry driven by the shuffle motion recipe. */\nexport const OrbuxShufflePortal = defineGeneratedLoader('shuffle-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-portal': InstanceType<typeof OrbuxShufflePortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "shuffle-prism",
@@ -9685,8 +9685,8 @@
       "code": {
         "shuffle-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Prism: prism geometry driven by the shuffle motion recipe. */\nexport const OrbuxShufflePrism = defineGeneratedLoader('shuffle-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-prism': InstanceType<typeof OrbuxShufflePrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-ripple",
@@ -9746,8 +9746,8 @@
       "code": {
         "shuffle-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Ripple: ripple geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleRipple = defineGeneratedLoader('shuffle-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-ripple': InstanceType<typeof OrbuxShuffleRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-satellite",
@@ -9807,8 +9807,8 @@
       "code": {
         "shuffle-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Satellite: satellite geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleSatellite = defineGeneratedLoader('shuffle-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-satellite': InstanceType<typeof OrbuxShuffleSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26885,
-      "gzipBytes": 7669
+      "bundleBytes": 26861,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-signal",
@@ -9869,8 +9869,8 @@
       "code": {
         "shuffle-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Signal: signal geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleSignal = defineGeneratedLoader('shuffle-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-signal': InstanceType<typeof OrbuxShuffleSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-sonar",
@@ -9930,8 +9930,8 @@
       "code": {
         "shuffle-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Sonar: sonar geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleSonar = defineGeneratedLoader('shuffle-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-sonar': InstanceType<typeof OrbuxShuffleSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "shuffle-tracer",
@@ -9991,8 +9991,8 @@
       "code": {
         "shuffle-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Tracer: tracer geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleTracer = defineGeneratedLoader('shuffle-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-tracer': InstanceType<typeof OrbuxShuffleTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "shuffle-vortex",
@@ -10052,8 +10052,8 @@
       "code": {
         "shuffle-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Vortex: vortex geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleVortex = defineGeneratedLoader('shuffle-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-vortex': InstanceType<typeof OrbuxShuffleVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "shuffle-waveform",
@@ -10114,8 +10114,8 @@
       "code": {
         "shuffle-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Shuffle Waveform: waveform geometry driven by the shuffle motion recipe. */\nexport const OrbuxShuffleWaveform = defineGeneratedLoader('shuffle-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-shuffle-waveform': InstanceType<typeof OrbuxShuffleWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26883,
-      "gzipBytes": 7668
+      "bundleBytes": 26859,
+      "gzipBytes": 7660
     },
     {
       "id": "skeleton-stack",
@@ -10293,12 +10293,12 @@
       "license": "MIT",
       "version": "0.1.0",
       "sourceDir": "packages/loaders/src/spectral-smoke",
-      "sizeBytes": 8129,
+      "sizeBytes": 8117,
       "code": {
-        "spectral-smoke.ts": "import { OrbuxElement } from '@vikast908/core';\n\n/**\n * Spectral Smoke: soft rising wisps only — no rings or spinner ornaments.\n * Layered translucent plumes that billow and drift upward.\n */\nconst STYLES = /* css */ `\n:host {\n  --_tone: var(--orbux-color, #94a3b8);\n  --_tone-2: var(--orbux-color-2, #c4b5fd);\n  --_dur: 3.2s;\n  --_ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --_ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n}\n\n.smoke {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n  overflow: hidden;\n}\n\n/* Soft source haze at the bottom — not a hard shape */\n.source {\n  position: absolute;\n  inset-inline: 18%;\n  inset-block-end: 0;\n  block-size: 22%;\n  border-radius: 50%;\n  background: radial-gradient(\n    ellipse at 50% 80%,\n    color-mix(in srgb, var(--_tone) 58%, transparent) 0%,\n    color-mix(in srgb, var(--_tone-2) 28%, transparent) 48%,\n    transparent 72%\n  );\n  filter: blur(2.4px);\n  opacity: 0.8;\n  animation: orbux-smoke-source calc(2.4s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n}\n\n/* Elongated soft plumes — smoke columns, never circular loaders */\n.wisp {\n  position: absolute;\n  inset-inline-start: var(--_x);\n  inset-block-end: -8%;\n  inline-size: var(--_w);\n  block-size: var(--_h);\n  border-radius: 60% 40% 55% 45% / 35% 45% 55% 65%;\n  background: radial-gradient(\n    ellipse 70% 55% at 50% 70%,\n    color-mix(in srgb, var(--_tone) 72%, var(--_tone-2)) 0%,\n    color-mix(in srgb, var(--_tone-2) 55%, var(--_tone)) 28%,\n    color-mix(in srgb, var(--_tone) 38%, transparent) 58%,\n    transparent 80%\n  );\n  filter: blur(var(--_blur, 1.6px));\n  opacity: 0;\n  transform-origin: 50% 100%;\n  animation: orbux-smoke-rise calc((var(--_dur) + var(--_i) * 0.22s) * var(--orbux-speed-scale))\n    var(--_ease-out) infinite;\n  /* spread starts evenly across the cycle so the column never empties out */\n  animation-delay: calc((var(--_dur) + var(--_i) * 0.22s) * var(--_i) / -6 * var(--orbux-speed-scale));\n  /* linear rise keeps wisps attached to the source instead of racing away\n     and hovering faded at the top */\n  animation-timing-function: linear;\n  will-change: transform, opacity;\n}\n\n/* Soft side drift layers for depth */\n.wisp.is-soft {\n  filter: blur(2.4px);\n  opacity: 0;\n}\n\n@keyframes orbux-smoke-rise {\n  0% {\n    transform: translate3d(0, 8%, 0) scale(0.55, 0.7) rotate(var(--_rot-start, -4deg));\n    opacity: 0;\n  }\n  14% {\n    opacity: var(--_peak, 0.55);\n  }\n  60% {\n    opacity: calc(var(--_peak, 0.55) * 0.8);\n  }\n  100% {\n    transform: translate3d(var(--_drift), -78%, 0) scale(1.18, 1.3) rotate(var(--_rot-end, 8deg));\n    opacity: 0;\n  }\n}\n\n@keyframes orbux-smoke-source {\n  0%, 100% { transform: scaleX(0.92); opacity: 0.55; }\n  50% { transform: scaleX(1.08); opacity: 0.85; }\n}\n\n@keyframes orbux-smoke-done {\n  0% { transform: scale(1); opacity: 1; }\n  50% { transform: scale(1.04); opacity: 0.9; }\n  100% { transform: scale(1); opacity: 1; }\n}\n\n@keyframes orbux-smoke-error {\n  0%, 100% { transform: translateX(0); }\n  30% { transform: translateX(-2.5%); }\n  60% { transform: translateX(2.5%); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"]) { --_dur: 3.2s; }\n:host([data-state=\"streaming\"]) { --_dur: 1.7s; }\n:host([data-state=\"streaming\"]) .wisp { --_peak: 0.92; }\n:host([data-state=\"streaming\"]) .source { opacity: 0.95; }\n\n:host([data-state=\"tool-calling\"]) { --_dur: 2.2s; }\n:host([data-state=\"tool-calling\"]) .wisp {\n  animation-timing-function: var(--_ease-in-out);\n}\n:host([data-state=\"tool-calling\"]) .source {\n  filter: blur(2px);\n  opacity: 0.9;\n}\n\n:host([data-state=\"idle\"]) .wisp,\n:host([data-state=\"idle\"]) .source { animation: none; }\n:host([data-state=\"idle\"]) .smoke { opacity: 0.42; }\n:host([data-state=\"idle\"]) .wisp {\n  opacity: 0.18;\n  transform: translate3d(0, -28%, 0) scale(0.85, 0.9);\n}\n:host([data-state=\"idle\"]) .source {\n  opacity: 0.3;\n  transform: scaleX(0.9);\n}\n\n:host([data-state=\"waiting\"]) .wisp,\n:host([data-state=\"waiting\"]) .source { animation: none; }\n:host([data-state=\"waiting\"]) .smoke { opacity: 0.78; }\n:host([data-state=\"waiting\"]) .wisp {\n  opacity: 0.32;\n  transform: translate3d(0, -42%, 0) scale(0.92, 1);\n}\n:host([data-state=\"waiting\"]) .wisp:nth-of-type(odd) { opacity: 0.2; }\n:host([data-state=\"waiting\"]) .source { opacity: 0.5; }\n\n:host([data-state=\"done\"]) {\n  --_tone: var(--orbux-color-success, #22c55e);\n  --_tone-2: #bbf7d0;\n}\n:host([data-state=\"error\"]) {\n  --_tone: var(--orbux-color-error, #ef4444);\n  --_tone-2: #fecaca;\n}\n:host([data-state=\"done\"]) .wisp,\n:host([data-state=\"error\"]) .wisp,\n:host([data-state=\"done\"]) .source,\n:host([data-state=\"error\"]) .source { animation: none; }\n:host([data-state=\"done\"]) .wisp,\n:host([data-state=\"error\"]) .wisp {\n  opacity: 0.35;\n  transform: translate3d(0, -50%, 0) scale(1, 1.1);\n}\n:host([data-state=\"done\"]) .smoke { animation: orbux-smoke-done 220ms var(--_ease-out) 1; }\n:host([data-state=\"error\"]) .smoke { animation: orbux-smoke-error 200ms var(--_ease-out) 1; }\n:host([data-settled=\"true\"]) .smoke { animation: none; }\n\n:host([data-paused=\"true\"]) .wisp,\n:host([data-paused=\"true\"]) .source { animation-play-state: paused; }\n\n:host([data-reduced-motion=\"true\"]) .wisp,\n:host([data-reduced-motion=\"true\"]) .source { animation: none !important; }\n:host([data-reduced-motion=\"true\"]) .wisp {\n  opacity: 0.28;\n  transform: translate3d(0, calc(var(--_i) * -9% - 20%), 0) scale(0.9, 1);\n}\n:host([data-reduced-motion=\"true\"]) .source { opacity: 0.45; }\n:host([data-reduced-motion=\"true\"][data-state=\"streaming\"]) .wisp { opacity: 0.42; }\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .wisp { opacity: 0.22; }\n:host([data-reduced-motion=\"true\"][data-state=\"idle\"]) .smoke { opacity: 0.4; }\n`;\n\nexport class OrbuxSpectralSmoke extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const smoke = document.createElement('div');\n    smoke.className = 'smoke';\n    smoke.setAttribute('part', 'smoke');\n\n    // Tall soft columns at staggered positions — pure smoke, no rings.\n    const wisps = [\n      {\n        i: 0,\n        x: '28%',\n        w: '34%',\n        h: '78%',\n        drift: '10%',\n        rotS: '-6deg',\n        rotE: '10deg',\n        peak: '0.78',\n        blur: '1.7px',\n      },\n      {\n        i: 1,\n        x: '42%',\n        w: '28%',\n        h: '72%',\n        drift: '-14%',\n        rotS: '4deg',\n        rotE: '-8deg',\n        peak: '0.7',\n        blur: '1.4px',\n        soft: true,\n      },\n      {\n        i: 2,\n        x: '18%',\n        w: '30%',\n        h: '68%',\n        drift: '18%',\n        rotS: '-3deg',\n        rotE: '12deg',\n        peak: '0.62',\n        blur: '2px',\n      },\n      {\n        i: 3,\n        x: '48%',\n        w: '26%',\n        h: '74%',\n        drift: '-8%',\n        rotS: '5deg',\n        rotE: '-6deg',\n        peak: '0.68',\n        blur: '1.5px',\n      },\n      {\n        i: 4,\n        x: '34%',\n        w: '36%',\n        h: '64%',\n        drift: '6%',\n        rotS: '-8deg',\n        rotE: '5deg',\n        peak: '0.55',\n        blur: '2.3px',\n        soft: true,\n      },\n      {\n        i: 5,\n        x: '22%',\n        w: '24%',\n        h: '70%',\n        drift: '16%',\n        rotS: '2deg',\n        rotE: '-10deg',\n        peak: '0.6',\n        blur: '1.8px',\n      },\n    ];\n\n    smoke.innerHTML =\n      '<span class=\"source\" part=\"source\"></span>' +\n      wisps\n        .map((w) => {\n          const soft = w.soft ? ' is-soft' : '';\n          return (\n            `<i class=\"wisp${soft}\" part=\"wisp\" style=\"` +\n            `--_i:${w.i};--_x:${w.x};--_w:${w.w};--_h:${w.h};` +\n            `--_drift:${w.drift};--_rot-start:${w.rotS};--_rot-end:${w.rotE};` +\n            `--_peak:${w.peak};--_blur:${w.blur}` +\n            `\"></i>`\n          );\n        })\n        .join('');\n\n    this.root.append(style, smoke);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-spectral-smoke')) {\n  customElements.define('orbux-spectral-smoke', OrbuxSpectralSmoke);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spectral-smoke': OrbuxSpectralSmoke;\n  }\n}\n"
+        "spectral-smoke.ts": "import { OrbuxElement } from '@vikast908/core';\n\n/**\n * Spectral Smoke: soft rising wisps only, no rings or spinner ornaments.\n * Layered translucent plumes that billow and drift upward.\n */\nconst STYLES = /* css */ `\n:host {\n  --_tone: var(--orbux-color, #94a3b8);\n  --_tone-2: var(--orbux-color-2, #c4b5fd);\n  --_dur: 3.2s;\n  --_ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --_ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n}\n\n.smoke {\n  position: relative;\n  inline-size: 100%;\n  block-size: 100%;\n  overflow: hidden;\n}\n\n/* Soft source haze at the bottom, not a hard shape */\n.source {\n  position: absolute;\n  inset-inline: 18%;\n  inset-block-end: 0;\n  block-size: 22%;\n  border-radius: 50%;\n  background: radial-gradient(\n    ellipse at 50% 80%,\n    color-mix(in srgb, var(--_tone) 58%, transparent) 0%,\n    color-mix(in srgb, var(--_tone-2) 28%, transparent) 48%,\n    transparent 72%\n  );\n  filter: blur(2.4px);\n  opacity: 0.8;\n  animation: orbux-smoke-source calc(2.4s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;\n}\n\n/* Elongated soft plumes, smoke columns, never circular loaders */\n.wisp {\n  position: absolute;\n  inset-inline-start: var(--_x);\n  inset-block-end: -8%;\n  inline-size: var(--_w);\n  block-size: var(--_h);\n  border-radius: 60% 40% 55% 45% / 35% 45% 55% 65%;\n  background: radial-gradient(\n    ellipse 70% 55% at 50% 70%,\n    color-mix(in srgb, var(--_tone) 72%, var(--_tone-2)) 0%,\n    color-mix(in srgb, var(--_tone-2) 55%, var(--_tone)) 28%,\n    color-mix(in srgb, var(--_tone) 38%, transparent) 58%,\n    transparent 80%\n  );\n  filter: blur(var(--_blur, 1.6px));\n  opacity: 0;\n  transform-origin: 50% 100%;\n  animation: orbux-smoke-rise calc((var(--_dur) + var(--_i) * 0.22s) * var(--orbux-speed-scale))\n    var(--_ease-out) infinite;\n  /* spread starts evenly across the cycle so the column never empties out */\n  animation-delay: calc((var(--_dur) + var(--_i) * 0.22s) * var(--_i) / -6 * var(--orbux-speed-scale));\n  /* linear rise keeps wisps attached to the source instead of racing away\n     and hovering faded at the top */\n  animation-timing-function: linear;\n  will-change: transform, opacity;\n}\n\n/* Soft side drift layers for depth */\n.wisp.is-soft {\n  filter: blur(2.4px);\n  opacity: 0;\n}\n\n@keyframes orbux-smoke-rise {\n  0% {\n    transform: translate3d(0, 8%, 0) scale(0.55, 0.7) rotate(var(--_rot-start, -4deg));\n    opacity: 0;\n  }\n  14% {\n    opacity: var(--_peak, 0.55);\n  }\n  60% {\n    opacity: calc(var(--_peak, 0.55) * 0.8);\n  }\n  100% {\n    transform: translate3d(var(--_drift), -78%, 0) scale(1.18, 1.3) rotate(var(--_rot-end, 8deg));\n    opacity: 0;\n  }\n}\n\n@keyframes orbux-smoke-source {\n  0%, 100% { transform: scaleX(0.92); opacity: 0.55; }\n  50% { transform: scaleX(1.08); opacity: 0.85; }\n}\n\n@keyframes orbux-smoke-done {\n  0% { transform: scale(1); opacity: 1; }\n  50% { transform: scale(1.04); opacity: 0.9; }\n  100% { transform: scale(1); opacity: 1; }\n}\n\n@keyframes orbux-smoke-error {\n  0%, 100% { transform: translateX(0); }\n  30% { transform: translateX(-2.5%); }\n  60% { transform: translateX(2.5%); }\n}\n\n/* ---- states ---- */\n:host([data-state=\"thinking\"]) { --_dur: 3.2s; }\n:host([data-state=\"streaming\"]) { --_dur: 1.7s; }\n:host([data-state=\"streaming\"]) .wisp { --_peak: 0.92; }\n:host([data-state=\"streaming\"]) .source { opacity: 0.95; }\n\n:host([data-state=\"tool-calling\"]) { --_dur: 2.2s; }\n:host([data-state=\"tool-calling\"]) .wisp {\n  animation-timing-function: var(--_ease-in-out);\n}\n:host([data-state=\"tool-calling\"]) .source {\n  filter: blur(2px);\n  opacity: 0.9;\n}\n\n:host([data-state=\"idle\"]) .wisp,\n:host([data-state=\"idle\"]) .source { animation: none; }\n:host([data-state=\"idle\"]) .smoke { opacity: 0.42; }\n:host([data-state=\"idle\"]) .wisp {\n  opacity: 0.18;\n  transform: translate3d(0, -28%, 0) scale(0.85, 0.9);\n}\n:host([data-state=\"idle\"]) .source {\n  opacity: 0.3;\n  transform: scaleX(0.9);\n}\n\n:host([data-state=\"waiting\"]) .wisp,\n:host([data-state=\"waiting\"]) .source { animation: none; }\n:host([data-state=\"waiting\"]) .smoke { opacity: 0.78; }\n:host([data-state=\"waiting\"]) .wisp {\n  opacity: 0.32;\n  transform: translate3d(0, -42%, 0) scale(0.92, 1);\n}\n:host([data-state=\"waiting\"]) .wisp:nth-of-type(odd) { opacity: 0.2; }\n:host([data-state=\"waiting\"]) .source { opacity: 0.5; }\n\n:host([data-state=\"done\"]) {\n  --_tone: var(--orbux-color-success, #22c55e);\n  --_tone-2: #bbf7d0;\n}\n:host([data-state=\"error\"]) {\n  --_tone: var(--orbux-color-error, #ef4444);\n  --_tone-2: #fecaca;\n}\n:host([data-state=\"done\"]) .wisp,\n:host([data-state=\"error\"]) .wisp,\n:host([data-state=\"done\"]) .source,\n:host([data-state=\"error\"]) .source { animation: none; }\n:host([data-state=\"done\"]) .wisp,\n:host([data-state=\"error\"]) .wisp {\n  opacity: 0.35;\n  transform: translate3d(0, -50%, 0) scale(1, 1.1);\n}\n:host([data-state=\"done\"]) .smoke { animation: orbux-smoke-done 220ms var(--_ease-out) 1; }\n:host([data-state=\"error\"]) .smoke { animation: orbux-smoke-error 200ms var(--_ease-out) 1; }\n:host([data-settled=\"true\"]) .smoke { animation: none; }\n\n:host([data-paused=\"true\"]) .wisp,\n:host([data-paused=\"true\"]) .source { animation-play-state: paused; }\n\n:host([data-reduced-motion=\"true\"]) .wisp,\n:host([data-reduced-motion=\"true\"]) .source { animation: none !important; }\n:host([data-reduced-motion=\"true\"]) .wisp {\n  opacity: 0.28;\n  transform: translate3d(0, calc(var(--_i) * -9% - 20%), 0) scale(0.9, 1);\n}\n:host([data-reduced-motion=\"true\"]) .source { opacity: 0.45; }\n:host([data-reduced-motion=\"true\"][data-state=\"streaming\"]) .wisp { opacity: 0.42; }\n:host([data-reduced-motion=\"true\"][data-state=\"waiting\"]) .wisp { opacity: 0.22; }\n:host([data-reduced-motion=\"true\"][data-state=\"idle\"]) .smoke { opacity: 0.4; }\n`;\n\nexport class OrbuxSpectralSmoke extends OrbuxElement {\n  protected build(): void {\n    const style = document.createElement('style');\n    style.textContent = STYLES;\n    const smoke = document.createElement('div');\n    smoke.className = 'smoke';\n    smoke.setAttribute('part', 'smoke');\n\n    // Tall soft columns at staggered positions, pure smoke, no rings.\n    const wisps = [\n      {\n        i: 0,\n        x: '28%',\n        w: '34%',\n        h: '78%',\n        drift: '10%',\n        rotS: '-6deg',\n        rotE: '10deg',\n        peak: '0.78',\n        blur: '1.7px',\n      },\n      {\n        i: 1,\n        x: '42%',\n        w: '28%',\n        h: '72%',\n        drift: '-14%',\n        rotS: '4deg',\n        rotE: '-8deg',\n        peak: '0.7',\n        blur: '1.4px',\n        soft: true,\n      },\n      {\n        i: 2,\n        x: '18%',\n        w: '30%',\n        h: '68%',\n        drift: '18%',\n        rotS: '-3deg',\n        rotE: '12deg',\n        peak: '0.62',\n        blur: '2px',\n      },\n      {\n        i: 3,\n        x: '48%',\n        w: '26%',\n        h: '74%',\n        drift: '-8%',\n        rotS: '5deg',\n        rotE: '-6deg',\n        peak: '0.68',\n        blur: '1.5px',\n      },\n      {\n        i: 4,\n        x: '34%',\n        w: '36%',\n        h: '64%',\n        drift: '6%',\n        rotS: '-8deg',\n        rotE: '5deg',\n        peak: '0.55',\n        blur: '2.3px',\n        soft: true,\n      },\n      {\n        i: 5,\n        x: '22%',\n        w: '24%',\n        h: '70%',\n        drift: '16%',\n        rotS: '2deg',\n        rotE: '-10deg',\n        peak: '0.6',\n        blur: '1.8px',\n      },\n    ];\n\n    smoke.innerHTML =\n      '<span class=\"source\" part=\"source\"></span>' +\n      wisps\n        .map((w) => {\n          const soft = w.soft ? ' is-soft' : '';\n          return (\n            `<i class=\"wisp${soft}\" part=\"wisp\" style=\"` +\n            `--_i:${w.i};--_x:${w.x};--_w:${w.w};--_h:${w.h};` +\n            `--_drift:${w.drift};--_rot-start:${w.rotS};--_rot-end:${w.rotE};` +\n            `--_peak:${w.peak};--_blur:${w.blur}` +\n            `\"></i>`\n          );\n        })\n        .join('');\n\n    this.root.append(style, smoke);\n  }\n}\n\nif (typeof customElements !== 'undefined' && !customElements.get('orbux-spectral-smoke')) {\n  customElements.define('orbux-spectral-smoke', OrbuxSpectralSmoke);\n}\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spectral-smoke': OrbuxSpectralSmoke;\n  }\n}\n"
       },
-      "bundleBytes": 16928,
-      "gzipBytes": 5397
+      "bundleBytes": 16916,
+      "gzipBytes": 5390
     },
     {
       "id": "spiral-beacon",
@@ -10359,8 +10359,8 @@
       "code": {
         "spiral-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Beacon: beacon geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralBeacon = defineGeneratedLoader('spiral-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-beacon': InstanceType<typeof OrbuxSpiralBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-beads",
@@ -10420,8 +10420,8 @@
       "code": {
         "spiral-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Beads: beads geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralBeads = defineGeneratedLoader('spiral-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-beads': InstanceType<typeof OrbuxSpiralBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "spiral-bloom",
@@ -10481,8 +10481,8 @@
       "code": {
         "spiral-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Bloom: bloom geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralBloom = defineGeneratedLoader('spiral-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-bloom': InstanceType<typeof OrbuxSpiralBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "spiral-cascade",
@@ -10542,8 +10542,8 @@
       "code": {
         "spiral-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Cascade: cascade geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralCascade = defineGeneratedLoader('spiral-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-cascade': InstanceType<typeof OrbuxSpiralCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-columns",
@@ -10604,8 +10604,8 @@
       "code": {
         "spiral-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Columns: columns geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralColumns = defineGeneratedLoader('spiral-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-columns': InstanceType<typeof OrbuxSpiralColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-filament",
@@ -10666,8 +10666,8 @@
       "code": {
         "spiral-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Filament: filament geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralFilament = defineGeneratedLoader('spiral-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-filament': InstanceType<typeof OrbuxSpiralFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7661
     },
     {
       "id": "spiral-glyph",
@@ -10727,8 +10727,8 @@
       "code": {
         "spiral-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Glyph: glyph geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralGlyph = defineGeneratedLoader('spiral-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-glyph': InstanceType<typeof OrbuxSpiralGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "spiral-halo",
@@ -10788,8 +10788,8 @@
       "code": {
         "spiral-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Halo: halo geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralHalo = defineGeneratedLoader('spiral-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-halo': InstanceType<typeof OrbuxSpiralHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7668
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-helix",
@@ -10849,8 +10849,8 @@
       "code": {
         "spiral-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Helix: helix geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralHelix = defineGeneratedLoader('spiral-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-helix': InstanceType<typeof OrbuxSpiralHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-matrix",
@@ -10910,8 +10910,8 @@
       "code": {
         "spiral-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Matrix: matrix geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralMatrix = defineGeneratedLoader('spiral-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-matrix': InstanceType<typeof OrbuxSpiralMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "spiral-mesh",
@@ -10971,8 +10971,8 @@
       "code": {
         "spiral-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Mesh: mesh geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralMesh = defineGeneratedLoader('spiral-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-mesh': InstanceType<typeof OrbuxSpiralMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "spiral-portal",
@@ -11032,8 +11032,8 @@
       "code": {
         "spiral-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Portal: portal geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralPortal = defineGeneratedLoader('spiral-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-portal': InstanceType<typeof OrbuxSpiralPortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-prism",
@@ -11093,8 +11093,8 @@
       "code": {
         "spiral-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Prism: prism geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralPrism = defineGeneratedLoader('spiral-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-prism': InstanceType<typeof OrbuxSpiralPrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "spiral-ripple",
@@ -11154,8 +11154,8 @@
       "code": {
         "spiral-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Ripple: ripple geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralRipple = defineGeneratedLoader('spiral-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-ripple': InstanceType<typeof OrbuxSpiralRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-satellite",
@@ -11215,8 +11215,8 @@
       "code": {
         "spiral-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Satellite: satellite geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralSatellite = defineGeneratedLoader('spiral-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-satellite': InstanceType<typeof OrbuxSpiralSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26883,
-      "gzipBytes": 7668
+      "bundleBytes": 26859,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-signal",
@@ -11277,8 +11277,8 @@
       "code": {
         "spiral-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Signal: signal geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralSignal = defineGeneratedLoader('spiral-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-signal': InstanceType<typeof OrbuxSpiralSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-sonar",
@@ -11338,8 +11338,8 @@
       "code": {
         "spiral-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Sonar: sonar geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralSonar = defineGeneratedLoader('spiral-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-sonar': InstanceType<typeof OrbuxSpiralSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-tracer",
@@ -11399,8 +11399,8 @@
       "code": {
         "spiral-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Tracer: tracer geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralTracer = defineGeneratedLoader('spiral-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-tracer': InstanceType<typeof OrbuxSpiralTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "spiral-vortex",
@@ -11460,8 +11460,8 @@
       "code": {
         "spiral-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Vortex: vortex geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralVortex = defineGeneratedLoader('spiral-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-vortex': InstanceType<typeof OrbuxSpiralVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7659
     },
     {
       "id": "spiral-waveform",
@@ -11522,8 +11522,8 @@
       "code": {
         "spiral-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Spiral Waveform: waveform geometry driven by the spiral motion recipe. */\nexport const OrbuxSpiralWaveform = defineGeneratedLoader('spiral-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-spiral-waveform': InstanceType<typeof OrbuxSpiralWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7668
+      "bundleBytes": 26857,
+      "gzipBytes": 7659
     },
     {
       "id": "storm-sigil",
@@ -11647,8 +11647,8 @@
       "code": {
         "switch-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Beacon: beacon geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchBeacon = defineGeneratedLoader('switch-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-beacon': InstanceType<typeof OrbuxSwitchBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-beads",
@@ -11708,8 +11708,8 @@
       "code": {
         "switch-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Beads: beads geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchBeads = defineGeneratedLoader('switch-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-beads': InstanceType<typeof OrbuxSwitchBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-bloom",
@@ -11769,8 +11769,8 @@
       "code": {
         "switch-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Bloom: bloom geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchBloom = defineGeneratedLoader('switch-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-bloom': InstanceType<typeof OrbuxSwitchBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-cascade",
@@ -11830,8 +11830,8 @@
       "code": {
         "switch-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Cascade: cascade geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchCascade = defineGeneratedLoader('switch-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-cascade': InstanceType<typeof OrbuxSwitchCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-columns",
@@ -11892,8 +11892,8 @@
       "code": {
         "switch-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Columns: columns geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchColumns = defineGeneratedLoader('switch-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-columns': InstanceType<typeof OrbuxSwitchColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7669
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "switch-filament",
@@ -11954,8 +11954,8 @@
       "code": {
         "switch-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Filament: filament geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchFilament = defineGeneratedLoader('switch-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-filament': InstanceType<typeof OrbuxSwitchFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7669
+      "bundleBytes": 26857,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-glyph",
@@ -12015,8 +12015,8 @@
       "code": {
         "switch-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Glyph: glyph geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchGlyph = defineGeneratedLoader('switch-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-glyph': InstanceType<typeof OrbuxSwitchGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-halo",
@@ -12076,8 +12076,8 @@
       "code": {
         "switch-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Halo: halo geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchHalo = defineGeneratedLoader('switch-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-halo': InstanceType<typeof OrbuxSwitchHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "switch-helix",
@@ -12137,8 +12137,8 @@
       "code": {
         "switch-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Helix: helix geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchHelix = defineGeneratedLoader('switch-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-helix': InstanceType<typeof OrbuxSwitchHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "switch-matrix",
@@ -12198,8 +12198,8 @@
       "code": {
         "switch-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Matrix: matrix geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchMatrix = defineGeneratedLoader('switch-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-matrix': InstanceType<typeof OrbuxSwitchMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-mesh",
@@ -12259,8 +12259,8 @@
       "code": {
         "switch-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Mesh: mesh geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchMesh = defineGeneratedLoader('switch-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-mesh': InstanceType<typeof OrbuxSwitchMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-portal",
@@ -12320,8 +12320,8 @@
       "code": {
         "switch-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Portal: portal geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchPortal = defineGeneratedLoader('switch-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-portal': InstanceType<typeof OrbuxSwitchPortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "switch-prism",
@@ -12381,8 +12381,8 @@
       "code": {
         "switch-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Prism: prism geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchPrism = defineGeneratedLoader('switch-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-prism': InstanceType<typeof OrbuxSwitchPrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-ripple",
@@ -12442,8 +12442,8 @@
       "code": {
         "switch-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Ripple: ripple geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchRipple = defineGeneratedLoader('switch-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-ripple': InstanceType<typeof OrbuxSwitchRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-satellite",
@@ -12503,8 +12503,8 @@
       "code": {
         "switch-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Satellite: satellite geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchSatellite = defineGeneratedLoader('switch-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-satellite': InstanceType<typeof OrbuxSwitchSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26883,
-      "gzipBytes": 7669
+      "bundleBytes": 26859,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-signal",
@@ -12565,8 +12565,8 @@
       "code": {
         "switch-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Signal: signal geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchSignal = defineGeneratedLoader('switch-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-signal': InstanceType<typeof OrbuxSwitchSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-sonar",
@@ -12626,8 +12626,8 @@
       "code": {
         "switch-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Sonar: sonar geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchSonar = defineGeneratedLoader('switch-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-sonar': InstanceType<typeof OrbuxSwitchSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "switch-tracer",
@@ -12687,8 +12687,8 @@
       "code": {
         "switch-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Tracer: tracer geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchTracer = defineGeneratedLoader('switch-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-tracer': InstanceType<typeof OrbuxSwitchTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7669
+      "bundleBytes": 26853,
+      "gzipBytes": 7661
     },
     {
       "id": "switch-vortex",
@@ -12748,8 +12748,8 @@
       "code": {
         "switch-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Vortex: vortex geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchVortex = defineGeneratedLoader('switch-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-vortex': InstanceType<typeof OrbuxSwitchVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "switch-waveform",
@@ -12810,8 +12810,8 @@
       "code": {
         "switch-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Switch Waveform: waveform geometry driven by the switch motion recipe. */\nexport const OrbuxSwitchWaveform = defineGeneratedLoader('switch-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-switch-waveform': InstanceType<typeof OrbuxSwitchWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7668
+      "bundleBytes": 26857,
+      "gzipBytes": 7660
     },
     {
       "id": "tidal-orb",
@@ -13236,8 +13236,8 @@
       "code": {
         "weave-beacon.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Beacon: beacon geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveBeacon = defineGeneratedLoader('weave-beacon');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-beacon': InstanceType<typeof OrbuxWeaveBeacon>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7670
+      "bundleBytes": 26851,
+      "gzipBytes": 7661
     },
     {
       "id": "weave-beads",
@@ -13297,8 +13297,8 @@
       "code": {
         "weave-beads.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Beads: beads geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveBeads = defineGeneratedLoader('weave-beads');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-beads': InstanceType<typeof OrbuxWeaveBeads>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7662
     },
     {
       "id": "weave-bloom",
@@ -13358,8 +13358,8 @@
       "code": {
         "weave-bloom.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Bloom: bloom geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveBloom = defineGeneratedLoader('weave-bloom');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-bloom': InstanceType<typeof OrbuxWeaveBloom>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7670
+      "bundleBytes": 26849,
+      "gzipBytes": 7662
     },
     {
       "id": "weave-cascade",
@@ -13419,8 +13419,8 @@
       "code": {
         "weave-cascade.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Cascade: cascade geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveCascade = defineGeneratedLoader('weave-cascade');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-cascade': InstanceType<typeof OrbuxWeaveCascade>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-columns",
@@ -13481,8 +13481,8 @@
       "code": {
         "weave-columns.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Columns: columns geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveColumns = defineGeneratedLoader('weave-columns');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-columns': InstanceType<typeof OrbuxWeaveColumns>;\n  }\n}\n"
       },
-      "bundleBytes": 26877,
-      "gzipBytes": 7668
+      "bundleBytes": 26853,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-filament",
@@ -13543,8 +13543,8 @@
       "code": {
         "weave-filament.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Filament: filament geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveFilament = defineGeneratedLoader('weave-filament');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-filament': InstanceType<typeof OrbuxWeaveFilament>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-glyph",
@@ -13604,8 +13604,8 @@
       "code": {
         "weave-glyph.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Glyph: glyph geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveGlyph = defineGeneratedLoader('weave-glyph');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-glyph': InstanceType<typeof OrbuxWeaveGlyph>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-halo",
@@ -13665,8 +13665,8 @@
       "code": {
         "weave-halo.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Halo: halo geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveHalo = defineGeneratedLoader('weave-halo');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-halo': InstanceType<typeof OrbuxWeaveHalo>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "weave-helix",
@@ -13726,8 +13726,8 @@
       "code": {
         "weave-helix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Helix: helix geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveHelix = defineGeneratedLoader('weave-helix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-helix': InstanceType<typeof OrbuxWeaveHelix>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-matrix",
@@ -13787,8 +13787,8 @@
       "code": {
         "weave-matrix.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Matrix: matrix geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveMatrix = defineGeneratedLoader('weave-matrix');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-matrix': InstanceType<typeof OrbuxWeaveMatrix>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-mesh",
@@ -13848,8 +13848,8 @@
       "code": {
         "weave-mesh.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Mesh: mesh geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveMesh = defineGeneratedLoader('weave-mesh');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-mesh': InstanceType<typeof OrbuxWeaveMesh>;\n  }\n}\n"
       },
-      "bundleBytes": 26871,
-      "gzipBytes": 7669
+      "bundleBytes": 26847,
+      "gzipBytes": 7661
     },
     {
       "id": "weave-portal",
@@ -13909,8 +13909,8 @@
       "code": {
         "weave-portal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Portal: portal geometry driven by the weave motion recipe. */\nexport const OrbuxWeavePortal = defineGeneratedLoader('weave-portal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-portal': InstanceType<typeof OrbuxWeavePortal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7659
     },
     {
       "id": "weave-prism",
@@ -13970,8 +13970,8 @@
       "code": {
         "weave-prism.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Prism: prism geometry driven by the weave motion recipe. */\nexport const OrbuxWeavePrism = defineGeneratedLoader('weave-prism');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-prism': InstanceType<typeof OrbuxWeavePrism>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7669
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-ripple",
@@ -14031,8 +14031,8 @@
       "code": {
         "weave-ripple.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Ripple: ripple geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveRipple = defineGeneratedLoader('weave-ripple');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-ripple': InstanceType<typeof OrbuxWeaveRipple>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-satellite",
@@ -14092,8 +14092,8 @@
       "code": {
         "weave-satellite.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Satellite: satellite geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveSatellite = defineGeneratedLoader('weave-satellite');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-satellite': InstanceType<typeof OrbuxWeaveSatellite>;\n  }\n}\n"
       },
-      "bundleBytes": 26881,
-      "gzipBytes": 7668
+      "bundleBytes": 26857,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-signal",
@@ -14154,8 +14154,8 @@
       "code": {
         "weave-signal.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Signal: signal geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveSignal = defineGeneratedLoader('weave-signal');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-signal': InstanceType<typeof OrbuxWeaveSignal>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-sonar",
@@ -14215,8 +14215,8 @@
       "code": {
         "weave-sonar.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Sonar: sonar geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveSonar = defineGeneratedLoader('weave-sonar');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-sonar': InstanceType<typeof OrbuxWeaveSonar>;\n  }\n}\n"
       },
-      "bundleBytes": 26873,
-      "gzipBytes": 7668
+      "bundleBytes": 26849,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-tracer",
@@ -14276,8 +14276,8 @@
       "code": {
         "weave-tracer.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Tracer: tracer geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveTracer = defineGeneratedLoader('weave-tracer');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-tracer': InstanceType<typeof OrbuxWeaveTracer>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7668
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-vortex",
@@ -14337,8 +14337,8 @@
       "code": {
         "weave-vortex.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Vortex: vortex geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveVortex = defineGeneratedLoader('weave-vortex');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-vortex': InstanceType<typeof OrbuxWeaveVortex>;\n  }\n}\n"
       },
-      "bundleBytes": 26875,
-      "gzipBytes": 7669
+      "bundleBytes": 26851,
+      "gzipBytes": 7660
     },
     {
       "id": "weave-waveform",
@@ -14399,8 +14399,8 @@
       "code": {
         "weave-waveform.ts": "// Generated by scripts/generate-recipe-catalog.mjs. Edit recipe-catalog.json or generated-loader.ts instead.\nimport { defineGeneratedLoader } from '../generated-loader.js';\n\n/** Weave Waveform: waveform geometry driven by the weave motion recipe. */\nexport const OrbuxWeaveWaveform = defineGeneratedLoader('weave-waveform');\n\ndeclare global {\n  interface HTMLElementTagNameMap {\n    'orbux-weave-waveform': InstanceType<typeof OrbuxWeaveWaveform>;\n  }\n}\n"
       },
-      "bundleBytes": 26879,
-      "gzipBytes": 7668
+      "bundleBytes": 26855,
+      "gzipBytes": 7660
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "@vikast908/loaders",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "State-aware loading animations built with Web Components, CSS, Canvas 2D, and WebGL.",
   "license": "MIT",

@@ -49,7 +49,7 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
     <p>
       Every loader has a self-contained HTML demo with the browser bundle inlined. On a loader
       detail page, use <strong>Download HTML</strong> or <strong>Copy HTML</strong>. No build step
-      is required — open the file in any modern browser. You can also open
+      is required. Open the file in any modern browser. You can also open
       <code>/orbux/&lt;id&gt;.html</code> from the gallery (for example
       <a href="/orbux/pulse-orb.html"><code>/orbux/pulse-orb.html</code></a>).
     </p>
@@ -69,7 +69,7 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
         <tr><td><code>waiting</code></td><td>Awaiting human input.</td></tr>
         <tr><td><code>done</code></td><td>Completed successfully.</td></tr>
         <tr><td><code>error</code></td><td>Failed.</td></tr>
-        <tr><td><code>cancelled</code></td><td>Stopped by the user (a Stop button or aborted request). Neutral — not a success or failure cue.</td></tr>
+        <tr><td><code>cancelled</code></td><td>Stopped by the user (a Stop button or aborted request). Neutral, not a success or failure cue.</td></tr>
       </tbody>
     </table>
     <p>
@@ -105,7 +105,7 @@ const controller = new AbortController();
 bindAbort(loader, controller.signal);`}</pre>
     </div>
     <p class="detail-note">
-      Prefer to wire it yourself? Every state name is just a string —
+      Prefer to wire it yourself? Every state name is just a string, e.g.
       <code>loader.state = 'tool-calling'</code>. The adapters only save you the switch statement.
     </p>
 
@@ -135,18 +135,18 @@ orb.addEventListener('orbux:cancelled', () => toast('Stopped'));`}</pre>
         live region is not spammed mid-turn. Terminal states announce immediately.
       </li>
       <li>
-        <strong><code>quiet</code></strong> — set the <code>quiet</code> attribute (or
+        <strong><code>quiet</code></strong>: set the <code>quiet</code> attribute (or
         <code>loader.quiet = true</code>) to stop live announcements entirely when a nearby status
         message already narrates the agent. The accessible name stays current.
       </li>
       <li>
-        <strong><code>show-label</code></strong> — set the <code>show-label</code> attribute to
+        <strong><code>show-label</code></strong>: set the <code>show-label</code> attribute to
         render a visible caption beneath the loader (the current label, or your custom
         <code>label</code>). Style it with <code>::part(label)</code> and
         <code>--orbux-label-color</code> / <code>--orbux-label-size</code> / <code>--orbux-label-gap</code>.
       </li>
       <li>
-        <strong><code>pulse()</code></strong> — call <code>loader.pulse()</code> once per streamed
+        <strong><code>pulse()</code></strong>: call <code>loader.pulse()</code> once per streamed
         token or chunk to make data-driven loaders (Waveform Scope, Wave Bars, …) track real
         throughput instead of a fixed timer. It exposes a decaying <code>--orbux-activity</code>
         (0–1) to CSS and <code>info.activity</code> to Canvas/WebGL loaders.
@@ -250,7 +250,7 @@ import '@vikast908/loaders/preflight.css';`}</pre>
 
     <h2>No build step (CDN)</h2>
     <p>
-      Load a single loader straight from a CDN as an ES module — no bundler, no install:
+      Load a single loader straight from a CDN as an ES module, with no bundler or install step:
     </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-cdn">Copy</button>

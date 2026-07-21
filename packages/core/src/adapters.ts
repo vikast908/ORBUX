@@ -4,7 +4,7 @@
  * each is a pure function from a protocol value to a state (or `null` when an
  * event is a transition that should not change the visible state).
  *
- * Import only what you need — this module is a separate entry point
+ * Import only what you need, this module is a separate entry point
  * (`@vikast908/core/adapters`) so it never ships in a loader's bundle.
  *
  * @example Vercel AI SDK
@@ -146,7 +146,7 @@ export function fromOpenAiStream(signal: OpenAiStreamSignal): AgentState | null 
 // ----------------------------------------------------------------- abort
 
 /**
- * Reflect a `cancelled` state when an `AbortController` fires — the loader
+ * Reflect a `cancelled` state when an `AbortController` fires, the loader
  * shows a neutral stop instead of a success or failure cue. Returns a cleanup
  * function. Handy for wiring a "Stop" button to any in-flight request.
  */

@@ -1,6 +1,6 @@
 # Ember Flame
 
-Layered fire with a hot core, mid and outer tongues, soft ground glow, and rising sparks. Organic sway — not clip-path cardboard cutouts.
+Layered fire with a hot core, mid and outer tongues, soft ground glow, and rising sparks. Organic sway, not clip-path cardboard cutouts.
 
 - **Tier:** CSS/SVG · **Dependencies:** none (extends `@vikast908/core`)
 - **Motion:** transform and opacity only (light blur on soft layers); reduced-motion compositions included
