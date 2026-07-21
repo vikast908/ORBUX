@@ -45,10 +45,10 @@ Packages ship under the **`@vikast908`** scope (product tags stay `orbux-*`):
 | `@vikast908/loaders` | [npmjs.com/package/@vikast908/loaders](https://www.npmjs.com/package/@vikast908/loaders) |
 
 ```bash
-npm install @vikast908/loaders@0.2.0 @vikast908/core@0.2.0
+npm install @vikast908/loaders@0.2.1 @vikast908/core@0.2.1
 ```
 
-**Use `0.2.0` or newer.** (`@vikast908/loaders@0.1.0` shipped with a broken dependency and is
+**Use `0.2.1` or newer.** (`@vikast908/loaders@0.1.0` shipped with a broken dependency and is
 deprecated on npm, so avoid it.)
 
 Register only the loader you need:
@@ -120,7 +120,7 @@ Load a single loader straight from a CDN as an ES module, with no bundler or ins
 
 ```html
 <script type="module">
-  import 'https://esm.sh/@vikast908/loaders@0.2.0/pulse-orb';
+  import 'https://esm.sh/@vikast908/loaders@0.2.1/pulse-orb';
 </script>
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
 ```

@@ -6,6 +6,16 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-07-21
+
+Documentation and packaging polish. No API or behavior changes.
+
+### Changed
+
+- Added gallery screenshots (recipe matrix, loader inspector, use-case gallery) to the README.
+- Removed em-dashes across the documentation and shipped source comments. The recipe engine's CSS
+  comments ship inside every recipe bundle, so generated recipes are marginally smaller.
+
 ## [0.2.0] - 2026-07-21
 
 Agentic contract additions: a user-cancel state, a general state-change event, screen-reader
@@ -177,6 +187,7 @@ First npm release of `@vikast908/core` and `@vikast908/loaders`.
 
 - Removed the `shadow-rise` signature loader from the catalog and packages.
 
+[0.2.1]: https://github.com/vikast908/ORBUX/releases/tag/v0.2.1
 [0.2.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.2.0
 [0.1.1]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.1
 [0.1.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.0
