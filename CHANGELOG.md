@@ -44,6 +44,9 @@ stays inside its host box.
 
 ### Fixed
 
+- **`flow-field` reading as a hard-edged square tile on light backgrounds.** Particle trails
+  clipped at the canvas bounds; a per-frame radial `destination-in` mask now contains the field
+  (and its persistent trail buffer) to a soft-edged inscribed circle.
 - **WebGL loaders reading as squares on light backgrounds.** Every orb shader now forces alpha to 0
   by the inscribed circle (glows previously bled to the canvas edges), `liquid-metal` no longer bakes
   its body falloff into the color channel (the dark square-ish fringe), and `plasma-field` is now a
