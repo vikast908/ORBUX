@@ -23,12 +23,12 @@ import Base from '../layouts/Base.astro';
     <p>
       Install from npm under the permanent <code>@vikast908</code> scope
       (<code>@vikast908/core</code> and <code>@vikast908/loaders</code>). Product custom-element tags
-      stay <code>orbux-*</code>. Use <strong>0.1.1 or newer</strong> — loaders <code>0.1.0</code>
-      shipped with a broken dependency and will not install cleanly.
+      stay <code>orbux-*</code>. Use <strong>0.2.0 or newer</strong> (loaders <code>0.1.0</code>
+      shipped with a broken dependency and is deprecated on npm).
     </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-install">Copy</button>
-      <pre id="doc-install">{`npm install @vikast908/loaders@0.1.1 @vikast908/core@0.1.1`}</pre>
+      <pre id="doc-install">{`npm install @vikast908/loaders@0.2.0 @vikast908/core@0.2.0`}</pre>
     </div>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
@@ -255,7 +255,7 @@ import '@vikast908/loaders/preflight.css';`}</pre>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-cdn">Copy</button>
       <pre id="doc-cdn">{`<script type="module">
-  import 'https://esm.sh/@vikast908/loaders@0.1.1/pulse-orb';
+  import 'https://esm.sh/@vikast908/loaders@0.2.0/pulse-orb';
 </script>
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>`}</pre>
     </div>

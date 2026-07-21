@@ -4,7 +4,7 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-07-21
 
 Agentic contract additions — a user-cancel state, a general state-change event, screen-reader
 announcement debouncing, an optional data-activity signal, visible labels, and SDK adapters — plus a
@@ -175,5 +175,6 @@ First npm release of `@vikast908/core` and `@vikast908/loaders`.
 
 - Removed the `shadow-rise` signature loader from the catalog and packages.
 
+[0.2.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.2.0
 [0.1.1]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.1
 [0.1.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.0

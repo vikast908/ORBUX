@@ -5,7 +5,7 @@
   "tag": "orbux-plasma-field",
   "tier": "webgl",
   "description": "A circular layered-sine plasma disc with theme and state controls.",
-  "tags": ["plasma", "background", "field", "generative", "webgl"],
+  "tags": ["plasma", "orb", "field", "generative", "webgl"],
   "states": [
     "idle",
     "thinking",
@@ -16,9 +16,9 @@
     "error",
     "cancelled"
   ],
-  "useCases": ["showcase", "ambient"],
+  "useCases": ["showcase"],
   "supportsProgress": false,
-  "placement": ["background", "block"],
+  "placement": ["block", "inline"],
   "dependencies": {},
   "internalDeps": ["@vikast908/core"],
   "files": ["plasma-field.ts"],

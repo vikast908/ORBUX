@@ -6044,7 +6044,7 @@
       "description": "A circular layered-sine plasma disc with theme and state controls.",
       "tags": [
         "plasma",
-        "background",
+        "orb",
         "field",
         "generative",
         "webgl"
@@ -6060,13 +6060,12 @@
         "cancelled"
       ],
       "useCases": [
-        "showcase",
-        "ambient"
+        "showcase"
       ],
       "supportsProgress": false,
       "placement": [
-        "background",
-        "block"
+        "block",
+        "inline"
       ],
       "dependencies": {},
       "internalDeps": [
