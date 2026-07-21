@@ -6,7 +6,17 @@
   "tier": "webgl",
   "description": "A sphere of flowing aurora ribbons. Color and energy shift with state; supports a progress ring.",
   "tags": ["orb", "aurora", "gradient", "hero", "webgl", "fluid"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
   "supportsProgress": true,
   "placement": ["block", "background"],
   "dependencies": {},

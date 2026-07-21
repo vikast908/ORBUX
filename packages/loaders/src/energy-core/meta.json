@@ -6,7 +6,17 @@
   "tier": "webgl",
   "description": "A pulsing hot core with a turbulent corona of flares: intense while streaming, unstable red on error, calm green on done. Supports a progress ring.",
   "tags": ["core", "energy", "sun", "corona", "webgl", "premium"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": true,
   "placement": ["block"],
   "dependencies": {},

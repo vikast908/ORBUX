@@ -13,6 +13,7 @@ export const AGENT_STATES = [
   'waiting',
   'done',
   'error',
+  'cancelled',
 ] as const;
 
 export type AgentState = (typeof AGENT_STATES)[number];
@@ -29,6 +30,7 @@ export const STATE_LABELS: Record<AgentState, string> = {
   waiting: 'Waiting for input',
   done: 'Done',
   error: 'Something went wrong',
+  cancelled: 'Stopped',
 };
 
 /**
@@ -42,8 +44,17 @@ export const ACTIVE_STATES: ReadonlySet<AgentState> = new Set<AgentState>([
   'tool-calling',
 ]);
 
-/** Terminal states: the agent has stopped. */
-export const TERMINAL_STATES: ReadonlySet<AgentState> = new Set<AgentState>(['done', 'error']);
+/**
+ * Terminal states: the agent has stopped. `done` and `error` are outcomes the
+ * agent reached on its own; `cancelled` is a user-initiated stop (a "Stop"
+ * button, an aborted request). Loaders render it as a neutral, quiet halt
+ * rather than a success or failure cue.
+ */
+export const TERMINAL_STATES: ReadonlySet<AgentState> = new Set<AgentState>([
+  'done',
+  'error',
+  'cancelled',
+]);
 
 export function isAgentState(value: unknown): value is AgentState {
   return typeof value === 'string' && (AGENT_STATES as readonly string[]).includes(value);

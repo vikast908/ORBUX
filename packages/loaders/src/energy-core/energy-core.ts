@@ -67,6 +67,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   waiting: { act: 0.2, a: [0.35, 0.35, 0.6], b: [0.6, 0.6, 0.85] },
   done: { act: 0.3, a: [0.15, 0.6, 0.35], b: [0.6, 1.0, 0.7] },
   error: { act: 0.6, a: [0.7, 0.15, 0.2], b: [1.0, 0.5, 0.3] },
+  cancelled: { act: 0.16, a: [0.45, 0.5, 0.58], b: [0.62, 0.67, 0.74] },
 };
 
 /** Energy Core: a pulsing hot core with a turbulent corona of flares. */

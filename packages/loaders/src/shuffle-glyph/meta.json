@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "Glyph geometry using shuffle motion with state-specific transitions.",
   "tags": ["recipe", "generated-recipe", "shuffle", "glyph", "state-aware"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "inline"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},
@@ -20,7 +30,8 @@
     "--orbux-color",
     "--orbux-color-2",
     "--orbux-color-success",
-    "--orbux-color-error"
+    "--orbux-color-error",
+    "--orbux-color-cancelled"
   ],
   "author": "OrbUX",
   "license": "MIT",

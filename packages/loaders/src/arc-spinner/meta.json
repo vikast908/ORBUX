@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A conic-gradient ring that switches from continuous rotation to a determinate arc when progress is set.",
   "tags": ["spinner", "ring", "gradient", "progress"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["inline", "button", "progress"],
   "supportsProgress": true,
   "placement": ["inline", "block"],
   "dependencies": {},

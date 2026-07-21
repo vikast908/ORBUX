@@ -65,8 +65,10 @@ export abstract class Canvas2DElement extends OrbuxElement {
     const ctx = this.ctx;
     if (!canvas || !ctx) return;
     this.dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
-    this.width = Math.max(1, this.clientWidth);
-    this.height = Math.max(1, this.clientHeight);
+    // Measure the canvas itself (100% of its box) rather than the host, so the
+    // optional `show-label` caption can share the host without distorting size.
+    this.width = Math.max(1, canvas.clientWidth || this.clientWidth);
+    this.height = Math.max(1, canvas.clientHeight || this.clientHeight);
     const nextW = Math.round(this.width * this.dpr);
     const nextH = Math.round(this.height * this.dpr);
     const sizeChanged = canvas.width !== nextW || canvas.height !== nextH;
@@ -91,6 +93,7 @@ export abstract class Canvas2DElement extends OrbuxElement {
       state: this.state,
       progress: this.progress,
       speed: this.speed,
+      activity: this.activity,
     });
   }
 

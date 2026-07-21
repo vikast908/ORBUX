@@ -141,7 +141,7 @@ async function runPass(name, extraArgs) {
           ].join('|');
         }));
         const progress = elements.filter((element) => element.hasAttribute('data-progress-capable'));
-        const states = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'];
+        const states = ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error', 'cancelled'];
         const reflectedStates = {};
         for (const state of states) {
           for (const element of elements) element.setAttribute('state', state);
@@ -155,6 +155,16 @@ async function runPass(name, extraArgs) {
         for (const element of elements) element.setAttribute('state', 'error');
         window.dispatchEvent(new Event('orbux:themechange'));
         await new Promise((resolve) => setTimeout(resolve, 300));
+        const settledError = elements.filter((element) => element.getAttribute('data-settled') === 'true').length;
+        // The user-initiated stop is a terminal state too: it must settle and
+        // emit orbux:cancelled.
+        let cancelEvents = 0;
+        for (const element of elements) {
+          element.addEventListener('orbux:cancelled', () => { cancelEvents++; }, { once: true });
+        }
+        for (const element of elements) element.setAttribute('state', 'cancelled');
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        const settledCancelled = elements.filter((element) => element.getAttribute('data-settled') === 'true').length;
         let contextRecovery = null;
         const glCanvas = elements.map((element) => element.shadowRoot?.querySelector('canvas[part="canvas"]')).find((canvas) => canvas?.getContext('webgl'));
         const extension = glCanvas?.getContext('webgl')?.getExtension('WEBGL_lose_context');
@@ -184,6 +194,9 @@ async function runPass(name, extraArgs) {
           progressAria: progress.filter((element) => element.getAttribute('role') === 'progressbar' && element.getAttribute('aria-valuenow') === '64').length,
           reflectedStates,
           settledDone,
+          settledError,
+          settledCancelled,
+          cancelEvents,
           settled: elements.filter((element) => element.getAttribute('data-settled') === 'true').length,
           reduced: elements.filter((element) => element.getAttribute('data-reduced-motion') === 'true').length,
           fallback: elements.filter((element) => element.shadowRoot?.querySelector('[part="fallback"]')).length,
@@ -218,7 +231,10 @@ async function runPass(name, extraArgs) {
     assert(result.inlineRecipeStyleCharacters === 0, `${name}: recipe CSS was duplicated inline`);
     assert(result.persistentWillChange === 0, `${name}: recipe pieces retain compositor hints`);
     if (!extraArgs.includes('--force-prefers-reduced-motion=reduce')) {
-      assert(result.recipeAnimationNameCount === 10, `${name}: computed motion styles drifted`);
+      // 10 base motions + 5 layout-specific renderings (sway, equalize, fold-y,
+      // spin, breathe) that replace a generic keyframe where it would be
+      // invisible or shred the geometry.
+      assert(result.recipeAnimationNameCount === 15, `${name}: computed motion styles drifted`);
       assert(
         result.animatedRecipes === expectedRecipes,
         `${name}: recipe animation CSS did not apply`,
@@ -231,6 +247,12 @@ async function runPass(name, extraArgs) {
       `${name}: not every state reflected across the catalog`,
     );
     assert(result.settledDone === expectedLoaders, `${name}: done states did not settle`);
+    assert(result.settledError === expectedLoaders, `${name}: error states did not settle`);
+    assert(result.settledCancelled === expectedLoaders, `${name}: cancelled states did not settle`);
+    assert(
+      result.cancelEvents === expectedLoaders,
+      `${name}: orbux:cancelled did not fire for every loader`,
+    );
     assert(result.settled === expectedLoaders, `${name}: terminal states did not settle`);
     if (extraArgs.includes('--force-prefers-reduced-motion=reduce')) {
       assert(result.reduced === expectedLoaders, `${name}: reduced motion was not reflected`);

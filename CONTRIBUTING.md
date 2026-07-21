@@ -25,7 +25,7 @@ Contributions should preserve the qualities that make loaders interchangeable:
 1. **One public contract.** Every loader uses the shared OrbUX state, sizing, speed, theming,
    accessibility, pause, and lifecycle behavior.
 2. **Every state is intentional.** `idle`, `thinking`, `streaming`, `tool-calling`, `waiting`,
-   `done`, and `error` must all produce a deliberate result.
+   `done`, `error`, and `cancelled` must all produce a deliberate result.
 3. **Reduced motion is a design state.** It must remain useful and legible, not blank or stale.
 4. **Motion communicates.** Prefer changes that explain activity, progress, success, or failure over
    ornamental movement.
@@ -154,7 +154,7 @@ directly. The generator reconciles them and may overwrite or remove local edits.
 
 - Uses a unique kebab-case ID and the matching `orbux-<id>` custom-element tag.
 - Extends `OrbuxElement`, `Canvas2DElement`, or `ShaderElement` as appropriate.
-- Handles all seven agent states without throwing, going blank, or retaining stale visuals.
+- Handles all eight agent states without throwing, going blank, or retaining stale visuals.
 - Treats `progress` as `0..1` when `supportsProgress` is true and visibly represents it.
 - Honors the public `size`, `speed`, `paused`, and `label` behavior inherited from core.
 - Does not overwrite a consumer-provided `role` or `aria-live` value.
@@ -235,7 +235,7 @@ Set `ORBUX_BASE_URL` when verifying a preview hosted at another origin.
 
 For visual changes, test at minimum:
 
-- all seven states
+- all eight states
 - default and non-default sizes and speeds
 - light and dark site themes
 - reduced-motion mode

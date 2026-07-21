@@ -22,6 +22,8 @@ export const ORBUX_TOKENS = {
   success: '--orbux-color-success',
   /** Error color used for `error` cues. */
   error: '--orbux-color-error',
+  /** Neutral color used for the user-initiated `cancelled` stop cue. */
+  cancelled: '--orbux-color-cancelled',
   /** Color used by determinate progress indicators. */
   progress: '--orbux-color-progress',
 } as const;

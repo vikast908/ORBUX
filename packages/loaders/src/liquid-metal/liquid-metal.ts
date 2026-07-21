@@ -61,6 +61,7 @@ const STATE_HI: Record<AgentState, { act: number; hi: RGB }> = {
   waiting: { act: 0.22, hi: [0.46, 0.5, 0.72] },
   done: { act: 0.3, hi: [0.32, 0.92, 0.52] },
   error: { act: 0.55, hi: [1.0, 0.36, 0.36] },
+  cancelled: { act: 0.16, hi: [0.62, 0.67, 0.74] },
 };
 
 /** Liquid Metal: a reflective, chrome-like orb with sharp specular streaks. */

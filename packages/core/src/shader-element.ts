@@ -133,8 +133,12 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
     const canvas = this.#canvas;
     if (!gl || !canvas) return;
     const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
-    const w = Math.max(1, Math.round(this.clientWidth * dpr));
-    const h = Math.max(1, Math.round(this.clientHeight * dpr));
+    // Measure the canvas box rather than the host so the optional `show-label`
+    // caption can share the host without distorting the shader's resolution.
+    const cssW = canvas.clientWidth || this.clientWidth;
+    const cssH = canvas.clientHeight || this.clientHeight;
+    const w = Math.max(1, Math.round(cssW * dpr));
+    const h = Math.max(1, Math.round(cssH * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -177,6 +181,7 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
       state: this.state,
       progress: this.progress,
       speed: this.speed,
+      activity: this.activity,
     });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

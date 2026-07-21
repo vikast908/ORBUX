@@ -34,7 +34,7 @@ Manual coverage:
 
 <!-- Complete this section for loader or core behavior changes; otherwise mark it not applicable. -->
 
-- [ ] All seven agent states have intentional visuals
+- [ ] All eight agent states have intentional visuals
 - [ ] Reduced motion remains useful and static
 - [ ] Size, speed, pause, reconnect, and theme refresh work
 - [ ] Progress is visible and accessible, or `supportsProgress` is false

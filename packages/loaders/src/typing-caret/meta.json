@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A blinking caret with cascading dots that resolves to a check mark when work completes.",
   "tags": ["caret", "typing", "chat", "inline", "streaming"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "message", "inline"],
   "supportsProgress": false,
   "placement": ["inline"],
   "dependencies": {},

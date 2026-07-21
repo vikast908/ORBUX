@@ -69,12 +69,98 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
         <tr><td><code>waiting</code></td><td>Awaiting human input.</td></tr>
         <tr><td><code>done</code></td><td>Completed successfully.</td></tr>
         <tr><td><code>error</code></td><td>Failed.</td></tr>
+        <tr><td><code>cancelled</code></td><td>Stopped by the user (a Stop button or aborted request). Neutral — not a success or failure cue.</td></tr>
       </tbody>
     </table>
     <p>
-      Loaders declare which states they distinguish; unsupported states fall back gracefully.
-      Use <code>progress</code> (0 to 1) for determinate loaders.
+      <code>done</code>, <code>error</code>, and <code>cancelled</code> are the three terminal
+      outcomes. Loaders declare which states they distinguish; unsupported states fall back
+      gracefully. Use <code>progress</code> (0 to 1) for determinate loaders. Set a custom
+      <code>label</code> to override the spoken text (for example, "Searching the web…" during
+      <code>tool-calling</code>).
     </p>
+
+    <h2>Driving state from your agent</h2>
+    <p>
+      The model is transport-agnostic, so you can map any SDK onto it. Optional adapters ship as a
+      separate, tree-shakeable entry point, <code>@vikast908/core/adapters</code>:
+    </p>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-adapters">Copy</button>
+      <pre id="doc-adapters">{`import { fromVercelStatus, fromAgUiEvent, fromOpenAiStream, bindAbort } from '@vikast908/core/adapters';
+
+// Vercel AI SDK (useChat / useCompletion 'status')
+loader.state = fromVercelStatus(status, { hasMessages: messages.length > 0 });
+
+// AG-UI protocol events (null = transition, no state change)
+const next = fromAgUiEvent(event.type);
+if (next) loader.state = next;
+
+// OpenAI streaming (Responses events or Chat Completions finish_reason)
+const s = fromOpenAiStream({ type: chunk.type, toolCall });
+if (s) loader.state = s;
+
+// A "Stop" button: abort -> cancelled
+const controller = new AbortController();
+bindAbort(loader, controller.signal);`}</pre>
+    </div>
+    <p class="detail-note">
+      Prefer to wire it yourself? Every state name is just a string —
+      <code>loader.state = 'tool-calling'</code>. The adapters only save you the switch statement.
+    </p>
+
+    <h2>Events</h2>
+    <p>Loaders emit composed, bubbling events so surrounding UI can follow along:</p>
+    <table>
+      <thead><tr><th>Event</th><th>Fires when</th></tr></thead>
+      <tbody>
+        <tr><td><code>orbux:statechange</code></td><td>Any state change. <code>event.detail = &#123; state, previous &#125;</code>.</td></tr>
+        <tr><td><code>orbux:done</code> · <code>orbux:error</code> · <code>orbux:cancelled</code></td><td>The loader reaches that terminal state.</td></tr>
+        <tr><td><code>orbux:themerefresh</code></td><td><code>refreshTheme()</code> ran (or an <code>orbux:themechange</code> was handled).</td></tr>
+      </tbody>
+    </table>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-events">Copy</button>
+      <pre id="doc-events">{`orb.addEventListener('orbux:statechange', (e) => {
+  console.log(e.detail.previous, '→', e.detail.state);
+});
+orb.addEventListener('orbux:cancelled', () => toast('Stopped'));`}</pre>
+    </div>
+
+    <h2>Announcements, labels, and live activity</h2>
+    <ul>
+      <li>
+        <strong>Screen-reader announcements are debounced.</strong> Rapid churn
+        (<code>thinking → tool-calling → streaming</code>) is coalesced into one announcement so the
+        live region is not spammed mid-turn. Terminal states announce immediately.
+      </li>
+      <li>
+        <strong><code>quiet</code></strong> — set the <code>quiet</code> attribute (or
+        <code>loader.quiet = true</code>) to stop live announcements entirely when a nearby status
+        message already narrates the agent. The accessible name stays current.
+      </li>
+      <li>
+        <strong><code>show-label</code></strong> — set the <code>show-label</code> attribute to
+        render a visible caption beneath the loader (the current label, or your custom
+        <code>label</code>). Style it with <code>::part(label)</code> and
+        <code>--orbux-label-color</code> / <code>--orbux-label-size</code> / <code>--orbux-label-gap</code>.
+      </li>
+      <li>
+        <strong><code>pulse()</code></strong> — call <code>loader.pulse()</code> once per streamed
+        token or chunk to make data-driven loaders (Waveform Scope, Wave Bars, …) track real
+        throughput instead of a fixed timer. It exposes a decaying <code>--orbux-activity</code>
+        (0–1) to CSS and <code>info.activity</code> to Canvas/WebGL loaders.
+      </li>
+    </ul>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-pulse">Copy</button>
+      <pre id="doc-pulse">{`<orbux-waveform-scope show-label label="Generating…"></orbux-waveform-scope>
+
+for await (const token of stream) {
+  scope.pulse();        // swell the trace with real token cadence
+  append(token);
+}`}</pre>
+    </div>
 
     <h2>Theming</h2>
     <p>Theme with CSS custom properties. No rebuild is needed:</p>
@@ -88,6 +174,7 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
   --orbux-color-2: #a855f7;
   --orbux-color-success: #22c55e;
   --orbux-color-error: #ef4444;
+  --orbux-color-cancelled: #94a3b8; /* neutral stop */
   --orbux-color-progress: #38bdf8;
   --orbux-speed: 1; /* optional; same as the speed attribute */
 }`}</pre>
@@ -108,11 +195,71 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
       upgrade.
     </p>
 
-    <h2>Framework notes</h2>
+    <h2>Framework examples</h2>
     <p>
-      In React 19+, custom elements accept properties and attributes directly. In older React, pass
-      <code>state</code> as an attribute (string). In Vue/Svelte/Angular, bind attributes as usual.
+      OrbUX loaders are standard custom elements, so every framework can use them without a wrapper.
+      Register the one you need with a side-effect import, then bind <code>state</code> like any
+      attribute.
     </p>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-react">Copy</button>
+      <pre id="doc-react">{`// React (19+ passes props to custom elements directly)
+import '@vikast908/loaders/pulse-orb';
+
+export function Thinking({ status }) {
+  // In React ≤18, set string attributes: state={String(status)}
+  return <orbux-pulse-orb state={status} size="120px" />;
+}`}</pre>
+    </div>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-vue">Copy</button>
+      <pre id="doc-vue">{`<!-- Vue: tell the compiler orbux-* are custom elements
+     (vite.config: vue({ template: { compilerOptions: {
+       isCustomElement: (t) => t.startsWith('orbux-') } } })) -->
+<script setup>
+import '@vikast908/loaders/pulse-dots';
+</script>
+<template>
+  <orbux-pulse-dots :state="status" />
+</template>`}</pre>
+    </div>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-svelte">Copy</button>
+      <pre id="doc-svelte">{`<!-- Svelte binds attributes to custom elements natively -->
+<script>
+  import '@vikast908/loaders/wave-bars';
+  export let status;
+</script>
+<orbux-wave-bars state={status} />`}</pre>
+    </div>
+
+    <h2>Server rendering &amp; upgrade timing</h2>
+    <p>
+      Custom elements only run in the browser, so on the server a loader renders as an empty box
+      until its script loads and upgrades it. Import
+      <code>@vikast908/loaders/preflight.css</code> once so the element reserves its size and does
+      not shift the layout before upgrade:
+    </p>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-ssr">Copy</button>
+      <pre id="doc-ssr">{`// Next.js: register in a Client Component
+'use client';
+import '@vikast908/loaders/pulse-orb';
+import '@vikast908/loaders/preflight.css';`}</pre>
+    </div>
+
+    <h2>No build step (CDN)</h2>
+    <p>
+      Load a single loader straight from a CDN as an ES module — no bundler, no install:
+    </p>
+    <div class="code-block">
+      <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-cdn">Copy</button>
+      <pre id="doc-cdn">{`<script type="module">
+  import 'https://esm.sh/@vikast908/loaders@0.1.1/pulse-orb';
+</script>
+<orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>`}</pre>
+    </div>
+
     <a class="back-link" href="/#gallery"><span aria-hidden="true">←</span> Back to the gallery</a>
   </section>
 </Base>

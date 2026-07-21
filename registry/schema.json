@@ -33,9 +33,26 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": {
-        "enum": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"]
+        "enum": [
+          "idle",
+          "thinking",
+          "streaming",
+          "tool-calling",
+          "waiting",
+          "done",
+          "error",
+          "cancelled"
+        ]
       },
       "description": "Agent states this loader visually distinguishes."
+    },
+    "useCases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["chat", "inline", "button", "message", "showcase", "ambient", "voice", "progress"]
+      },
+      "description": "Where this loader fits in an interface. Drives the gallery's primary filter. If omitted, the registry builder derives a sensible default from tier, tags, and placement."
     },
     "supportsProgress": { "type": "boolean", "default": false },
     "placement": {

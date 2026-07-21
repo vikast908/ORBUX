@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A glowing ring with a breathing scale cycle and a rotating dashed segment.",
   "tags": ["ring", "breathe", "minimal", "calm"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "inline"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

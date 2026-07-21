@@ -33,6 +33,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
   // pull stays under the wrap threshold so particles remain on-canvas when settled
   done: { speed: 0.45, pull: 0.28, turb: 0, fade: 0.12 },
   error: { speed: 0.8, pull: 0, turb: 0.8, fade: 0.14 },
+  cancelled: { speed: 0.25, pull: 0.2, turb: 0, fade: 0.14 },
 };
 
 /**

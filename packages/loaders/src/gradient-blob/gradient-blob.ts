@@ -46,6 +46,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   waiting: { act: 0.2, a: [0.42, 0.46, 0.66], b: [0.56, 0.6, 0.8] },
   done: { act: 0.28, a: [0.24, 0.82, 0.5], b: [0.52, 0.94, 0.62] },
   error: { act: 0.55, a: [0.9, 0.32, 0.34], b: [0.98, 0.58, 0.4] },
+  cancelled: { act: 0.16, a: [0.5, 0.55, 0.63], b: [0.62, 0.67, 0.74] },
 };
 
 /** Gradient Blob: a soft, gooey metaball with a dreamy pastel gradient. */

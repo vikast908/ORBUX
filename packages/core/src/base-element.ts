@@ -20,6 +20,20 @@ export interface OrbuxFrameInfo {
   progress: number | null;
   /** Animation speed multiplier (1 = default). */
   speed: number;
+  /**
+   * Recent data-activity level, 0..1. Driven by {@link OrbuxElement.pulse}
+   * (e.g. one call per streamed token) and decays back to 0. Loaders can use
+   * it to track real throughput instead of a fixed time-based animation.
+   */
+  activity: number;
+}
+
+/** Detail payload for the `orbux:statechange` event. */
+export interface OrbuxStateChangeDetail {
+  /** The state the loader moved to. */
+  state: AgentState;
+  /** The state the loader moved from. */
+  previous: AgentState;
 }
 
 /** Styles applied to every loader's shadow root before its own styles. */
@@ -37,9 +51,45 @@ const BASE_STYLES = /* css */ `
   contain: layout style;
   overflow: visible;
   --orbux-speed-scale: 1;
+  --orbux-activity: 0;
 }
 :host([hidden]) { display: none; }
 * { box-sizing: border-box; }
+
+/* Neutral, quiet halt for a user-initiated stop. A universal baseline so every
+   loader distinguishes \`cancelled\` from \`done\`/\`error\`; individual loaders may
+   override it with higher specificity. */
+:host([data-state="cancelled"]) {
+  opacity: 0.5;
+  filter: grayscale(0.7);
+}
+
+/* Optional visible caption (opt-in via the \`show-label\` attribute). The visual
+   is wrapped in .orbux-frame the first time a label is shown; until then the
+   wrapper is display:contents and the host renders exactly as before. */
+.orbux-frame { display: contents; }
+.orbux-label { display: none; }
+:host([show-label]) {
+  flex-direction: column;
+  gap: var(--orbux-label-gap, 0.55em);
+  inline-size: auto;
+  block-size: auto;
+}
+:host([show-label]) .orbux-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--orbux-width, var(--orbux-size, 48px));
+  block-size: var(--orbux-height, var(--orbux-size, 48px));
+}
+:host([show-label]) .orbux-label {
+  display: block;
+  max-inline-size: max(var(--orbux-width, var(--orbux-size, 48px)), 16ch);
+  color: var(--orbux-label-color, var(--orbux-color, currentColor));
+  font: var(--orbux-label-font, 600 var(--orbux-label-size, 0.78em) / 1.2 system-ui, sans-serif);
+  text-align: center;
+}
 `;
 
 /**
@@ -61,6 +111,8 @@ export abstract class OrbuxElement extends HTMLElement {
     'speed',
     'label',
     'paused',
+    'quiet',
+    'show-label',
     'class',
     'style',
     'role',
@@ -79,9 +131,24 @@ export abstract class OrbuxElement extends HTMLElement {
   #progress: number | null = null;
   #speed = 1;
   #explicitSpeed = false;
-  #syncingSpeedStyle = false;
+  #syncingHostStyle = false;
   #label: string | null = null;
   #paused = false;
+  #quiet = false;
+
+  /** Debounced screen-reader announcement of the active label. */
+  #announceTimer: ReturnType<typeof setTimeout> | null = null;
+  /** ms a state must hold before its label is announced (coalesces churn). */
+  #announceDelay = 900;
+
+  /** Decaying data-activity level 0..1, fed by {@link OrbuxElement.pulse}. */
+  #activity = 0;
+  #activityRaf = 0;
+  #activityLast = 0;
+
+  /** Lazily created only when `show-label` is first used. */
+  #frame: HTMLElement | null = null;
+  #labelEl: HTMLElement | null = null;
 
   #reducedMotion = false;
   /** False until IntersectionObserver reports (avoids offscreen rAF work). */
@@ -126,8 +193,20 @@ export abstract class OrbuxElement extends HTMLElement {
     this.onStateChange(next, prev);
     this.#beginTerminalSettle();
     this.#reconcileLoop();
-    if (next !== prev && (next === 'done' || next === 'error')) {
-      this.dispatchEvent(new CustomEvent(`orbux:${next}`, { bubbles: true, composed: true }));
+    if (next !== prev) {
+      // One event for every transition, so surrounding UI (status text, sounds,
+      // telemetry) can track the loader without duplicating state.
+      this.dispatchEvent(
+        new CustomEvent<OrbuxStateChangeDetail>('orbux:statechange', {
+          detail: { state: next, previous: prev },
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      // Convenience events for the terminal outcomes (done / error / cancelled).
+      if (TERMINAL_STATES.has(next)) {
+        this.dispatchEvent(new CustomEvent(`orbux:${next}`, { bubbles: true, composed: true }));
+      }
     }
   }
 
@@ -175,6 +254,40 @@ export abstract class OrbuxElement extends HTMLElement {
     return this.#reducedMotion;
   }
 
+  /**
+   * When true, the loader stops announcing state changes through its ARIA live
+   * region (its accessible name still stays current). Useful when a nearby
+   * status message already narrates the agent, so the two do not both speak.
+   */
+  get quiet(): boolean {
+    return this.#quiet;
+  }
+  set quiet(value: boolean) {
+    this.#quiet = Boolean(value);
+    this.#syncA11y();
+  }
+
+  /**
+   * Current data-activity level, 0..1. Rises when {@link OrbuxElement.pulse}
+   * is called and decays back to 0. Exposed to render-loop loaders via
+   * {@link OrbuxFrameInfo.activity} and to CSS as `--orbux-activity`.
+   */
+  get activity(): number {
+    return this.#activity;
+  }
+
+  /**
+   * Register a burst of real activity — call it once per streamed token or
+   * chunk to make a loader visibly track throughput instead of animating on a
+   * fixed timer. `intensity` (0..1) accumulates and then decays smoothly.
+   */
+  pulse(intensity = 1): void {
+    const amount = Number.isFinite(intensity) ? Math.min(1, Math.max(0, intensity)) : 1;
+    this.#activity = Math.min(1, this.#activity + amount);
+    this.#applyActivity();
+    this.#startActivityDecay();
+  }
+
   // ----------------------------------------------------------------- lifecycle
 
   connectedCallback(): void {
@@ -183,6 +296,10 @@ export abstract class OrbuxElement extends HTMLElement {
       this.build();
       this.#built = true;
     }
+
+    // Wrap the visual and render the caption if the loader mounted with the
+    // attribute already set.
+    if (this.hasAttribute('show-label')) this.#ensureFramed();
 
     // Resolve ARIA ownership only on first connect so reconnect does not treat
     // Orbux-written role/aria-live as consumer-owned.
@@ -246,6 +363,8 @@ export abstract class OrbuxElement extends HTMLElement {
   disconnectedCallback(): void {
     this.#stopLoop();
     this.#clearSettleTimer();
+    this.#clearAnnounceTimer();
+    this.#stopActivityDecay();
     this.#io?.disconnect();
     this.#io = null;
     for (const dispose of this.#cleanup) dispose();
@@ -277,9 +396,16 @@ export abstract class OrbuxElement extends HTMLElement {
       case 'paused':
         this.paused = value != null && value !== 'false';
         break;
+      case 'quiet':
+        this.quiet = value != null && value !== 'false';
+        break;
+      case 'show-label':
+        if (this.#built && this.isConnected && value != null) this.#ensureFramed();
+        this.#updateLabelText();
+        break;
       case 'class':
       case 'style':
-        if (this.#syncingSpeedStyle) break;
+        if (this.#syncingHostStyle) break;
         if (!this.#explicitSpeed) this.#syncSpeedToken();
         this.onThemeChange();
         this.#reconcileLoop();
@@ -341,6 +467,7 @@ export abstract class OrbuxElement extends HTMLElement {
         state: this.#state,
         progress: this.#progress,
         speed: this.#speed,
+        activity: this.#activity,
       });
       if (this.#wantsAnimation()) {
         this.#rafId = requestAnimationFrame(tick);
@@ -368,7 +495,6 @@ export abstract class OrbuxElement extends HTMLElement {
   #syncA11y(): void {
     this.#syncingA11y = true;
     try {
-      this.setAttribute('aria-label', this.label);
       this.setAttribute('data-state', this.#state);
       this.setAttribute('aria-busy', String(ACTIVE_STATES.has(this.#state)));
 
@@ -380,7 +506,7 @@ export abstract class OrbuxElement extends HTMLElement {
         this.setAttribute('aria-valuenow', String(Math.round(this.#progress * 100)));
       } else {
         if (this.#autoRole) this.setAttribute('role', 'status');
-        if (this.#autoLive) this.setAttribute('aria-live', 'polite');
+        if (this.#autoLive) this.setAttribute('aria-live', this.#quiet ? 'off' : 'polite');
         this.removeAttribute('aria-valuemin');
         this.removeAttribute('aria-valuemax');
         this.removeAttribute('aria-valuenow');
@@ -388,6 +514,117 @@ export abstract class OrbuxElement extends HTMLElement {
     } finally {
       this.#syncingA11y = false;
     }
+    this.#syncLabel();
+  }
+
+  /**
+   * Announce the current label through the live region, coalescing rapid
+   * active-state churn (thinking → tool-calling → streaming …) into a single
+   * announcement so screen readers are not spammed mid-turn. Terminal and quiet
+   * states, progress, explicit labels, and reduced motion update immediately.
+   */
+  #syncLabel(): void {
+    const label = this.label;
+    this.#updateLabelText();
+    const immediate =
+      !this.#built ||
+      this.#quiet ||
+      this.#reducedMotion ||
+      this.#progress != null ||
+      this.#label != null ||
+      !ACTIVE_STATES.has(this.#state);
+    if (immediate) {
+      this.#clearAnnounceTimer();
+      this.setAttribute('aria-label', label);
+      return;
+    }
+    // Keep an accessible name present, but defer the *change* (what a live
+    // region actually speaks) until the state has held for a moment.
+    if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', label);
+    this.#clearAnnounceTimer();
+    this.#announceTimer = setTimeout(() => {
+      this.#announceTimer = null;
+      this.setAttribute('aria-label', this.label);
+    }, this.#announceDelay);
+  }
+
+  #clearAnnounceTimer(): void {
+    if (this.#announceTimer != null) clearTimeout(this.#announceTimer);
+    this.#announceTimer = null;
+  }
+
+  #updateLabelText(): void {
+    if (this.#labelEl) this.#labelEl.textContent = this.label;
+  }
+
+  // -------------------------------------------------------------- activity
+
+  #applyActivity(): void {
+    this.#syncingHostStyle = true;
+    this.style.setProperty('--orbux-activity', this.#activity.toFixed(3));
+    this.#syncingHostStyle = false;
+    this.toggleAttribute('data-pulsing', this.#activity > 0.02);
+  }
+
+  #startActivityDecay(): void {
+    if (typeof requestAnimationFrame === 'undefined') {
+      this.#activity = 0;
+      this.#applyActivity();
+      return;
+    }
+    if (this.#activityRaf) return;
+    this.#activityLast = 0;
+    const step = (now: number): void => {
+      if (this.#activityLast === 0) this.#activityLast = now;
+      const dt = (now - this.#activityLast) / 1000;
+      this.#activityLast = now;
+      // Exponential decay with a ~0.28s time constant.
+      this.#activity *= Math.exp(-dt / 0.28);
+      if (this.#activity < 0.01) {
+        this.#activity = 0;
+        this.#applyActivity();
+        this.#activityRaf = 0;
+        return;
+      }
+      this.#applyActivity();
+      this.#activityRaf = requestAnimationFrame(step);
+    };
+    this.#activityRaf = requestAnimationFrame(step);
+  }
+
+  #stopActivityDecay(): void {
+    if (this.#activityRaf) cancelAnimationFrame(this.#activityRaf);
+    this.#activityRaf = 0;
+  }
+
+  // ---------------------------------------------------------- visible label
+
+  /** Wrap the built visual in .orbux-frame and add the caption element once. */
+  #ensureFramed(): void {
+    if (this.#frame) {
+      this.#updateLabelText();
+      return;
+    }
+    const frame = document.createElement('span');
+    frame.className = 'orbux-frame';
+    frame.setAttribute('part', 'frame');
+    // Move the loader's rendered content (everything except <style> nodes,
+    // which apply regardless of nesting) into the frame so a fixed-size visual
+    // and a caption can stack in a column.
+    for (const node of [...this.root.childNodes]) {
+      // nodeType 1 === ELEMENT_NODE; keep <style> nodes at the root.
+      if (node.nodeType === 1 && (node as Element).tagName === 'STYLE') continue;
+      frame.append(node);
+    }
+    const label = document.createElement('span');
+    label.className = 'orbux-label';
+    label.setAttribute('part', 'label');
+    // The host already carries an accessible name; the caption is decorative.
+    label.setAttribute('aria-hidden', 'true');
+    this.root.append(frame, label);
+    this.#frame = frame;
+    this.#labelEl = label;
+    this.#updateLabelText();
   }
 
   #beginTerminalSettle(): void {
@@ -430,10 +667,10 @@ export abstract class OrbuxElement extends HTMLElement {
   #setSpeed(value: number, explicit: boolean): void {
     this.#speed = Number.isFinite(value) && value > 0 ? value : 1;
     this.#explicitSpeed = explicit;
-    this.#syncingSpeedStyle = true;
+    this.#syncingHostStyle = true;
     // CSS loaders multiply their durations and delays by this scale.
     this.style.setProperty('--orbux-speed-scale', String(1 / this.#speed));
-    this.#syncingSpeedStyle = false;
+    this.#syncingHostStyle = false;
   }
 
   #syncSpeedToken(): void {

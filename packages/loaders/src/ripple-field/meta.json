@@ -6,7 +6,17 @@
   "tier": "canvas",
   "description": "Concentric sonar-like ripples radiating from a pulsing core; rate, speed and thickness scale with activity.",
   "tags": ["ripple", "waves", "concentric", "sonar", "canvas"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
   "supportsProgress": false,
   "placement": ["block"],
   "dependencies": {},

@@ -100,6 +100,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   waiting: { activity: 0.2, spin: 0.06, colorA: [0.3, 0.34, 0.5], colorB: [0.5, 0.52, 0.72] },
   done: { activity: 0.25, spin: 0.1, colorA: [0.13, 0.7, 0.4], colorB: [0.4, 0.9, 0.55] },
   error: { activity: 0.55, spin: 0.02, colorA: [0.85, 0.2, 0.25], colorB: [0.95, 0.5, 0.32] },
+  cancelled: { activity: 0.14, spin: 0.05, colorA: [0.5, 0.55, 0.63], colorB: [0.62, 0.67, 0.74] },
 };
 
 export class OrbuxPulseOrb extends ShaderElement {

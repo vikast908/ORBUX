@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A bright comet that follows a rounded-square track and changes speed and color with state.",
   "tags": ["comet", "track", "orbit", "mechanical"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["inline", "showcase"],
   "supportsProgress": false,
   "placement": ["block"],
   "dependencies": {},

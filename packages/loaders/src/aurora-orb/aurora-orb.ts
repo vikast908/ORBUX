@@ -65,6 +65,7 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
   waiting: { activity: 0.2, a: [0.28, 0.32, 0.52], b: [0.4, 0.55, 0.68] },
   done: { activity: 0.28, a: [0.13, 0.7, 0.42], b: [0.5, 0.92, 0.6] },
   error: { activity: 0.55, a: [0.82, 0.2, 0.3], b: [0.95, 0.55, 0.35] },
+  cancelled: { activity: 0.16, a: [0.5, 0.55, 0.62], b: [0.62, 0.67, 0.74] },
 };
 
 /**

@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "Five equalizer bars bouncing in a wave: tall and fast while streaming, flat green on done.",
   "tags": ["equalizer", "audio", "bars", "inline", "dependency-free"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "inline", "voice"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

@@ -1,13 +1,26 @@
 ---
 import LoaderCard from '../../components/LoaderCard.astro';
-import { loaders, registry, TIER_LABELS } from '../../data/registry';
+import {
+  isRecipe,
+  loaders,
+  registry,
+  TIER_LABELS,
+  USE_CASE_LABELS,
+  USE_CASE_ORDER,
+} from '../../data/registry';
 import Base from '../../layouts/Base.astro';
 
 const PAGE_SIZE = 45;
 
+// Surface the loaders people actually reach for first: handcrafted signatures
+// and staples ahead of the 200 structural recipes (which also get a dedicated
+// matrix browser at /matrix).
 export function getStaticPaths() {
   const pageSize = 45;
-  const pageCount = Math.ceil(loaders.length / pageSize);
+  const sorted = [...loaders].sort(
+    (a, b) => Number(isRecipe(a)) - Number(isRecipe(b)) || a.name.localeCompare(b.name),
+  );
+  const pageCount = Math.ceil(sorted.length / pageSize);
   return Array.from({ length: pageCount }, (_, index) => {
     const page = index + 1;
     return {
@@ -15,7 +28,7 @@ export function getStaticPaths() {
       props: {
         page,
         pageCount,
-        pageLoaders: loaders.slice(index * pageSize, page * pageSize),
+        pageLoaders: sorted.slice(index * pageSize, page * pageSize),
       },
     };
   });
@@ -31,6 +44,9 @@ const { page, pageCount, pageLoaders } = Astro.props;
 const tiersPresent = registry.tiers.filter((tier) =>
   pageLoaders.some((loader) => loader.tier === tier),
 );
+const useCasesPresent = USE_CASE_ORDER.filter((useCase) =>
+  pageLoaders.some((loader) => (loader.useCases ?? []).includes(useCase)),
+);
 const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
 ---
 
@@ -42,14 +58,18 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     <p class="eyebrow">Complete catalog</p>
     <h1>{registry.count} ways to communicate progress.</h1>
     <p class="catalog-lead">
-      Twenty visual structures meet ten distinct motion topologies, alongside the original
-      handcrafted collection. Color, size, speed, and state stay as controls, not catalog variants.
+      Handcrafted signatures and staples first, then 200 structural recipes built from twenty visual
+      forms and ten motion topologies. Color, size, speed, and state stay as controls, not catalog
+      variants.
     </p>
 
-    <label class="catalog-jump">
-      <span>Jump to a loader</span>
-      <input list="loader-names" type="search" placeholder="Search by name" data-loader-jump />
-    </label>
+    <div class="catalog-tools">
+      <label class="catalog-jump">
+        <span>Jump to a loader</span>
+        <input list="loader-names" type="search" placeholder="Search by name" data-loader-jump />
+      </label>
+      <a class="btn btn-secondary" href="/matrix">Browse recipes as a matrix <span aria-hidden="true">→</span></a>
+    </div>
     <datalist id="loader-names">
       {loaders.map((loader) => <option value={loader.name} data-loader-id={loader.id}></option>)}
     </datalist>
@@ -63,18 +83,35 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
       </div>
     </div>
 
-    <div class="filter-bar" data-filter-bar aria-label="Filter this page by rendering technology">
-      <button class="chip is-active" data-filter-tier="all">All</button>
-      {
-        tiersPresent.map((tier) => (
-          <button class="chip" data-filter-tier={tier}>{TIER_LABELS[tier]}</button>
-        ))
-      }
+    <div class="filter-groups" data-filter-bar>
+      <div class="filter-group" aria-label="Filter this page by use case">
+        <span class="filter-label">Use case</span>
+        <div class="filter-bar">
+          <button class="chip is-active" data-filter-usecase="all">All</button>
+          {
+            useCasesPresent.map((useCase) => (
+              <button class="chip" data-filter-usecase={useCase}>{USE_CASE_LABELS[useCase]}</button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="filter-group" aria-label="Filter this page by rendering technology">
+        <span class="filter-label">Technology</span>
+        <div class="filter-bar">
+          <button class="chip is-active" data-filter-tier="all">All</button>
+          {
+            tiersPresent.map((tier) => (
+              <button class="chip" data-filter-tier={tier}>{TIER_LABELS[tier]}</button>
+            ))
+          }
+        </div>
+      </div>
     </div>
 
-    <div class="grid">
+    <div class="grid" data-catalog-grid>
       {pageLoaders.map((loader) => <LoaderCard loader={loader} />)}
     </div>
+    <p class="catalog-empty" data-catalog-empty hidden>No loaders on this page match those filters. Try another page or clear a filter.</p>
 
     <nav class="pagination" aria-label="Catalog pages">
       {
@@ -101,6 +138,37 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     const id = option?.dataset.loaderId;
     if (id) window.location.assign(`/loaders/${id}`);
   });
+
+  // Combine the use-case and technology facets (logical AND) over this page.
+  const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-card]')];
+  const empty = document.querySelector<HTMLElement>('[data-catalog-empty]');
+  let activeUseCase = 'all';
+  let activeTier = 'all';
+
+  const apply = () => {
+    let visible = 0;
+    for (const card of cards) {
+      const useCases = (card.dataset.usecases ?? '').split(' ').filter(Boolean);
+      const matchUseCase = activeUseCase === 'all' || useCases.includes(activeUseCase);
+      const matchTier = activeTier === 'all' || card.dataset.tier === activeTier;
+      const show = matchUseCase && matchTier;
+      card.hidden = !show;
+      if (show) visible++;
+    }
+    if (empty) empty.hidden = visible !== 0;
+  };
+
+  bar?.addEventListener('click', (event) => {
+    const chip = (event.target as HTMLElement).closest<HTMLElement>('.chip');
+    if (!chip) return;
+    const group = chip.parentElement;
+    for (const sibling of group?.querySelectorAll('.chip') ?? []) sibling.classList.remove('is-active');
+    chip.classList.add('is-active');
+    if (chip.dataset.filterUsecase != null) activeUseCase = chip.dataset.filterUsecase;
+    if (chip.dataset.filterTier != null) activeTier = chip.dataset.filterTier;
+    apply();
+  });
 </script>
 
 <style>
@@ -124,11 +192,19 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     line-height: 1.6;
   }
 
+  .catalog-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+
   .catalog-jump {
     display: grid;
     gap: 0.5rem;
+    flex: 1 1 22rem;
     max-width: 28rem;
-    margin-top: 2rem;
     color: var(--muted);
     font-size: 0.84rem;
     font-weight: 600;
@@ -157,11 +233,36 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     padding-top: 2rem;
   }
 
+  .filter-groups {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .filter-group {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .filter-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .catalog-empty {
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+  }
+
   .pagination {
     display: flex;
     justify-content: center;
     gap: 0.5rem;
     margin-top: 2.5rem;
+    flex-wrap: wrap;
   }
 
   .page-link {

@@ -22,6 +22,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
   waiting: { amp: 0.12, freq: 1.6, harm: 0, square: 0, erratic: 0 },
   done: { amp: 0.04, freq: 1, harm: 0, square: 0, erratic: 0 },
   error: { amp: 0.7, freq: 3, harm: 0.4, square: 0, erratic: 0.9 },
+  cancelled: { amp: 0.05, freq: 1.2, harm: 0, square: 0, erratic: 0 },
 };
 
 /**
@@ -29,6 +30,9 @@ const STATE_TUNE: Record<AgentState, Tune> = {
  * reflect state: a gentle sine while thinking, a busy signal while streaming, a
  * stepped wave while calling a tool, a green flatline on `done`, red spikes on
  * `error`.
+ *
+ * If a consumer calls {@link pulse} per streamed token, the trace swells with
+ * real throughput (`info.activity`) instead of a fixed timer.
  */
 export class OrbuxWaveformScope extends Canvas2DElement {
   #cur: Tune = { ...STATE_TUNE.thinking };
@@ -56,6 +60,8 @@ export class OrbuxWaveformScope extends Canvas2DElement {
     const h = this.height;
     const cy = h / 2;
     const time = info.elapsed * info.speed * 1.6;
+    // Data-activity (pulse()) briefly swells amplitude and quickens the trace.
+    const gain = 1 + info.activity * 0.9;
 
     this.clear();
 
@@ -89,7 +95,7 @@ export class OrbuxWaveformScope extends Canvas2DElement {
       }
       // window the ends so the trace tapers to the axis
       const window = Math.sin(nx * Math.PI);
-      const y = cy - v * this.#cur.amp * (h * 0.42) * window;
+      const y = cy - v * this.#cur.amp * gain * (h * 0.42) * window;
       if (i === 0) ctx.moveTo(nx * w, y);
       else ctx.lineTo(nx * w, y);
     }

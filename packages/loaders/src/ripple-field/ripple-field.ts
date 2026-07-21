@@ -28,6 +28,7 @@ const STATE_TUNE: Record<AgentState, Tune> = {
   waiting: { rate: 0.7, speed: 0.32, width: 1 },
   done: { rate: 0.5, speed: 0.4, width: 2.2 },
   error: { rate: 2.8, speed: 0.8, width: 1.6 },
+  cancelled: { rate: 0.4, speed: 0.3, width: 2.2 },
 };
 
 /**

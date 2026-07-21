@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A layered ritual seal with counter-rotating runes, geometric wards, and a luminous spell core.",
   "tags": ["signature", "magic", "runes", "occult", "anime-inspired"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
   "supportsProgress": false,
   "placement": ["inline", "block"],
   "dependencies": {},

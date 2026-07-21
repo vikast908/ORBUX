@@ -6,7 +6,17 @@
   "tier": "webgl",
   "description": "A fluid orb rendered with a raw WebGL fragment shader and state-driven color and motion.",
   "tags": ["orb", "glow", "fluid", "hero", "webgl", "premium"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "showcase"],
   "supportsProgress": true,
   "placement": ["block", "background"],
   "dependencies": {},

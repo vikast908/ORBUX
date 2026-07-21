@@ -6,7 +6,17 @@
   "tier": "webgl",
   "description": "A full-bleed layered-sine plasma for banners and backgrounds, with theme and state controls.",
   "tags": ["plasma", "background", "field", "generative", "webgl"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
   "supportsProgress": false,
   "placement": ["background", "block"],
   "dependencies": {},

@@ -6,7 +6,17 @@
   "tier": "css-svg",
   "description": "A compact current-color spinner for buttons and inline actions, with terminal check and error marks.",
   "tags": ["spinner", "button", "inline", "currentColor"],
-  "states": ["idle", "thinking", "streaming", "tool-calling", "waiting", "done", "error"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["button"],
   "supportsProgress": false,
   "placement": ["inline"],
   "dependencies": {},

@@ -6,9 +6,41 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 
 ## [Unreleased]
 
-Recipe-catalog motion overhaul: every one of the 200 generated recipes now animates, stays inside
-its host box, and renders a distinct motion per layout. WebGL and canvas loaders lose their alpha
-fringe and trail artifacts.
+Agentic contract additions — a user-cancel state, a general state-change event, screen-reader
+announcement debouncing, an optional data-activity signal, visible labels, and SDK adapters — plus a
+recipe-catalog motion overhaul so every one of the 200 generated recipes animates distinctly and
+stays inside its host box.
+
+### Added
+
+- **`cancelled` state.** An eighth agent state for a user-initiated stop (a Stop button, an aborted
+  request), rendered as a neutral, quiet halt — not a success or failure cue. Themeable via
+  `--orbux-color-cancelled`. Terminal states are now `done`, `error`, and `cancelled`.
+- **`orbux:statechange` event.** Fires on every transition with `detail: { state, previous }`, so
+  surrounding UI can follow the loader without duplicating state. Terminal states also emit
+  `orbux:done` / `orbux:error` / `orbux:cancelled`.
+- **Debounced announcements + `quiet`.** Rapid active-state churn is coalesced into a single
+  screen-reader announcement; terminal states announce immediately. The new `quiet` attribute
+  silences the live region when a nearby status message already narrates the agent.
+- **`pulse()` activity signal.** Call `loader.pulse()` per streamed token to make data-driven loaders
+  (Waveform Scope, Wave Bars) track real throughput. Exposes a decaying `--orbux-activity` (0–1) to
+  CSS and `info.activity` to Canvas/WebGL loaders.
+- **`show-label`.** Opt-in visible caption beneath any loader, styleable via `::part(label)` and
+  `--orbux-label-*`. Canvas/WebGL loaders now measure their own canvas box so the caption never
+  distorts them.
+- **`@vikast908/core/adapters`.** A tree-shakeable entry point mapping the Vercel AI SDK, AG-UI, and
+  OpenAI streaming onto the state model, plus `bindAbort` (abort → `cancelled`).
+- **Use-case gallery facet + recipe matrix.** Loaders carry a `useCases` field (chat, inline, button,
+  message, showcase, ambient, voice, progress) that drives the catalog's primary filter; the 200
+  recipes get a dedicated form×motion matrix browser at `/matrix`, and handcrafted loaders sort first
+  in the catalog.
+- Framework (React/Vue/Svelte), SSR/upgrade-timing, and CDN usage examples in the docs.
+- Browser verification now runs in CI and covers the `cancelled` terminal state and its event.
+
+### Changed
+
+- The empty Lottie tier is no longer advertised (filter chip and `new:loader` option removed) until a
+  Lottie loader actually ships; it remains valid in the schema.
 
 ### Fixed
 
