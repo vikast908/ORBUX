@@ -38,6 +38,9 @@ void main(){
   col+=vec3(core*0.85);
   float glow=smoothstep(1.25,0.0,r)*0.3*uActivity;
   float alpha=clamp(core + corona + glow, 0.0, 1.0);
+  // contain flares and glow to the inscribed circle so the square canvas never
+  // tints on light backgrounds
+  alpha*=1.0-smoothstep(0.92,1.0,r);
   if(uState>3.5&&uState<4.5) alpha*=smoothstep(0.16,0.27,r);
   if(uState>2.5&&uState<3.5) alpha*=0.78+0.22*step(0.3,abs(sin(ang*4.0)));
 

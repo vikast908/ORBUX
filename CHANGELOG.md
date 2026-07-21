@@ -44,6 +44,13 @@ stays inside its host box.
 
 ### Fixed
 
+- **WebGL loaders reading as squares on light backgrounds.** Every orb shader now forces alpha to 0
+  by the inscribed circle (glows previously bled to the canvas edges), `liquid-metal` no longer bakes
+  its body falloff into the color channel (the dark square-ish fringe), and `plasma-field` is now a
+  circular plasma disc instead of a soft-cornered square.
+- **`show-label` shrinking default-sized loaders.** The caption frame now mirrors each tier's and
+  loader's own default size chain (canvas 96px, WebGL 140px, button-spinner 20px, progress-bar
+  160×8, skeleton-stack 180×72) instead of collapsing everything to the 48px base fallback.
 - **Recipes that never moved.** Layout fallbacks retargeted `animation-name` to keyframes that were
   only installed with the `pulse` motion, leaving 14 recipes completely static (`fold-halo/portal/
   ripple/sonar`, `scan-satellite/tracer/vortex`, `orbit-beacon/signal/waveform`,

@@ -36,6 +36,9 @@ void main() {
   // channel must stay unweighted or the halo composites twice as dark
   vec3 outCol = mix(mix(uColorA, uColorB, 0.5), col, body);
   float alpha = max(body, glow);
+  // contain the halo to the inscribed circle: alpha must reach 0 by r = 1.0 or
+  // the square canvas reads as a tinted tile on light backgrounds
+  alpha *= 1.0 - smoothstep(0.92, 1.0, r);
   if (uState > 3.5 && uState < 4.5) alpha *= smoothstep(0.18, 0.28, r);
   if (uState > 2.5 && uState < 3.5) alpha *= 0.78 + 0.22 * step(0.3, abs(sin(ang * 4.0)));
   if (uProgress >= 0.0) {

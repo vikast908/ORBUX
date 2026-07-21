@@ -23,7 +23,9 @@ void main(){
   float m=0.5+0.5*sin(v*3.14159265 + t*0.2);
   vec3 col=mix(uColorA, uColorB, m);
   col+=0.12*uActivity*sin(v*10.0);
-  float vig=smoothstep(1.5,0.25,length(p));
+  // circular containment: full plasma inside, fading to 0 by the inscribed
+  // circle so the square canvas never reads as a tinted tile
+  float vig=smoothstep(1.0,0.45,length(p));
   if(uState>3.5&&uState<4.5) vig*=smoothstep(0.16,0.3,length(p));
   if(uState>2.5&&uState<3.5) vig*=0.78+0.22*step(0.3,abs(sin(atan(p.y,p.x)*4.0)));
   gl_FragColor=vec4(col, vig);
@@ -49,8 +51,8 @@ const STATE_VISUALS: Record<AgentState, Visual> = {
 };
 
 /**
- * Plasma Field: a full-bleed layered-sine plasma, colored by theme and
- * energized by state. Great as a "generating" banner or background.
+ * Plasma Field: a circular layered-sine plasma disc, colored by theme and
+ * energized by state.
  */
 export class OrbuxPlasmaField extends ShaderElement {
   #act = 0.5;
@@ -64,7 +66,7 @@ export class OrbuxPlasmaField extends ShaderElement {
     return 0.4 + this.#act;
   }
   protected override fallbackBackground(): string {
-    return 'border-radius:12px;background:linear-gradient(120deg,var(--orbux-color,#6366f1),var(--orbux-color-2,#a855f7));';
+    return 'background:radial-gradient(circle,var(--orbux-color,#6366f1),var(--orbux-color-2,#a855f7) 72%,transparent 74%);';
   }
 
   protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {

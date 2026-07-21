@@ -7,6 +7,12 @@ const CANVAS_STYLES = /* css */ `
   block-size: var(--orbux-height, var(--orbux-size, 96px));
   overflow: visible;
 }
+/* Keep the visual at this tier's default size when the show-label caption
+   switches the host to auto sizing (the base frame rule falls back to 48px). */
+:host([show-label]) .orbux-frame {
+  inline-size: var(--orbux-width, var(--orbux-size, 96px));
+  block-size: var(--orbux-height, var(--orbux-size, 96px));
+}
 canvas {
   display: block;
   inline-size: 100%;

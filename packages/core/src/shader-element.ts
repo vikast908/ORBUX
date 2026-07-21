@@ -13,6 +13,12 @@ const GL_STYLES = /* css */ `
   block-size: var(--orbux-height, var(--orbux-size, 140px));
   overflow: visible;
 }
+/* Keep the visual at this tier's default size when the show-label caption
+   switches the host to auto sizing (the base frame rule falls back to 48px). */
+:host([show-label]) .orbux-frame {
+  inline-size: var(--orbux-width, var(--orbux-size, 140px));
+  block-size: var(--orbux-height, var(--orbux-size, 140px));
+}
 canvas {
   display: block;
   inline-size: 100%;
@@ -107,6 +113,7 @@ export abstract class ShaderElement extends OrbuxElement {
     this.#contextReady = false;
     const style = document.createElement('style');
     style.textContent = `:host{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));--_orbux-progress-angle:0deg;}
+:host([show-label]) .orbux-frame{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));}
 .fallback{position:relative;inline-size:100%;block-size:100%;border-radius:50%;${this.fallbackBackground()}
 animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;transition:filter 180ms ease,opacity 180ms ease;}
 .fallback::after{content:"";position:absolute;inset:-5%;border-radius:50%;background:conic-gradient(from -90deg,var(--orbux-color-progress,var(--orbux-color,#6366f1)) var(--_orbux-progress-angle),transparent 0);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);opacity:0}
