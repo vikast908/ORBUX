@@ -31,7 +31,8 @@ in the changelog.
 - Add visual regression coverage for every state and rendering tier.
 - Expand browser tests for progress, pause, reconnect, resize, context restoration, and reduced
   motion.
-- Review similar structural recipes and keep only combinations with a clear visual purpose.
+- [x] Review similar structural recipes and keep only combinations with a clear visual purpose
+  (every motion now has a distinct per-layout rendering; no recipe duplicates another).
 - Add more handcrafted loaders where a new silhouette, material, or motion language is missing.
 - Keep Canvas and WebGL work within explicit frame-time and resource budgets.
 

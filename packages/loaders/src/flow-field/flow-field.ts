@@ -14,6 +14,7 @@ interface Particle {
   y: number;
   tint: number;
   seed: number;
+  life: number;
 }
 
 interface Tune {
@@ -57,6 +58,7 @@ export class OrbuxFlowField extends Canvas2DElement {
       y: Math.random() * this.height,
       tint: i % 2,
       seed: i + 1,
+      life: 1.5 + Math.random() * 3.5,
     }));
   }
 
@@ -67,6 +69,14 @@ export class OrbuxFlowField extends Canvas2DElement {
         Math.sin((nx + ny) * 4.0 + time * 0.2)) *
       1.4
     );
+  }
+
+  /** The angle field has sinks; expired particles rewind to a fresh spot so the
+   * swarm keeps covering the canvas instead of collapsing onto one attractor. */
+  #respawn(p: Particle): void {
+    p.x = Math.random() * this.width;
+    p.y = Math.random() * this.height;
+    p.life = 2 + Math.random() * 3.5;
   }
 
   protected draw(info: OrbuxFrameInfo): void {
@@ -106,10 +116,14 @@ export class OrbuxFlowField extends Canvas2DElement {
     ctx.fillRect(0, 0, w, h);
 
     ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.5;
+    const converging = this.#cur.pull >= 0.3;
     for (const p of this.#particles) {
       const nx = p.x / w;
       const ny = p.y / h;
-      const ang = this.#flow(nx, ny, info.elapsed);
+      // per-particle angle offset decorrelates paths so the swarm doesn't
+      // condense into a single bright worm along the field's attractor
+      const ang = this.#flow(nx, ny, info.elapsed) + noise1D(p.seed, info.elapsed * 0.25) * 0.9;
       let vx = Math.cos(ang);
       let vy = Math.sin(ang);
       if (this.#cur.pull > 0) {
@@ -122,9 +136,11 @@ export class OrbuxFlowField extends Canvas2DElement {
       }
       p.x += vx * spd * info.dt;
       p.y += vy * spd * info.dt;
+      p.life -= info.dt;
+      if (p.life <= 0 && !converging) this.#respawn(p);
 
       // wrap unless strongly converging
-      if (this.#cur.pull < 0.3) {
+      if (!converging) {
         if (p.x < 0) p.x += w;
         else if (p.x > w) p.x -= w;
         if (p.y < 0) p.y += h;
@@ -136,12 +152,13 @@ export class OrbuxFlowField extends Canvas2DElement {
       ctx.beginPath();
       ctx.arc(p.x, p.y, s, 0, TAU);
       ctx.fillStyle = color;
-      ctx.shadowBlur = s * 2.5;
+      ctx.shadowBlur = s * 2;
       ctx.shadowColor = color;
       ctx.fill();
     }
 
     ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
   }
 }

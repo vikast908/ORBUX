@@ -4,6 +4,50 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Recipe-catalog motion overhaul: every one of the 200 generated recipes now animates, stays inside
+its host box, and renders a distinct motion per layout. WebGL and canvas loaders lose their alpha
+fringe and trail artifacts.
+
+### Fixed
+
+- **Recipes that never moved.** Layout fallbacks retargeted `animation-name` to keyframes that were
+  only installed with the `pulse` motion, leaving 14 recipes completely static (`fold-halo/portal/
+  ripple/sonar`, `scan-satellite/tracer/vortex`, `orbit-beacon/signal/waveform`,
+  `spiral-beacon/columns/filament/signal`). All motion keyframes are now installed with every recipe.
+- **Orbit-layout pieces stacked in a center blob.** `satellite`, `tracer`, and `vortex` pieces had no
+  static placement, so every non-orbit motion wiggled a pile of dots at the center. Pieces now hold a
+  ring position (`--_place`) that all motions compose with; `vortex` arranges its eight dots on a
+  spiral of radii.
+- **Pieces leaking far outside the loader.** `transform-origin: center 400%` swung orbit/tracer/
+  switch pieces up to 400 px outside the host (over neighboring page content). Orbits now revolve
+  about each piece's own center at a contained radius; beacon spokes and bloom petals pivot exactly
+  on the host center instead of below it; ring/thread/bar translations are amplitude-scaled per
+  layout.
+- **Orbit motion overlapping pieces in pairs.** Keyframes added the piece angle on top of the stagger
+  delay, so even-count forms rendered half their pieces. Distribution now comes from the delay alone,
+  and angle-placed layouts (beacon, bloom, prism, grid) revolve in unison.
+- **WebGL gray fringe (`pulse-orb`, `aurora-orb`).** The shader base blended a single fullscreen
+  triangle into the transparent clear color, premultiplying alpha twice at composite time. Blending
+  is disabled (straight-alpha output), and both orb shaders no longer bake the glow falloff into the
+  color channel, which removed the dark halo on light backgrounds.
+- **`ember-flame` washing out to white on light themes.** The screen-blended core/tip now composite
+  inside an isolated flame group instead of against the page background.
+- **`flow-field` collapsing into one over-bright worm.** Particles respawn on a lifetime, follow
+  per-particle decorrelated angles, and draw with lower additive alpha, so the swarm keeps covering
+  the canvas instead of condensing onto one attractor line.
+- **`spectral-smoke` invisible and pulsing empty.** Wisps are denser and crisper (less blur, stronger
+  color, no white wash-out), rise linearly with evenly distributed phases, and stay attached to the
+  source instead of hovering faded at the top.
+
+### Changed
+
+- Redundant fallback clones now have their own motion designs instead of duplicating `pulse`:
+  `fold` folds rings flat on the Y axis, `orbit` sways bars/threads in a traveling circular wave,
+  `spiral` runs a staggered scaleY equalizer wave, and `orbit`/`spiral` on `sonar`/`ripple` open an
+  arc gap so the rotation reads. No recipe is a pixel-duplicate of another anymore.
+
 ## [0.1.1] - 2026-07-19
 
 Align monorepo package names with npm (`@vikast908/*`) and fix the published loaders dependency.

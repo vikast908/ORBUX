@@ -60,7 +60,9 @@ void main() {
   float rim = smoothstep(edge, edge - 0.04, r) - smoothstep(edge - 0.04, edge - 0.22, r);
   col += rim * 0.45;
 
-  vec3 outCol = col * body + mix(uColorA, uColorB, 0.5) * glow;
+  // straight-alpha output: alpha alone carries the glow falloff, so the color
+  // channel must stay unweighted or the halo composites twice as dark
+  vec3 outCol = mix(mix(uColorA, uColorB, 0.5), col, body);
   float alpha = max(body, glow);
   if (uState > 3.5 && uState < 4.5) alpha *= smoothstep(0.18, 0.28, r);
   if (uState > 2.5 && uState < 3.5) alpha *= 0.78 + 0.22 * step(0.3, abs(sin(atan(uv.y, uv.x) * 4.0)));

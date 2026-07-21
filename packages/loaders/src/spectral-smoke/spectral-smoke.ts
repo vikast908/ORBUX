@@ -29,12 +29,12 @@ const STYLES = /* css */ `
   border-radius: 50%;
   background: radial-gradient(
     ellipse at 50% 80%,
-    color-mix(in srgb, var(--_tone) 42%, transparent) 0%,
-    color-mix(in srgb, var(--_tone-2) 18%, transparent) 48%,
+    color-mix(in srgb, var(--_tone) 58%, transparent) 0%,
+    color-mix(in srgb, var(--_tone-2) 28%, transparent) 48%,
     transparent 72%
   );
-  filter: blur(3px);
-  opacity: 0.7;
+  filter: blur(2.4px);
+  opacity: 0.8;
   animation: orbux-smoke-source calc(2.4s * var(--orbux-speed-scale)) var(--_ease-in-out) infinite;
 }
 
@@ -48,23 +48,27 @@ const STYLES = /* css */ `
   border-radius: 60% 40% 55% 45% / 35% 45% 55% 65%;
   background: radial-gradient(
     ellipse 70% 55% at 50% 70%,
-    color-mix(in srgb, var(--_tone) 55%, white) 0%,
-    color-mix(in srgb, var(--_tone-2) 40%, var(--_tone)) 28%,
-    color-mix(in srgb, var(--_tone) 22%, transparent) 58%,
-    transparent 78%
+    color-mix(in srgb, var(--_tone) 72%, var(--_tone-2)) 0%,
+    color-mix(in srgb, var(--_tone-2) 55%, var(--_tone)) 28%,
+    color-mix(in srgb, var(--_tone) 38%, transparent) 58%,
+    transparent 80%
   );
-  filter: blur(var(--_blur, 2.2px));
+  filter: blur(var(--_blur, 1.6px));
   opacity: 0;
   transform-origin: 50% 100%;
   animation: orbux-smoke-rise calc((var(--_dur) + var(--_i) * 0.22s) * var(--orbux-speed-scale))
     var(--_ease-out) infinite;
-  animation-delay: calc(var(--_i) * -0.48s * var(--orbux-speed-scale));
+  /* spread starts evenly across the cycle so the column never empties out */
+  animation-delay: calc((var(--_dur) + var(--_i) * 0.22s) * var(--_i) / -6 * var(--orbux-speed-scale));
+  /* linear rise keeps wisps attached to the source instead of racing away
+     and hovering faded at the top */
+  animation-timing-function: linear;
   will-change: transform, opacity;
 }
 
 /* Soft side drift layers for depth */
 .wisp.is-soft {
-  filter: blur(3.4px);
+  filter: blur(2.4px);
   opacity: 0;
 }
 
@@ -73,14 +77,14 @@ const STYLES = /* css */ `
     transform: translate3d(0, 8%, 0) scale(0.55, 0.7) rotate(var(--_rot-start, -4deg));
     opacity: 0;
   }
-  12% {
+  14% {
     opacity: var(--_peak, 0.55);
   }
-  55% {
-    opacity: calc(var(--_peak, 0.55) * 0.72);
+  60% {
+    opacity: calc(var(--_peak, 0.55) * 0.8);
   }
   100% {
-    transform: translate3d(var(--_drift), -118%, 0) scale(1.15, 1.35) rotate(var(--_rot-end, 8deg));
+    transform: translate3d(var(--_drift), -78%, 0) scale(1.18, 1.3) rotate(var(--_rot-end, 8deg));
     opacity: 0;
   }
 }
@@ -105,7 +109,7 @@ const STYLES = /* css */ `
 /* ---- states ---- */
 :host([data-state="thinking"]) { --_dur: 3.2s; }
 :host([data-state="streaming"]) { --_dur: 1.7s; }
-:host([data-state="streaming"]) .wisp { --_peak: 0.72; }
+:host([data-state="streaming"]) .wisp { --_peak: 0.92; }
 :host([data-state="streaming"]) .source { opacity: 0.95; }
 
 :host([data-state="tool-calling"]) { --_dur: 2.2s; }
@@ -193,8 +197,8 @@ export class OrbuxSpectralSmoke extends OrbuxElement {
         drift: '10%',
         rotS: '-6deg',
         rotE: '10deg',
-        peak: '0.5',
-        blur: '2.4px',
+        peak: '0.78',
+        blur: '1.7px',
       },
       {
         i: 1,
@@ -204,8 +208,8 @@ export class OrbuxSpectralSmoke extends OrbuxElement {
         drift: '-14%',
         rotS: '4deg',
         rotE: '-8deg',
-        peak: '0.48',
-        blur: '2px',
+        peak: '0.7',
+        blur: '1.4px',
         soft: true,
       },
       {
@@ -216,8 +220,8 @@ export class OrbuxSpectralSmoke extends OrbuxElement {
         drift: '18%',
         rotS: '-3deg',
         rotE: '12deg',
-        peak: '0.42',
-        blur: '2.8px',
+        peak: '0.62',
+        blur: '2px',
       },
       {
         i: 3,
@@ -227,8 +231,8 @@ export class OrbuxSpectralSmoke extends OrbuxElement {
         drift: '-8%',
         rotS: '5deg',
         rotE: '-6deg',
-        peak: '0.46',
-        blur: '2.1px',
+        peak: '0.68',
+        blur: '1.5px',
       },
       {
         i: 4,
@@ -238,8 +242,8 @@ export class OrbuxSpectralSmoke extends OrbuxElement {
         drift: '6%',
         rotS: '-8deg',
         rotE: '5deg',
-        peak: '0.38',
-        blur: '3.2px',
+        peak: '0.55',
+        blur: '2.3px',
         soft: true,
       },
       {
@@ -250,8 +254,8 @@ export class OrbuxSpectralSmoke extends OrbuxElement {
         drift: '16%',
         rotS: '2deg',
         rotE: '-10deg',
-        peak: '0.4',
-        blur: '2.5px',
+        peak: '0.6',
+        blur: '1.8px',
       },
     ];
 

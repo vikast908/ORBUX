@@ -35,8 +35,9 @@ canvas {
  *  - `uniform float uTime;`     speed-scaled seconds
  *  - `uniform float uProgress;` 0..1, or -1 when unset
  *
- * Shaders should output premultiplied-alpha-friendly `gl_FragColor` and may use
- * transparency for a soft edge / glow.
+ * Shaders output straight (non-premultiplied) alpha in `gl_FragColor` and may
+ * use transparency for a soft edge / glow; blending is disabled so the buffer
+ * holds exactly what the fragment writes.
  */
 export abstract class ShaderElement extends OrbuxElement {
   protected usesRenderLoop = true;
@@ -319,8 +320,12 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
     const loc = gl.getAttribLocation(program, 'position');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    // A single fullscreen triangle needs no blending. Writing the fragment's
+    // straight (non-premultiplied) alpha directly is what the compositor
+    // expects with premultipliedAlpha:false; blending into the transparent
+    // clear color premultiplies rgb a second time and rims every soft edge
+    // with a dark fringe.
+    gl.disable(gl.BLEND);
     gl.clearColor(0, 0, 0, 0);
   }
 }

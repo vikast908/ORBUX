@@ -21,6 +21,10 @@ const STYLES = /* css */ `
   display: grid;
   place-items: end center;
   overflow: visible;
+  /* keep the screen-blended layers compositing against each other only —
+     without this the blend samples the page background and the core/tip
+     wash out to white on light themes */
+  isolation: isolate;
 }
 
 /* Soft ground heat — not a hard drop-shadow plate */

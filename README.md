@@ -112,7 +112,10 @@ Example once the site is running: `/orbux/pulse-orb.html` or **Download HTML** o
 </p>
 
 The recipe catalog combines 20 structures with 10 motion patterns. State, size, speed, and color are
-component controls, not separate loaders.
+component controls, not separate loaders. Each motion is rendered per layout — orbit revolves dots
+around a ring but sways bars in a traveling wave, fold squashes solid pieces on the X axis but folds
+concentric rings flat — so no two recipes animate identically, and every recipe stays inside its
+host box.
 
 The signature loaders are written individually. They cover energy sigils, flame, smoke, water, ice,
 lightning, magic, cosmic, and cyber themes. Each has its own markup and motion.
