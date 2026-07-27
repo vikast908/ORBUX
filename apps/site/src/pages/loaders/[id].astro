@@ -15,7 +15,7 @@ const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855
 const catalogPage = Math.floor(loaders.findIndex((entry) => entry.id === loader.id) / 45) + 1;
 const bundleUrl = new URL(`/orbux/${loader.id}.js`, Astro.site ?? Astro.url).href;
 const htmlDemoPath = `/orbux/${loader.id}.html`;
-const npmInstall = `npm install @vikast908/loaders@0.2.1 @vikast908/core@0.2.1`;
+const npmInstall = `npm install @vikast908/loaders@0.2.2 @vikast908/core@0.2.2`;
 const npmUsage = `import '@vikast908/loaders/${loader.id}';
 
 <${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
@@ -94,7 +94,7 @@ const deps = Object.entries(loader.dependencies);
           </div>
           <p class="detail-note">
             Packages are <code class="inline-code">@vikast908/core</code> and
-            <code class="inline-code">@vikast908/loaders</code>. Prefer <strong>0.2.1+</strong>
+            <code class="inline-code">@vikast908/loaders</code>. Prefer <strong>0.2.2+</strong>
             (0.1.0 loaders is broken on npm).
           </p>
           <div class="code-block">
@@ -195,7 +195,12 @@ const deps = Object.entries(loader.dependencies);
             <div class="state-switch">
               {
                 loader.states.map((state) => (
-                  <button class:list={['state-btn', { 'is-active': state === initialState }]} data-set-state={state}>
+                  <button
+                    type="button"
+                    class:list={['state-btn', { 'is-active': state === initialState }]}
+                    data-set-state={state}
+                    aria-pressed={state === initialState ? 'true' : 'false'}
+                  >
                     {state}
                   </button>
                 ))
@@ -276,7 +281,11 @@ const deps = Object.entries(loader.dependencies);
               <tr><th>License</th><td>{loader.license}</td></tr>
               <tr>
                 <th>HTML demo</th>
-                <td><a href={htmlDemoPath} download={`${loader.id}.html`}>Download</a></td>
+                <td>
+                  <a href={htmlDemoPath} download={`${loader.id}.html`} data-download-html={loader.id}>
+                    Download
+                  </a>
+                </td>
               </tr>
             </tbody>
           </table>

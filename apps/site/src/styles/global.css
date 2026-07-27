@@ -353,6 +353,21 @@ a {
   background: var(--surface-secondary);
 }
 
+/* Pressed/selected look for ghost buttons used as option toggles (lab, etc.). */
+.btn-ghost.is-active,
+.btn-quiet.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn-ghost.is-active:hover,
+.btn-quiet.is-active:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 80%, var(--surface-hover));
+}
+
 .mini {
   min-height: 2.25rem;
   padding: 0.48rem 0.82rem;
@@ -554,6 +569,11 @@ a {
   color: var(--text);
   background: var(--surface);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.chip.is-active:hover {
+  color: var(--text);
+  background: var(--surface);
 }
 
 .grid {
@@ -807,20 +827,45 @@ a {
   backdrop-filter: blur(12px);
 }
 
-[data-copy-target] {
+/* Copy source (`data-copy-target`) and Copy HTML (`data-copy-html`) share the
+   dual-label swap: idle label stacked under a success/error status.
+   Include `.code-block .copy-btn` so feedback colors beat the glass chip styles. */
+.btn[data-copy-target],
+.btn[data-copy-html],
+.code-block .copy-btn[data-copy-target] {
   display: inline-grid;
   place-items: center;
 }
 
-[data-copy-target].is-copied {
+.btn[data-copy-target].is-copied,
+.btn[data-copy-html].is-copied,
+.code-block .copy-btn[data-copy-target].is-copied,
+.code-block .copy-btn[data-copy-target].is-copied:hover {
   border-color: transparent;
-  color: white;
+  color: #fff;
   background: var(--success);
 }
 
-[data-copy-target].is-copy-error {
+.btn[data-copy-target].is-copied:hover,
+.btn[data-copy-html].is-copied:hover {
   border-color: transparent;
-  color: white;
+  color: #fff;
+  background: var(--success);
+}
+
+.btn[data-copy-target].is-copy-error,
+.btn[data-copy-html].is-copy-error,
+.code-block .copy-btn[data-copy-target].is-copy-error,
+.code-block .copy-btn[data-copy-target].is-copy-error:hover {
+  border-color: transparent;
+  color: #fff;
+  background: var(--danger);
+}
+
+.btn[data-copy-target].is-copy-error:hover,
+.btn[data-copy-html].is-copy-error:hover {
+  border-color: transparent;
+  color: #fff;
   background: var(--danger);
 }
 
@@ -836,17 +881,40 @@ a {
   opacity: 0;
   transform: translateY(2px);
   transition-duration: 80ms;
+  pointer-events: none;
 }
 
-[data-copy-target].has-copy-result [data-copy-label] {
+.btn[data-copy-target].has-copy-result [data-copy-label],
+.btn[data-copy-html].has-copy-result [data-copy-label],
+.code-block .copy-btn[data-copy-target].has-copy-result [data-copy-label] {
   opacity: 0;
   transform: translateY(-2px);
   transition-duration: 80ms;
 }
 
-[data-copy-target].has-copy-result [data-copy-status] {
+.btn[data-copy-target].has-copy-result [data-copy-status],
+.btn[data-copy-html].has-copy-result [data-copy-status],
+.code-block .copy-btn[data-copy-target].has-copy-result [data-copy-status] {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Download HTML link feedback (same family of empty/success states as copy). */
+a[data-download-html].is-downloading {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+a[data-download-html].is-download-done {
+  border-color: transparent;
+  color: #fff;
+  background: var(--success);
+}
+
+a[data-download-html].is-download-error {
+  border-color: transparent;
+  color: #fff;
+  background: var(--danger);
 }
 
 .sr-only {
@@ -1032,6 +1100,17 @@ input[type="range"] {
   cursor: pointer;
 }
 
+input[type="range"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 68%, transparent);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 input[type="color"] {
   width: 100%;
   height: 2.6rem;
@@ -1041,6 +1120,19 @@ input[type="color"] {
   border-radius: 10px;
   background: var(--surface-secondary);
   cursor: pointer;
+  transition:
+    border-color 140ms ease-out,
+    box-shadow 140ms ease-out;
+}
+
+input[type="color"]:hover {
+  border-color: var(--border-strong);
+}
+
+input[type="color"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 68%, transparent);
+  outline-offset: 2px;
+  border-color: var(--accent);
 }
 
 .component-meta {
@@ -1411,10 +1503,14 @@ input[type="color"] {
     animation: none;
   }
 
-  [data-copy-target] [data-copy-label],
-  [data-copy-target] [data-copy-status],
-  [data-copy-target].has-copy-result [data-copy-label],
-  [data-copy-target].has-copy-result [data-copy-status] {
+  .btn[data-copy-target] [data-copy-label],
+  .btn[data-copy-target] [data-copy-status],
+  .btn[data-copy-target].has-copy-result [data-copy-label],
+  .btn[data-copy-target].has-copy-result [data-copy-status],
+  .btn[data-copy-html] [data-copy-label],
+  .btn[data-copy-html] [data-copy-status],
+  .btn[data-copy-html].has-copy-result [data-copy-label],
+  .btn[data-copy-html].has-copy-result [data-copy-status] {
     transition: opacity 80ms ease-out;
     transform: none;
   }

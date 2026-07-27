@@ -45,10 +45,10 @@ Packages ship under the **`@vikast908`** scope (product tags stay `orbux-*`):
 | `@vikast908/loaders` | [npmjs.com/package/@vikast908/loaders](https://www.npmjs.com/package/@vikast908/loaders) |
 
 ```bash
-npm install @vikast908/loaders@0.2.1 @vikast908/core@0.2.1
+npm install @vikast908/loaders@0.2.2 @vikast908/core@0.2.2
 ```
 
-**Use `0.2.1` or newer.** (`@vikast908/loaders@0.1.0` shipped with a broken dependency and is
+**Use `0.2.2` or newer.** (`@vikast908/loaders@0.1.0` shipped with a broken dependency and is
 deprecated on npm, so avoid it.)
 
 Register only the loader you need:
@@ -101,9 +101,8 @@ orbux-pulse-orb {
 
 ### Standalone HTML (no build)
 
-Every loader also ships as a self-contained HTML demo with the minified bundle inlined. From the
-gallery, open a loader’s detail page and use **Download HTML**, or grab a file after building
-browser demos:
+Every loader also ships as a self-contained HTML demo with the minified bundle inlined. On a loader
+detail page use **Download HTML** or **Copy HTML** (`✓ Copied` / `Copy failed`), or build the demos:
 
 ```bash
 pnpm browser-bundles
@@ -111,8 +110,9 @@ pnpm browser-bundles
 # → apps/site/public/orbux/<id>.js    (ESM browser bundle)
 ```
 
-Example once the site is running: `/orbux/pulse-orb.html` or **Download HTML** on
-`/loaders/pulse-orb`.
+With the site running: `/orbux/pulse-orb.html` or **Download HTML** on `/loaders/pulse-orb`. The
+detail page inspector adjusts state, size, speed, colors, and progress. Double-click progress to
+turn it off.
 
 ### No build (CDN)
 
@@ -120,7 +120,7 @@ Load a single loader straight from a CDN as an ES module, with no bundler or ins
 
 ```html
 <script type="module">
-  import 'https://esm.sh/@vikast908/loaders@0.2.1/pulse-orb';
+  import 'https://esm.sh/@vikast908/loaders@0.2.2/pulse-orb';
 </script>
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
 ```
@@ -171,7 +171,7 @@ packages/core      # @vikast908/core: state model + base classes
 packages/loaders   # @vikast908/loaders: one folder per loader
 registry/          # metadata schema and generated gallery registry
 apps/site          # Astro gallery and documentation
-scripts/           # registry, catalog, bundle, and scaffolding tools
+scripts/           # registry, catalog, bundle, scaffolding, and browser/UI verification
 ```
 
 ## Develop
@@ -184,6 +184,8 @@ pnpm typecheck       # type-check core, loaders, and the Astro site
 pnpm browser-bundles # build /orbux/<id>.js + standalone /orbux/<id>.html demos
 pnpm site:build      # build the registry and static gallery
 pnpm test            # build packages and run contract/catalog tests
+pnpm test:browser    # Chromium lab contract
+pnpm test:ui         # Chromium gallery UI audit
 pnpm new:loader <id> [css-svg|canvas|webgl|lottie]   # scaffold a new loader
 pnpm publish         # publish @vikast908/core then @vikast908/loaders (requires npm auth)
 ```

@@ -1,6 +1,6 @@
 {
   "name": "orbux",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "description": "State-aware loaders for AI interfaces built with Web Components, CSS, Canvas 2D, and WebGL.",
@@ -36,6 +36,8 @@
     "build": "pnpm registry && turbo run build",
     "test": "pnpm --filter @vikast908/core build && pnpm --filter @vikast908/loaders build && node --test tests/core/*.test.mjs tests/catalog/*.test.mjs",
     "test:browser": "node scripts/browser-verify.mjs",
+    "test:ui": "pnpm --filter @orbux/site build && node scripts/ui-ux-audit.mjs",
+    "test:ui:clicks": "node scripts/ui-click-verify.mjs",
     "typecheck": "turbo run typecheck",
     "publish:core": "pnpm --filter @vikast908/core publish --access public",
     "publish:loaders": "pnpm --filter @vikast908/loaders publish --access public",

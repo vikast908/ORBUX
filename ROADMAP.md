@@ -31,6 +31,7 @@ in the changelog.
 - Add visual regression coverage for every state and rendering tier.
 - Expand browser tests for progress, pause, reconnect, resize, context restoration, and reduced
   motion.
+- [x] Headless gallery UI audit (`pnpm test:ui`).
 - [x] Review similar structural recipes and keep only combinations with a clear visual purpose
   (every motion now has a distinct per-layout rendering; no recipe duplicates another).
 - Add more handcrafted loaders where a new silhouette, material, or motion language is missing.

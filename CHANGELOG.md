@@ -6,6 +6,32 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-07-27
+
+Gallery UI fixes and headless interaction checks. Package APIs are unchanged.
+
+### Fixed
+
+- **Copy feedback on the gallery.** `data-copy-target` and `data-copy-html` both show green
+  `✓ Copied` or red `Copy failed`. Docs code-block `.copy-btn` styles no longer hide the status
+  (empty expanded pill).
+- **Home tier filter.** Card filtering no longer uses View Transitions (many
+  `view-transition-name` cards stalled the update callback). Home no longer binds catalog
+  multi-facet bars (that path could leave cards at `display: none`).
+- **Lab progress.** Dragging the range turns on determinate mode; previously the slider did nothing
+  until **Determinate** was clicked. State buttons and the progress toggle use `is-active` and
+  `aria-pressed`.
+- **Detail inspector.** Double-click progress to clear it back to `off`. Color inputs handle
+  `input` and `change`.
+- **Download HTML.** Shows `✓ Saved` or `Open instead`. The meta-table download link uses the same
+  handler as the primary actions.
+
+### Changed
+
+- Filter, state, lab, and matrix chips set `aria-pressed` and keep active styles on hover. Catalog
+  search jumps on Enter and marks unknown names invalid.
+- Gallery UI checks: `scripts/ui-click-verify.mjs`, `scripts/ui-ux-audit.mjs`, and `pnpm test:ui`.
+
 ## [0.2.1] - 2026-07-21
 
 Documentation and packaging polish. No API or behavior changes.
@@ -187,6 +213,7 @@ First npm release of `@vikast908/core` and `@vikast908/loaders`.
 
 - Removed the `shadow-rise` signature loader from the catalog and packages.
 
+[0.2.2]: https://github.com/vikast908/ORBUX/releases/tag/v0.2.2
 [0.2.1]: https://github.com/vikast908/ORBUX/releases/tag/v0.2.1
 [0.2.0]: https://github.com/vikast908/ORBUX/releases/tag/v0.2.0
 [0.1.1]: https://github.com/vikast908/ORBUX/releases/tag/v0.1.1

@@ -19,6 +19,7 @@ function syncThemeControl(): void {
   themeButton.dataset.themeCurrent = current;
   themeButton.setAttribute('aria-label', `Use ${next} appearance`);
   themeButton.setAttribute('title', `Use ${next} appearance`);
+  themeButton.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
   const label = themeButton.querySelector<HTMLElement>('[data-theme-label]');
   if (label) label.textContent = `Use ${next} appearance`;
 }
@@ -58,7 +59,7 @@ function prepareCopyButton(button: HTMLElement): void {
   button.replaceChildren(label, status);
 }
 
-for (const button of document.querySelectorAll<HTMLElement>('[data-copy-target]')) {
+for (const button of document.querySelectorAll<HTMLElement>('[data-copy-target], [data-copy-html]')) {
   prepareCopyButton(button);
 }
 
@@ -92,6 +93,19 @@ function showCopyResult(button: HTMLElement, message: string, success: boolean):
   copyTimers.set(button, timer);
 }
 
+function syncStateButtons(scope: ParentNode, active: HTMLElement): void {
+  for (const btn of scope.querySelectorAll<HTMLElement>('[data-set-state]')) {
+    const on = btn === active;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+
+// Initialize aria-pressed on state chips that render with .is-active from HTML.
+for (const btn of document.querySelectorAll<HTMLElement>('[data-set-state]')) {
+  btn.setAttribute('aria-pressed', btn.classList.contains('is-active') ? 'true' : 'false');
+}
+
 // --- state switching + copy (event delegation) ---
 document.addEventListener('click', (event) => {
   const target = event.target as HTMLElement;
@@ -100,9 +114,7 @@ document.addEventListener('click', (event) => {
   if (stateBtn) {
     const scope = stateBtn.closest<HTMLElement>('[data-loader-scope]') ?? document;
     loaderIn(scope)?.setAttribute('state', stateBtn.dataset.setState ?? 'thinking');
-    for (const btn of scope.querySelectorAll<HTMLElement>('[data-set-state]')) {
-      btn.classList.toggle('is-active', btn === stateBtn);
-    }
+    syncStateButtons(scope, stateBtn);
     return;
   }
 
@@ -116,7 +128,7 @@ document.addEventListener('click', (event) => {
       })
       .then((html) => copyText(html))
       .then(
-        () => showCopyResult(copyHtmlBtn, 'Copied!', true),
+        () => showCopyResult(copyHtmlBtn, '✓ Copied', true),
         () => showCopyResult(copyHtmlBtn, 'Copy failed', false),
       );
     return;
@@ -126,19 +138,14 @@ document.addEventListener('click', (event) => {
   if (copyBtn) {
     const source = document.querySelector(copyBtn.dataset.copyTarget ?? '')?.textContent ?? '';
     void copyText(source).then(
-      () => showCopyResult(copyBtn, 'Copied!', true),
+      () => showCopyResult(copyBtn, '✓ Copied', true),
       () => showCopyResult(copyBtn, 'Copy failed', false),
     );
   }
 });
 
-// Prepare dual-label feedback on HTML copy buttons (same as copy-target buttons).
-for (const button of document.querySelectorAll<HTMLElement>('[data-copy-html]')) {
-  prepareCopyButton(button);
-}
-
 // Force a real file download for HTML demos (some browsers navigate instead of
-// saving when the `download` attribute is ignored).
+// saving when the `download` attribute is ignored). Brief status on the link.
 document.addEventListener('click', (event) => {
   const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('[data-download-html]');
   if (!link) return;
@@ -146,6 +153,9 @@ document.addEventListener('click', (event) => {
   const filename = link.getAttribute('download') || `${link.dataset.downloadHtml ?? 'loader'}.html`;
   if (!href) return;
   event.preventDefault();
+  const original = link.textContent?.trim() || 'Download HTML';
+  link.classList.add('is-downloading');
+  link.setAttribute('aria-busy', 'true');
   void fetch(href)
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -160,43 +170,49 @@ document.addEventListener('click', (event) => {
       anchor.click();
       anchor.remove();
       URL.revokeObjectURL(url);
+      link.textContent = '✓ Saved';
+      link.classList.add('is-download-done');
     })
     .catch(() => {
+      link.textContent = 'Open instead';
+      link.classList.add('is-download-error');
       window.open(href, '_blank', 'noopener,noreferrer');
+    })
+    .finally(() => {
+      link.classList.remove('is-downloading');
+      link.removeAttribute('aria-busy');
+      window.setTimeout(() => {
+        link.textContent = original;
+        link.classList.remove('is-download-done', 'is-download-error');
+      }, 1600);
     });
 });
 
-// --- tier filter ---
-const filterBar = document.querySelector<HTMLElement>('[data-filter-bar]');
-filterBar?.addEventListener('click', (event) => {
-  const btn = (event.target as HTMLElement).closest<HTMLElement>('[data-filter-tier]');
-  if (!btn || btn.classList.contains('is-active')) return;
-  const tier = btn.dataset.filterTier ?? 'all';
-  const applyFilter = (): void => {
+// --- home gallery tier filter ---
+// Only bind single-facet home bars. Catalog multi-facet bars include
+// [data-filter-usecase] and own their own script (using `hidden`, not display).
+// Double-binding caused cards to stick on display:none after tier+use-case combos.
+for (const filterBar of document.querySelectorAll<HTMLElement>('[data-filter-bar]')) {
+  if (filterBar.querySelector('[data-filter-usecase]')) continue;
+  filterBar.addEventListener('click', (event) => {
+    const btn = (event.target as HTMLElement).closest<HTMLElement>('[data-filter-tier]');
+    if (!btn || btn.classList.contains('is-active')) return;
+    const tier = btn.dataset.filterTier ?? 'all';
     for (const b of filterBar.querySelectorAll<HTMLElement>('[data-filter-tier]')) {
-      b.classList.toggle('is-active', b === btn);
+      const on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
       card.style.display = tier === 'all' || card.dataset.tier === tier ? '' : 'none';
     }
-  };
-  const transitionDocument = document as Document & {
-    startViewTransition?: Document['startViewTransition'];
-  };
-  if (transitionDocument.startViewTransition) {
-    const transition = transitionDocument.startViewTransition(applyFilter);
-    void transition.ready.catch((error: unknown) => {
-      // Starting a new filter transition intentionally skips the previous one.
-      if (!(error instanceof DOMException && error.name === 'AbortError')) {
-        console.error('[orbux filter transition]', error);
-      }
-    });
-  } else {
-    applyFilter();
+  });
+  for (const chip of filterBar.querySelectorAll<HTMLElement>('[data-filter-tier]')) {
+    chip.setAttribute('aria-pressed', chip.classList.contains('is-active') ? 'true' : 'false');
   }
-});
+}
 
-// --- detail-page controls ---
+// --- detail-page controls (size, speed, color, progress) ---
 for (const input of document.querySelectorAll<HTMLInputElement>('[data-control]')) {
   const scope = input.closest<HTMLElement>('[data-loader-scope]') ?? document;
   const loader = loaderIn(scope);
@@ -222,12 +238,29 @@ for (const input of document.querySelectorAll<HTMLInputElement>('[data-control]'
         loader.style.setProperty('--orbux-color-2', input.value);
         break;
       case 'progress':
+        // First interaction turns on determinate progress.
         loader.setAttribute('progress', input.value);
         if (value) value.textContent = `${Math.round(Number(input.value) * 100)}%`;
+        input.setAttribute('aria-valuetext', `${Math.round(Number(input.value) * 100)} percent`);
         break;
     }
   };
+
+  // `input` for live drag; `change` for color pickers / keyboard commit on some browsers.
   input.addEventListener('input', apply);
+  input.addEventListener('change', apply);
+
+  // Double-click progress to return to indeterminate ("off").
+  if (kind === 'progress') {
+    input.title = 'Drag to set progress. Double-click to turn off.';
+    input.addEventListener('dblclick', () => {
+      loader?.removeAttribute('progress');
+      input.value = '0';
+      if (value) value.textContent = 'off';
+      input.setAttribute('aria-valuetext', 'off');
+    });
+  }
+
   // Progress defaults to indeterminate on first paint; only apply when the user
   // moves the slider (or when the control is not a progress input).
   if (kind !== 'progress') apply();

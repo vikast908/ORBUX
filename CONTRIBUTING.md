@@ -74,7 +74,7 @@ executable before running it.
 | `registry/schema.json` | Loader metadata contract |
 | `registry/registry.json` | Generated gallery and distribution registry |
 | `apps/site` | Astro gallery, loader detail pages, lab, and documentation |
-| `scripts` | Registry, browser bundle, catalog, scaffolding, and browser verification tools |
+| `scripts` | Registry, browser bundles, catalog generation, scaffolding, and browser/UI checks |
 | `tests` | Core contract and loader catalog tests |
 
 ## Useful commands
@@ -88,7 +88,8 @@ executable before running it.
 | `pnpm browser-bundles` | Build browser modules used by copy-paste examples |
 | `pnpm typecheck` | Type-check core, loaders, and site |
 | `pnpm test` | Build `@vikast908/core` + `@vikast908/loaders`, then run Node contract/catalog tests |
-| `pnpm test:browser` | Verify the gallery lab in Chromium (uses a running server, or hosts `apps/site/dist`) |
+| `pnpm test:browser` | Chromium lab contract (running server, or self-hosts `apps/site/dist`) |
+| `pnpm test:ui` | Build the static gallery, then audit gallery clicks and controls |
 | `pnpm lint` | Run Biome checks |
 | `pnpm format` | Format supported files with Biome |
 | `pnpm build` | Validate the registry and build the workspace |
@@ -218,30 +219,46 @@ pnpm build
 `pnpm format` changes files; inspect its diff before committing. If a browser test is unavailable in
 your environment, state that clearly in the pull request and describe the manual browser coverage.
 
-Browser verification expects the gallery to be reachable at `http://127.0.0.1:4321`. Keep a server
-running in one terminal:
+### Browser and gallery UI verification
+
+`pnpm test:browser` checks the loader lab contract in Chromium. It uses `http://127.0.0.1:4321` if
+something is already serving the gallery; otherwise it hosts `apps/site/dist`.
 
 ```bash
+# terminal 1
 pnpm dev
-```
 
-Then run the verification in another:
-
-```bash
+# terminal 2
 pnpm test:browser
 ```
 
-Set `ORBUX_BASE_URL` when verifying a preview hosted at another origin.
+Set `ORBUX_BASE_URL` for a different host. Set `CHROME_PATH` if Chrome is not found automatically.
 
-For visual changes, test at minimum:
+`pnpm test:ui` builds the static gallery and runs headless checks for theme, filters, state chips,
+copy/download feedback, detail controls, lab, and matrix. Use it when changing
+`apps/site/src/scripts/app.ts`, gallery CSS, or page scripts on catalog, lab, matrix, or docs.
 
-- all eight states
-- default and non-default sizes and speeds
-- light and dark site themes
-- reduced-motion mode
+```bash
+pnpm test:ui
+# after an existing site build:
+node scripts/ui-ux-audit.mjs
+node scripts/ui-click-verify.mjs
+```
+
+Headless Chrome often blocks the clipboard API. The audit still requires visible copy feedback
+text (`✓ Copied` or `Copy failed`), not an empty pill.
+
+For visual or interaction changes, cover at least:
+
+- all eight states on cards, detail, lab, and matrix
+- home tier filter; catalog use-case + technology filters
+- Copy, Copy HTML, and Download HTML feedback
+- detail size, speed, color, and progress (double-click progress to clear)
+- light and dark themes
+- reduced motion
 - pause/resume and offscreen return
 - narrow and wide viewports
-- progress `0`, `0.5`, and `1` when supported
+- progress `0`, `0.5`, and `1` when the loader supports it
 
 ## Commits and pull requests
 

@@ -45,6 +45,7 @@ const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855
             class:list={['state-btn', { 'is-active': state === initialState }]}
             data-set-state={state}
             aria-label={`Set preview state to ${state}`}
+            aria-pressed={state === initialState ? 'true' : 'false'}
           >
             {state}
           </button>

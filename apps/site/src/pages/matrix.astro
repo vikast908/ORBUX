@@ -97,13 +97,17 @@ const previewStates = [
 
 <script>
   const loaders = [...document.querySelectorAll<HTMLElement>('[data-matrix-loader]')];
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-matrix-state]')) {
+  const stateButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-matrix-state]')];
+  for (const button of stateButtons) {
+    button.setAttribute('aria-pressed', button.classList.contains('is-active') ? 'true' : 'false');
     button.addEventListener('click', () => {
       const state = button.dataset.matrixState;
       if (!state) return;
-      for (const sibling of document.querySelectorAll('[data-matrix-state]'))
-        sibling.classList.remove('is-active');
-      button.classList.add('is-active');
+      for (const sibling of stateButtons) {
+        const on = sibling === button;
+        sibling.classList.toggle('is-active', on);
+        sibling.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
       for (const loader of loaders) loader.setAttribute('state', state);
     });
   }

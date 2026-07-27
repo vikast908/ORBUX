@@ -131,15 +131,35 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
 
 <script>
   const jump = document.querySelector<HTMLInputElement>('[data-loader-jump]');
-  jump?.addEventListener('change', () => {
-    const option = Array.from(document.querySelectorAll<HTMLOptionElement>('#loader-names option')).find(
-      (candidate) => candidate.value.toLowerCase() === jump.value.trim().toLowerCase(),
-    );
+  const goToLoader = () => {
+    if (!jump) return;
+    const query = jump.value.trim().toLowerCase();
+    if (!query) return;
+    const option = Array.from(
+      document.querySelectorAll<HTMLOptionElement>('#loader-names option'),
+    ).find((candidate) => candidate.value.toLowerCase() === query);
     const id = option?.dataset.loaderId;
-    if (id) window.location.assign(`/loaders/${id}`);
+    if (id) {
+      window.location.assign(`/loaders/${id}`);
+      return;
+    }
+    jump.setAttribute('aria-invalid', 'true');
+    jump.classList.add('is-invalid');
+    window.setTimeout(() => {
+      jump.removeAttribute('aria-invalid');
+      jump.classList.remove('is-invalid');
+    }, 1200);
+  };
+  jump?.addEventListener('change', goToLoader);
+  jump?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      goToLoader();
+    }
   });
 
   // Combine the use-case and technology facets (logical AND) over this page.
+  // Uses `hidden` only — do not also set style.display (home gallery owns that).
   const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-card]')];
   const empty = document.querySelector<HTMLElement>('[data-catalog-empty]');
@@ -154,6 +174,8 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
       const matchTier = activeTier === 'all' || card.dataset.tier === activeTier;
       const show = matchUseCase && matchTier;
       card.hidden = !show;
+      // Clear any leftover inline display from a previous navigation/script.
+      card.style.display = '';
       if (show) visible++;
     }
     if (empty) empty.hidden = visible !== 0;
@@ -163,12 +185,19 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     const chip = (event.target as HTMLElement).closest<HTMLElement>('.chip');
     if (!chip) return;
     const group = chip.parentElement;
-    for (const sibling of group?.querySelectorAll('.chip') ?? []) sibling.classList.remove('is-active');
-    chip.classList.add('is-active');
+    for (const sibling of group?.querySelectorAll<HTMLElement>('.chip') ?? []) {
+      const on = sibling === chip;
+      sibling.classList.toggle('is-active', on);
+      sibling.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
     if (chip.dataset.filterUsecase != null) activeUseCase = chip.dataset.filterUsecase;
     if (chip.dataset.filterTier != null) activeTier = chip.dataset.filterTier;
     apply();
   });
+
+  for (const chip of bar?.querySelectorAll<HTMLElement>('.chip') ?? []) {
+    chip.setAttribute('aria-pressed', chip.classList.contains('is-active') ? 'true' : 'false');
+  }
 </script>
 
 <style>
@@ -227,6 +256,11 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
   .catalog-jump input:focus-visible {
     border-color: var(--accent);
     box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .catalog-jump input.is-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 18%, transparent);
   }
 
   .catalog-results {

@@ -7,11 +7,11 @@ This package provides the agent-state model, base custom element classes, motion
 ## Install
 
 ```bash
-npm install @vikast908/core@0.2.1
+npm install @vikast908/core@0.2.2
 ```
 
 Published on npm as **`@vikast908/core`** (Plan A: this is the permanent public scope). Prefer
-`0.2.1` or newer. In this monorepo after `pnpm install` and `pnpm --filter @vikast908/core build`,
+`0.2.2` or newer. In this monorepo after `pnpm install` and `pnpm --filter @vikast908/core build`,
 the same import path works via workspace linking.
 
 ## Use

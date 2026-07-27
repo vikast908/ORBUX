@@ -7,10 +7,10 @@ This package contains the full loader catalog across CSS, Canvas 2D, and WebGL t
 ## Install
 
 ```bash
-npm install @vikast908/loaders@0.2.1 @vikast908/core@0.2.1
+npm install @vikast908/loaders@0.2.2 @vikast908/core@0.2.2
 ```
 
-Published on npm as **`@vikast908/loaders`** (depends on **`@vikast908/core`**). Prefer `0.2.1` or
+Published on npm as **`@vikast908/loaders`** (depends on **`@vikast908/core`**). Prefer `0.2.2` or
 newer. `0.1.0` incorrectly listed `@orbux/core@workspace:*` and does not install cleanly. In this
 monorepo after a workspace build, the same imports work via `workspace:*` linking.
 
@@ -48,7 +48,10 @@ Every loader is available as `@vikast908/loaders/<id>` (for example `@vikast908/
 
 ## Standalone HTML
 
-The gallery build produces a self-contained HTML file per loader (`apps/site/public/orbux/<id>.html`) with the minified browser bundle inlined. Use **Download HTML** on any loader detail page, or open the file directly in a browser.
+The gallery build writes a self-contained HTML file per loader at
+`apps/site/public/orbux/<id>.html` (minified browser bundle inlined). On a detail page: **Download
+HTML** saves the file; **Copy HTML** puts the markup on the clipboard and shows `✓ Copied` or
+`Copy failed`. You can also open the HTML file in a browser.
 
 ## Workspace
 

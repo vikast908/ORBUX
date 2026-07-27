@@ -13,10 +13,28 @@ import Base from '../layouts/Base.astro';
       </div>
       <div class="lab-controls" aria-label="Loader state controls">
         {['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error', 'cancelled'].map((state) => (
-          <button class="btn btn-ghost mini" type="button" data-lab-state={state}>{state}</button>
+          <button
+            class:list={['btn', 'btn-ghost', 'mini', { 'is-active': state === 'thinking' }]}
+            type="button"
+            data-lab-state={state}
+            aria-pressed={state === 'thinking' ? 'true' : 'false'}
+          >
+            {state}
+          </button>
         ))}
-        <label>Progress <input type="range" min="0" max="100" value="64" data-lab-progress /></label>
-        <button class="btn btn-ghost mini" type="button" data-lab-progress-toggle>Determinate</button>
+        <label>
+          Progress
+          <input type="range" min="0" max="100" value="64" data-lab-progress aria-label="Determinate progress percent" />
+        </label>
+        <button
+          class="btn btn-ghost mini"
+          type="button"
+          data-lab-progress-toggle
+          aria-pressed="false"
+          title="Apply the slider as determinate progress"
+        >
+          Determinate
+        </button>
       </div>
     </header>
 
@@ -55,18 +73,43 @@ import Base from '../layouts/Base.astro';
 <script>
   const scope = document.querySelector<HTMLElement>('[data-lab]');
   const elements = [...document.querySelectorAll<HTMLElement>('[data-lab-loader]')];
+  const stateButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-lab-state]')];
+  const range = document.querySelector<HTMLInputElement>('[data-lab-progress]');
+  const progressToggle = document.querySelector<HTMLButtonElement>('[data-lab-progress-toggle]');
   let determinate = false;
 
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-lab-state]')) {
+  const setActiveState = (active: HTMLButtonElement) => {
+    for (const button of stateButtons) {
+      const on = button === active;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  };
+
+  for (const button of stateButtons) {
+    button.setAttribute('aria-pressed', 'false');
     button.addEventListener('click', () => {
       const state = button.dataset.labState;
       if (!state) return;
       for (const element of elements) element.setAttribute('state', state);
       scope?.setAttribute('data-current-state', state);
+      setActiveState(button);
     });
   }
+  // Match the default loader state painted in the grid.
+  const initial = stateButtons.find((button) => button.dataset.labState === 'thinking');
+  if (initial) setActiveState(initial);
 
-  const range = document.querySelector<HTMLInputElement>('[data-lab-progress]');
+  const syncProgressToggle = () => {
+    if (!progressToggle) return;
+    progressToggle.textContent = determinate ? 'Indeterminate' : 'Determinate';
+    progressToggle.classList.toggle('is-active', determinate);
+    progressToggle.setAttribute('aria-pressed', determinate ? 'true' : 'false');
+    progressToggle.title = determinate
+      ? 'Switch all progress-capable loaders back to indeterminate'
+      : 'Apply the slider as determinate progress';
+  };
+
   const applyProgress = () => {
     for (const element of elements) {
       if (!element.hasAttribute('data-progress-capable')) continue;
@@ -74,12 +117,29 @@ import Base from '../layouts/Base.astro';
       else element.removeAttribute('progress');
     }
   };
-  range?.addEventListener('input', applyProgress);
-  document.querySelector('[data-lab-progress-toggle]')?.addEventListener('click', (event) => {
-    determinate = !determinate;
-    (event.currentTarget as HTMLElement).textContent = determinate ? 'Indeterminate' : 'Determinate';
+
+  // Moving the slider should actually do something: auto-enable determinate mode.
+  range?.addEventListener('input', () => {
+    if (!determinate) {
+      determinate = true;
+      syncProgressToggle();
+    }
     applyProgress();
   });
+  range?.addEventListener('change', () => {
+    if (!determinate) {
+      determinate = true;
+      syncProgressToggle();
+    }
+    applyProgress();
+  });
+
+  progressToggle?.addEventListener('click', () => {
+    determinate = !determinate;
+    syncProgressToggle();
+    applyProgress();
+  });
+  syncProgressToggle();
 </script>
 
 <style>

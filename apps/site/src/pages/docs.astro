@@ -23,12 +23,12 @@ import Base from '../layouts/Base.astro';
     <p>
       Install from npm under the permanent <code>@vikast908</code> scope
       (<code>@vikast908/core</code> and <code>@vikast908/loaders</code>). Product custom-element tags
-      stay <code>orbux-*</code>. Use <strong>0.2.1 or newer</strong> (loaders <code>0.1.0</code>
+      stay <code>orbux-*</code>. Use <strong>0.2.2 or newer</strong> (loaders <code>0.1.0</code>
       shipped with a broken dependency and is deprecated on npm).
     </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-install">Copy</button>
-      <pre id="doc-install">{`npm install @vikast908/loaders@0.2.1 @vikast908/core@0.2.1`}</pre>
+      <pre id="doc-install">{`npm install @vikast908/loaders@0.2.2 @vikast908/core@0.2.2`}</pre>
     </div>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
@@ -47,11 +47,21 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
 
     <h2>Standalone HTML</h2>
     <p>
-      Every loader has a self-contained HTML demo with the browser bundle inlined. On a loader
-      detail page, use <strong>Download HTML</strong> or <strong>Copy HTML</strong>. No build step
-      is required. Open the file in any modern browser. You can also open
-      <code>/orbux/&lt;id&gt;.html</code> from the gallery (for example
-      <a href="/orbux/pulse-orb.html"><code>/orbux/pulse-orb.html</code></a>).
+      Every loader has a self-contained HTML demo with the browser bundle inlined. On a detail page,
+      <strong>Download HTML</strong> saves the file (or opens the tab if save fails).
+      <strong>Copy HTML</strong> copies the demo markup and shows <code>✓ Copied</code> or
+      <code>Copy failed</code>. No build step. Open the file in a modern browser, or hit a gallery
+      URL such as
+      <a href="/orbux/pulse-orb.html"><code>/orbux/pulse-orb.html</code></a>.
+    </p>
+
+    <h2>Gallery inspector</h2>
+    <p>
+      Detail pages ship with state chips, size and speed sliders, optional primary and secondary
+      color pickers, and a progress slider when the loader supports it. Progress starts
+      indeterminate; drag to set a value, double-click to turn it off. Home filters by rendering
+      tier. Catalog ANDs use-case and technology. Lab and matrix push one shared state (and lab
+      progress) across many loaders.
     </p>
 
     <h2>The agent state model</h2>
@@ -255,7 +265,7 @@ import '@vikast908/loaders/preflight.css';`}</pre>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-cdn">Copy</button>
       <pre id="doc-cdn">{`<script type="module">
-  import 'https://esm.sh/@vikast908/loaders@0.2.1/pulse-orb';
+  import 'https://esm.sh/@vikast908/loaders@0.2.2/pulse-orb';
 </script>
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>`}</pre>
     </div>
