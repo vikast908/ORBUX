@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "compass",
+  "name": "Compass",
+  "tag": "orbux-compass",
+  "tier": "webgl",
+  "description": "A brass compass. Its needle hunts for each tool, spins wildly on error, and points true when done; supports a progress ring.",
+  "tags": ["orb", "compass", "navigation", "brass", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["compass.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

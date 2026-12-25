@@ -4,7 +4,7 @@
   "name": "Pulse Orb",
   "tag": "orbux-pulse-orb",
   "tier": "webgl",
-  "description": "A fluid orb rendered with a raw WebGL fragment shader and state-driven color and motion.",
+  "description": "A glass sphere of glowing filaments that swirl, stream, gear, or settle to match the agent state; supports a progress ring.",
   "tags": ["orb", "glow", "fluid", "hero", "webgl", "premium"],
   "states": [
     "idle",

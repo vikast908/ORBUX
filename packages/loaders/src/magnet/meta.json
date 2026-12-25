@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "magnet",
+  "name": "Magnet",
+  "tag": "orbux-magnet",
+  "tier": "webgl",
+  "description": "Iron filings around a magnet. They snap to a new pattern for each tool, wave as text arrives, scatter on error, and lie in clean lines when done; supports a progress ring.",
+  "tags": ["orb", "magnet", "field", "physics", "transparent", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "chat"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["magnet.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

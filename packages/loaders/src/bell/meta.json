@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "bell",
+  "name": "Bell",
+  "tag": "orbux-bell",
+  "tier": "webgl",
+  "description": "A golden bell. It swings while speaking, chimes once for each tool, cracks on error, and gives one clear ring when done; supports a progress ring.",
+  "tags": ["orb", "bell", "gold", "chime", "notification", "transparent", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["voice", "button", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["bell.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

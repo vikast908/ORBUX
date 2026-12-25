@@ -33,8 +33,8 @@ Contributions should preserve the qualities that make loaders interchangeable:
    a dependency is discussed and approved first.
 6. **Original visual work.** Inspiration is welcome; copied artwork, logos, characters, proprietary
    symbols, or misleading brand references are not.
-7. **Generated code has one source of truth.** Edit the catalog or shared generator, never an
-   individual generated adapter.
+7. **Generated code has one source of truth.** Edit loader folders, never the generated package index,
+   exports, or registry.
 
 ## Development setup
 
@@ -68,9 +68,7 @@ executable before running it.
 | Path | Responsibility |
 | --- | --- |
 | `packages/core` | State model, base custom elements, lifecycle, motion, tokens, and accessibility |
-| `packages/loaders/src` | Handcrafted loaders and generated structural loader adapters |
-| `packages/loaders/src/recipe-catalog.json` | Canonical structural recipe matrix |
-| `packages/loaders/src/generated-loader.ts` | Shared structural-loader implementation |
+| `packages/loaders/src` | One folder per loader, plus the generated package index |
 | `registry/schema.json` | Loader metadata contract |
 | `registry/registry.json` | Generated gallery and distribution registry |
 | `apps/site` | Astro gallery, loader detail pages, lab, and documentation |
@@ -82,8 +80,8 @@ executable before running it.
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Regenerate the registry and run the gallery |
-| `pnpm new:loader <id> <tier>` | Scaffold a handcrafted loader |
-| `pnpm catalog:generate` | Reconcile the 200 generated structural loaders |
+| `pnpm new:loader <id> <tier>` | Scaffold a loader |
+| `pnpm catalog:generate` | Rebuild the package index, exports, and `preflight.css` from the loader folders |
 | `pnpm registry` | Validate metadata and regenerate `registry/registry.json` |
 | `pnpm browser-bundles` | Build browser modules used by copy-paste examples |
 | `pnpm typecheck` | Type-check core, loaders, and site |
@@ -94,20 +92,16 @@ executable before running it.
 | `pnpm format` | Format supported files with Biome |
 | `pnpm build` | Validate the registry and build the workspace |
 
-## Choose the right loader path
+## Add a loader
 
-OrbUX has two kinds of CSS/SVG contribution, and they should not be mixed.
-
-### Handcrafted loader
-
-Choose this when the loader needs its own silhouette, markup, material, choreography, or state
-language. Signature effects, progress components, Canvas loaders, and WebGL loaders belong here.
+A loader needs its own silhouette, markup, material, choreography, or state language. Do not create
+variants by changing only state, size, speed, or color.
 
 Scaffold it with:
 
 ```bash
 pnpm new:loader my-loader css-svg
-# tiers: css-svg | canvas | webgl | lottie
+# tiers: css-svg | canvas | webgl
 ```
 
 The scaffolder creates:
@@ -122,32 +116,10 @@ packages/loaders/src/my-loader/
 Then:
 
 1. Implement the visual using the generated tier-appropriate base class.
-2. Add both the import and named export to `packages/loaders/src/index.ts`.
-3. Confirm the package subpath export in `packages/loaders/package.json` (scaffolded by `pnpm new:loader`).
-4. Complete `meta.json`; remove every placeholder and list only tokens the loader reads.
-5. Document the loader's purpose, tier, theming, progress behavior, and reduced-motion composition.
-6. Run `pnpm registry` and include the regenerated registry in the pull request.
-
-### Structural recipe
-
-Choose this only when a new form or motion topology adds a reusable dimension to the structural
-catalog. Do not create variants by changing only state, size, speed, or color.
-
-Edit the canonical sources:
-
-- `packages/loaders/src/recipe-catalog.json` for forms and motion topology names
-- `packages/loaders/src/generated-loader.ts` for shared rendering behavior
-- `scripts/generate-recipe-catalog.mjs` only when generation mechanics must change
-
-Then run:
-
-```bash
-pnpm catalog:generate
-pnpm registry
-```
-
-Files containing the generated notice or the `generated-recipe` metadata tag must not be edited
-directly. The generator reconciles them and may overwrite or remove local edits.
+2. Run `pnpm catalog:generate` to add it to the package index, exports, and `preflight.css`.
+3. Complete `meta.json`; remove every placeholder and list only tokens the loader reads.
+4. Document the loader's purpose, tier, theming, progress behavior, and reduced-motion composition.
+5. Run `pnpm registry` and include the regenerated registry in the pull request.
 
 ## Loader acceptance checklist
 
@@ -234,9 +206,12 @@ pnpm test:browser
 
 Set `ORBUX_BASE_URL` for a different host. Set `CHROME_PATH` if Chrome is not found automatically.
 
-`pnpm test:ui` builds the static gallery and runs headless checks for theme, filters, state chips,
-copy/download feedback, detail controls, lab, and matrix. Use it when changing
-`apps/site/src/scripts/app.ts`, gallery CSS, or page scripts on catalog, lab, matrix, or docs.
+`pnpm test:ui` builds the static gallery and runs headless checks for theme, the state dock, copy and
+download feedback, loader-page controls, narrow screens, and the lab. Use it when changing
+`apps/site/src/scripts/app.ts`, site CSS, or a page script.
+
+The site shows only the loaders listed in `apps/site/src/data/collection.ts`. Add yours there to give
+it a page. `/lab` renders every loader in the package.
 
 ```bash
 pnpm test:ui
@@ -250,8 +225,8 @@ text (`✓ Copied` or `Copy failed`), not an empty pill.
 
 For visual or interaction changes, cover at least:
 
-- all eight states on cards, detail, lab, and matrix
-- home tier filter; catalog use-case + technology filters
+- all eight states on the home page, the collection, the loader page, and the lab
+- no background, card, or panel behind an orb
 - Copy, Copy HTML, and Download HTML feedback
 - detail size, speed, color, and progress (double-click progress to clear)
 - light and dark themes
@@ -270,8 +245,8 @@ For visual or interaction changes, cover at least:
 - Do not commit build outputs, browser screenshots, environment files, or credentials.
 - Resolve review threads with code or a concise explanation; do not silently dismiss them.
 
-Maintainers may ask to split broad pull requests or move a one-off variant into the structural
-catalog. Passing automation is necessary but does not guarantee acceptance.
+Maintainers may ask to split broad pull requests.
+Passing automation is necessary but does not guarantee acceptance.
 
 ## Licensing
 

@@ -4,7 +4,7 @@
   "name": "Gradient Blob",
   "tag": "orbux-gradient-blob",
   "tier": "webgl",
-  "description": "A soft metaball with a pastel gradient that changes movement and intensity with state.",
+  "description": "Soft gel drops that merge, split, and orbit as the agent state changes.",
   "tags": ["blob", "gradient", "gooey", "soft", "webgl"],
   "states": [
     "idle",

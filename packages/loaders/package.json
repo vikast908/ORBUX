@@ -1,8 +1,8 @@
 {
   "name": "@vikast908/loaders",
-  "version": "0.2.2",
+  "version": "2.0.0",
   "type": "module",
-  "description": "State-aware loading animations built with Web Components, CSS, Canvas 2D, and WebGL.",
+  "description": "92 living WebGL orbs that show what your AI agent is doing, as Web Components.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -18,8 +18,6 @@
     "loaders",
     "loading-animation",
     "agent-ui",
-    "css-animation",
-    "canvas",
     "webgl"
   ],
   "publishConfig": {
@@ -35,950 +33,374 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./arc-spinner": {
-      "types": "./dist/arc-spinner/arc-spinner.d.ts",
-      "default": "./dist/arc-spinner/arc-spinner.js"
-    },
-    "./arcane-seal": {
-      "types": "./dist/arcane-seal/arcane-seal.d.ts",
-      "default": "./dist/arcane-seal/arcane-seal.js"
-    },
     "./aurora-orb": {
       "types": "./dist/aurora-orb/aurora-orb.d.ts",
       "default": "./dist/aurora-orb/aurora-orb.js"
     },
-    "./breathing-ring": {
-      "types": "./dist/breathing-ring/breathing-ring.d.ts",
-      "default": "./dist/breathing-ring/breathing-ring.js"
+    "./bell": {
+      "types": "./dist/bell/bell.d.ts",
+      "default": "./dist/bell/bell.js"
     },
-    "./button-spinner": {
-      "types": "./dist/button-spinner/button-spinner.d.ts",
-      "default": "./dist/button-spinner/button-spinner.js"
+    "./blue-whale": {
+      "types": "./dist/blue-whale/blue-whale.d.ts",
+      "default": "./dist/blue-whale/blue-whale.js"
     },
-    "./comet-track": {
-      "types": "./dist/comet-track/comet-track.d.ts",
-      "default": "./dist/comet-track/comet-track.js"
+    "./campfire": {
+      "types": "./dist/campfire/campfire.d.ts",
+      "default": "./dist/campfire/campfire.js"
     },
-    "./crimson-sigil": {
-      "types": "./dist/crimson-sigil/crimson-sigil.d.ts",
-      "default": "./dist/crimson-sigil/crimson-sigil.js"
+    "./candle": {
+      "types": "./dist/candle/candle.d.ts",
+      "default": "./dist/candle/candle.js"
     },
-    "./cyber-glitch": {
-      "types": "./dist/cyber-glitch/cyber-glitch.d.ts",
-      "default": "./dist/cyber-glitch/cyber-glitch.js"
+    "./circuit": {
+      "types": "./dist/circuit/circuit.d.ts",
+      "default": "./dist/circuit/circuit.js"
     },
-    "./dot-grid": {
-      "types": "./dist/dot-grid/dot-grid.d.ts",
-      "default": "./dist/dot-grid/dot-grid.js"
+    "./clockwork": {
+      "types": "./dist/clockwork/clockwork.d.ts",
+      "default": "./dist/clockwork/clockwork.js"
     },
-    "./drift-beacon": {
-      "types": "./dist/drift-beacon/drift-beacon.d.ts",
-      "default": "./dist/drift-beacon/drift-beacon.js"
+    "./coffee-cup": {
+      "types": "./dist/coffee-cup/coffee-cup.d.ts",
+      "default": "./dist/coffee-cup/coffee-cup.js"
     },
-    "./drift-beads": {
-      "types": "./dist/drift-beads/drift-beads.d.ts",
-      "default": "./dist/drift-beads/drift-beads.js"
+    "./compass": {
+      "types": "./dist/compass/compass.d.ts",
+      "default": "./dist/compass/compass.js"
     },
-    "./drift-bloom": {
-      "types": "./dist/drift-bloom/drift-bloom.d.ts",
-      "default": "./dist/drift-bloom/drift-bloom.js"
+    "./constellation": {
+      "types": "./dist/constellation/constellation.d.ts",
+      "default": "./dist/constellation/constellation.js"
     },
-    "./drift-cascade": {
-      "types": "./dist/drift-cascade/drift-cascade.d.ts",
-      "default": "./dist/drift-cascade/drift-cascade.js"
+    "./crystal-ball": {
+      "types": "./dist/crystal-ball/crystal-ball.d.ts",
+      "default": "./dist/crystal-ball/crystal-ball.js"
     },
-    "./drift-columns": {
-      "types": "./dist/drift-columns/drift-columns.d.ts",
-      "default": "./dist/drift-columns/drift-columns.js"
+    "./cube-shift": {
+      "types": "./dist/cube-shift/cube-shift.d.ts",
+      "default": "./dist/cube-shift/cube-shift.js"
     },
-    "./drift-filament": {
-      "types": "./dist/drift-filament/drift-filament.d.ts",
-      "default": "./dist/drift-filament/drift-filament.js"
+    "./cymatics": {
+      "types": "./dist/cymatics/cymatics.d.ts",
+      "default": "./dist/cymatics/cymatics.js"
     },
-    "./drift-glyph": {
-      "types": "./dist/drift-glyph/drift-glyph.d.ts",
-      "default": "./dist/drift-glyph/drift-glyph.js"
+    "./dandelion": {
+      "types": "./dist/dandelion/dandelion.d.ts",
+      "default": "./dist/dandelion/dandelion.js"
     },
-    "./drift-halo": {
-      "types": "./dist/drift-halo/drift-halo.d.ts",
-      "default": "./dist/drift-halo/drift-halo.js"
+    "./dna-helix": {
+      "types": "./dist/dna-helix/dna-helix.d.ts",
+      "default": "./dist/dna-helix/dna-helix.js"
     },
-    "./drift-helix": {
-      "types": "./dist/drift-helix/drift-helix.d.ts",
-      "default": "./dist/drift-helix/drift-helix.js"
+    "./domino-spiral": {
+      "types": "./dist/domino-spiral/domino-spiral.d.ts",
+      "default": "./dist/domino-spiral/domino-spiral.js"
     },
-    "./drift-matrix": {
-      "types": "./dist/drift-matrix/drift-matrix.d.ts",
-      "default": "./dist/drift-matrix/drift-matrix.js"
+    "./dot-globe": {
+      "types": "./dist/dot-globe/dot-globe.d.ts",
+      "default": "./dist/dot-globe/dot-globe.js"
     },
-    "./drift-mesh": {
-      "types": "./dist/drift-mesh/drift-mesh.d.ts",
-      "default": "./dist/drift-mesh/drift-mesh.js"
-    },
-    "./drift-portal": {
-      "types": "./dist/drift-portal/drift-portal.d.ts",
-      "default": "./dist/drift-portal/drift-portal.js"
-    },
-    "./drift-prism": {
-      "types": "./dist/drift-prism/drift-prism.d.ts",
-      "default": "./dist/drift-prism/drift-prism.js"
-    },
-    "./drift-ripple": {
-      "types": "./dist/drift-ripple/drift-ripple.d.ts",
-      "default": "./dist/drift-ripple/drift-ripple.js"
-    },
-    "./drift-satellite": {
-      "types": "./dist/drift-satellite/drift-satellite.d.ts",
-      "default": "./dist/drift-satellite/drift-satellite.js"
-    },
-    "./drift-signal": {
-      "types": "./dist/drift-signal/drift-signal.d.ts",
-      "default": "./dist/drift-signal/drift-signal.js"
-    },
-    "./drift-sonar": {
-      "types": "./dist/drift-sonar/drift-sonar.d.ts",
-      "default": "./dist/drift-sonar/drift-sonar.js"
-    },
-    "./drift-tracer": {
-      "types": "./dist/drift-tracer/drift-tracer.d.ts",
-      "default": "./dist/drift-tracer/drift-tracer.js"
-    },
-    "./drift-vortex": {
-      "types": "./dist/drift-vortex/drift-vortex.d.ts",
-      "default": "./dist/drift-vortex/drift-vortex.js"
-    },
-    "./drift-waveform": {
-      "types": "./dist/drift-waveform/drift-waveform.d.ts",
-      "default": "./dist/drift-waveform/drift-waveform.js"
-    },
-    "./ember-flame": {
-      "types": "./dist/ember-flame/ember-flame.d.ts",
-      "default": "./dist/ember-flame/ember-flame.js"
+    "./drum-skin": {
+      "types": "./dist/drum-skin/drum-skin.d.ts",
+      "default": "./dist/drum-skin/drum-skin.js"
     },
     "./energy-core": {
       "types": "./dist/energy-core/energy-core.d.ts",
       "default": "./dist/energy-core/energy-core.js"
     },
-    "./flow-field": {
-      "types": "./dist/flow-field/flow-field.d.ts",
-      "default": "./dist/flow-field/flow-field.js"
+    "./event-horizon": {
+      "types": "./dist/event-horizon/event-horizon.d.ts",
+      "default": "./dist/event-horizon/event-horizon.js"
     },
-    "./fold-beacon": {
-      "types": "./dist/fold-beacon/fold-beacon.d.ts",
-      "default": "./dist/fold-beacon/fold-beacon.js"
+    "./fiber-optic": {
+      "types": "./dist/fiber-optic/fiber-optic.d.ts",
+      "default": "./dist/fiber-optic/fiber-optic.js"
     },
-    "./fold-beads": {
-      "types": "./dist/fold-beads/fold-beads.d.ts",
-      "default": "./dist/fold-beads/fold-beads.js"
+    "./fingerprint": {
+      "types": "./dist/fingerprint/fingerprint.d.ts",
+      "default": "./dist/fingerprint/fingerprint.js"
     },
-    "./fold-bloom": {
-      "types": "./dist/fold-bloom/fold-bloom.d.ts",
-      "default": "./dist/fold-bloom/fold-bloom.js"
+    "./firefly-jar": {
+      "types": "./dist/firefly-jar/firefly-jar.d.ts",
+      "default": "./dist/firefly-jar/firefly-jar.js"
     },
-    "./fold-cascade": {
-      "types": "./dist/fold-cascade/fold-cascade.d.ts",
-      "default": "./dist/fold-cascade/fold-cascade.js"
+    "./fish-bowl": {
+      "types": "./dist/fish-bowl/fish-bowl.d.ts",
+      "default": "./dist/fish-bowl/fish-bowl.js"
     },
-    "./fold-columns": {
-      "types": "./dist/fold-columns/fold-columns.d.ts",
-      "default": "./dist/fold-columns/fold-columns.js"
+    "./fountain-pen": {
+      "types": "./dist/fountain-pen/fountain-pen.d.ts",
+      "default": "./dist/fountain-pen/fountain-pen.js"
     },
-    "./fold-filament": {
-      "types": "./dist/fold-filament/fold-filament.d.ts",
-      "default": "./dist/fold-filament/fold-filament.js"
+    "./fractal-bloom": {
+      "types": "./dist/fractal-bloom/fractal-bloom.d.ts",
+      "default": "./dist/fractal-bloom/fractal-bloom.js"
     },
-    "./fold-glyph": {
-      "types": "./dist/fold-glyph/fold-glyph.d.ts",
-      "default": "./dist/fold-glyph/fold-glyph.js"
+    "./frost": {
+      "types": "./dist/frost/frost.d.ts",
+      "default": "./dist/frost/frost.js"
     },
-    "./fold-halo": {
-      "types": "./dist/fold-halo/fold-halo.d.ts",
-      "default": "./dist/fold-halo/fold-halo.js"
+    "./galaxy": {
+      "types": "./dist/galaxy/galaxy.d.ts",
+      "default": "./dist/galaxy/galaxy.js"
     },
-    "./fold-helix": {
-      "types": "./dist/fold-helix/fold-helix.d.ts",
-      "default": "./dist/fold-helix/fold-helix.js"
-    },
-    "./fold-matrix": {
-      "types": "./dist/fold-matrix/fold-matrix.d.ts",
-      "default": "./dist/fold-matrix/fold-matrix.js"
-    },
-    "./fold-mesh": {
-      "types": "./dist/fold-mesh/fold-mesh.d.ts",
-      "default": "./dist/fold-mesh/fold-mesh.js"
-    },
-    "./fold-portal": {
-      "types": "./dist/fold-portal/fold-portal.d.ts",
-      "default": "./dist/fold-portal/fold-portal.js"
-    },
-    "./fold-prism": {
-      "types": "./dist/fold-prism/fold-prism.d.ts",
-      "default": "./dist/fold-prism/fold-prism.js"
-    },
-    "./fold-ripple": {
-      "types": "./dist/fold-ripple/fold-ripple.d.ts",
-      "default": "./dist/fold-ripple/fold-ripple.js"
-    },
-    "./fold-satellite": {
-      "types": "./dist/fold-satellite/fold-satellite.d.ts",
-      "default": "./dist/fold-satellite/fold-satellite.js"
-    },
-    "./fold-signal": {
-      "types": "./dist/fold-signal/fold-signal.d.ts",
-      "default": "./dist/fold-signal/fold-signal.js"
-    },
-    "./fold-sonar": {
-      "types": "./dist/fold-sonar/fold-sonar.d.ts",
-      "default": "./dist/fold-sonar/fold-sonar.js"
-    },
-    "./fold-tracer": {
-      "types": "./dist/fold-tracer/fold-tracer.d.ts",
-      "default": "./dist/fold-tracer/fold-tracer.js"
-    },
-    "./fold-vortex": {
-      "types": "./dist/fold-vortex/fold-vortex.d.ts",
-      "default": "./dist/fold-vortex/fold-vortex.js"
-    },
-    "./fold-waveform": {
-      "types": "./dist/fold-waveform/fold-waveform.d.ts",
-      "default": "./dist/fold-waveform/fold-waveform.js"
-    },
-    "./frost-bloom": {
-      "types": "./dist/frost-bloom/frost-bloom.d.ts",
-      "default": "./dist/frost-bloom/frost-bloom.js"
+    "./glyph-globe": {
+      "types": "./dist/glyph-globe/glyph-globe.d.ts",
+      "default": "./dist/glyph-globe/glyph-globe.js"
     },
     "./gradient-blob": {
       "types": "./dist/gradient-blob/gradient-blob.d.ts",
       "default": "./dist/gradient-blob/gradient-blob.js"
     },
+    "./gyroscope": {
+      "types": "./dist/gyroscope/gyroscope.d.ts",
+      "default": "./dist/gyroscope/gyroscope.js"
+    },
+    "./harp": {
+      "types": "./dist/harp/harp.d.ts",
+      "default": "./dist/harp/harp.js"
+    },
+    "./hourglass": {
+      "types": "./dist/hourglass/hourglass.d.ts",
+      "default": "./dist/hourglass/hourglass.js"
+    },
+    "./ink-drop": {
+      "types": "./dist/ink-drop/ink-drop.d.ts",
+      "default": "./dist/ink-drop/ink-drop.js"
+    },
+    "./iris": {
+      "types": "./dist/iris/iris.d.ts",
+      "default": "./dist/iris/iris.js"
+    },
+    "./jellyfish": {
+      "types": "./dist/jellyfish/jellyfish.d.ts",
+      "default": "./dist/jellyfish/jellyfish.js"
+    },
+    "./kaleidoscope": {
+      "types": "./dist/kaleidoscope/kaleidoscope.d.ts",
+      "default": "./dist/kaleidoscope/kaleidoscope.js"
+    },
+    "./laser-cutter": {
+      "types": "./dist/laser-cutter/laser-cutter.d.ts",
+      "default": "./dist/laser-cutter/laser-cutter.js"
+    },
+    "./lava-lamp": {
+      "types": "./dist/lava-lamp/lava-lamp.d.ts",
+      "default": "./dist/lava-lamp/lava-lamp.js"
+    },
+    "./light-trail": {
+      "types": "./dist/light-trail/light-trail.d.ts",
+      "default": "./dist/light-trail/light-trail.js"
+    },
+    "./lightbulb": {
+      "types": "./dist/lightbulb/lightbulb.d.ts",
+      "default": "./dist/lightbulb/lightbulb.js"
+    },
+    "./lighthouse": {
+      "types": "./dist/lighthouse/lighthouse.d.ts",
+      "default": "./dist/lighthouse/lighthouse.js"
+    },
     "./liquid-metal": {
       "types": "./dist/liquid-metal/liquid-metal.d.ts",
       "default": "./dist/liquid-metal/liquid-metal.js"
     },
-    "./march-beacon": {
-      "types": "./dist/march-beacon/march-beacon.d.ts",
-      "default": "./dist/march-beacon/march-beacon.js"
+    "./loom": {
+      "types": "./dist/loom/loom.d.ts",
+      "default": "./dist/loom/loom.js"
     },
-    "./march-beads": {
-      "types": "./dist/march-beads/march-beads.d.ts",
-      "default": "./dist/march-beads/march-beads.js"
+    "./lotus-pond": {
+      "types": "./dist/lotus-pond/lotus-pond.d.ts",
+      "default": "./dist/lotus-pond/lotus-pond.js"
     },
-    "./march-bloom": {
-      "types": "./dist/march-bloom/march-bloom.d.ts",
-      "default": "./dist/march-bloom/march-bloom.js"
+    "./magnet": {
+      "types": "./dist/magnet/magnet.d.ts",
+      "default": "./dist/magnet/magnet.js"
     },
-    "./march-cascade": {
-      "types": "./dist/march-cascade/march-cascade.d.ts",
-      "default": "./dist/march-cascade/march-cascade.js"
+    "./maze": {
+      "types": "./dist/maze/maze.d.ts",
+      "default": "./dist/maze/maze.js"
     },
-    "./march-columns": {
-      "types": "./dist/march-columns/march-columns.d.ts",
-      "default": "./dist/march-columns/march-columns.js"
+    "./moon-phase": {
+      "types": "./dist/moon-phase/moon-phase.d.ts",
+      "default": "./dist/moon-phase/moon-phase.js"
     },
-    "./march-filament": {
-      "types": "./dist/march-filament/march-filament.d.ts",
-      "default": "./dist/march-filament/march-filament.js"
+    "./murmuration": {
+      "types": "./dist/murmuration/murmuration.d.ts",
+      "default": "./dist/murmuration/murmuration.js"
     },
-    "./march-glyph": {
-      "types": "./dist/march-glyph/march-glyph.d.ts",
-      "default": "./dist/march-glyph/march-glyph.js"
+    "./music-box": {
+      "types": "./dist/music-box/music-box.d.ts",
+      "default": "./dist/music-box/music-box.js"
     },
-    "./march-halo": {
-      "types": "./dist/march-halo/march-halo.d.ts",
-      "default": "./dist/march-halo/march-halo.js"
+    "./neon-sign": {
+      "types": "./dist/neon-sign/neon-sign.d.ts",
+      "default": "./dist/neon-sign/neon-sign.js"
     },
-    "./march-helix": {
-      "types": "./dist/march-helix/march-helix.d.ts",
-      "default": "./dist/march-helix/march-helix.js"
+    "./neural-web": {
+      "types": "./dist/neural-web/neural-web.d.ts",
+      "default": "./dist/neural-web/neural-web.js"
     },
-    "./march-matrix": {
-      "types": "./dist/march-matrix/march-matrix.d.ts",
-      "default": "./dist/march-matrix/march-matrix.js"
+    "./open-book": {
+      "types": "./dist/open-book/open-book.d.ts",
+      "default": "./dist/open-book/open-book.js"
     },
-    "./march-mesh": {
-      "types": "./dist/march-mesh/march-mesh.d.ts",
-      "default": "./dist/march-mesh/march-mesh.js"
+    "./origami": {
+      "types": "./dist/origami/origami.d.ts",
+      "default": "./dist/origami/origami.js"
     },
-    "./march-portal": {
-      "types": "./dist/march-portal/march-portal.d.ts",
-      "default": "./dist/march-portal/march-portal.js"
+    "./paper-lantern": {
+      "types": "./dist/paper-lantern/paper-lantern.d.ts",
+      "default": "./dist/paper-lantern/paper-lantern.js"
     },
-    "./march-prism": {
-      "types": "./dist/march-prism/march-prism.d.ts",
-      "default": "./dist/march-prism/march-prism.js"
+    "./petri-dish": {
+      "types": "./dist/petri-dish/petri-dish.d.ts",
+      "default": "./dist/petri-dish/petri-dish.js"
     },
-    "./march-ripple": {
-      "types": "./dist/march-ripple/march-ripple.d.ts",
-      "default": "./dist/march-ripple/march-ripple.js"
+    "./piano-ring": {
+      "types": "./dist/piano-ring/piano-ring.d.ts",
+      "default": "./dist/piano-ring/piano-ring.js"
     },
-    "./march-satellite": {
-      "types": "./dist/march-satellite/march-satellite.d.ts",
-      "default": "./dist/march-satellite/march-satellite.js"
-    },
-    "./march-signal": {
-      "types": "./dist/march-signal/march-signal.d.ts",
-      "default": "./dist/march-signal/march-signal.js"
-    },
-    "./march-sonar": {
-      "types": "./dist/march-sonar/march-sonar.d.ts",
-      "default": "./dist/march-sonar/march-sonar.js"
-    },
-    "./march-tracer": {
-      "types": "./dist/march-tracer/march-tracer.d.ts",
-      "default": "./dist/march-tracer/march-tracer.js"
-    },
-    "./march-vortex": {
-      "types": "./dist/march-vortex/march-vortex.d.ts",
-      "default": "./dist/march-vortex/march-vortex.js"
-    },
-    "./march-waveform": {
-      "types": "./dist/march-waveform/march-waveform.d.ts",
-      "default": "./dist/march-waveform/march-waveform.js"
-    },
-    "./morph-blob": {
-      "types": "./dist/morph-blob/morph-blob.d.ts",
-      "default": "./dist/morph-blob/morph-blob.js"
-    },
-    "./neural-nodes": {
-      "types": "./dist/neural-nodes/neural-nodes.d.ts",
-      "default": "./dist/neural-nodes/neural-nodes.js"
-    },
-    "./orbit-beacon": {
-      "types": "./dist/orbit-beacon/orbit-beacon.d.ts",
-      "default": "./dist/orbit-beacon/orbit-beacon.js"
-    },
-    "./orbit-beads": {
-      "types": "./dist/orbit-beads/orbit-beads.d.ts",
-      "default": "./dist/orbit-beads/orbit-beads.js"
-    },
-    "./orbit-bloom": {
-      "types": "./dist/orbit-bloom/orbit-bloom.d.ts",
-      "default": "./dist/orbit-bloom/orbit-bloom.js"
-    },
-    "./orbit-cascade": {
-      "types": "./dist/orbit-cascade/orbit-cascade.d.ts",
-      "default": "./dist/orbit-cascade/orbit-cascade.js"
-    },
-    "./orbit-columns": {
-      "types": "./dist/orbit-columns/orbit-columns.d.ts",
-      "default": "./dist/orbit-columns/orbit-columns.js"
-    },
-    "./orbit-filament": {
-      "types": "./dist/orbit-filament/orbit-filament.d.ts",
-      "default": "./dist/orbit-filament/orbit-filament.js"
-    },
-    "./orbit-glyph": {
-      "types": "./dist/orbit-glyph/orbit-glyph.d.ts",
-      "default": "./dist/orbit-glyph/orbit-glyph.js"
-    },
-    "./orbit-halo": {
-      "types": "./dist/orbit-halo/orbit-halo.d.ts",
-      "default": "./dist/orbit-halo/orbit-halo.js"
-    },
-    "./orbit-helix": {
-      "types": "./dist/orbit-helix/orbit-helix.d.ts",
-      "default": "./dist/orbit-helix/orbit-helix.js"
-    },
-    "./orbit-matrix": {
-      "types": "./dist/orbit-matrix/orbit-matrix.d.ts",
-      "default": "./dist/orbit-matrix/orbit-matrix.js"
-    },
-    "./orbit-mesh": {
-      "types": "./dist/orbit-mesh/orbit-mesh.d.ts",
-      "default": "./dist/orbit-mesh/orbit-mesh.js"
-    },
-    "./orbit-portal": {
-      "types": "./dist/orbit-portal/orbit-portal.d.ts",
-      "default": "./dist/orbit-portal/orbit-portal.js"
-    },
-    "./orbit-prism": {
-      "types": "./dist/orbit-prism/orbit-prism.d.ts",
-      "default": "./dist/orbit-prism/orbit-prism.js"
-    },
-    "./orbit-ring": {
-      "types": "./dist/orbit-ring/orbit-ring.d.ts",
-      "default": "./dist/orbit-ring/orbit-ring.js"
-    },
-    "./orbit-ripple": {
-      "types": "./dist/orbit-ripple/orbit-ripple.d.ts",
-      "default": "./dist/orbit-ripple/orbit-ripple.js"
-    },
-    "./orbit-satellite": {
-      "types": "./dist/orbit-satellite/orbit-satellite.d.ts",
-      "default": "./dist/orbit-satellite/orbit-satellite.js"
-    },
-    "./orbit-signal": {
-      "types": "./dist/orbit-signal/orbit-signal.d.ts",
-      "default": "./dist/orbit-signal/orbit-signal.js"
-    },
-    "./orbit-sonar": {
-      "types": "./dist/orbit-sonar/orbit-sonar.d.ts",
-      "default": "./dist/orbit-sonar/orbit-sonar.js"
-    },
-    "./orbit-tracer": {
-      "types": "./dist/orbit-tracer/orbit-tracer.d.ts",
-      "default": "./dist/orbit-tracer/orbit-tracer.js"
-    },
-    "./orbit-vortex": {
-      "types": "./dist/orbit-vortex/orbit-vortex.d.ts",
-      "default": "./dist/orbit-vortex/orbit-vortex.js"
-    },
-    "./orbit-waveform": {
-      "types": "./dist/orbit-waveform/orbit-waveform.d.ts",
-      "default": "./dist/orbit-waveform/orbit-waveform.js"
-    },
-    "./particle-swarm": {
-      "types": "./dist/particle-swarm/particle-swarm.d.ts",
-      "default": "./dist/particle-swarm/particle-swarm.js"
+    "./pixel-canvas": {
+      "types": "./dist/pixel-canvas/pixel-canvas.d.ts",
+      "default": "./dist/pixel-canvas/pixel-canvas.js"
     },
     "./plasma-field": {
       "types": "./dist/plasma-field/plasma-field.d.ts",
       "default": "./dist/plasma-field/plasma-field.js"
     },
     "./preflight.css": "./preflight.css",
-    "./progress-bar": {
-      "types": "./dist/progress-bar/progress-bar.d.ts",
-      "default": "./dist/progress-bar/progress-bar.js"
+    "./printer-3d": {
+      "types": "./dist/printer-3d/printer-3d.d.ts",
+      "default": "./dist/printer-3d/printer-3d.js"
     },
-    "./pulse-beacon": {
-      "types": "./dist/pulse-beacon/pulse-beacon.d.ts",
-      "default": "./dist/pulse-beacon/pulse-beacon.js"
-    },
-    "./pulse-beads": {
-      "types": "./dist/pulse-beads/pulse-beads.d.ts",
-      "default": "./dist/pulse-beads/pulse-beads.js"
-    },
-    "./pulse-bloom": {
-      "types": "./dist/pulse-bloom/pulse-bloom.d.ts",
-      "default": "./dist/pulse-bloom/pulse-bloom.js"
-    },
-    "./pulse-cascade": {
-      "types": "./dist/pulse-cascade/pulse-cascade.d.ts",
-      "default": "./dist/pulse-cascade/pulse-cascade.js"
-    },
-    "./pulse-columns": {
-      "types": "./dist/pulse-columns/pulse-columns.d.ts",
-      "default": "./dist/pulse-columns/pulse-columns.js"
-    },
-    "./pulse-dots": {
-      "types": "./dist/pulse-dots/pulse-dots.d.ts",
-      "default": "./dist/pulse-dots/pulse-dots.js"
-    },
-    "./pulse-filament": {
-      "types": "./dist/pulse-filament/pulse-filament.d.ts",
-      "default": "./dist/pulse-filament/pulse-filament.js"
-    },
-    "./pulse-glyph": {
-      "types": "./dist/pulse-glyph/pulse-glyph.d.ts",
-      "default": "./dist/pulse-glyph/pulse-glyph.js"
-    },
-    "./pulse-halo": {
-      "types": "./dist/pulse-halo/pulse-halo.d.ts",
-      "default": "./dist/pulse-halo/pulse-halo.js"
-    },
-    "./pulse-helix": {
-      "types": "./dist/pulse-helix/pulse-helix.d.ts",
-      "default": "./dist/pulse-helix/pulse-helix.js"
-    },
-    "./pulse-matrix": {
-      "types": "./dist/pulse-matrix/pulse-matrix.d.ts",
-      "default": "./dist/pulse-matrix/pulse-matrix.js"
-    },
-    "./pulse-mesh": {
-      "types": "./dist/pulse-mesh/pulse-mesh.d.ts",
-      "default": "./dist/pulse-mesh/pulse-mesh.js"
+    "./prism-gem": {
+      "types": "./dist/prism-gem/prism-gem.d.ts",
+      "default": "./dist/prism-gem/prism-gem.js"
     },
     "./pulse-orb": {
       "types": "./dist/pulse-orb/pulse-orb.d.ts",
       "default": "./dist/pulse-orb/pulse-orb.js"
     },
-    "./pulse-portal": {
-      "types": "./dist/pulse-portal/pulse-portal.d.ts",
-      "default": "./dist/pulse-portal/pulse-portal.js"
-    },
-    "./pulse-prism": {
-      "types": "./dist/pulse-prism/pulse-prism.d.ts",
-      "default": "./dist/pulse-prism/pulse-prism.js"
-    },
-    "./pulse-ripple": {
-      "types": "./dist/pulse-ripple/pulse-ripple.d.ts",
-      "default": "./dist/pulse-ripple/pulse-ripple.js"
-    },
-    "./pulse-satellite": {
-      "types": "./dist/pulse-satellite/pulse-satellite.d.ts",
-      "default": "./dist/pulse-satellite/pulse-satellite.js"
-    },
-    "./pulse-signal": {
-      "types": "./dist/pulse-signal/pulse-signal.d.ts",
-      "default": "./dist/pulse-signal/pulse-signal.js"
-    },
-    "./pulse-sonar": {
-      "types": "./dist/pulse-sonar/pulse-sonar.d.ts",
-      "default": "./dist/pulse-sonar/pulse-sonar.js"
-    },
-    "./pulse-tracer": {
-      "types": "./dist/pulse-tracer/pulse-tracer.d.ts",
-      "default": "./dist/pulse-tracer/pulse-tracer.js"
-    },
-    "./pulse-vortex": {
-      "types": "./dist/pulse-vortex/pulse-vortex.d.ts",
-      "default": "./dist/pulse-vortex/pulse-vortex.js"
-    },
-    "./pulse-waveform": {
-      "types": "./dist/pulse-waveform/pulse-waveform.d.ts",
-      "default": "./dist/pulse-waveform/pulse-waveform.js"
-    },
-    "./radar-ping": {
-      "types": "./dist/radar-ping/radar-ping.d.ts",
-      "default": "./dist/radar-ping/radar-ping.js"
-    },
-    "./ripple-field": {
-      "types": "./dist/ripple-field/ripple-field.d.ts",
-      "default": "./dist/ripple-field/ripple-field.js"
-    },
-    "./scan-beacon": {
-      "types": "./dist/scan-beacon/scan-beacon.d.ts",
-      "default": "./dist/scan-beacon/scan-beacon.js"
-    },
-    "./scan-beads": {
-      "types": "./dist/scan-beads/scan-beads.d.ts",
-      "default": "./dist/scan-beads/scan-beads.js"
-    },
-    "./scan-bloom": {
-      "types": "./dist/scan-bloom/scan-bloom.d.ts",
-      "default": "./dist/scan-bloom/scan-bloom.js"
-    },
-    "./scan-cascade": {
-      "types": "./dist/scan-cascade/scan-cascade.d.ts",
-      "default": "./dist/scan-cascade/scan-cascade.js"
-    },
-    "./scan-columns": {
-      "types": "./dist/scan-columns/scan-columns.d.ts",
-      "default": "./dist/scan-columns/scan-columns.js"
-    },
-    "./scan-filament": {
-      "types": "./dist/scan-filament/scan-filament.d.ts",
-      "default": "./dist/scan-filament/scan-filament.js"
-    },
-    "./scan-glyph": {
-      "types": "./dist/scan-glyph/scan-glyph.d.ts",
-      "default": "./dist/scan-glyph/scan-glyph.js"
-    },
-    "./scan-halo": {
-      "types": "./dist/scan-halo/scan-halo.d.ts",
-      "default": "./dist/scan-halo/scan-halo.js"
-    },
-    "./scan-helix": {
-      "types": "./dist/scan-helix/scan-helix.d.ts",
-      "default": "./dist/scan-helix/scan-helix.js"
-    },
-    "./scan-matrix": {
-      "types": "./dist/scan-matrix/scan-matrix.d.ts",
-      "default": "./dist/scan-matrix/scan-matrix.js"
-    },
-    "./scan-mesh": {
-      "types": "./dist/scan-mesh/scan-mesh.d.ts",
-      "default": "./dist/scan-mesh/scan-mesh.js"
-    },
-    "./scan-portal": {
-      "types": "./dist/scan-portal/scan-portal.d.ts",
-      "default": "./dist/scan-portal/scan-portal.js"
-    },
-    "./scan-prism": {
-      "types": "./dist/scan-prism/scan-prism.d.ts",
-      "default": "./dist/scan-prism/scan-prism.js"
-    },
-    "./scan-ripple": {
-      "types": "./dist/scan-ripple/scan-ripple.d.ts",
-      "default": "./dist/scan-ripple/scan-ripple.js"
-    },
-    "./scan-satellite": {
-      "types": "./dist/scan-satellite/scan-satellite.d.ts",
-      "default": "./dist/scan-satellite/scan-satellite.js"
-    },
-    "./scan-signal": {
-      "types": "./dist/scan-signal/scan-signal.d.ts",
-      "default": "./dist/scan-signal/scan-signal.js"
-    },
-    "./scan-sonar": {
-      "types": "./dist/scan-sonar/scan-sonar.d.ts",
-      "default": "./dist/scan-sonar/scan-sonar.js"
-    },
-    "./scan-tracer": {
-      "types": "./dist/scan-tracer/scan-tracer.d.ts",
-      "default": "./dist/scan-tracer/scan-tracer.js"
-    },
-    "./scan-vortex": {
-      "types": "./dist/scan-vortex/scan-vortex.d.ts",
-      "default": "./dist/scan-vortex/scan-vortex.js"
-    },
-    "./scan-waveform": {
-      "types": "./dist/scan-waveform/scan-waveform.d.ts",
-      "default": "./dist/scan-waveform/scan-waveform.js"
-    },
-    "./shimmer-lines": {
-      "types": "./dist/shimmer-lines/shimmer-lines.d.ts",
-      "default": "./dist/shimmer-lines/shimmer-lines.js"
-    },
-    "./shuffle-beacon": {
-      "types": "./dist/shuffle-beacon/shuffle-beacon.d.ts",
-      "default": "./dist/shuffle-beacon/shuffle-beacon.js"
-    },
-    "./shuffle-beads": {
-      "types": "./dist/shuffle-beads/shuffle-beads.d.ts",
-      "default": "./dist/shuffle-beads/shuffle-beads.js"
-    },
-    "./shuffle-bloom": {
-      "types": "./dist/shuffle-bloom/shuffle-bloom.d.ts",
-      "default": "./dist/shuffle-bloom/shuffle-bloom.js"
-    },
-    "./shuffle-cascade": {
-      "types": "./dist/shuffle-cascade/shuffle-cascade.d.ts",
-      "default": "./dist/shuffle-cascade/shuffle-cascade.js"
-    },
-    "./shuffle-columns": {
-      "types": "./dist/shuffle-columns/shuffle-columns.d.ts",
-      "default": "./dist/shuffle-columns/shuffle-columns.js"
-    },
-    "./shuffle-filament": {
-      "types": "./dist/shuffle-filament/shuffle-filament.d.ts",
-      "default": "./dist/shuffle-filament/shuffle-filament.js"
-    },
-    "./shuffle-glyph": {
-      "types": "./dist/shuffle-glyph/shuffle-glyph.d.ts",
-      "default": "./dist/shuffle-glyph/shuffle-glyph.js"
-    },
-    "./shuffle-halo": {
-      "types": "./dist/shuffle-halo/shuffle-halo.d.ts",
-      "default": "./dist/shuffle-halo/shuffle-halo.js"
-    },
-    "./shuffle-helix": {
-      "types": "./dist/shuffle-helix/shuffle-helix.d.ts",
-      "default": "./dist/shuffle-helix/shuffle-helix.js"
-    },
-    "./shuffle-matrix": {
-      "types": "./dist/shuffle-matrix/shuffle-matrix.d.ts",
-      "default": "./dist/shuffle-matrix/shuffle-matrix.js"
-    },
-    "./shuffle-mesh": {
-      "types": "./dist/shuffle-mesh/shuffle-mesh.d.ts",
-      "default": "./dist/shuffle-mesh/shuffle-mesh.js"
-    },
-    "./shuffle-portal": {
-      "types": "./dist/shuffle-portal/shuffle-portal.d.ts",
-      "default": "./dist/shuffle-portal/shuffle-portal.js"
-    },
-    "./shuffle-prism": {
-      "types": "./dist/shuffle-prism/shuffle-prism.d.ts",
-      "default": "./dist/shuffle-prism/shuffle-prism.js"
-    },
-    "./shuffle-ripple": {
-      "types": "./dist/shuffle-ripple/shuffle-ripple.d.ts",
-      "default": "./dist/shuffle-ripple/shuffle-ripple.js"
-    },
-    "./shuffle-satellite": {
-      "types": "./dist/shuffle-satellite/shuffle-satellite.d.ts",
-      "default": "./dist/shuffle-satellite/shuffle-satellite.js"
-    },
-    "./shuffle-signal": {
-      "types": "./dist/shuffle-signal/shuffle-signal.d.ts",
-      "default": "./dist/shuffle-signal/shuffle-signal.js"
-    },
-    "./shuffle-sonar": {
-      "types": "./dist/shuffle-sonar/shuffle-sonar.d.ts",
-      "default": "./dist/shuffle-sonar/shuffle-sonar.js"
-    },
-    "./shuffle-tracer": {
-      "types": "./dist/shuffle-tracer/shuffle-tracer.d.ts",
-      "default": "./dist/shuffle-tracer/shuffle-tracer.js"
-    },
-    "./shuffle-vortex": {
-      "types": "./dist/shuffle-vortex/shuffle-vortex.d.ts",
-      "default": "./dist/shuffle-vortex/shuffle-vortex.js"
-    },
-    "./shuffle-waveform": {
-      "types": "./dist/shuffle-waveform/shuffle-waveform.d.ts",
-      "default": "./dist/shuffle-waveform/shuffle-waveform.js"
-    },
-    "./skeleton-stack": {
-      "types": "./dist/skeleton-stack/skeleton-stack.d.ts",
-      "default": "./dist/skeleton-stack/skeleton-stack.js"
-    },
-    "./solar-flare": {
-      "types": "./dist/solar-flare/solar-flare.d.ts",
-      "default": "./dist/solar-flare/solar-flare.js"
-    },
-    "./spectral-smoke": {
-      "types": "./dist/spectral-smoke/spectral-smoke.d.ts",
-      "default": "./dist/spectral-smoke/spectral-smoke.js"
-    },
-    "./spiral-beacon": {
-      "types": "./dist/spiral-beacon/spiral-beacon.d.ts",
-      "default": "./dist/spiral-beacon/spiral-beacon.js"
-    },
-    "./spiral-beads": {
-      "types": "./dist/spiral-beads/spiral-beads.d.ts",
-      "default": "./dist/spiral-beads/spiral-beads.js"
-    },
-    "./spiral-bloom": {
-      "types": "./dist/spiral-bloom/spiral-bloom.d.ts",
-      "default": "./dist/spiral-bloom/spiral-bloom.js"
-    },
-    "./spiral-cascade": {
-      "types": "./dist/spiral-cascade/spiral-cascade.d.ts",
-      "default": "./dist/spiral-cascade/spiral-cascade.js"
-    },
-    "./spiral-columns": {
-      "types": "./dist/spiral-columns/spiral-columns.d.ts",
-      "default": "./dist/spiral-columns/spiral-columns.js"
-    },
-    "./spiral-filament": {
-      "types": "./dist/spiral-filament/spiral-filament.d.ts",
-      "default": "./dist/spiral-filament/spiral-filament.js"
-    },
-    "./spiral-glyph": {
-      "types": "./dist/spiral-glyph/spiral-glyph.d.ts",
-      "default": "./dist/spiral-glyph/spiral-glyph.js"
-    },
-    "./spiral-halo": {
-      "types": "./dist/spiral-halo/spiral-halo.d.ts",
-      "default": "./dist/spiral-halo/spiral-halo.js"
-    },
-    "./spiral-helix": {
-      "types": "./dist/spiral-helix/spiral-helix.d.ts",
-      "default": "./dist/spiral-helix/spiral-helix.js"
-    },
-    "./spiral-matrix": {
-      "types": "./dist/spiral-matrix/spiral-matrix.d.ts",
-      "default": "./dist/spiral-matrix/spiral-matrix.js"
-    },
-    "./spiral-mesh": {
-      "types": "./dist/spiral-mesh/spiral-mesh.d.ts",
-      "default": "./dist/spiral-mesh/spiral-mesh.js"
-    },
-    "./spiral-portal": {
-      "types": "./dist/spiral-portal/spiral-portal.d.ts",
-      "default": "./dist/spiral-portal/spiral-portal.js"
-    },
-    "./spiral-prism": {
-      "types": "./dist/spiral-prism/spiral-prism.d.ts",
-      "default": "./dist/spiral-prism/spiral-prism.js"
-    },
-    "./spiral-ripple": {
-      "types": "./dist/spiral-ripple/spiral-ripple.d.ts",
-      "default": "./dist/spiral-ripple/spiral-ripple.js"
-    },
-    "./spiral-satellite": {
-      "types": "./dist/spiral-satellite/spiral-satellite.d.ts",
-      "default": "./dist/spiral-satellite/spiral-satellite.js"
-    },
-    "./spiral-signal": {
-      "types": "./dist/spiral-signal/spiral-signal.d.ts",
-      "default": "./dist/spiral-signal/spiral-signal.js"
-    },
-    "./spiral-sonar": {
-      "types": "./dist/spiral-sonar/spiral-sonar.d.ts",
-      "default": "./dist/spiral-sonar/spiral-sonar.js"
-    },
-    "./spiral-tracer": {
-      "types": "./dist/spiral-tracer/spiral-tracer.d.ts",
-      "default": "./dist/spiral-tracer/spiral-tracer.js"
-    },
-    "./spiral-vortex": {
-      "types": "./dist/spiral-vortex/spiral-vortex.d.ts",
-      "default": "./dist/spiral-vortex/spiral-vortex.js"
-    },
-    "./spiral-waveform": {
-      "types": "./dist/spiral-waveform/spiral-waveform.d.ts",
-      "default": "./dist/spiral-waveform/spiral-waveform.js"
-    },
-    "./storm-sigil": {
-      "types": "./dist/storm-sigil/storm-sigil.d.ts",
-      "default": "./dist/storm-sigil/storm-sigil.js"
-    },
-    "./switch-beacon": {
-      "types": "./dist/switch-beacon/switch-beacon.d.ts",
-      "default": "./dist/switch-beacon/switch-beacon.js"
-    },
-    "./switch-beads": {
-      "types": "./dist/switch-beads/switch-beads.d.ts",
-      "default": "./dist/switch-beads/switch-beads.js"
-    },
-    "./switch-bloom": {
-      "types": "./dist/switch-bloom/switch-bloom.d.ts",
-      "default": "./dist/switch-bloom/switch-bloom.js"
-    },
-    "./switch-cascade": {
-      "types": "./dist/switch-cascade/switch-cascade.d.ts",
-      "default": "./dist/switch-cascade/switch-cascade.js"
-    },
-    "./switch-columns": {
-      "types": "./dist/switch-columns/switch-columns.d.ts",
-      "default": "./dist/switch-columns/switch-columns.js"
-    },
-    "./switch-filament": {
-      "types": "./dist/switch-filament/switch-filament.d.ts",
-      "default": "./dist/switch-filament/switch-filament.js"
-    },
-    "./switch-glyph": {
-      "types": "./dist/switch-glyph/switch-glyph.d.ts",
-      "default": "./dist/switch-glyph/switch-glyph.js"
-    },
-    "./switch-halo": {
-      "types": "./dist/switch-halo/switch-halo.d.ts",
-      "default": "./dist/switch-halo/switch-halo.js"
-    },
-    "./switch-helix": {
-      "types": "./dist/switch-helix/switch-helix.d.ts",
-      "default": "./dist/switch-helix/switch-helix.js"
-    },
-    "./switch-matrix": {
-      "types": "./dist/switch-matrix/switch-matrix.d.ts",
-      "default": "./dist/switch-matrix/switch-matrix.js"
-    },
-    "./switch-mesh": {
-      "types": "./dist/switch-mesh/switch-mesh.d.ts",
-      "default": "./dist/switch-mesh/switch-mesh.js"
-    },
-    "./switch-portal": {
-      "types": "./dist/switch-portal/switch-portal.d.ts",
-      "default": "./dist/switch-portal/switch-portal.js"
-    },
-    "./switch-prism": {
-      "types": "./dist/switch-prism/switch-prism.d.ts",
-      "default": "./dist/switch-prism/switch-prism.js"
-    },
-    "./switch-ripple": {
-      "types": "./dist/switch-ripple/switch-ripple.d.ts",
-      "default": "./dist/switch-ripple/switch-ripple.js"
-    },
-    "./switch-satellite": {
-      "types": "./dist/switch-satellite/switch-satellite.d.ts",
-      "default": "./dist/switch-satellite/switch-satellite.js"
-    },
-    "./switch-signal": {
-      "types": "./dist/switch-signal/switch-signal.d.ts",
-      "default": "./dist/switch-signal/switch-signal.js"
-    },
-    "./switch-sonar": {
-      "types": "./dist/switch-sonar/switch-sonar.d.ts",
-      "default": "./dist/switch-sonar/switch-sonar.js"
-    },
-    "./switch-tracer": {
-      "types": "./dist/switch-tracer/switch-tracer.d.ts",
-      "default": "./dist/switch-tracer/switch-tracer.js"
-    },
-    "./switch-vortex": {
-      "types": "./dist/switch-vortex/switch-vortex.d.ts",
-      "default": "./dist/switch-vortex/switch-vortex.js"
-    },
-    "./switch-waveform": {
-      "types": "./dist/switch-waveform/switch-waveform.d.ts",
-      "default": "./dist/switch-waveform/switch-waveform.js"
-    },
-    "./tidal-orb": {
-      "types": "./dist/tidal-orb/tidal-orb.d.ts",
-      "default": "./dist/tidal-orb/tidal-orb.js"
-    },
-    "./typing-caret": {
-      "types": "./dist/typing-caret/typing-caret.d.ts",
-      "default": "./dist/typing-caret/typing-caret.js"
-    },
-    "./void-singularity": {
-      "types": "./dist/void-singularity/void-singularity.d.ts",
-      "default": "./dist/void-singularity/void-singularity.js"
-    },
-    "./vortex-sphere": {
-      "types": "./dist/vortex-sphere/vortex-sphere.d.ts",
-      "default": "./dist/vortex-sphere/vortex-sphere.js"
-    },
-    "./wave-bars": {
-      "types": "./dist/wave-bars/wave-bars.d.ts",
-      "default": "./dist/wave-bars/wave-bars.js"
-    },
-    "./waveform-scope": {
-      "types": "./dist/waveform-scope/waveform-scope.d.ts",
-      "default": "./dist/waveform-scope/waveform-scope.js"
-    },
-    "./weave-beacon": {
-      "types": "./dist/weave-beacon/weave-beacon.d.ts",
-      "default": "./dist/weave-beacon/weave-beacon.js"
-    },
-    "./weave-beads": {
-      "types": "./dist/weave-beads/weave-beads.d.ts",
-      "default": "./dist/weave-beads/weave-beads.js"
-    },
-    "./weave-bloom": {
-      "types": "./dist/weave-bloom/weave-bloom.d.ts",
-      "default": "./dist/weave-bloom/weave-bloom.js"
-    },
-    "./weave-cascade": {
-      "types": "./dist/weave-cascade/weave-cascade.d.ts",
-      "default": "./dist/weave-cascade/weave-cascade.js"
-    },
-    "./weave-columns": {
-      "types": "./dist/weave-columns/weave-columns.d.ts",
-      "default": "./dist/weave-columns/weave-columns.js"
-    },
-    "./weave-filament": {
-      "types": "./dist/weave-filament/weave-filament.d.ts",
-      "default": "./dist/weave-filament/weave-filament.js"
-    },
-    "./weave-glyph": {
-      "types": "./dist/weave-glyph/weave-glyph.d.ts",
-      "default": "./dist/weave-glyph/weave-glyph.js"
-    },
-    "./weave-halo": {
-      "types": "./dist/weave-halo/weave-halo.d.ts",
-      "default": "./dist/weave-halo/weave-halo.js"
-    },
-    "./weave-helix": {
-      "types": "./dist/weave-helix/weave-helix.d.ts",
-      "default": "./dist/weave-helix/weave-helix.js"
-    },
-    "./weave-matrix": {
-      "types": "./dist/weave-matrix/weave-matrix.d.ts",
-      "default": "./dist/weave-matrix/weave-matrix.js"
-    },
-    "./weave-mesh": {
-      "types": "./dist/weave-mesh/weave-mesh.d.ts",
-      "default": "./dist/weave-mesh/weave-mesh.js"
-    },
-    "./weave-portal": {
-      "types": "./dist/weave-portal/weave-portal.d.ts",
-      "default": "./dist/weave-portal/weave-portal.js"
-    },
-    "./weave-prism": {
-      "types": "./dist/weave-prism/weave-prism.d.ts",
-      "default": "./dist/weave-prism/weave-prism.js"
-    },
-    "./weave-ripple": {
-      "types": "./dist/weave-ripple/weave-ripple.d.ts",
-      "default": "./dist/weave-ripple/weave-ripple.js"
-    },
-    "./weave-satellite": {
-      "types": "./dist/weave-satellite/weave-satellite.d.ts",
-      "default": "./dist/weave-satellite/weave-satellite.js"
-    },
-    "./weave-signal": {
-      "types": "./dist/weave-signal/weave-signal.d.ts",
-      "default": "./dist/weave-signal/weave-signal.js"
-    },
-    "./weave-sonar": {
-      "types": "./dist/weave-sonar/weave-sonar.d.ts",
-      "default": "./dist/weave-sonar/weave-sonar.js"
-    },
-    "./weave-tracer": {
-      "types": "./dist/weave-tracer/weave-tracer.d.ts",
-      "default": "./dist/weave-tracer/weave-tracer.js"
-    },
-    "./weave-vortex": {
-      "types": "./dist/weave-vortex/weave-vortex.d.ts",
-      "default": "./dist/weave-vortex/weave-vortex.js"
-    },
-    "./weave-waveform": {
-      "types": "./dist/weave-waveform/weave-waveform.d.ts",
-      "default": "./dist/weave-waveform/weave-waveform.js"
+    "./puzzle-globe": {
+      "types": "./dist/puzzle-globe/puzzle-globe.d.ts",
+      "default": "./dist/puzzle-globe/puzzle-globe.js"
+    },
+    "./radar": {
+      "types": "./dist/radar/radar.d.ts",
+      "default": "./dist/radar/radar.js"
+    },
+    "./radio-dial": {
+      "types": "./dist/radio-dial/radio-dial.d.ts",
+      "default": "./dist/radio-dial/radio-dial.js"
+    },
+    "./rain-glass": {
+      "types": "./dist/rain-glass/rain-glass.d.ts",
+      "default": "./dist/rain-glass/rain-glass.js"
+    },
+    "./safe-dial": {
+      "types": "./dist/safe-dial/safe-dial.d.ts",
+      "default": "./dist/safe-dial/safe-dial.js"
+    },
+    "./satellite": {
+      "types": "./dist/satellite/satellite.d.ts",
+      "default": "./dist/satellite/satellite.js"
+    },
+    "./singing-bowl": {
+      "types": "./dist/singing-bowl/singing-bowl.d.ts",
+      "default": "./dist/singing-bowl/singing-bowl.js"
+    },
+    "./skywriter": {
+      "types": "./dist/skywriter/skywriter.d.ts",
+      "default": "./dist/skywriter/skywriter.js"
+    },
+    "./sleeping-cat": {
+      "types": "./dist/sleeping-cat/sleeping-cat.d.ts",
+      "default": "./dist/sleeping-cat/sleeping-cat.js"
+    },
+    "./snow-globe": {
+      "types": "./dist/snow-globe/snow-globe.d.ts",
+      "default": "./dist/snow-globe/snow-globe.js"
+    },
+    "./soap-bubble": {
+      "types": "./dist/soap-bubble/soap-bubble.d.ts",
+      "default": "./dist/soap-bubble/soap-bubble.js"
+    },
+    "./solar-system": {
+      "types": "./dist/solar-system/solar-system.d.ts",
+      "default": "./dist/solar-system/solar-system.js"
+    },
+    "./songbird": {
+      "types": "./dist/songbird/songbird.d.ts",
+      "default": "./dist/songbird/songbird.js"
+    },
+    "./sound-burst": {
+      "types": "./dist/sound-burst/sound-burst.d.ts",
+      "default": "./dist/sound-burst/sound-burst.js"
+    },
+    "./speaker-cone": {
+      "types": "./dist/speaker-cone/speaker-cone.d.ts",
+      "default": "./dist/speaker-cone/speaker-cone.js"
+    },
+    "./split-flap": {
+      "types": "./dist/split-flap/split-flap.d.ts",
+      "default": "./dist/split-flap/split-flap.js"
+    },
+    "./storm-globe": {
+      "types": "./dist/storm-globe/storm-globe.d.ts",
+      "default": "./dist/storm-globe/storm-globe.js"
+    },
+    "./sunset": {
+      "types": "./dist/sunset/sunset.d.ts",
+      "default": "./dist/sunset/sunset.js"
+    },
+    "./terrarium": {
+      "types": "./dist/terrarium/terrarium.d.ts",
+      "default": "./dist/terrarium/terrarium.js"
+    },
+    "./thought-knot": {
+      "types": "./dist/thought-knot/thought-knot.d.ts",
+      "default": "./dist/thought-knot/thought-knot.js"
+    },
+    "./tiny-city": {
+      "types": "./dist/tiny-city/tiny-city.d.ts",
+      "default": "./dist/tiny-city/tiny-city.js"
+    },
+    "./tornado": {
+      "types": "./dist/tornado/tornado.d.ts",
+      "default": "./dist/tornado/tornado.js"
+    },
+    "./tuning-fork": {
+      "types": "./dist/tuning-fork/tuning-fork.d.ts",
+      "default": "./dist/tuning-fork/tuning-fork.js"
+    },
+    "./typewriter": {
+      "types": "./dist/typewriter/typewriter.d.ts",
+      "default": "./dist/typewriter/typewriter.js"
+    },
+    "./vinyl": {
+      "types": "./dist/vinyl/vinyl.d.ts",
+      "default": "./dist/vinyl/vinyl.js"
+    },
+    "./voice-ribbon": {
+      "types": "./dist/voice-ribbon/voice-ribbon.d.ts",
+      "default": "./dist/voice-ribbon/voice-ribbon.js"
+    },
+    "./waterfall": {
+      "types": "./dist/waterfall/waterfall.d.ts",
+      "default": "./dist/waterfall/waterfall.js"
+    },
+    "./wave-bottle": {
+      "types": "./dist/wave-bottle/wave-bottle.d.ts",
+      "default": "./dist/wave-bottle/wave-bottle.js"
+    },
+    "./wind-chimes": {
+      "types": "./dist/wind-chimes/wind-chimes.d.ts",
+      "default": "./dist/wind-chimes/wind-chimes.js"
+    },
+    "./zen-garden": {
+      "types": "./dist/zen-garden/zen-garden.d.ts",
+      "default": "./dist/zen-garden/zen-garden.js"
     }
   },
   "scripts": {

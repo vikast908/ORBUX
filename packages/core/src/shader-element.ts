@@ -1,11 +1,7 @@
 import { OrbuxElement, type OrbuxFrameInfo } from './base-element.js';
 import { damp } from './motion.js';
+import { createGl, type SharedGl, type SharedProgram, sharedGl } from './shared-gl.js';
 import { AGENT_STATES, type AgentState } from './state.js';
-
-const VERT = /* glsl */ `
-attribute vec2 position;
-void main() { gl_Position = vec4(position, 0.0, 1.0); }
-`;
 
 const GL_STYLES = /* css */ `
 :host {
@@ -30,9 +26,12 @@ canvas {
 /**
  * Base class for full-screen fragment-shader (WebGL) loaders.
  *
- * Handles context creation, a full-screen triangle, program compilation,
- * DPR-aware resize, a speed-scaled time accumulator, and a CSS fallback when
- * WebGL is unavailable. Subclasses implement:
+ * Handles a full-screen triangle, program compilation, DPR-aware resize, a
+ * speed-scaled time accumulator, and a CSS fallback when WebGL is unavailable.
+ * All loaders on a page draw through one shared context, and loaders with the same
+ * shader share a program, so set every uniform in `paint`. A subclass that overrides
+ * `setup` gets its own context instead, and may keep GL state there. Subclasses
+ * implement:
  *  - {@link ShaderElement.fragmentSource}: the fragment shader
  *  - {@link ShaderElement.paint}: set per-frame uniforms (state-driven)
  *
@@ -55,62 +54,90 @@ export abstract class ShaderElement extends OrbuxElement {
 
   #canvas: HTMLCanvasElement | null = null;
   #ro: ResizeObserver | null = null;
-  #uniforms = new Map<string, WebGLUniformLocation | null>();
+  #nearObserver: IntersectionObserver | null = null;
   #colorCache = new Map<string, [number, number, number] | null>();
   #displayProgress = -1;
-  #buffer: WebGLBuffer | null = null;
-  #contextReady = false;
+  #target: CanvasRenderingContext2D | null = null;
+  #context: SharedGl | null = null;
+  #shared: SharedProgram | null = null;
+  #releaseProgram: (() => void) | null = null;
 
   protected build(): void {
     const canvas = document.createElement('canvas');
     canvas.setAttribute('part', 'canvas');
-    canvas.addEventListener('webglcontextlost', (event) => {
-      event.preventDefault();
-      this.#disposeGlResources(false);
-      this.gl = null;
-      this.program = null;
-      this.#contextReady = false;
-      this.#uniforms.clear();
-      this.reconcileLoop();
-    });
-    canvas.addEventListener('webglcontextrestored', () => {
-      if (this.#initialiseContext(canvas)) {
-        this.#observeResize();
-        this.#resize();
-        this.renderStatic();
-        this.reconcileLoop();
-      }
-    });
-    const gl = (canvas.getContext('webgl', {
-      alpha: true,
-      premultipliedAlpha: false,
-      antialias: true,
-    }) ?? canvas.getContext('experimental-webgl', { alpha: true })) as WebGLRenderingContext | null;
-
-    const program = gl ? createProgram(gl, VERT, this.fragmentSource()) : null;
-    if (!gl || !program) {
+    const ownState = this.setup !== ShaderElement.prototype.setup;
+    this.#context = ownState ? createGl() : sharedGl();
+    this.#target = this.#context && canvas.getContext('2d');
+    if (!this.#target) {
       this.#buildFallback();
       return;
     }
-
-    this.gl = gl;
-    this.program = program;
     this.#canvas = canvas;
-    this.#configureContext(gl, program);
-    this.#contextReady = true;
-
     const style = document.createElement('style');
     style.textContent = GL_STYLES;
     this.root.append(style, canvas);
-
     this.#observeResize();
-    this.#resize();
-    this.setup(gl, program);
+  }
+
+  /** Compiling is costly, so a loader far down a long page waits until it is near. */
+  #useProgramWhenNear(): void {
+    if (typeof IntersectionObserver === 'undefined') {
+      this.#useProgram();
+      return;
+    }
+    this.#nearObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        this.#nearObserver?.disconnect();
+        this.#useProgram();
+      },
+      { rootMargin: '50%' },
+    );
+    this.#nearObserver.observe(this);
+  }
+
+  /** Ask for this loader's program. It may still be compiling, or be lost later. */
+  #useProgram(): void {
+    const context = this.#context;
+    if (!context || !this.#canvas || this.#releaseProgram) return;
+    this.gl = context.gl;
+    const { shared, release } = context.use(this.fragmentSource(), () => this.#syncProgram());
+    this.#shared = shared;
+    this.#releaseProgram = release;
+    this.#syncProgram();
+  }
+
+  #syncProgram(): void {
+    const shared = this.#shared;
+    if (!shared) return;
+    if (shared.failed) {
+      this.#dropProgram();
+      this.#buildFallback();
+      return;
+    }
+    if (shared.program === this.program) return;
+    this.program = shared.program;
+    if (this.gl && this.program) {
+      this.gl.useProgram(this.program);
+      this.setup(this.gl, this.program);
+      this.#resize();
+      this.renderStatic();
+    }
+    this.reconcileLoop();
+  }
+
+  #dropProgram(): void {
+    this.#releaseProgram?.();
+    this.#releaseProgram = null;
+    this.#shared = null;
+    this.gl = null;
+    this.program = null;
+    this.#ro?.disconnect();
+    this.#ro = null;
   }
 
   #buildFallback(): void {
     this.usesRenderLoop = false;
-    this.#contextReady = false;
     const style = document.createElement('style');
     style.textContent = `:host{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));--_orbux-progress-angle:0deg;}
 :host([show-label]) .orbux-frame{inline-size:var(--orbux-width,var(--orbux-size,140px));block-size:var(--orbux-height,var(--orbux-size,140px));}
@@ -132,34 +159,45 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
     const div = document.createElement('div');
     div.className = 'fallback';
     div.setAttribute('part', 'fallback');
-    this.root.append(style, div);
+    // A late failure swaps the canvas in place, keeping any caption around it.
+    if (this.#canvas) this.#canvas.replaceWith(style, div);
+    else this.root.append(style, div);
+    this.#canvas = null;
   }
 
   #resize(): void {
-    const gl = this.gl;
     const canvas = this.#canvas;
-    if (!gl || !canvas) return;
+    if (!canvas) return;
     const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
     // Measure the canvas box rather than the host so the optional `show-label`
     // caption can share the host without distorting the shader's resolution.
     const cssW = canvas.clientWidth || this.clientWidth;
     const cssH = canvas.clientHeight || this.clientHeight;
-    const w = Math.max(1, Math.round(cssW * dpr));
-    const h = Math.max(1, Math.round(cssH * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
+    // Expensive shaders can cap their pixel count; the browser upscales the rest.
+    const scale = dpr * Math.min(1, Math.sqrt(this.maxPixels() / (cssW * cssH * dpr * dpr || 1)));
+    const w = Math.max(1, Math.round(cssW * scale));
+    const h = Math.max(1, Math.round(cssH * scale));
+    const sizeChanged = canvas.width !== w || canvas.height !== h;
+    if (sizeChanged) {
       canvas.width = w;
       canvas.height = h;
-      gl.viewport(0, 0, w, h);
     }
-    if (this.reducedMotion || this.paused) this.#render(0);
+    // Resizing clears the canvas. Repaint now, because a settled or
+    // offscreen loader has no upcoming frame to do it.
+    if (sizeChanged || this.reducedMotion || this.paused) this.#render(0);
   }
 
   #render(dt: number): void {
     const gl = this.gl;
     const canvas = this.#canvas;
-    if (!gl || !canvas || !this.program) return;
+    if (!gl || !canvas || !this.program || !this.#target) return;
+    this.#context?.draw(this.#target, canvas.width, canvas.height, () =>
+      this.#applyFrame(gl, canvas, dt),
+    );
+  }
+
+  #applyFrame(gl: WebGLRenderingContext, canvas: HTMLCanvasElement, dt: number): void {
     gl.useProgram(this.program);
-    gl.clear(gl.COLOR_BUFFER_BIT);
     const uRes = this.uniform('uRes');
     if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
     const uTime = this.uniform('uTime');
@@ -190,7 +228,6 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
       speed: this.speed,
       activity: this.activity,
     });
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
   protected frame(info: OrbuxFrameInfo): void {
@@ -207,23 +244,20 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
   }
 
   protected override renderLoopReady(): boolean {
-    return this.#contextReady && this.gl != null && this.program != null;
+    return this.program != null;
   }
 
   override connectedCallback(): void {
     super.connectedCallback();
     this.#observeResize();
+    // Disconnecting let go of the program, so a moved element must ask for it again.
+    this.#useProgramWhenNear();
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.#ro?.disconnect();
-    this.#ro = null;
-    this.#disposeGlResources(true);
-    this.gl = null;
-    this.program = null;
-    this.#contextReady = false;
-    this.#uniforms.clear();
+    this.#nearObserver?.disconnect();
+    this.#dropProgram();
   }
 
   #observeResize(): void {
@@ -232,30 +266,15 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
     this.#ro.observe(this);
   }
 
-  #disposeGlResources(deleteProgram: boolean): void {
-    const gl = this.gl;
-    if (!gl) {
-      this.#buffer = null;
-      return;
-    }
-    if (this.#buffer) {
-      gl.deleteBuffer(this.#buffer);
-      this.#buffer = null;
-    }
-    if (deleteProgram && this.program) {
-      gl.deleteProgram(this.program);
-    }
-  }
-
   // --------------------------------------------------------------- utilities
 
   /** Cached uniform location lookup. */
   protected uniform(name: string): WebGLUniformLocation | null {
-    const gl = this.gl;
-    const program = this.program;
-    if (!gl || !program) return null;
-    if (!this.#uniforms.has(name)) this.#uniforms.set(name, gl.getUniformLocation(program, name));
-    return this.#uniforms.get(name) ?? null;
+    const { gl, program } = this;
+    const uniforms = this.#shared?.uniforms;
+    if (!gl || !program || !uniforms) return null;
+    if (!uniforms.has(name)) uniforms.set(name, gl.getUniformLocation(program, name));
+    return uniforms.get(name) ?? null;
   }
 
   /** Read a themed CSS color into normalized RGB (0..1), with a fallback. */
@@ -286,7 +305,11 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
   protected timeScale(_info: OrbuxFrameInfo): number {
     return 1;
   }
-  /** Called once after the GL program is linked. */
+  /** Upper bound on rendered pixels, for shaders too costly at hero sizes. */
+  protected maxPixels(): number {
+    return Number.POSITIVE_INFINITY;
+  }
+  /** Called whenever the GL program becomes ready to use. */
   protected setup(_gl: WebGLRenderingContext, _program: WebGLProgram): void {}
   /** CSS `background:` declaration for the no-WebGL fallback. */
   protected fallbackBackground(): string {
@@ -296,60 +319,28 @@ animation:orbux-fb calc(2.6s * var(--orbux-speed-scale)) ease-in-out infinite;tr
   protected abstract fragmentSource(): string;
   /** Set per-frame, state-driven uniforms. `uRes`/`uTime`/`uProgress` are already set. */
   protected abstract paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void;
-
-  #initialiseContext(canvas: HTMLCanvasElement): boolean {
-    this.#disposeGlResources(true);
-    this.program = null;
-    const gl = (canvas.getContext('webgl', {
-      alpha: true,
-      premultipliedAlpha: false,
-      antialias: true,
-    }) ?? canvas.getContext('experimental-webgl', { alpha: true })) as WebGLRenderingContext | null;
-    const program = gl ? createProgram(gl, VERT, this.fragmentSource()) : null;
-    if (!gl || !program) {
-      this.#contextReady = false;
-      return false;
-    }
-    this.gl = gl;
-    this.program = program;
-    this.#uniforms.clear();
-    this.#configureContext(gl, program);
-    this.#contextReady = true;
-    this.setup(gl, program);
-    return true;
-  }
-
-  #configureContext(gl: WebGLRenderingContext, program: WebGLProgram): void {
-    gl.useProgram(program);
-    if (this.#buffer) {
-      gl.deleteBuffer(this.#buffer);
-      this.#buffer = null;
-    }
-    const buffer = gl.createBuffer();
-    this.#buffer = buffer;
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(program, 'position');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    // A single fullscreen triangle needs no blending. Writing the fragment's
-    // straight (non-premultiplied) alpha directly is what the compositor
-    // expects with premultipliedAlpha:false; blending into the transparent
-    // clear color premultiplies rgb a second time and rims every soft edge
-    // with a dark fringe.
-    gl.disable(gl.BLEND);
-    gl.clearColor(0, 0, 0, 0);
-  }
 }
 
-/** Parse any CSS color string to normalized RGB using a 1x1 canvas. */
+/**
+ * Parse any CSS color string to normalized RGB using a 1x1 canvas. Alpha is
+ * ignored. Returns null when the input is empty or not a color.
+ */
 export function parseColor(input: string): [number, number, number] | null {
   const value = input.trim();
   if (!value) return null;
   const ctx = colorContext();
   if (!ctx) return null;
+  // Canvas silently ignores an invalid fillStyle, so a rejected value is one that
+  // leaves two different sentinels untouched.
   ctx.fillStyle = '#000';
   ctx.fillStyle = value;
+  if (ctx.fillStyle === '#000000') {
+    ctx.fillStyle = '#fff';
+    ctx.fillStyle = value;
+    if (ctx.fillStyle === '#ffffff') return null;
+  }
+  // The canvas is shared: clear it or a translucent color blends with the last one.
+  ctx.clearRect(0, 0, 1, 1);
   ctx.fillRect(0, 0, 1, 1);
   const d = ctx.getImageData(0, 0, 1, 1).data;
   return [(d[0] ?? 0) / 255, (d[1] ?? 0) / 255, (d[2] ?? 0) / 255];
@@ -364,45 +355,4 @@ function colorContext(): CanvasRenderingContext2D | null {
   canvas.width = canvas.height = 1;
   sharedColorContext = canvas.getContext('2d');
   return sharedColorContext;
-}
-
-function createShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.warn('[orbux shader]', gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
-function createProgram(gl: WebGLRenderingContext, vert: string, frag: string): WebGLProgram | null {
-  const vs = createShader(gl, gl.VERTEX_SHADER, vert);
-  const fs = createShader(gl, gl.FRAGMENT_SHADER, frag);
-  if (!vs || !fs) {
-    if (vs) gl.deleteShader(vs);
-    if (fs) gl.deleteShader(fs);
-    return null;
-  }
-  const program = gl.createProgram();
-  if (!program) {
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
-    return null;
-  }
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  // Shaders can be deleted after a successful link; detach first for cleanliness.
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.warn('[orbux program]', gl.getProgramInfoLog(program));
-    gl.deleteProgram(program);
-    return null;
-  }
-  return program;
 }

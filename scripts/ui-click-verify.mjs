@@ -1,225 +1,39 @@
 #!/usr/bin/env node
 /**
  * Headless UI click verification for the OrbUX gallery.
- * Serves apps/site/dist and exercises theme, filters, state buttons, controls, copy.
+ * Serves apps/site/dist and exercises theme, state dock, stage, controls, copy.
  */
-import { spawn } from 'node:child_process';
-import { createReadStream, existsSync, statSync } from 'node:fs';
-import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
-import http from 'node:http';
-import os from 'node:os';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {
+  assert,
+  evaluate,
+  launchChrome,
+  openPage as openTab,
+  serveDist,
+  waitReady,
+} from './lib/chrome-harness.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.join(ROOT, 'apps', 'site', 'dist');
 const port = Number(process.env.ORBUX_UI_PORT || 4321);
-const host = '127.0.0.1';
-const BASE = `http://${host}:${port}`;
-
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function assert(condition, message) {
-  if (!condition) throw new Error(message);
-}
-
-async function findChrome() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    process.platform === 'win32'
-      ? path.join(process.env.PROGRAMFILES ?? '', 'Google/Chrome/Application/chrome.exe')
-      : null,
-    process.platform === 'win32'
-      ? path.join(process.env['PROGRAMFILES(X86)'] ?? '', 'Google/Chrome/Application/chrome.exe')
-      : null,
-    process.platform === 'win32'
-      ? path.join(process.env.LOCALAPPDATA ?? '', 'Google/Chrome/Application/chrome.exe')
-      : null,
-    process.platform === 'darwin'
-      ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-      : null,
-    process.platform === 'linux' ? '/usr/bin/google-chrome' : null,
-    process.platform === 'linux' ? '/usr/bin/chromium' : null,
-  ].filter(Boolean);
-  for (const candidate of candidates) {
-    try {
-      await access(candidate);
-      return candidate;
-    } catch {
-      // try next
-    }
-  }
-  throw new Error('Chrome not found. Set CHROME_PATH to run UI verification.');
-}
-
-function createClient(url) {
-  const socket = new WebSocket(url);
-  let nextId = 1;
-  const pending = new Map();
-  const listeners = new Map();
-  const ready = new Promise((resolve, reject) => {
-    socket.addEventListener('open', resolve, { once: true });
-    socket.addEventListener('error', reject, { once: true });
-  });
-  socket.addEventListener('message', (message) => {
-    const payload = JSON.parse(message.data);
-    if (payload.id) {
-      const entry = pending.get(payload.id);
-      if (!entry) return;
-      pending.delete(payload.id);
-      if (payload.error) entry.reject(new Error(payload.error.message));
-      else entry.resolve(payload.result);
-      return;
-    }
-    for (const listener of listeners.get(payload.method) ?? []) listener(payload.params ?? {});
-  });
-  return {
-    ready,
-    send(method, params = {}) {
-      const id = nextId++;
-      socket.send(JSON.stringify({ id, method, params }));
-      return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
-    },
-    on(method, listener) {
-      const entries = listeners.get(method) ?? [];
-      entries.push(listener);
-      listeners.set(method, entries);
-    },
-    close() {
-      socket.close();
-    },
-  };
-}
-
-async function evaluate(client, expression) {
-  const response = await client.send('Runtime.evaluate', {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (response.exceptionDetails) {
-    const text = response.exceptionDetails.text ?? 'evaluate failed';
-    throw new Error(text);
-  }
-  return response.result.value;
-}
-
-async function waitReady(client, check, label) {
-  for (let attempt = 0; attempt < 100; attempt++) {
-    if (await evaluate(client, check)) return;
-    await delay(50);
-  }
-  throw new Error(`Page not ready: ${label}`);
-}
-
-async function waitForPort(profile) {
-  const file = path.join(profile, 'DevToolsActivePort');
-  for (let attempt = 0; attempt < 100; attempt++) {
-    try {
-      const [portLine] = (await readFile(file, 'utf8')).split(/\r?\n/);
-      if (portLine) return Number(portLine);
-    } catch {
-      // retry
-    }
-    await delay(50);
-  }
-  throw new Error('Chrome did not expose a DevTools port');
-}
-
-function startServer() {
-  if (!existsSync(path.join(dist, 'index.html'))) {
-    throw new Error('apps/site/dist missing. Run `pnpm site:build` first.');
-  }
-  const server = http.createServer((req, res) => {
-    try {
-      const reqPath = decodeURIComponent((req.url ?? '/').split('?')[0] || '/');
-      let filePath = path.join(dist, reqPath);
-      if (reqPath.endsWith('/')) filePath = path.join(filePath, 'index.html');
-      else if (!path.extname(filePath) && existsSync(`${filePath}/index.html`)) {
-        filePath = path.join(filePath, 'index.html');
-      } else if (!path.extname(filePath) && existsSync(`${filePath}.html`)) {
-        filePath = `${filePath}.html`;
-      }
-      if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
-        res.writeHead(404);
-        res.end('Not found');
-        return;
-      }
-      const ext = path.extname(filePath).toLowerCase();
-      const types = {
-        '.html': 'text/html; charset=utf-8',
-        '.js': 'text/javascript; charset=utf-8',
-        '.css': 'text/css; charset=utf-8',
-        '.svg': 'image/svg+xml',
-        '.json': 'application/json',
-        '.map': 'application/json',
-      };
-      res.writeHead(200, { 'Content-Type': types[ext] ?? 'application/octet-stream' });
-      createReadStream(filePath).pipe(res);
-    } catch (error) {
-      res.writeHead(500);
-      res.end(String(error));
-    }
-  });
-  return new Promise((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(port, host, () => resolve(server));
-  });
-}
-
-async function openPage(dbgPort, urlPath, errors, tag) {
-  const target = await fetch(
-    `http://127.0.0.1:${dbgPort}/json/new?${encodeURIComponent(BASE + urlPath)}`,
-    { method: 'PUT' },
-  ).then((response) => response.json());
-  const client = createClient(target.webSocketDebuggerUrl);
-  await client.ready;
-  await client.send('Runtime.enable');
-  await client.send('Page.enable');
-  client.on('Runtime.exceptionThrown', (event) => {
-    errors.push(`${tag}: ${event.exceptionDetails?.text ?? 'Uncaught exception'}`);
-  });
-  client.on('Runtime.consoleAPICalled', (event) => {
-    if (event.type === 'error') {
-      errors.push(`${tag} console: ${event.args?.map((arg) => arg.value).join(' ')}`);
-    }
-  });
-  return client;
-}
+const BASE = `http://127.0.0.1:${port}`;
 
 const failures = [];
 const errors = [];
 const report = {};
 
-const server = await startServer();
+const stopServer = await serveDist(port);
 console.log(`  · serving gallery at ${BASE}`);
-
-const chrome = await findChrome();
-const profile = await mkdtemp(path.join(os.tmpdir(), 'orbux-ui-'));
-const child = spawn(
-  chrome,
-  [
-    '--headless=new',
-    '--no-first-run',
-    '--no-default-browser-check',
-    '--remote-debugging-port=0',
-    `--user-data-dir=${profile}`,
-    '--window-size=1440,1200',
-  ],
-  { stdio: 'ignore', windowsHide: true },
-);
+const browser = await launchChrome().catch(async (error) => {
+  await stopServer();
+  throw error;
+});
+const openPage = (urlPath) => openTab(browser.port, BASE + urlPath, errors);
 
 try {
-  const dbgPort = await waitForPort(profile);
-
   // --- HOME ---
   {
-    const client = await openPage(dbgPort, '/', errors, 'home');
+    const client = await openPage('/');
     await waitReady(
       client,
-      'document.readyState === "complete" && !!document.querySelector("[data-theme-toggle]") && customElements.get("orbux-pulse-orb") != null',
+      '!!document.querySelector("[data-theme-toggle]") && customElements.get("orbux-pulse-orb") != null',
       'home',
     );
     report.home = await evaluate(
@@ -242,91 +56,68 @@ try {
         };
         themeBtn.click();
 
-        const chips = [...document.querySelectorAll('[data-filter-tier]')];
-        const cards = [...document.querySelectorAll('[data-card]')];
-        // Tiers are css-svg | canvas | webgl (not a bare "css" slug).
-        const tierChip =
-          chips.find((c) => c.dataset.filterTier === 'canvas') ||
-          chips.find((c) => c.dataset.filterTier && c.dataset.filterTier !== 'all');
-        const allChip = chips.find((c) => c.dataset.filterTier === 'all');
-        const selectedTier = tierChip?.dataset.filterTier ?? '';
-        tierChip?.click();
-        await new Promise((r) => setTimeout(r, 50));
-        const visibleTier = cards.filter((c) => getComputedStyle(c).display !== 'none');
-        const allMatchTier = visibleTier.every((c) => c.dataset.tier === selectedTier);
-        allChip?.click();
-        await new Promise((r) => setTimeout(r, 50));
-        const visibleAll = cards.filter((c) => getComputedStyle(c).display !== 'none').length;
-        out.filter = {
-          chipCount: chips.length,
-          cardCount: cards.length,
-          selectedTier,
-          visibleAfterTier: visibleTier.length,
-          tierFilterHidesOthers:
-            allMatchTier && visibleTier.length > 0 && visibleTier.length < cards.length,
-          allRestores: visibleAll === cards.length,
-        };
-
-        const card = document.querySelector('[data-card][data-loader-scope]');
-        const loader = card?.querySelector('[data-orbux]');
-        const stateBtns = [...(card?.querySelectorAll('[data-set-state]') ?? [])];
-        const targetBtn =
-          stateBtns.find((b) => b.dataset.setState === 'error') || stateBtns[stateBtns.length - 1];
-        const stateBefore = loader?.getAttribute('state');
-        targetBtn?.click();
-        await new Promise((r) => setTimeout(r, 60));
-        out.stateSwitch = {
-          found: !!card && stateBtns.length > 0,
-          stateBefore,
-          clicked: targetBtn?.dataset.setState,
-          stateAfter: loader?.getAttribute('state'),
-          dataState: loader?.getAttribute('data-state'),
-          activeClass: !!targetBtn?.classList.contains('is-active'),
-          works: loader?.getAttribute('state') === targetBtn?.dataset.setState,
-        };
-
-        const copyBtn = card?.querySelector('[data-copy-target]');
-        if (copyBtn) {
-          const prepared = !!copyBtn.querySelector('[data-copy-label]');
-          copyBtn.click();
-          await new Promise((r) => setTimeout(r, 150));
-          out.copy = {
-            prepared,
-            feedback:
-              copyBtn.classList.contains('has-copy-result') ||
-              copyBtn.classList.contains('is-copied') ||
-              copyBtn.classList.contains('is-copy-error'),
-            status: copyBtn.querySelector('[data-copy-status]')?.textContent || '',
-          };
-        } else {
-          out.copy = { found: false };
-        }
-
-        out.nav = [...document.querySelectorAll('.nav a')].map((a) => ({
-          href: a.getAttribute('href'),
-          text: a.textContent.trim(),
-        }));
-
-        const pe = {
-          theme: getComputedStyle(themeBtn).pointerEvents,
-          chip: tierChip ? getComputedStyle(tierChip).pointerEvents : null,
-          stateBtn: targetBtn ? getComputedStyle(targetBtn).pointerEvents : null,
-          copy: copyBtn ? getComputedStyle(copyBtn).pointerEvents : null,
-        };
-        out.pointerEvents = pe;
-        out.blocked = Object.values(pe).some((v) => v === 'none');
-
+        // Measure the run before any click: choosing a state stops it.
+        const word = document.querySelector('[data-state-word]');
         const hero = document.querySelector('[data-autocycle]');
-        const pill = document.querySelector('[data-state-pill]');
         const heroState1 = hero?.getAttribute('state');
         await new Promise((r) => setTimeout(r, 2800));
         const heroState2 = hero?.getAttribute('state');
         out.heroCycle = {
           state1: heroState1,
           state2: heroState2,
-          pill: pill?.textContent || '',
-          cycling: heroState1 !== heroState2,
+          word: word?.textContent,
+          cycling: heroState1 !== heroState2 && word?.textContent === heroState2,
         };
+
+        const loaders = () => [...document.querySelectorAll('[data-orbux]')];
+        const errorBtn = document.querySelector('[data-dock] [data-set-state="error"]');
+        errorBtn.click();
+        await new Promise((r) => setTimeout(r, 60));
+        out.dock = {
+          loaders: loaders().length,
+          allFollow: loaders().every((el) => el.dataset.state === 'error'),
+          active: errorBtn.classList.contains('is-active') && errorBtn.getAttribute('aria-pressed') === 'true',
+          page: document.documentElement.dataset.agentState,
+        };
+        await new Promise((r) => setTimeout(r, 2800));
+        out.dock.held = hero.getAttribute('state') === 'error';
+
+        const pick = document.querySelector('[data-stage-pick="orbux-soap-bubble"]');
+        pick.click();
+        const staged = document.querySelector('[data-stage-orb] [data-orbux]');
+        out.stage = {
+          swapped: staged.localName === 'orbux-soap-bubble' && staged.getAttribute('state') === 'error',
+          pressed: document.querySelectorAll('[data-stage-pick][aria-pressed="true"]').length,
+        };
+
+        // Nothing between an orb and the page may paint: orbs are transparent objects.
+        const panels = [...document.querySelectorAll('[data-orbux]')].flatMap((orb) => {
+          const found = [];
+          for (let el = orb.parentElement; el && el !== document.body; el = el.parentElement) {
+            const { backgroundColor, backgroundImage } = getComputedStyle(el);
+            if (backgroundColor !== 'rgba(0, 0, 0, 0)' || backgroundImage !== 'none') found.push(el.className || el.localName);
+          }
+          return found;
+        });
+        out.panels = panels;
+
+        const copyBtn = document.querySelector('[data-copy-target]');
+        const prepared = !!copyBtn.querySelector('[data-copy-label]');
+        copyBtn.click();
+        await new Promise((r) => setTimeout(r, 150));
+        out.copy = {
+          prepared,
+          feedback: copyBtn.classList.contains('has-copy-result'),
+          status: copyBtn.querySelector('[data-copy-status]')?.textContent || '',
+        };
+
+        out.nav = [...document.querySelectorAll('.nav a')].map((a) => ({
+          href: a.getAttribute('href'),
+          text: a.textContent.trim(),
+        }));
+
+        const pe = [themeBtn, errorBtn, pick, copyBtn].map((el) => getComputedStyle(el).pointerEvents);
+        out.blocked = pe.includes('none');
 
         return out;
       })()`,
@@ -337,10 +128,10 @@ try {
 
   // --- DETAIL ---
   {
-    const client = await openPage(dbgPort, '/loaders/pulse-orb', errors, 'detail');
+    const client = await openPage('/loaders/pulse-orb');
     await waitReady(
       client,
-      'document.readyState === "complete" && !!document.querySelector("[data-set-state]") && customElements.get("orbux-pulse-orb") != null',
+      '!!document.querySelector("[data-set-state]") && customElements.get("orbux-pulse-orb") != null',
       'detail',
     );
     report.detail = await evaluate(
@@ -414,7 +205,9 @@ try {
         };
         if (copyHtml) {
           copyHtml.click();
-          await new Promise((r) => setTimeout(r, 500));
+          // The button fetches the demo first, so its feedback can take a moment.
+          for (let i = 0; i < 100 && !copyHtml.classList.contains('has-copy-result'); i++)
+            await new Promise((r) => setTimeout(r, 50));
           out.copyHtml.feedback =
             copyHtml.classList.contains('has-copy-result') ||
             copyHtml.classList.contains('is-copied') ||
@@ -432,65 +225,78 @@ try {
     console.log('  ✔ detail page controls measured');
   }
 
-  // --- CATALOG ---
+  // --- COLLECTION ---
   {
-    const client = await openPage(dbgPort, '/catalog/1', errors, 'catalog');
-    await waitReady(
-      client,
-      'document.readyState === "complete" && !!document.querySelector("[data-filter-bar]")',
-      'catalog',
-    );
-    report.catalog = await evaluate(
+    const client = await openPage('/collection');
+    await client.send('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await waitReady(client, 'customElements.get("orbux-pulse-orb") != null', 'collection');
+    report.shelf = await evaluate(
       client,
       `(async () => {
-        const cards = [...document.querySelectorAll('[data-card]')];
-        const tierChip =
-          document.querySelector('[data-filter-tier="css"]') ||
-          document.querySelector('[data-filter-tier]:not([data-filter-tier="all"])');
-        const useCaseChip = document.querySelector(
-          '[data-filter-usecase]:not([data-filter-usecase="all"])',
-        );
-        const before = cards.filter((c) => !c.hidden).length;
-        tierChip?.click();
-        await new Promise((r) => setTimeout(r, 50));
-        const afterTier = cards.filter((c) => !c.hidden).length;
-        const tierOk = cards
-          .filter((c) => !c.hidden)
-          .every((c) => c.dataset.tier === tierChip?.dataset.filterTier);
-        useCaseChip?.click();
-        await new Promise((r) => setTimeout(r, 50));
-        const afterBoth = cards.filter((c) => !c.hidden).length;
-
-        const card = document.querySelector('[data-card]:not([hidden])');
-        const doneBtn =
-          card?.querySelector('[data-set-state="done"]') || card?.querySelector('[data-set-state]');
-        const loader = card?.querySelector('[data-orbux]');
-        doneBtn?.click();
-        await new Promise((r) => setTimeout(r, 50));
-
+        const items = [...document.querySelectorAll('[data-shelf-item]')];
+        const loaders = items.map((item) => item.querySelector('[data-orbux]'));
+        const boxes = loaders.map((el) => el.getBoundingClientRect());
+        const overlaps = boxes.some((a, i) => boxes.some((b, j) => j > i &&
+          a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
+        document.querySelector('[data-dock] [data-set-state="error"]').click();
+        // Orbs load on demand, so some arrive after the click. They must take the new state too.
+        for (let i = 0; i < 100 && !loaders.every((el) => el.dataset.state === 'error'); i++)
+          await new Promise((r) => setTimeout(r, 50));
         return {
-          before,
-          afterTier,
-          afterBoth,
-          tierFilterWorks: !!tierChip && tierOk && afterTier <= before && afterTier > 0,
-          useCaseChipFound: !!useCaseChip,
-          useCaseActive: !!useCaseChip?.classList.contains('is-active'),
-          stateWorks: loader?.getAttribute('state') === doneBtn?.dataset.setState,
+          count: items.length,
+          groups: document.querySelectorAll('.shelf-group h2').length,
+          overlaps,
+          allFollow: loaders.every((el) => el.dataset.state === 'error'),
         };
       })()`,
     );
+    // Scroll the whole page: every orb must have drawn something by the time it is seen.
+    report.shelf.blank = await evaluate(
+      client,
+      `(async () => {
+        const blank = [];
+        for (const item of document.querySelectorAll('[data-shelf-item]')) {
+          item.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const painted = () => {
+            const canvas = item.querySelector('[data-orbux]').shadowRoot?.querySelector('canvas');
+            if (!canvas?.width) return false;
+            const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+            return data.some((value, i) => i % 4 === 3 && value > 40);
+          };
+          let ok = false;
+          for (let i = 0; i < 100 && !(ok = painted()); i++) await new Promise((r) => setTimeout(r, 50));
+          if (!ok) blank.push(item.dataset.shelfItem);
+        }
+        return blank;
+      })()`,
+    );
     client.close();
-    console.log('  ✔ catalog filters measured');
+    const page = await (await fetch(`${BASE}/collection`)).text();
+    const links = [...new Set(page.match(/\/loaders\/[a-z0-9-]+/g))];
+    const broken = [];
+    for (const link of links) {
+      const response = await fetch(BASE + link);
+      if (!response.ok || !(await response.text()).includes('href="/collection"'))
+        broken.push(link);
+    }
+    // Pages the collection replaced still lead somewhere.
+    for (const old of ['/matrix', '/catalog/1', '/catalog/6']) {
+      const response = await fetch(BASE + old);
+      if (!response.ok || !(await response.text()).includes('/collection')) broken.push(old);
+    }
+    report.collection = { links: links.length, broken };
+    console.log('  ✔ collection links measured');
   }
 
   // --- DOCS ---
   {
-    const client = await openPage(dbgPort, '/docs', errors, 'docs');
-    await waitReady(
-      client,
-      'document.readyState === "complete" && document.querySelectorAll("[data-copy-target]").length > 0',
-      'docs',
-    );
+    const client = await openPage('/docs');
+    await waitReady(client, 'document.querySelectorAll("[data-copy-target]").length > 0', 'docs');
     report.docs = await evaluate(
       client,
       `(async () => {
@@ -519,14 +325,18 @@ try {
   try {
     assert(report.home.themeToggle.changed, 'Theme toggle did not change document theme');
     assert(!report.home.blocked, 'Interactive controls have pointer-events: none');
-    assert(report.home.filter.tierFilterHidesOthers, 'Home tier filter did not hide non-matching cards');
-    assert(report.home.filter.allRestores, 'Home "All" filter did not restore all cards');
-    assert(report.home.stateSwitch.works, 'Home state switch buttons did not update loader state');
+    assert(report.home.dock.allFollow, 'The dock did not set every loader on the page');
+    assert(report.home.dock.active, 'The dock did not mark the chosen state');
+    assert(report.home.dock.page === 'error', 'The page tint did not follow the state');
+    assert(report.home.dock.held, 'The example run overrode a state the visitor chose');
+    assert(report.home.stage.swapped, 'Picking an orb did not put it on stage in the same state');
+    assert(report.home.stage.pressed === 1, 'More than one orb is marked as on stage');
+    assert(!report.home.panels.length, `Painted behind an orb: ${report.home.panels.join(', ')}`);
     assert(report.home.copy.prepared, 'Copy buttons were not prepared with dual labels');
     assert(report.home.copy.feedback, 'Copy button click produced no visual feedback');
     assert(report.home.heroCycle.cycling, 'Hero autocycle is not advancing states');
-    assert(report.home.nav.length >= 5, 'Primary nav links missing');
-    console.log('  ✔ home: theme, filter, state, copy, hero, nav');
+    assert(report.home.nav.length >= 3, 'Primary nav links missing');
+    console.log('  ✔ home: theme, dock, stage, transparency, copy, run, nav');
   } catch (error) {
     failures.push(error.message);
     console.error('  ✖ home:', error.message);
@@ -537,7 +347,10 @@ try {
     assert(report.detail.size?.works, 'Detail size control did not apply --orbux-size');
     assert(report.detail.speed?.works, 'Detail speed control did not set speed attribute');
     assert(report.detail.color?.works, 'Detail color control did not apply --orbux-color');
-    assert(report.detail.copyHtml.found && report.detail.copyHtml.prepared, 'Detail copy HTML not ready');
+    assert(
+      report.detail.copyHtml.found && report.detail.copyHtml.prepared,
+      'Detail copy HTML not ready',
+    );
     assert(report.detail.copyHtml.feedback, 'Detail copy HTML produced no feedback');
     assert(report.detail.download.found, 'Detail download HTML link missing');
     console.log('  ✔ detail: state, size, speed, color, copy, download');
@@ -547,14 +360,20 @@ try {
   }
 
   try {
-    assert(report.catalog.tierFilterWorks, 'Catalog tier filter failed');
-    assert(report.catalog.useCaseChipFound, 'Catalog use-case chips missing');
-    assert(report.catalog.useCaseActive, 'Catalog use-case chip did not activate');
-    assert(report.catalog.stateWorks, 'Catalog card state switch failed');
-    console.log('  ✔ catalog: tier filter, use-case filter, state switch');
+    assert(report.shelf.count > 0, 'The collection page is empty');
+    assert(
+      report.collection.links === report.shelf.count,
+      'A loader in the collection has no page',
+    );
+    assert(report.shelf.groups === 5, 'The collection is missing a group');
+    assert(!report.shelf.blank.length, `Nothing drawn for ${report.shelf.blank.join(', ')}`);
+    assert(!report.shelf.overlaps, 'Loaders overlap on the collection page');
+    assert(report.shelf.allFollow, 'The dock did not set every loader in the collection');
+    assert(!report.collection.broken.length, `Broken: ${report.collection.broken.join(', ')}`);
+    console.log('  ✔ collection: links and redirects');
   } catch (error) {
     failures.push(error.message);
-    console.error('  ✖ catalog:', error.message);
+    console.error('  ✖ collection:', error.message);
   }
 
   try {
@@ -588,12 +407,6 @@ try {
     console.log('\n\x1b[32m✔ UI clicks and interface interactions verified\x1b[0m');
   }
 } finally {
-  child.kill();
-  await delay(250);
-  await new Promise((resolve) => server.close(() => resolve()));
-  try {
-    await rm(profile, { recursive: true, force: true });
-  } catch {
-    // ignore profile cleanup issues on Windows
-  }
+  await browser.close();
+  await stopServer();
 }

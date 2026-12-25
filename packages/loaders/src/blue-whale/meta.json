@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "blue-whale",
+  "name": "Blue Whale",
+  "tag": "orbux-blue-whale",
+  "tier": "webgl",
+  "description": "A whale in deep water. It sends out slow rings of song while speaking, drifts while it listens, thrashes on error, and rests in soft light when done; supports a progress ring.",
+  "tags": ["orb", "whale", "animal", "ocean", "song", "glass", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["voice", "ambient", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["blue-whale.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "puzzle-globe",
+  "name": "Puzzle Globe",
+  "tag": "orbux-puzzle-globe",
+  "tier": "webgl",
+  "description": "A ball made of jigsaw pieces. They click into place while it works, one lights for each tool, it is whole when done, and pieces are missing on error; supports a progress ring.",
+  "tags": ["orb", "puzzle", "jigsaw", "pieces", "globe", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["chat", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["puzzle-globe.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

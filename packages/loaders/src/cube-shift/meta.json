@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "cube-shift",
+  "name": "Cube Shift",
+  "tag": "orbux-cube-shift",
+  "tier": "webgl",
+  "description": "A ball built from small cubes. Layers twist and rearrange as it works, scatter on error, and lock into one solid when done.",
+  "tags": ["orb", "cubes", "blocks", "3d", "webgl", "premium"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
+  "supportsProgress": false,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["cube-shift.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

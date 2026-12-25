@@ -1,296 +1,159 @@
 ---
-import { formatBytes, loaders, primaryCode, TIER_LABELS } from '../../data/registry';
+import StateDock from '../../components/StateDock.astro';
+import { orbs } from '../../data/collection';
+import { formatBytes, primaryCode, TIER_LABELS } from '../../data/registry';
 import Base from '../../layouts/Base.astro';
 
 export function getStaticPaths() {
-  return loaders.map((loader) => ({ params: { id: loader.id }, props: { loader } }));
+  return orbs.map((loader, i) => ({
+    params: { id: loader.id },
+    props: { loader, next: orbs[(i + 1) % orbs.length] },
+  }));
 }
 
-const { loader } = Astro.props;
+const { loader, next } = Astro.props;
 const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
 const source = primaryCode(loader);
-const initialSize = loader.tier === 'webgl' ? 170 : 78;
-const initialState = loader.states.includes('thinking') ? 'thinking' : (loader.states[0] ?? 'idle');
-const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855f7' };
-const catalogPage = Math.floor(loaders.findIndex((entry) => entry.id === loader.id) / 45) + 1;
+const initialSize = 560;
+const hasSecondary = loader.cssVars.includes('--orbux-color-2');
 const bundleUrl = new URL(`/orbux/${loader.id}.js`, Astro.site ?? Astro.url).href;
-const htmlDemoPath = `/orbux/${loader.id}.html`;
-const npmInstall = `npm install @vikast908/loaders@0.2.2 @vikast908/core@0.2.2`;
-const npmUsage = `import '@vikast908/loaders/${loader.id}';
-
-<${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
-const usage = `<script type="module" src="${bundleUrl}"></script>
-
-<${loader.tag} state="thinking"${loader.tier === 'webgl' ? ' size="160px"' : ''}></${loader.tag}>`;
-const deps = Object.entries(loader.dependencies);
+const element = `<${loader.tag} state="thinking" size="160px"></${loader.tag}>`;
+// The new orbs are not in a published release yet, so this does not pin a version.
+const npmInstall = 'npm install @vikast908/loaders @vikast908/core';
+const npmUsage = `import '@vikast908/loaders/${loader.id}';\n\n${element}`;
+const usage = `<script type="module" src="${bundleUrl}"></script>\n\n${element}`;
 ---
 
 <Base title={`${loader.name} | OrbUX`} description={loader.description}>
-  <section class="container detail-page">
-    <a class="back-link" href={`/catalog/${catalogPage}`}><span aria-hidden="true">←</span> All loaders</a>
-
-    <header class="detail-header">
-      <p class="eyebrow">{TIER_LABELS[loader.tier]} · {formatBytes(loader.gzipBytes)} gzip</p>
-      <h1>{loader.name}</h1>
-      <p>{loader.description}</p>
-      <div class="tag-row">
-        {loader.tags.map((t) => <span class="tag">{t}</span>)}
+  <div data-loader-scope>
+    <section class="exhibit">
+      <div class="exhibit-stage">
+        <Tag data-orbux state="thinking" style={`--orbux-size:${initialSize}px`} />
       </div>
-      <div class="detail-header-actions export-actions">
-        <a
-          class="btn btn-primary mini"
-          href={htmlDemoPath}
-          download={`${loader.id}.html`}
-          data-download-html={loader.id}
-        >
-          Download HTML
-        </a>
-        <button
-          type="button"
-          class="btn btn-secondary mini"
-          data-copy-html={`/orbux/${loader.id}.html`}
-        >
-          Copy HTML
-        </button>
-        <a class="btn btn-ghost mini" href={`/orbux/${loader.id}.js`} download={`${loader.id}.js`}>
-          Download JS
-        </a>
-      </div>
-    </header>
 
-    <div class="detail" data-loader-scope>
-      <!-- left column -->
-      <div class="detail-content">
-        <div class="detail-stage">
-          <span class="stage-caption">Interactive preview</span>
-          <Tag
-            data-orbux
-            state={initialState}
-            style={`--orbux-size:${initialSize}px;--orbux-color:${previewPalette.primary};--orbux-color-2:${previewPalette.secondary}`}
-          />
+      <div class="exhibit-copy">
+        <a class="back-link" href="/collection"><span aria-hidden="true">←</span> Collection</a>
+        <h1>{loader.name}</h1>
+        <p class="exhibit-desc">{loader.description}</p>
+        <div class="export-actions">
+          <a
+            class="btn btn-primary mini"
+            href={`/orbux/${loader.id}.html`}
+            download={`${loader.id}.html`}
+            data-download-html={loader.id}
+          >
+            Download HTML
+          </a>
+          <button type="button" class="btn btn-secondary mini" data-copy-html={`/orbux/${loader.id}.html`}>
+            Copy HTML
+          </button>
         </div>
-
-        <section class="detail-section">
-          <h2>Usage</h2>
-          <div class="export-actions">
-            <a
-              class="btn btn-secondary mini"
-              href={htmlDemoPath}
-              download={`${loader.id}.html`}
-              data-download-html={loader.id}
-            >
-              Download HTML
-            </a>
-            <button
-              type="button"
-              class="btn btn-ghost mini"
-              data-copy-html={`/orbux/${loader.id}.html`}
-            >
-              Copy HTML
-            </button>
-            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#npm-usage-${loader.id}`}>
-              Copy npm snippet
-            </button>
-          </div>
-          <p class="detail-note">
-            Packages are <code class="inline-code">@vikast908/core</code> and
-            <code class="inline-code">@vikast908/loaders</code>. Prefer <strong>0.2.2+</strong>
-            (0.1.0 loaders is broken on npm).
-          </p>
-          <div class="code-block">
-            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#npm-install-${loader.id}`}>
-              Copy
-            </button>
-            <pre id={`npm-install-${loader.id}`}>{npmInstall}</pre>
-          </div>
-          <div class="code-block">
-            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#npm-usage-${loader.id}`}>
-              Copy
-            </button>
-            <pre id={`npm-usage-${loader.id}`}>{npmUsage}</pre>
-          </div>
-          <p class="detail-note">
-            Browser-only alternative: <strong>Download HTML</strong> (self-contained) or load the
-            hosted ESM bundle:
-          </p>
-          <div class="code-block">
-            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#usage-${loader.id}`}>
-              Copy
-            </button>
-            <pre id={`usage-${loader.id}`}>{usage}</pre>
-          </div>
-        </section>
-
-        <section class="detail-section">
-          <h2>
-            Component source <span class="heading-note">{loader.files[0]}</span>
-          </h2>
-          <div class="code-block">
-            <button class="btn btn-ghost copy-btn mini" data-copy-target={`#src-${loader.id}`}>
-              Copy
-            </button>
-            <pre id={`src-${loader.id}`} style="max-height:520px">{source}</pre>
-          </div>
-          <p class="detail-note">
-            Depends on <code class="inline-code">@vikast908/core</code>. Paste the source, add the base
-            element, and set <code class="inline-code">state</code> from your agent code.
-          </p>
-        </section>
-
-        <section class="detail-section">
-          <h2>Attributes &amp; properties</h2>
-          <table class="prop-table">
-            <thead>
-              <tr><th>Name</th><th>Type</th><th>Description</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>state</code></td><td>AgentState</td>
-                <td>idle · thinking · streaming · tool-calling · waiting · done · error · cancelled</td>
-              </tr>
-              {
-                loader.supportsProgress && (
-                  <tr>
-                    <td><code>progress</code></td><td>number (0 to 1)</td>
-                    <td>Determinate progress from 0 to 1.</td>
-                  </tr>
-                )
-              }
-              <tr><td><code>size</code></td><td>CSS length</td><td>Overall square size.</td></tr>
-              <tr><td><code>--orbux-width</code></td><td>CSS length</td><td>Optional inline-size override.</td></tr>
-              <tr><td><code>--orbux-height</code></td><td>CSS length</td><td>Optional block-size override.</td></tr>
-              <tr><td><code>speed</code></td><td>number</td><td>Animation speed multiplier (1 = default).</td></tr>
-              <tr><td><code>label</code></td><td>string</td><td>Accessible label (defaults per state).</td></tr>
-              <tr><td><code>paused</code></td><td>boolean</td><td>Freeze the animation.</td></tr>
-              <tr><td><code>quiet</code></td><td>boolean</td><td>Silence the ARIA live region (name stays current).</td></tr>
-              <tr><td><code>show-label</code></td><td>boolean</td><td>Render a visible caption beneath the loader.</td></tr>
-              <tr><td><code>pulse()</code></td><td>method</td><td>Feed a data-activity burst (e.g. per streamed token).</td></tr>
-            </tbody>
-          </table>
-          <p class="detail-note">
-            Respects <code class="inline-code">prefers-reduced-motion</code>, exposes
-            status/progressbar semantics with a debounced live label, and auto-pauses (sets
-            <code class="inline-code">data-paused</code>) when offscreen or the tab is hidden. Emits
-            <code class="inline-code">orbux:statechange</code> plus
-            <code class="inline-code">orbux:done</code> /
-            <code class="inline-code">orbux:error</code> /
-            <code class="inline-code">orbux:cancelled</code>. Map an agent SDK on with
-            <code class="inline-code">@vikast908/core/adapters</code>.
-          </p>
-        </section>
       </div>
 
-      <!-- right column: controls + meta -->
-      <aside class="detail-sidebar">
-        <div class="inspector-heading">
-          <div>
-            <span class="eyebrow">Inspector</span>
-            <h2>Tune the preview</h2>
+      <div class="exhibit-tune" role="group" aria-label="Tune the loader">
+        <div class="control-group">
+          <div class="control-row">
+            <label for="loader-size">Size</label>
+            <output for="loader-size" data-control-value>{initialSize}px</output>
           </div>
-          <span class="live-indicator"><span aria-hidden="true"></span> Live</span>
+          <input id="loader-size" type="range" min="24" max="640" value={initialSize} data-control="size" />
         </div>
-        <div class="controls">
-          <div class="control-group">
-            <span class="control-label">State</span>
-            <div class="state-switch">
-              {
-                loader.states.map((state) => (
-                  <button
-                    type="button"
-                    class:list={['state-btn', { 'is-active': state === initialState }]}
-                    data-set-state={state}
-                    aria-pressed={state === initialState ? 'true' : 'false'}
-                  >
-                    {state}
-                  </button>
-                ))
-              }
-            </div>
+        <div class="control-group">
+          <div class="control-row">
+            <label for="loader-speed">Speed</label>
+            <output for="loader-speed" data-control-value>1×</output>
           </div>
-
-          <div class="control-group">
-            <div class="control-row">
-              <label for="loader-size">Size</label>
-              <output for="loader-size" data-control-value>{initialSize}px</output>
-            </div>
-            <input id="loader-size" type="range" min="32" max="280" value={initialSize} data-control="size" />
-          </div>
-
-          <div class="control-group">
-            <div class="control-row">
-              <label for="loader-speed">Speed</label>
-              <output for="loader-speed" data-control-value>1×</output>
-            </div>
-            <input id="loader-speed" type="range" min="0.25" max="3" step="0.05" value="1" data-control="speed" />
-          </div>
-
-          {
-            loader.supportsProgress && (
-              <div class="control-group">
-                <div class="control-row">
-                  <label for="loader-progress">Progress</label>
-                  <output for="loader-progress" data-control-value>off</output>
-                </div>
-                <input id="loader-progress" type="range" min="0" max="1" step="0.01" value="0" data-control="progress" />
+          <input id="loader-speed" type="range" min="0.25" max="3" step="0.05" value="1" data-control="speed" />
+        </div>
+        {
+          loader.supportsProgress && (
+            <div class="control-group">
+              <div class="control-row">
+                <label for="loader-progress">Progress</label>
+                <output for="loader-progress" data-control-value>off</output>
               </div>
-            )
-          }
-
-          <div class="control-group">
-            <label for="loader-color">Primary color</label>
-            <input id="loader-color" type="color" value={previewPalette.primary} data-control="color" />
-          </div>
+              <input id="loader-progress" type="range" min="0" max="1" step="0.01" value="0" data-control="progress" />
+            </div>
+          )
+        }
+        <div class="control-group control-colors">
+          <label for="loader-color">{hasSecondary ? 'Your colors' : 'Your color'}</label>
+          <input id="loader-color" type="color" value="#6366f1" data-control="color" />
           {
-            loader.cssVars.includes('--orbux-color-2') && (
-              <div class="control-group">
-                <label for="loader-color-2">Secondary color</label>
-                <input id="loader-color-2" type="color" value={previewPalette.secondary} data-control="color2" />
-              </div>
+            hasSecondary && (
+              <input type="color" value="#ff8ac0" data-control="color2" aria-label="Second color" />
             )
           }
         </div>
+      </div>
+    </section>
 
-        <div class="component-meta">
-          <div class="export-actions detail-sidebar-export">
-            <a
-              class="btn btn-primary mini"
-              href={htmlDemoPath}
-              download={`${loader.id}.html`}
-              data-download-html={loader.id}
-            >
-              Download HTML
-            </a>
-            <button
-              type="button"
-              class="btn btn-ghost mini"
-              data-copy-html={`/orbux/${loader.id}.html`}
-            >
-              Copy HTML
-            </button>
-          </div>
-          <table class="prop-table">
-            <tbody>
-              <tr><th>Tier</th><td>{TIER_LABELS[loader.tier]}</td></tr>
-              <tr><th>Bundle</th><td>{formatBytes(loader.gzipBytes)} gzip</td></tr>
-              <tr><th>Adapter source</th><td>{formatBytes(loader.sizeBytes)}</td></tr>
-              <tr><th>Progress</th><td>{loader.supportsProgress ? 'Supported' : 'Not supported'}</td></tr>
-              <tr>
-                <th>Dependencies</th>
-                <td>{deps.length ? deps.map(([n, v]) => `${n}@${v}`).join(', ') : 'None'}</td>
-              </tr>
-              <tr><th>License</th><td>{loader.license}</td></tr>
-              <tr>
-                <th>HTML demo</th>
-                <td>
-                  <a href={htmlDemoPath} download={`${loader.id}.html`} data-download-html={loader.id}>
-                    Download
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+    <div class="container spec">
+      <section>
+        <h2>Use it</h2>
+        <div class="code-block">
+          <button class="btn btn-ghost copy-btn mini" data-copy-target="#npm-install">Copy</button>
+          <pre id="npm-install">{npmInstall}</pre>
         </div>
-      </aside>
+        <div class="code-block">
+          <button class="btn btn-ghost copy-btn mini" data-copy-target="#npm-usage">Copy</button>
+          <pre id="npm-usage">{npmUsage}</pre>
+        </div>
+        <p class="detail-note">No build step? Load the bundle this site hosts:</p>
+        <div class="code-block">
+          <button class="btn btn-ghost copy-btn mini" data-copy-target="#usage">Copy</button>
+          <pre id="usage">{usage}</pre>
+        </div>
+      </section>
+
+      <section>
+        <h2>Attributes and properties</h2>
+        <table class="prop-table">
+          <thead><tr><th>Name</th><th>Type</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>state</code></td><td>AgentState</td>
+              <td>idle, thinking, streaming, tool-calling, waiting, done, error, or cancelled</td>
+            </tr>
+            {
+              loader.supportsProgress && (
+                <tr><td><code>progress</code></td><td>number</td><td>Known progress, from 0 to 1</td></tr>
+              )
+            }
+            <tr><td><code>size</code></td><td>CSS length</td><td>Width and height</td></tr>
+            <tr><td><code>speed</code></td><td>number</td><td>Motion speed, where 1 is normal</td></tr>
+            <tr><td><code>label</code></td><td>string</td><td>Accessible name. Each state has a default</td></tr>
+            <tr><td><code>show-label</code></td><td>boolean</td><td>Shows the label under the loader</td></tr>
+            <tr><td><code>quiet</code></td><td>boolean</td><td>Stops screen reader announcements</td></tr>
+            <tr><td><code>paused</code></td><td>boolean</td><td>Freezes the motion</td></tr>
+            <tr><td><code>pulse()</code></td><td>method</td><td>Reports activity, such as a streamed token</td></tr>
+          </tbody>
+        </table>
+        <p class="detail-note">
+          {TIER_LABELS[loader.tier]}, {formatBytes(loader.gzipBytes)} gzipped, {loader.license} licensed, no
+          third-party dependencies. Pauses offscreen and follows reduced-motion settings.
+          <a class="text-link" href="/docs">Events, theming, and SDK adapters</a>
+        </p>
+      </section>
+
+      <details class="source">
+        <summary>Component source</summary>
+        <div class="code-block">
+          <button class="btn btn-ghost copy-btn mini" data-copy-target="#src">Copy</button>
+          <pre id="src">{source}</pre>
+        </div>
+      </details>
+
+      <a class="next" href={`/loaders/${next.id}`}>
+        <span>Next</span>
+        <strong>{next.name}</strong>
+      </a>
     </div>
-  </section>
+
+    <StateDock />
+  </div>
 </Base>
+
+<script>
+  import '../../scripts/more-orbs.ts';
+</script>

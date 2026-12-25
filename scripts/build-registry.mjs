@@ -60,12 +60,7 @@ function deriveUseCases(meta) {
     tags.has('voice')
   )
     cases.add('voice');
-  if (meta.tier === 'webgl' || meta.tier === 'canvas' || tags.has('signature'))
-    cases.add('showcase');
-  if (tags.has('recipe') || tags.has('generated-recipe')) {
-    cases.add('chat');
-    cases.add('inline');
-  }
+  if (meta.tier === 'webgl' || meta.tier === 'canvas') cases.add('showcase');
   // Every loader is at home inline in an assistant turn; use that as the floor.
   if (cases.size === 0) {
     cases.add('chat');

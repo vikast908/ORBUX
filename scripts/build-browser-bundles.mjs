@@ -82,6 +82,8 @@ console.log(`  → ${path.relative(ROOT, OUT_DIR)}`);
 function renderStandaloneHtml(meta, js) {
   const primary = meta.preview?.primary ?? '#6366f1';
   const secondary = meta.preview?.secondary ?? '#a855f7';
+  // WebGL loaders carry a palette per state; pinning one color would flatten it.
+  const ownPalette = meta.tier === 'webgl' && !meta.preview;
   const size = meta.tier === 'webgl' ? '160px' : '96px';
   const title = escapeHtml(`OrbUX — ${meta.name}`);
   const name = escapeHtml(meta.name);
@@ -186,8 +188,7 @@ function renderStandaloneHtml(meta, js) {
     }
     ${tag} {
       --orbux-size: ${size};
-      --orbux-color: var(--accent);
-      --orbux-color-2: var(--accent-2);
+      ${ownPalette ? '' : '--orbux-color: var(--accent);\n      --orbux-color-2: var(--accent-2);'}
     }
   </style>
 </head>
@@ -208,12 +209,13 @@ function renderStandaloneHtml(meta, js) {
       <button type="button" data-state="waiting">waiting</button>
       <button type="button" data-state="done">done</button>
       <button type="button" data-state="error">error</button>
+      <button type="button" data-state="cancelled">cancelled</button>
     </div>
   </div>
   <script type="module">
 ${js}
 const loader = document.getElementById('loader');
-const buttons = [...document.querySelectorAll('[data-state]')];
+const buttons = [...document.querySelectorAll('#states button')];
 for (const button of buttons) {
   button.addEventListener('click', () => {
     const state = button.getAttribute('data-state') ?? 'thinking';

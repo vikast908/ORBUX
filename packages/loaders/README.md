@@ -1,16 +1,19 @@
 # @vikast908/loaders
 
-OrbUX loaders for agent and AI interfaces.
+92 living orbs that show what your AI agent is doing.
 
-This package contains the full loader catalog across CSS, Canvas 2D, and WebGL tiers. Import the package root to register every loader, or import a subpath to register just one.
+<img src="https://raw.githubusercontent.com/vikast908/ORBUX/main/docs/media/hero.webp" alt="Ten OrbUX orbs changing together from thinking to tool-calling to streaming to done" width="900" />
+
+[See them all](https://orbuxloaders.vercel.app/collection). Every orb is a transparent WebGL Web Component. Import a
+subpath to register one, or the package root to register everything.
 
 ## Install
 
 ```bash
-npm install @vikast908/loaders@0.2.2 @vikast908/core@0.2.2
+npm install @vikast908/loaders@2.0.0 @vikast908/core@2.0.0
 ```
 
-Published on npm as **`@vikast908/loaders`** (depends on **`@vikast908/core`**). Prefer `0.2.2` or
+Published on npm as **`@vikast908/loaders`** (depends on **`@vikast908/core`**). Prefer `2.0.0` or
 newer. `0.1.0` incorrectly listed `@orbux/core@workspace:*` and does not install cleanly. In this
 monorepo after a workspace build, the same imports work via `workspace:*` linking.
 
@@ -18,7 +21,7 @@ monorepo after a workspace build, the same imports work via `workspace:*` linkin
 
 ```js
 import '@vikast908/loaders/pulse-orb';
-import '@vikast908/loaders/pulse-dots';
+import '@vikast908/loaders/crystal-ball';
 
 const orb = document.querySelector('orbux-pulse-orb');
 orb.state = 'thinking'; // idle | thinking | streaming | tool-calling | waiting | done | error | cancelled
@@ -37,14 +40,15 @@ orb.addEventListener('orbux:statechange', (e) => console.log(e.detail.previous, 
 <orbux-pulse-orb state="streaming" size="140px" show-label label="Generating…"></orbux-pulse-orb>
 ```
 
-Every loader reacts to all eight agent states, is themeable through `--orbux-*` (including
-`--orbux-color-cancelled`), and inherits reduced-motion, `role="status"`, debounced screen-reader
-announcements, and offscreen pause from `@vikast908/core`. To map an SDK onto the state model, use
+Every loader reacts to all eight agent states, is themeable through `--orbux-*`, and inherits
+reduced-motion, `role="status"`, debounced screen-reader announcements, and offscreen pause from
+`@vikast908/core`. Orbs dim and desaturate when
+cancelled. To map an SDK onto the state model, use
 the [`@vikast908/core/adapters`](../core) entry point (Vercel AI SDK, AG-UI, OpenAI streaming).
 
 ## Subpath exports
 
-Every loader is available as `@vikast908/loaders/<id>` (for example `@vikast908/loaders/ember-flame`). The package also exports `preflight.css` for layout stability before custom elements upgrade.
+Every loader is available as `@vikast908/loaders/<id>` (for example `@vikast908/loaders/neural-web`). The package also exports `preflight.css` for layout stability before custom elements upgrade.
 
 ## Standalone HTML
 

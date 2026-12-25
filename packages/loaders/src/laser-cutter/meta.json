@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "laser-cutter",
+  "name": "Laser Cutter",
+  "tag": "orbux-laser-cutter",
+  "tier": "webgl",
+  "description": "A beam cutting a steel plate. It cuts a new shape for each tool, leaves a glowing edge, throws sparks on error, and lifts away to show the finished piece when done; supports a progress ring.",
+  "tags": ["orb", "laser", "cut", "metal", "sparks", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "chat"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["laser-cutter.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

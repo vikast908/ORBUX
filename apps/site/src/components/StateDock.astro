@@ -1,0 +1,46 @@
+---
+interface Props {
+  /** Plays an example agent run until the visitor takes over. */
+  autoplay?: boolean;
+}
+const { autoplay = false } = Astro.props;
+const states = [
+  ['idle', 'Ready for a prompt'],
+  ['thinking', 'Working out which files matter'],
+  ['tool-calling', 'search_files("checkout")'],
+  ['waiting', 'Needs approval to edit 3 files'],
+  ['streaming', 'Writing the answer'],
+  ['done', 'Finished in 18 seconds'],
+  ['error', 'Connection lost'],
+  ['cancelled', 'Stopped by you'],
+];
+---
+
+<div class="dock" data-dock data-autoplay={autoplay ? '' : undefined}>
+  <p class="dock-log" data-state-pill>{states[1][1]}</p>
+  <div class="dock-bar">
+    {
+      autoplay && (
+        <button class="dock-play" type="button" data-run-toggle aria-label="Pause the example run">
+          <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" /></svg>
+          <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8-5z" /></svg>
+        </button>
+      )
+    }
+    <div class="dock-states" role="group" aria-label="Agent state">
+      {
+        states.map(([state, log]) => (
+          <button
+            type="button"
+            class:list={['dock-state', { 'is-active': state === 'thinking' }]}
+            data-set-state={state}
+            data-log={log}
+            aria-pressed={state === 'thinking' ? 'true' : 'false'}
+          >
+            {state}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>

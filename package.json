@@ -1,6 +1,6 @@
 {
   "name": "orbux",
-  "version": "0.2.2",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "State-aware loaders for AI interfaces built with Web Components, CSS, Canvas 2D, and WebGL.",
@@ -29,7 +29,7 @@
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
     "browser-bundles": "node scripts/build-browser-bundles.mjs",
-    "catalog:generate": "node scripts/generate-recipe-catalog.mjs",
+    "catalog:generate": "node scripts/generate-catalog.mjs",
     "site": "pnpm --filter @orbux/site dev",
     "site:build": "pnpm registry && pnpm --filter @orbux/site build",
     "dev": "pnpm registry && pnpm --filter @orbux/site dev",

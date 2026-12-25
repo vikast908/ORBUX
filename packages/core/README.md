@@ -7,16 +7,16 @@ This package provides the agent-state model, base custom element classes, motion
 ## Install
 
 ```bash
-npm install @vikast908/core@0.2.2
+npm install @vikast908/core@2.0.0
 ```
 
 Published on npm as **`@vikast908/core`** (Plan A: this is the permanent public scope). Prefer
-`0.2.2` or newer. In this monorepo after `pnpm install` and `pnpm --filter @vikast908/core build`,
+`2.0.0` or newer. In this monorepo after `pnpm install` and `pnpm --filter @vikast908/core build`,
 the same import path works via workspace linking.
 
 ## Use
 
-```js
+```ts
 import { OrbuxElement, Canvas2DElement, ShaderElement } from '@vikast908/core';
 import { AGENT_STATES, type AgentState } from '@vikast908/core';
 ```

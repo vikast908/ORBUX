@@ -4,7 +4,7 @@
   "name": "Liquid Metal",
   "tag": "orbux-liquid-metal",
   "tier": "webgl",
-  "description": "A reflective, chrome-like orb with sharp specular streaks that ripple with activity; supports a progress ring.",
+  "description": "A drop of liquid chrome that churns, facets, ripples, or spikes with the agent state; supports a progress ring.",
   "tags": ["orb", "metal", "chrome", "liquid", "webgl", "premium"],
   "states": [
     "idle",
@@ -26,6 +26,7 @@
     "--orbux-size",
     "--orbux-speed",
     "--orbux-color",
+    "--orbux-color-2",
     "--orbux-color-success",
     "--orbux-color-error",
     "--orbux-color-progress"

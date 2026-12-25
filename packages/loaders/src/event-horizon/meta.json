@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "event-horizon",
+  "name": "Event Horizon",
+  "tag": "orbux-event-horizon",
+  "tier": "webgl",
+  "description": "A black hole bending light from its own disk. Matter streams inward, clumps for tool calls, or fades to a ring while waiting.",
+  "tags": ["orb", "space", "black-hole", "webgl", "premium"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase"],
+  "supportsProgress": false,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["event-horizon.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -4,7 +4,7 @@
   "name": "Aurora Orb",
   "tag": "orbux-aurora-orb",
   "tier": "webgl",
-  "description": "A sphere of flowing aurora ribbons. Color and energy shift with state; supports a progress ring.",
+  "description": "Aurora curtains floating inside a clear glass sphere. Height, drift, and color follow the state; supports a progress ring.",
   "tags": ["orb", "aurora", "gradient", "hero", "webgl", "fluid"],
   "states": [
     "idle",

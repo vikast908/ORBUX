@@ -63,6 +63,12 @@ const BASE_STYLES = /* css */ `
   opacity: 0.5;
   filter: grayscale(0.7);
 }
+/* A stop must actually stop: once settled, no loader may keep looping. */
+:host([data-state="cancelled"][data-settled="true"]) *,
+:host([data-state="cancelled"][data-settled="true"]) *::before,
+:host([data-state="cancelled"][data-settled="true"]) *::after {
+  animation: none !important;
+}
 
 /* Optional visible caption (opt-in via the \`show-label\` attribute). The visual
    is wrapped in .orbux-frame the first time a label is shown; until then the
@@ -91,6 +97,9 @@ const BASE_STYLES = /* css */ `
   text-align: center;
 }
 `;
+
+/** Accessors that may be assigned on an element before its class is defined. */
+const UPGRADABLE_PROPERTIES = ['state', 'progress', 'speed', 'label', 'paused', 'quiet'] as const;
 
 /**
  * Base class for all OrbUX loaders.
@@ -233,7 +242,10 @@ export abstract class OrbuxElement extends HTMLElement {
     return this.#paused;
   }
   set paused(value: boolean) {
-    this.#paused = Boolean(value);
+    const next = Boolean(value);
+    // A no-op assignment must not replay an already settled terminal cue.
+    if (next === this.#paused) return;
+    this.#paused = next;
     if (this.#built) {
       this.#beginTerminalSettle();
       this.#reconcileLoop();
@@ -292,6 +304,7 @@ export abstract class OrbuxElement extends HTMLElement {
 
   connectedCallback(): void {
     if (!this.#built) {
+      this.#upgradeProperties();
       this.#injectBaseStyles();
       this.build();
       this.#built = true;
@@ -369,6 +382,19 @@ export abstract class OrbuxElement extends HTMLElement {
     this.#io = null;
     for (const dispose of this.#cleanup) dispose();
     this.#cleanup = [];
+  }
+
+  /**
+   * Properties assigned before the element was defined live on the instance and
+   * shadow the accessors. Replay them through the setters so they take effect.
+   */
+  #upgradeProperties(): void {
+    for (const name of UPGRADABLE_PROPERTIES) {
+      if (!Object.hasOwn(this, name)) continue;
+      const value = this[name];
+      delete (this as Record<string, unknown>)[name];
+      Object.assign(this, { [name]: value });
+    }
   }
 
   attributeChangedCallback(name: string, _old: string | null, value: string | null): void {
@@ -595,6 +621,12 @@ export abstract class OrbuxElement extends HTMLElement {
   #stopActivityDecay(): void {
     if (this.#activityRaf) cancelAnimationFrame(this.#activityRaf);
     this.#activityRaf = 0;
+    // Nothing decays the signal while detached, so a stale burst would otherwise
+    // still be showing after a reconnect.
+    if (this.#activity > 0) {
+      this.#activity = 0;
+      this.#applyActivity();
+    }
   }
 
   // ---------------------------------------------------------- visible label

@@ -90,7 +90,13 @@ export class ${className} extends Canvas2DElement {
     this.clear();
     ctx.fillStyle = this.cssColor('--orbux-color', '#6366f1');
     ctx.beginPath();
-    ctx.arc(this.width / 2, this.height / 2, Math.min(this.width, this.height) * 0.25, 0, Math.PI * 2);
+    ctx.arc(
+      this.width / 2,
+      this.height / 2,
+      Math.min(this.width, this.height) * 0.25,
+      0,
+      Math.PI * 2,
+    );
     ctx.fill();
     // TODO: animate from _info and distinguish every agent state.
   }
@@ -159,7 +165,16 @@ const meta = {
   tier,
   description: `TODO: describe ${name}.`,
   tags: [],
-  states: ['idle', 'thinking', 'streaming', 'tool-calling', 'waiting', 'done', 'error'],
+  states: [
+    'idle',
+    'thinking',
+    'streaming',
+    'tool-calling',
+    'waiting',
+    'done',
+    'error',
+    'cancelled',
+  ],
   supportsProgress: false,
   placement: ['block'],
   dependencies: {},
@@ -190,11 +205,14 @@ TODO: describe ${name}.
 `;
 
 await mkdir(folder, { recursive: true });
-await writeFile(path.join(folder, `${id}.ts`), component, { flag: 'wx' }).catch(() => {
+await writeFile(path.join(folder, `${id}.ts`), component, { flag: 'wx' }).catch((error) => {
+  if (error?.code !== 'EEXIST') throw error;
   console.error(`Refusing to overwrite existing ${id}/${id}.ts`);
   process.exit(1);
 });
-await writeFile(path.join(folder, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);
+// Biome keeps one-item arrays on a single line; match it so a new loader lints clean.
+const metaJson = JSON.stringify(meta, null, 2).replace(/\[\n\s+("[^"]*")\n\s+\]/g, '[$1]');
+await writeFile(path.join(folder, 'meta.json'), `${metaJson}\n`);
 await writeFile(path.join(folder, 'README.md'), readme);
 
 // Register the package subpath so `@vikast908/loaders/<id>` resolves after build.

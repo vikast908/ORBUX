@@ -1,6 +1,7 @@
 # Aurora Orb
 
-A sphere of flowing aurora ribbons. Color and energy shift with state; supports a `progress` ring.
+Aurora curtains floating inside a clear glass sphere, so the page shows through. Their height, drift,
+and color follow the state; supports a `progress` ring.
 Built on the shared `ShaderElement` base with a fragment shader and a small `paint()` method.
 
 - **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
@@ -17,7 +18,7 @@ Built on the shared `ShaderElement` base with a fragment shader and a small `pai
 | Custom property   | Purpose                                          |
 | ----------------- | ------------------------------------------------ |
 | `--orbux-size`    | Square size (default 140px)                      |
-| `--orbux-color`   | Primary color (active states)                    |
+| `--orbux-color`   | Primary color. Unset, each state has its own     |
 | `--orbux-color-2` | Secondary color                                  |
 | `speed` attribute | Animation speed (1 = default)                    |
 
