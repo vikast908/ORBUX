@@ -54,16 +54,9 @@ appointed representative, or participating as a maintainer at an event.
 
 ## Reporting
 
-Confidential project conduct reporting is a public-launch prerequisite. Once the dedicated channel
-below is configured, abusive, harassing, or otherwise unacceptable behavior should be reported there
-rather than in a public project space.
-
-### Public-launch prerequisite
-
-Before the repository is made public, the project must establish a monitored, dedicated conduct
-address and update this section with that address. It must not reuse vulnerability advisories for
-conduct reports. The public launch is blocked until a confidential channel exists and its access and
-retention rules have been tested.
+Report abusive, harassing, or otherwise unacceptable behavior by email to
+[vikast908@gmail.com](mailto:vikast908@gmail.com) rather than in a public project space. Do not use
+vulnerability advisories for conduct reports.
 
 OrbUX currently has one maintainer and therefore cannot promise independent internal review when a
 report concerns that maintainer. Conduct occurring on GitHub can be reported privately to GitHub
@@ -71,8 +64,8 @@ through its [Report Abuse form](https://support.github.com/contact/report-abuse)
 sensitive details in a public issue, profile message, discussion, or pull request.
 
 Include the location and date of the incident, a description of what happened, relevant links or
-screenshots, and any immediate safety concern. Anonymous reports are accepted when the reporting
-channel permits them, although limited information may constrain the response.
+screenshots, and any immediate safety concern. You may ask to stay anonymous, although
+limited information may constrain the response.
 
 All reports will be reviewed promptly and fairly. Maintainers will respect the privacy and security
 of the reporter and affected people as far as reasonably possible. Details will be shared only with
