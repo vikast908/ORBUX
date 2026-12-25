@@ -110,7 +110,6 @@ The scaffolder creates:
 packages/loaders/src/my-loader/
   my-loader.ts
   meta.json
-  README.md
 ```
 
 Then:
@@ -118,7 +117,7 @@ Then:
 1. Implement the visual using the generated tier-appropriate base class.
 2. Run `pnpm catalog:generate` to add it to the package index, exports, and `preflight.css`.
 3. Complete `meta.json`; remove every placeholder and list only tokens the loader reads.
-4. Document the loader's purpose, tier, theming, progress behavior, and reduced-motion composition.
+4. Describe what the loader shows, and how it uses `progress`, in the `description` field.
 5. Run `pnpm registry` and include the regenerated registry in the pull request.
 
 ## Loader acceptance checklist
@@ -255,8 +254,8 @@ means you have the right to provide it and agree that it will be licensed under 
 OrbUX does not currently require a contributor license agreement.
 
 Do not submit code, images, shader source, SVG paths, audio, fonts, or other material copied from a
-source whose license is unknown or incompatible. When attribution is required, include it in the
-relevant loader README and pull-request description.
+source whose license is unknown or incompatible. When attribution is required, include it in
+a comment in the loader's source file and in the pull-request description.
 
 ## Getting help
 

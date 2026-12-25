@@ -1,0 +1,2 @@
+# Biome and the registry sizes both expect LF, on every system.
+* text=auto eol=lf

@@ -171,6 +171,8 @@ try {
         // A second click during the feedback window must not stick its label.
         dl?.click();
         await new Promise((r) => setTimeout(r, 2600));
+        for (let i = 0; i < 100 && dl?.textContent.trim() !== 'Download HTML'; i++)
+          await new Promise((r) => setTimeout(r, 50));
         out.downloadLabelRestored = dl?.textContent.trim() === 'Download HTML';
 
         return out;

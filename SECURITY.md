@@ -6,14 +6,13 @@ putting users at risk.
 
 ## Supported versions
 
-OrbUX has not made a stable public release yet. Security fixes are applied to the latest code on
-`main` and to the latest `0.2.x` release line.
+Security fixes are applied to the latest code on `main` and to the latest `2.x` release.
 
 | Version | Supported |
 | --- | --- |
 | Latest `main` | Yes |
-| Latest `0.2.x` release | Yes |
-| Older commits or prereleases | No |
+| Latest `2.x` release | Yes |
+| `0.x` releases, older commits, or prereleases | No |
 
 This table will be updated when the project establishes additional maintained release lines.
 

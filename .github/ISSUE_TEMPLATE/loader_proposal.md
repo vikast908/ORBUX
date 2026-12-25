@@ -1,6 +1,6 @@
 ---
 name: Loader proposal
-about: Propose an original handcrafted loader or structural catalog dimension
+about: Propose an original loader
 title: "loader: "
 labels: enhancement
 assignees: ""

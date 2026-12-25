@@ -4,8 +4,8 @@
  *
  *   pnpm new:loader <id> [tier]
  *
- * Creates packages/loaders/src/<id>/ with a starter component, meta.json and
- * README, and reminds you to register it in src/index.ts.
+ * Creates packages/loaders/src/<id>/ with a starter component and meta.json, and
+ * reminds you to register it in src/index.ts.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -193,17 +193,6 @@ const meta = {
   version: '0.1.0',
 };
 
-const readme = `# ${name}
-
-TODO: describe ${name}.
-
-- **Tier:** ${tier} · **Dependencies:** none (extends \`@vikast908/core\`)
-
-\`\`\`html
-<${tag} state="thinking"></${tag}>
-\`\`\`
-`;
-
 await mkdir(folder, { recursive: true });
 await writeFile(path.join(folder, `${id}.ts`), component, { flag: 'wx' }).catch((error) => {
   if (error?.code !== 'EEXIST') throw error;
@@ -213,7 +202,6 @@ await writeFile(path.join(folder, `${id}.ts`), component, { flag: 'wx' }).catch(
 // Biome keeps one-item arrays on a single line; match it so a new loader lints clean.
 const metaJson = JSON.stringify(meta, null, 2).replace(/\[\n\s+("[^"]*")\n\s+\]/g, '[$1]');
 await writeFile(path.join(folder, 'meta.json'), `${metaJson}\n`);
-await writeFile(path.join(folder, 'README.md'), readme);
 
 // Register the package subpath so `@vikast908/loaders/<id>` resolves after build.
 const packageFile = path.join(ROOT, 'packages', 'loaders', 'package.json');

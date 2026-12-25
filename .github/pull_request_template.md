@@ -9,8 +9,7 @@
 ## Change type
 
 - [ ] Bug fix
-- [ ] Handcrafted loader
-- [ ] Structural catalog change
+- [ ] New or changed loader
 - [ ] Core/API change
 - [ ] Gallery or documentation change
 - [ ] Tooling, test, or distribution change
@@ -58,6 +57,6 @@ Manual coverage:
 
 - [ ] The pull request is focused and linked to an issue or proposal when one exists or is required
 - [ ] Documentation and changelog entries are updated when user-facing behavior changed
-- [ ] Generated adapters were changed through their canonical source
+- [ ] Generated files were rebuilt with their script, not edited by hand
 - [ ] No credentials, personal data, build output, or unrelated changes are included
 - [ ] I have the right to submit this work under the MIT License

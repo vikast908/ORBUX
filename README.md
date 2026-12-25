@@ -147,7 +147,7 @@ Load a single loader straight from a CDN as an ES module, with no bundler or ins
 
 ```html
 <script type="module">
-  import 'https://esm.sh/@vikast908/loaders@2.0.0/pulse-orb';
+  import 'https://cdn.jsdelivr.net/npm/@vikast908/loaders@2.0.0/pulse-orb/+esm';
 </script>
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>
 ```

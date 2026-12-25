@@ -1,7 +1,6 @@
 # Support
 
-OrbUX is an MIT-licensed, community-maintained project preparing for public open-source launch. The
-project can help with reproducible OrbUX problems, but it cannot provide guaranteed response times or
+OrbUX is an MIT-licensed, community-maintained project. The project can help with reproducible OrbUX problems, but it cannot provide guaranteed response times or
 application-specific consulting.
 
 ## Choose the right channel
@@ -19,7 +18,7 @@ Until then, a narrowly scoped issue is acceptable when the documentation does no
 
 ## Before asking for help
 
-1. Read the root README and the README beside the loader you are using.
+1. Read the root README, the docs, and the loader's page on the site.
 2. Search open and closed issues.
 3. Reproduce with the latest `main` or latest published package version.
 4. Reduce the problem to the smallest loader and integration example possible.
