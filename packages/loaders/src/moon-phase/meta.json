@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "moon-phase",
+  "name": "Moon Phase",
+  "tag": "orbux-moon-phase",
+  "tier": "webgl",
+  "description": "A cratered moon that fills from new to full as progress. It thins to a crescent while waiting and turns to a red eclipse on error.",
+  "tags": ["orb", "moon", "space", "progress", "webgl", "premium"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["progress", "ambient", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["moon-phase.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

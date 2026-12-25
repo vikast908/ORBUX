@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "frost",
+  "name": "Frost",
+  "tag": "orbux-frost",
+  "tier": "webgl",
+  "description": "Ice growing across clear glass. Crystals spread while thinking, one arm at a time for tools, form a full snowflake when done, and crack on error; supports a progress ring.",
+  "tags": ["orb", "ice", "snowflake", "glass", "transparent", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "ambient"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["frost.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

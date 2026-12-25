@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "rain-glass",
+  "name": "Rain Glass",
+  "tag": "orbux-rain-glass",
+  "tier": "webgl",
+  "description": "Drops running down misted glass. Rain follows the speed of the text, turns to a slanting storm on error, and clears when done; supports a progress ring.",
+  "tags": ["orb", "rain", "water", "glass", "transparent", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["ambient", "message", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["rain-glass.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error",
+    "--orbux-color-progress"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

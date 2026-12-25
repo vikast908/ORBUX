@@ -36,7 +36,7 @@ export const STATE_LABELS: Record<AgentState, string> = {
 /**
  * States that represent ongoing activity. Loaders that only animate while
  * "busy" (most CSS loaders) use this to decide whether to run. Terminal or
- * quiet states (`idle`, `waiting`, `done`, `error`) are not included.
+ * quiet states (`idle`, `waiting`, `done`, `error`, `cancelled`) are not included.
  */
 export const ACTIVE_STATES: ReadonlySet<AgentState> = new Set<AgentState>([
   'thinking',

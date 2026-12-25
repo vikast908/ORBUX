@@ -60,32 +60,14 @@ export const TIER_LABELS: Record<Tier, string> = {
   lottie: 'Lottie',
 };
 
-/** Where a loader fits in an interface, the gallery's primary filter. */
-export const USE_CASE_LABELS: Record<UseCase, string> = {
-  chat: 'Chat / assistant turn',
-  inline: 'Inline & compact',
-  button: 'Buttons',
-  message: 'Message & skeleton',
-  showcase: 'Hero & showcase',
-  ambient: 'Ambient background',
-  voice: 'Voice & audio',
-  progress: 'Determinate progress',
-};
-
-export const USE_CASE_ORDER: UseCase[] = [
-  'chat',
-  'inline',
-  'message',
-  'button',
-  'progress',
-  'voice',
-  'showcase',
-  'ambient',
-];
-
-/** A generated structural recipe (motion × form), as opposed to a handcrafted loader. */
-export function isRecipe(loader: Loader): boolean {
-  return loader.tags.includes('recipe') || loader.tags.includes('generated-recipe');
+/**
+ * Inline palette for a preview. WebGL loaders carry their own palette per state,
+ * so they are left alone unless their metadata asks for specific colors.
+ */
+export function previewColors(loader: Loader): string {
+  if (loader.tier === 'webgl' && !loader.preview) return '';
+  const { primary, secondary } = loader.preview ?? { primary: '#6366f1', secondary: '#a855f7' };
+  return `--orbux-color:${primary};--orbux-color-2:${secondary}`;
 }
 
 export function primaryCode(loader: Loader): string {

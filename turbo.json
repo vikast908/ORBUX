@@ -4,6 +4,7 @@
     "CHROME_PATH",
     "LOCALAPPDATA",
     "ORBUX_BASE_URL",
+    "ORBUX_UI_PORT",
     "PROGRAMFILES",
     "PROGRAMFILES(X86)"
   ],

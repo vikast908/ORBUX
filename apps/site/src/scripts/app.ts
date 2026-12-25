@@ -1,5 +1,16 @@
-// Registers every OrbUX custom element, then wires the gallery's interactions.
-import '@vikast908/loaders';
+// Registers the loaders on the home page, then wires the site's interactions.
+import '@vikast908/loaders/aurora-orb';
+import '@vikast908/loaders/dot-globe';
+import '@vikast908/loaders/energy-core';
+import '@vikast908/loaders/event-horizon';
+import '@vikast908/loaders/gradient-blob';
+import '@vikast908/loaders/ink-drop';
+import '@vikast908/loaders/liquid-metal';
+import '@vikast908/loaders/plasma-field';
+import '@vikast908/loaders/prism-gem';
+import '@vikast908/loaders/pulse-orb';
+import '@vikast908/loaders/soap-bubble';
+import '@vikast908/loaders/voice-ribbon';
 
 type Theme = 'light' | 'dark';
 
@@ -59,7 +70,9 @@ function prepareCopyButton(button: HTMLElement): void {
   button.replaceChildren(label, status);
 }
 
-for (const button of document.querySelectorAll<HTMLElement>('[data-copy-target], [data-copy-html]')) {
+for (const button of document.querySelectorAll<HTMLElement>(
+  '[data-copy-target], [data-copy-html]',
+)) {
   prepareCopyButton(button);
 }
 
@@ -112,9 +125,7 @@ document.addEventListener('click', (event) => {
 
   const stateBtn = target.closest<HTMLElement>('[data-set-state]');
   if (stateBtn) {
-    const scope = stateBtn.closest<HTMLElement>('[data-loader-scope]') ?? document;
-    loaderIn(scope)?.setAttribute('state', stateBtn.dataset.setState ?? 'thinking');
-    syncStateButtons(scope, stateBtn);
+    showState(stateBtn);
     return;
   }
 
@@ -144,6 +155,11 @@ document.addEventListener('click', (event) => {
   }
 });
 
+// The label to restore, kept so a click during the feedback window does not
+// capture "✓ Saved" as the link's own text.
+const downloadLabels = new WeakMap<HTMLAnchorElement, string>();
+const downloadTimers = new WeakMap<HTMLAnchorElement, number>();
+
 // Force a real file download for HTML demos (some browsers navigate instead of
 // saving when the `download` attribute is ignored). Brief status on the link.
 document.addEventListener('click', (event) => {
@@ -153,7 +169,10 @@ document.addEventListener('click', (event) => {
   const filename = link.getAttribute('download') || `${link.dataset.downloadHtml ?? 'loader'}.html`;
   if (!href) return;
   event.preventDefault();
-  const original = link.textContent?.trim() || 'Download HTML';
+  const original = downloadLabels.get(link) ?? (link.textContent?.trim() || 'Download HTML');
+  downloadLabels.set(link, original);
+  window.clearTimeout(downloadTimers.get(link));
+  link.classList.remove('is-download-done', 'is-download-error');
   link.classList.add('is-downloading');
   link.setAttribute('aria-busy', 'true');
   void fetch(href)
@@ -181,36 +200,14 @@ document.addEventListener('click', (event) => {
     .finally(() => {
       link.classList.remove('is-downloading');
       link.removeAttribute('aria-busy');
-      window.setTimeout(() => {
+      window.clearTimeout(downloadTimers.get(link));
+      const timer = window.setTimeout(() => {
         link.textContent = original;
         link.classList.remove('is-download-done', 'is-download-error');
       }, 1600);
+      downloadTimers.set(link, timer);
     });
 });
-
-// --- home gallery tier filter ---
-// Only bind single-facet home bars. Catalog multi-facet bars include
-// [data-filter-usecase] and own their own script (using `hidden`, not display).
-// Double-binding caused cards to stick on display:none after tier+use-case combos.
-for (const filterBar of document.querySelectorAll<HTMLElement>('[data-filter-bar]')) {
-  if (filterBar.querySelector('[data-filter-usecase]')) continue;
-  filterBar.addEventListener('click', (event) => {
-    const btn = (event.target as HTMLElement).closest<HTMLElement>('[data-filter-tier]');
-    if (!btn || btn.classList.contains('is-active')) return;
-    const tier = btn.dataset.filterTier ?? 'all';
-    for (const b of filterBar.querySelectorAll<HTMLElement>('[data-filter-tier]')) {
-      const on = b === btn;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
-      card.style.display = tier === 'all' || card.dataset.tier === tier ? '' : 'none';
-    }
-  });
-  for (const chip of filterBar.querySelectorAll<HTMLElement>('[data-filter-tier]')) {
-    chip.setAttribute('aria-pressed', chip.classList.contains('is-active') ? 'true' : 'false');
-  }
-}
 
 // --- detail-page controls (size, speed, color, progress) ---
 for (const input of document.querySelectorAll<HTMLInputElement>('[data-control]')) {
@@ -261,25 +258,105 @@ for (const input of document.querySelectorAll<HTMLInputElement>('[data-control]'
     });
   }
 
-  // Progress defaults to indeterminate on first paint; only apply when the user
-  // moves the slider (or when the control is not a progress input).
-  if (kind !== 'progress') apply();
-  else if (value) value.textContent = 'off';
+  // Progress starts indeterminate, and colors start as the page rendered them, so
+  // both wait for the visitor. Size and speed match their sliders right away.
+  if (kind === 'size' || kind === 'speed') apply();
+  else if (kind === 'progress' && value) value.textContent = 'off';
 }
 
-// --- hero auto-cycle ---
-for (const el of document.querySelectorAll<HTMLElement>('[data-autocycle]')) {
-  const cycle = ['thinking', 'tool-calling', 'streaming', 'done', 'thinking', 'error'];
-  const pill = el.parentElement?.querySelector<HTMLElement>('[data-state-pill]') ?? null;
-  let i = 0;
-  const step = (): void => {
-    const state = cycle[i % cycle.length] ?? 'thinking';
-    el.setAttribute('state', state);
-    if (pill) pill.textContent = `state = "${state}"`;
-    i += 1;
-  };
-  step();
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.setInterval(step, 2600);
+// --- home stage: swap which orb is in front of the word ---
+const stageOrb = document.querySelector<HTMLElement>('[data-stage-orb]');
+for (const pick of document.querySelectorAll<HTMLElement>('[data-stage-pick]')) {
+  pick.addEventListener('click', () => {
+    const current = stageOrb && loaderIn(stageOrb);
+    if (!current) return;
+    const orb = document.createElement(pick.dataset.stagePick ?? 'orbux-pulse-orb');
+    for (const { name, value } of current.attributes) {
+      if (/^(data-orbux|data-autocycle|state|aria-live)$/.test(name)) orb.setAttribute(name, value);
+    }
+    current.replaceWith(orb);
+    for (const other of document.querySelectorAll('[data-stage-pick]')) {
+      other.classList.toggle('is-active', other === pick);
+      other.setAttribute('aria-pressed', String(other === pick));
+    }
+  });
+}
+
+// --- state dock: one state drives every loader on the page, and the page itself ---
+const dock = document.querySelector<HTMLElement>('[data-dock]');
+
+// Canvas loaders cache their colors, so tell them when the page tint has settled.
+document.documentElement.addEventListener('transitionend', (event) => {
+  if (event.propertyName === '--lit') window.dispatchEvent(new Event('orbux:themechange'));
+});
+
+function showState(button: HTMLElement): void {
+  const scope = button.closest<HTMLElement>('[data-loader-scope]') ?? document;
+  const state = button.dataset.setState ?? 'thinking';
+  for (const loader of scope.querySelectorAll('[data-orbux]')) loader.setAttribute('state', state);
+  syncStateButtons(scope, button);
+  document.documentElement.dataset.agentState = state;
+  const log = scope.querySelector<HTMLElement>('[data-state-pill]');
+  if (log) log.textContent = button.dataset.log ?? state;
+  const word = scope.querySelector<HTMLElement>('[data-state-word]');
+  if (word) {
+    word.textContent = state;
+    word.style.setProperty('--chars', String(Math.max(state.length, 6)));
   }
+  const code = scope.querySelector<HTMLElement>('[data-state-code]');
+  if (code) code.textContent = state;
+  const track = button.parentElement;
+  if (track && track.scrollWidth > track.clientWidth) {
+    track.scrollTo({ left: button.offsetLeft - (track.clientWidth - button.offsetWidth) / 2 });
+  }
+}
+
+if (dock) {
+  const RUN = ['thinking', 'tool-calling', 'waiting', 'streaming', 'done'];
+  const STEP_MS = 2600;
+  const steps = [...dock.querySelectorAll<HTMLElement>('[data-set-state]')];
+  const toggle = dock.querySelector<HTMLButtonElement>('[data-run-toggle]');
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  document.documentElement.dataset.agentState = 'thinking';
+
+  let playing =
+    dock.hasAttribute('data-autoplay') &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let onStage = true;
+  let timer = 0;
+
+  const schedule = (): void => {
+    window.clearTimeout(timer);
+    dock.dataset.playing = String(playing);
+    toggle?.setAttribute('aria-label', playing ? 'Pause the example run' : 'Play the example run');
+    if (!playing || !onStage) return;
+    timer = window.setTimeout(() => {
+      const now = steps.find((step) => step.classList.contains('is-active'))?.dataset.setState;
+      const next = RUN[(RUN.indexOf(now ?? '') + 1) % RUN.length];
+      const step = steps.find((button) => button.dataset.setState === next);
+      if (step) showState(step);
+      schedule();
+    }, STEP_MS);
+  };
+
+  // Choosing a state holds it until the visitor presses play.
+  dock.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.closest('[data-run-toggle]')) playing = !playing;
+    else if (target.closest('[data-set-state]')) playing = false;
+    else return;
+    schedule();
+  });
+  // Past the stage the run holds still, so the page does not change color while
+  // someone is reading it.
+  if (stage) {
+    new IntersectionObserver(
+      ([entry]) => {
+        onStage = entry?.isIntersecting ?? true;
+        schedule();
+      },
+      { threshold: 0.35 },
+    ).observe(stage);
+  }
+  schedule();
 }

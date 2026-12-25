@@ -2,168 +2,50 @@
 /**
  * Broad UI/UX interaction audit for the OrbUX gallery.
  * Covers: theme, filters, state chips, copy, download, sliders, color,
- * catalog facets, lab, matrix, docs copy feedback visibility.
+ * catalog facets, lab, matrix, docs copy feedback visibility, detail-to-catalog
+ * back links, and the standalone HTML demos.
  */
-import { spawn } from 'node:child_process';
-import { createReadStream, existsSync, statSync } from 'node:fs';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import http from 'node:http';
-import os from 'node:os';
-import path from 'node:path';
+import {
+  assert,
+  evaluate,
+  launchChrome,
+  openPage,
+  serveDist,
+  waitReady,
+} from './lib/chrome-harness.mjs';
 
-const ROOT = process.cwd();
-const dist = path.join(ROOT, 'apps', 'site', 'dist');
 const port = 4330;
-const host = '127.0.0.1';
-const BASE = `http://${host}:${port}`;
+const BASE = `http://127.0.0.1:${port}`;
 
-function delay(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-function assert(cond, msg) {
-  if (!cond) throw new Error(msg);
-}
-
-async function findChrome() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    path.join(process.env.PROGRAMFILES ?? '', 'Google/Chrome/Application/chrome.exe'),
-    path.join(process.env.LOCALAPPDATA ?? '', 'Google/Chrome/Application/chrome.exe'),
-  ].filter(Boolean);
-  for (const c of candidates) {
-    if (existsSync(c)) return c;
-  }
-  throw new Error('Chrome not found');
-}
-
-const server = http.createServer((req, res) => {
-  const reqPath = decodeURIComponent((req.url ?? '/').split('?')[0] || '/');
-  let filePath = path.join(dist, reqPath);
-  if (reqPath.endsWith('/')) filePath = path.join(filePath, 'index.html');
-  else if (!path.extname(filePath) && existsSync(`${filePath}/index.html`)) {
-    filePath = path.join(filePath, 'index.html');
-  } else if (!path.extname(filePath) && existsSync(`${filePath}.html`)) {
-    filePath = `${filePath}.html`;
-  }
-  if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
-    res.writeHead(404);
-    res.end('nf');
-    return;
-  }
-  const ext = path.extname(filePath).toLowerCase();
-  const types = {
-    '.html': 'text/html;charset=utf-8',
-    '.js': 'text/javascript',
-    '.css': 'text/css',
-    '.svg': 'image/svg+xml',
-  };
-  res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream' });
-  createReadStream(filePath).pipe(res);
+const stopServer = await serveDist(port);
+const browser = await launchChrome().catch(async (error) => {
+  await stopServer();
+  throw error;
 });
-await new Promise((r) => server.listen(port, host, r));
+const open = (urlPath) => openPage(browser.port, BASE + urlPath);
 
-const chrome = await findChrome();
-const profile = await mkdtemp(path.join(os.tmpdir(), 'orbux-audit-'));
-const child = spawn(
-  chrome,
-  [
-    '--headless=new',
-    '--no-first-run',
-    '--remote-debugging-port=0',
-    `--user-data-dir=${profile}`,
-    '--window-size=1440,1200',
-  ],
-  { stdio: 'ignore', windowsHide: true },
-);
-
-function makeClient(url) {
-  const s = new WebSocket(url);
-  let id = 1;
-  const pending = new Map();
-  const ready = new Promise((res, rej) => {
-    s.addEventListener('open', res, { once: true });
-    s.addEventListener('error', rej, { once: true });
-  });
-  s.addEventListener('message', (m) => {
-    const p = JSON.parse(m.data);
-    if (p.id) {
-      const e = pending.get(p.id);
-      pending.delete(p.id);
-      if (p.error) e.reject(new Error(p.error.message));
-      else e.resolve(p.result);
-    }
-  });
-  return {
-    ready,
-    send(method, params = {}) {
-      const i = id++;
-      s.send(JSON.stringify({ id: i, method, params }));
-      return new Promise((res, rej) => pending.set(i, { resolve: res, reject: rej }));
-    },
-    close() {
-      s.close();
-    },
-  };
-}
-
-async function evaluate(client, expression) {
-  const r = await client.send('Runtime.evaluate', {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) throw new Error(r.exceptionDetails.text);
-  return r.result.value;
-}
-
-async function waitPort() {
-  const file = path.join(profile, 'DevToolsActivePort');
-  for (let i = 0; i < 100; i++) {
-    try {
-      const [p] = (await readFile(file, 'utf8')).split(/\r?\n/);
-      if (p) return Number(p);
-    } catch {
-      // retry
-    }
-    await delay(50);
+// Poll instead of sampling once: a busy page can delay the CSS transition.
+const COPY_FEEDBACK_VISIBLE = `async (button) => {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const status = button.querySelector('[data-copy-status]');
+    if (
+      button.classList.contains('has-copy-result') &&
+      status.textContent &&
+      Number(getComputedStyle(status).opacity) > 0.9
+    ) return true;
+    await new Promise((r) => setTimeout(r, 50));
   }
-  throw new Error('no port');
-}
-
-async function open(dbgPort, urlPath) {
-  const target = await fetch(
-    `http://127.0.0.1:${dbgPort}/json/new?${encodeURIComponent(BASE + urlPath)}`,
-    { method: 'PUT' },
-  ).then((r) => r.json());
-  const client = makeClient(target.webSocketDebuggerUrl);
-  await client.ready;
-  await client.send('Runtime.enable');
-  await client.send('Page.enable');
-  return client;
-}
-
-async function waitReady(client, check, label) {
-  for (let i = 0; i < 100; i++) {
-    if (await evaluate(client, check)) return;
-    await delay(50);
-  }
-  throw new Error(`not ready: ${label}`);
-}
+  return false;
+}`;
 
 const failures = [];
 const report = {};
 
 try {
-  const dbgPort = await waitPort();
-
   // HOME
   {
-    const client = await open(dbgPort, '/');
-    await waitReady(
-      client,
-      'document.readyState==="complete" && !!document.querySelector("[data-theme-toggle]")',
-      'home',
-    );
+    const client = await open('/');
+    await waitReady(client, '!!document.querySelector("[data-theme-toggle]")', 'home');
     report.home = await evaluate(
       client,
       `(async () => {
@@ -175,41 +57,20 @@ try {
         out.theme = document.documentElement.dataset.theme !== before;
         theme.click();
 
-        const canvas = document.querySelector('[data-filter-tier="canvas"]');
-        const all = document.querySelector('[data-filter-tier="all"]');
-        const cards = [...document.querySelectorAll('[data-card]')];
-        canvas.click();
-        await new Promise((r) => setTimeout(r, 40));
-        const vis = cards.filter((c) => getComputedStyle(c).display !== 'none');
-        out.filter =
-          vis.length > 0 &&
-          vis.length < cards.length &&
-          vis.every((c) => c.dataset.tier === 'canvas') &&
-          canvas.classList.contains('is-active') &&
-          canvas.getAttribute('aria-pressed') === 'true';
-        all.click();
-
-        const card = document.querySelector('[data-card]');
-        const err = card.querySelector('[data-set-state="error"]') || card.querySelector('[data-set-state]');
-        const loader = card.querySelector('[data-orbux]');
+        const err = document.querySelector('[data-dock] [data-set-state="error"]');
         err.click();
         await new Promise((r) => setTimeout(r, 40));
         out.state =
-          loader.getAttribute('state') === err.dataset.setState &&
+          [...document.querySelectorAll('[data-orbux]')].every((el) => el.getAttribute('state') === 'error') &&
           err.classList.contains('is-active') &&
           err.getAttribute('aria-pressed') === 'true';
 
-        const copy = card.querySelector('[data-copy-target]');
+        const copy = document.querySelector('[data-copy-target]');
         copy.click();
-        await new Promise((r) => setTimeout(r, 200));
-        const status = copy.querySelector('[data-copy-status]');
-        out.copy =
-          copy.classList.contains('has-copy-result') &&
-          Number(getComputedStyle(status).opacity) > 0.9 &&
-          !!status.textContent;
+        out.copy = await (${COPY_FEEDBACK_VISIBLE})(copy);
 
         // pointer-events on interactive controls
-        out.pointerOk = [theme, canvas, err, copy].every(
+        out.pointerOk = [theme, err, copy].every(
           (el) => getComputedStyle(el).pointerEvents !== 'none',
         );
         return out;
@@ -218,7 +79,6 @@ try {
     client.close();
     try {
       assert(report.home.theme, 'home theme');
-      assert(report.home.filter, 'home filter');
       assert(report.home.state, 'home state + aria-pressed');
       assert(report.home.copy, 'home copy feedback visible');
       assert(report.home.pointerOk, 'home pointer-events');
@@ -231,7 +91,7 @@ try {
 
   // DETAIL controls
   {
-    const client = await open(dbgPort, '/loaders/pulse-orb');
+    const client = await open('/loaders/pulse-orb');
     await waitReady(
       client,
       '!!document.querySelector("[data-control=size]") && customElements.get("orbux-pulse-orb")',
@@ -285,12 +145,8 @@ try {
         // Copy HTML feedback visible
         const copyHtml = document.querySelector('[data-copy-html]');
         copyHtml.click();
-        await new Promise((r) => setTimeout(r, 500));
+        out.copyHtml = await (${COPY_FEEDBACK_VISIBLE})(copyHtml);
         const st = copyHtml.querySelector('[data-copy-status]');
-        out.copyHtml =
-          copyHtml.classList.contains('has-copy-result') &&
-          Number(getComputedStyle(st).opacity) > 0.9 &&
-          !!st.textContent;
 
         // Copy HTML success styles exist (check computed when forced)
         copyHtml.classList.remove('is-copy-error');
@@ -312,6 +168,11 @@ try {
             dl.classList.contains('is-download-error') ||
             /Saved|Open|Download|HTML/.test(dl.textContent || ''));
 
+        // A second click during the feedback window must not stick its label.
+        dl?.click();
+        await new Promise((r) => setTimeout(r, 2600));
+        out.downloadLabelRestored = dl?.textContent.trim() === 'Download HTML';
+
         return out;
       })()`,
     );
@@ -327,6 +188,7 @@ try {
       assert(report.detail.copyHtmlSuccessStyle, 'detail copy HTML success styles');
       assert(report.detail.downloadFound, 'detail download link');
       assert(report.detail.downloadFeedback, 'detail download feedback');
+      assert(report.detail.downloadLabelRestored, 'detail download label restored');
       console.log('  ✔ detail controls');
     } catch (e) {
       failures.push(e.message);
@@ -334,57 +196,33 @@ try {
     }
   }
 
-  // CATALOG dual filters (must not leave display:none stuck)
-  {
-    const client = await open(dbgPort, '/catalog/1');
-    await waitReady(client, '!!document.querySelector("[data-filter-bar]")', 'catalog');
-    report.catalog = await evaluate(
+  // NARROW: nothing may push the page sideways on a phone
+  for (const urlPath of ['/', '/collection', '/loaders/ink-drop', '/docs']) {
+    const client = await open(urlPath);
+    await client.send('Emulation.setDeviceMetricsOverride', {
+      width: 360,
+      height: 740,
+      deviceScaleFactor: 1,
+      mobile: true,
+    });
+    await waitReady(client, 'document.readyState === "complete"', urlPath);
+    const wide = await evaluate(
       client,
-      `(async () => {
-        const cards = [...document.querySelectorAll('[data-card]')];
-        const tier = document.querySelector('[data-filter-tier="css-svg"], [data-filter-tier]:not([data-filter-tier="all"])');
-        const use = document.querySelector('[data-filter-usecase]:not([data-filter-usecase="all"])');
-        const allTier = document.querySelector('[data-filter-tier="all"]');
-        const allUse = document.querySelector('[data-filter-usecase="all"]');
-        const before = cards.filter((c) => !c.hidden).length;
-        tier?.click();
-        await new Promise((r) => setTimeout(r, 40));
-        use?.click();
-        await new Promise((r) => setTimeout(r, 40));
-        const mid = cards.filter((c) => !c.hidden).length;
-        // Ensure no card is stuck with display:none while not hidden
-        const stuck = cards.filter((c) => !c.hidden && c.style.display === 'none').length;
-        allTier?.click();
-        allUse?.click();
-        await new Promise((r) => setTimeout(r, 40));
-        const after = cards.filter((c) => !c.hidden).length;
-        const stuckAfter = cards.filter((c) => !c.hidden && getComputedStyle(c).display === 'none').length;
-        return {
-          before,
-          mid,
-          after,
-          stuck,
-          stuckAfter,
-          narrowed: mid < before,
-          restored: after === before,
-        };
+      `(() => {
+        const seen = document.querySelector('[data-orbux], h1').getBoundingClientRect();
+        return document.documentElement.scrollWidth > 360 || seen.right > 361 || seen.left < -1;
       })()`,
     );
     client.close();
-    try {
-      assert(report.catalog.narrowed, 'catalog filters narrow');
-      assert(report.catalog.restored, 'catalog filters restore');
-      assert(report.catalog.stuck === 0 && report.catalog.stuckAfter === 0, 'catalog no stuck display:none');
-      console.log('  ✔ catalog filters');
-    } catch (e) {
-      failures.push(e.message);
-      console.error('  ✖', e.message, report.catalog);
-    }
+    if (wide) {
+      failures.push(`${urlPath} overflows at 360px`);
+      console.error('  ✖', urlPath, 'overflows at 360px');
+    } else console.log('  ✔ narrow', urlPath);
   }
 
   // LAB
   {
-    const client = await open(dbgPort, '/lab');
+    const client = await open('/lab');
     await waitReady(client, '!!document.querySelector("[data-lab-state]")', 'lab');
     report.lab = await evaluate(
       client,
@@ -429,50 +267,21 @@ try {
     }
   }
 
-  // MATRIX
-  {
-    const client = await open(dbgPort, '/matrix');
-    await waitReady(client, '!!document.querySelector("[data-matrix-state]")', 'matrix');
-    report.matrix = await evaluate(
-      client,
-      `(async () => {
-        const err = document.querySelector('[data-matrix-state="error"]');
-        err.click();
-        await new Promise((r) => setTimeout(r, 40));
-        const loaders = [...document.querySelectorAll('[data-matrix-loader]')];
-        return {
-          active: err.classList.contains('is-active') && err.getAttribute('aria-pressed') === 'true',
-          applied: loaders.length > 0 && loaders.every((el) => el.getAttribute('state') === 'error'),
-        };
-      })()`,
-    );
-    client.close();
-    try {
-      assert(report.matrix.active && report.matrix.applied, 'matrix state chips');
-      console.log('  ✔ matrix');
-    } catch (e) {
-      failures.push(e.message);
-      console.error('  ✖', e.message, report.matrix);
-    }
-  }
-
   // DOCS copy feedback
   {
-    const client = await open(dbgPort, '/docs');
-    await waitReady(client, 'document.querySelectorAll("[data-copy-target]").length > 0', 'docs');
+    const client = await open('/docs');
+    // The label is added by the page script, so its presence means clicks are handled.
+    await waitReady(
+      client,
+      '!!document.querySelector("[data-copy-target] [data-copy-label]")',
+      'docs',
+    );
     report.docs = await evaluate(
       client,
       `(async () => {
         const btn = document.querySelector('[data-copy-target]');
         btn.click();
-        await new Promise((r) => setTimeout(r, 200));
-        const st = btn.querySelector('[data-copy-status]');
-        return {
-          visible:
-            btn.classList.contains('has-copy-result') &&
-            Number(getComputedStyle(st).opacity) > 0.9 &&
-            !!st.textContent,
-        };
+        return { visible: await (${COPY_FEEDBACK_VISIBLE})(btn) };
       })()`,
     );
     client.close();
@@ -485,6 +294,35 @@ try {
     }
   }
 
+  // STANDALONE HTML demo
+  {
+    const client = await open('/orbux/pulse-orb.html');
+    await waitReady(client, 'customElements.get("orbux-pulse-orb")', 'standalone demo');
+    report.standalone = await evaluate(
+      client,
+      `(() => {
+        const loader = document.querySelector('#loader');
+        loader.click();
+        const pressed = document.querySelectorAll('#states [aria-pressed="true"]').length;
+        const cancelled = document.querySelector('#states [data-state="cancelled"]');
+        cancelled?.click();
+        return {
+          selectionKept: pressed === 1 && !loader.hasAttribute('aria-pressed'),
+          cancelled: !!cancelled && loader.getAttribute('state') === 'cancelled',
+        };
+      })()`,
+    );
+    client.close();
+    try {
+      assert(report.standalone.selectionKept, 'standalone demo keeps its selected state');
+      assert(report.standalone.cancelled, 'standalone demo offers cancelled');
+      console.log('  ✔ standalone demo');
+    } catch (e) {
+      failures.push(e.message);
+      console.error('  ✖', e.message, report.standalone);
+    }
+  }
+
   console.log('\n--- report ---');
   console.log(JSON.stringify(report, null, 2));
   if (failures.length) {
@@ -494,12 +332,6 @@ try {
     console.log('\n\x1b[32m✔ UI/UX audit passed\x1b[0m');
   }
 } finally {
-  child.kill();
-  await delay(200);
-  await new Promise((r) => server.close(() => r()));
-  try {
-    await rm(profile, { recursive: true, force: true });
-  } catch {
-    // ignore
-  }
+  await browser.close();
+  await stopServer();
 }

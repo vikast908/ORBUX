@@ -30,11 +30,13 @@ jobs:
       - name: Deprecate package version
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Pass inputs as data: interpolating them into the script would let
+          # quotes or $(...) in a message run as shell.
+          PKG: ${{ inputs.package }}
+          VER: ${{ inputs.version }}
+          MSG: ${{ inputs.message }}
         run: |
           set -euo pipefail
-          pkg="${{ inputs.package }}"
-          ver="${{ inputs.version }}"
-          msg="${{ inputs.message }}"
-          echo "Deprecating ${pkg}@${ver}"
-          npm deprecate "${pkg}@${ver}" "${msg}"
+          echo "Deprecating ${PKG}@${VER}"
+          npm deprecate "${PKG}@${VER}" "${MSG}"
           echo "Done."

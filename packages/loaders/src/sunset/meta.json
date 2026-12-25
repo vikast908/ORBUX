@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "sunset",
+  "name": "Sunset",
+  "tag": "orbux-sunset",
+  "tier": "webgl",
+  "description": "The sun going down over the sea. Set progress and it sinks exactly that far; birds cross for tools, a storm rolls in on error, and stars come out when done.",
+  "tags": ["orb", "sun", "sunset", "sea", "sky", "progress", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["progress", "ambient", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["sunset.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -1,5 +1,5 @@
 ---
-import { loaders } from '../data/registry';
+import { loaders, previewColors } from '../data/registry';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -7,7 +7,6 @@ import Base from '../layouts/Base.astro';
   <section class="container lab" data-lab>
     <header class="lab-header">
       <div>
-        <p class="eyebrow">Regression lab</p>
         <h1>Every loader, one shared state.</h1>
         <p>Use this surface to inspect state grammar, progress, terminal settling, and both appearances.</p>
       </div>
@@ -41,24 +40,14 @@ import Base from '../layouts/Base.astro';
     <div class="lab-grid">
       {loaders.map((loader) => {
         const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
-        const previewStyle =
-          loader.id === 'progress-bar'
-            ? '--orbux-width:150px;--orbux-height:8px'
-            : loader.id === 'skeleton-stack'
-              ? '--orbux-width:150px;--orbux-height:56px'
-              : loader.id === 'button-spinner'
-                ? '--orbux-size:32px'
-                : '--orbux-size:72px';
-        const previewPalette = loader.preview ?? { primary: '#6366f1', secondary: '#a855f7' };
         return (
           <article class="lab-card">
             <div class="lab-stage">
               <Tag
                 data-lab-loader
                 data-progress-capable={loader.supportsProgress ? '' : undefined}
-                data-signature-loader={loader.tags.includes('signature') ? '' : undefined}
                 state="thinking"
-                style={`${previewStyle};--orbux-color:${previewPalette.primary};--orbux-color-2:${previewPalette.secondary}`}
+                style={`--orbux-size:72px;${previewColors(loader)}`}
               />
             </div>
             <strong>{loader.name}</strong>
@@ -71,6 +60,9 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <script>
+  // The site registers only the collection; this page covers everything in the package.
+  import '@vikast908/loaders';
+
   const scope = document.querySelector<HTMLElement>('[data-lab]');
   const elements = [...document.querySelectorAll<HTMLElement>('[data-lab-loader]')];
   const stateButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-lab-state]')];
@@ -143,5 +135,5 @@ import Base from '../layouts/Base.astro';
 </script>
 
 <style>
-  .lab{padding-block:72px 100px}.lab-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,520px);gap:32px;align-items:end;margin-block-end:34px}.lab-header h1{font-size:clamp(2rem,5vw,4.8rem);letter-spacing:-.055em;line-height:.94;margin:.35rem 0 1rem}.lab-header p{color:var(--muted);max-width:62ch}.lab-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.lab-controls label{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.lab-card{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.lab-card strong{font-size:.9rem}.lab-card>span{font-size:.72rem;color:var(--muted)}.lab-stage{display:grid;place-items:center;min-block-size:150px;border-radius:12px;background:var(--surface-raised)}@media(max-width:760px){.lab-header{grid-template-columns:1fr}.lab-controls{justify-content:flex-start}}
+  .lab{padding-block:72px 100px}.lab-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,520px);gap:32px;align-items:end;margin-block-end:34px}.lab-header h1{font-size:clamp(2rem,5vw,4.8rem);font-weight:400;letter-spacing:-.03em;line-height:.94;margin:.35rem 0 1rem}.lab-header p{color:var(--muted);max-width:62ch}.lab-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.lab-controls label{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.lab-card{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.lab-card strong{font-size:.9rem}.lab-card>span{font-size:.72rem;color:var(--muted)}.lab-stage{display:grid;place-items:center;min-block-size:150px;border-radius:12px;background:var(--surface-raised)}@media(max-width:760px){.lab-header{grid-template-columns:1fr}.lab-controls{justify-content:flex-start}}
 </style>

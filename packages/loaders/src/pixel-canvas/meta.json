@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "pixel-canvas",
+  "name": "Pixel Canvas",
+  "tag": "orbux-pixel-canvas",
+  "tier": "webgl",
+  "description": "A picture that fills in square by square. Set progress and it shows exactly how much is painted; squares scramble on error, and the picture is whole when done.",
+  "tags": ["orb", "pixel", "picture", "image", "progress", "transparent", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["progress", "showcase"],
+  "supportsProgress": true,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["pixel-canvas.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

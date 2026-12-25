@@ -1,0 +1,46 @@
+---
+import StateDock from '../components/StateDock.astro';
+import { groups, orbs } from '../data/collection';
+import Base from '../layouts/Base.astro';
+
+const slug = (title: string) => title.toLowerCase().replaceAll(' ', '-');
+---
+
+<Base
+  title="Collection | OrbUX"
+  description={`All ${orbs.length} OrbUX orbs on one page, each following the same agent state.`}
+>
+  <div class="shelves" data-loader-scope>
+    <h1 class="sr-only">Collection</h1>
+    <nav class="shelf-jump" aria-label="Groups">
+      {groups.map(({ title }) => <a href={`#${slug(title)}`}>{title}</a>)}
+    </nav>
+    {
+      groups.map(({ title, loaders }) => (
+        <section class="shelf-group" id={slug(title)} aria-labelledby={`${slug(title)}-title`}>
+          <h2 id={`${slug(title)}-title`}>{title}</h2>
+          <ul class="shelf">
+            {loaders.map((loader) => {
+              const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
+              return (
+                <li>
+                  <a class="shelf-item" href={`/loaders/${loader.id}`} data-shelf-item={loader.id}>
+                    <span class="shelf-live">
+                      <Tag data-orbux state="thinking" quiet />
+                    </span>
+                    <span class="shelf-name">{loader.name}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+    <StateDock />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/more-orbs.ts';
+</script>

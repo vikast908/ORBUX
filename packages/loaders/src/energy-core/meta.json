@@ -4,7 +4,7 @@
   "name": "Energy Core",
   "tag": "orbux-energy-core",
   "tier": "webgl",
-  "description": "A pulsing hot core with a turbulent corona of flares: intense while streaming, unstable red on error, calm green on done. Supports a progress ring.",
+  "description": "A small boiling star: its corona streams, throws satellites for tool calls, and eclipses while waiting. Supports a progress ring.",
   "tags": ["core", "energy", "sun", "corona", "webgl", "premium"],
   "states": [
     "idle",

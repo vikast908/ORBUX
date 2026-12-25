@@ -5,7 +5,6 @@ import Base from '../layouts/Base.astro';
 <Base title="Docs | OrbUX" description="How OrbUX loaders handle agent state, theming, and accessibility.">
   <section class="container prose">
     <header class="prose-header">
-      <p class="eyebrow">Documentation</p>
       <h1>Use OrbUX in your interface.</h1>
       <p class="prose-lead">
         Register a custom element, set its state, and adjust it with attributes or CSS custom
@@ -15,20 +14,20 @@ import Base from '../layouts/Base.astro';
 
     <p>
       Every OrbUX loader is a standard Web Component. It works in React, Vue, Svelte, Angular, or
-      plain HTML with no wrapper, and shares one contract regardless of whether it's drawn with CSS,
-      Canvas, or WebGL. Lottie is a future tier, not a current runtime dependency.
+      plain HTML with no wrapper, and shares one contract. The
+      orbs are drawn in WebGL, and the base classes also support CSS and Canvas loaders of your own.
     </p>
 
     <h2>Quick start</h2>
     <p>
       Install from npm under the permanent <code>@vikast908</code> scope
       (<code>@vikast908/core</code> and <code>@vikast908/loaders</code>). Product custom-element tags
-      stay <code>orbux-*</code>. Use <strong>0.2.2 or newer</strong> (loaders <code>0.1.0</code>
+      stay <code>orbux-*</code>. Use <strong>2.0.0 or newer</strong> (loaders <code>0.1.0</code>
       shipped with a broken dependency and is deprecated on npm).
     </p>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-install">Copy</button>
-      <pre id="doc-install">{`npm install @vikast908/loaders@0.2.2 @vikast908/core@0.2.2`}</pre>
+      <pre id="doc-install">{`npm install @vikast908/loaders@2.0.0 @vikast908/core@2.0.0`}</pre>
     </div>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-quickstart">Copy</button>
@@ -55,13 +54,11 @@ orb.progress = 0.6; // determinate loaders only`}</pre>
       <a href="/orbux/pulse-orb.html"><code>/orbux/pulse-orb.html</code></a>.
     </p>
 
-    <h2>Gallery inspector</h2>
+    <h2>Trying loaders on this site</h2>
     <p>
-      Detail pages ship with state chips, size and speed sliders, optional primary and secondary
-      color pickers, and a progress slider when the loader supports it. Progress starts
-      indeterminate; drag to set a value, double-click to turn it off. Home filters by rendering
-      tier. Catalog ANDs use-case and technology. Lab and matrix push one shared state (and lab
-      progress) across many loaders.
+      The bar at the bottom of the home page and every loader page sets the agent state for
+      everything on the page. Loader pages also have size, speed, color, and progress controls.
+      Progress starts indeterminate; drag to set a value, double-click to turn it off.
     </p>
 
     <h2>The agent state model</h2>
@@ -157,17 +154,18 @@ orb.addEventListener('orbux:cancelled', () => toast('Stopped'));`}</pre>
       </li>
       <li>
         <strong><code>pulse()</code></strong>: call <code>loader.pulse()</code> once per streamed
-        token or chunk to make data-driven loaders (Waveform Scope, Wave Bars, …) track real
+        token or chunk to make the orb swell with real
         throughput instead of a fixed timer. It exposes a decaying <code>--orbux-activity</code>
         (0–1) to CSS and <code>info.activity</code> to Canvas/WebGL loaders.
       </li>
     </ul>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-pulse">Copy</button>
-      <pre id="doc-pulse">{`<orbux-waveform-scope show-label label="Generating…"></orbux-waveform-scope>
+      <pre id="doc-pulse">{`<orbux-fountain-pen show-label label="Generating…"></orbux-fountain-pen>
 
+const pen = document.querySelector('orbux-fountain-pen');
 for await (const token of stream) {
-  scope.pulse();        // swell the trace with real token cadence
+  pen.pulse();          // swell with the real token cadence
   append(token);
 }`}</pre>
     </div>
@@ -184,7 +182,6 @@ for await (const token of stream) {
   --orbux-color-2: #a855f7;
   --orbux-color-success: #22c55e;
   --orbux-color-error: #ef4444;
-  --orbux-color-cancelled: #94a3b8; /* neutral stop */
   --orbux-color-progress: #38bdf8;
   --orbux-speed: 1; /* optional; same as the speed attribute */
 }`}</pre>
@@ -227,20 +224,20 @@ export function Thinking({ status }) {
      (vite.config: vue({ template: { compilerOptions: {
        isCustomElement: (t) => t.startsWith('orbux-') } } })) -->
 <script setup>
-import '@vikast908/loaders/pulse-dots';
+import '@vikast908/loaders/crystal-ball';
 </script>
 <template>
-  <orbux-pulse-dots :state="status" />
+  <orbux-crystal-ball :state="status" />
 </template>`}</pre>
     </div>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-svelte">Copy</button>
       <pre id="doc-svelte">{`<!-- Svelte binds attributes to custom elements natively -->
 <script>
-  import '@vikast908/loaders/wave-bars';
+  import '@vikast908/loaders/songbird';
   export let status;
 </script>
-<orbux-wave-bars state={status} />`}</pre>
+<orbux-songbird state={status} />`}</pre>
     </div>
 
     <h2>Server rendering &amp; upgrade timing</h2>
@@ -265,7 +262,7 @@ import '@vikast908/loaders/preflight.css';`}</pre>
     <div class="code-block">
       <button class="btn btn-ghost copy-btn mini" data-copy-target="#doc-cdn">Copy</button>
       <pre id="doc-cdn">{`<script type="module">
-  import 'https://esm.sh/@vikast908/loaders@0.2.2/pulse-orb';
+  import 'https://esm.sh/@vikast908/loaders@2.0.0/pulse-orb';
 </script>
 <orbux-pulse-orb state="thinking" size="140px"></orbux-pulse-orb>`}</pre>
     </div>

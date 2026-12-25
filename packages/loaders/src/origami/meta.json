@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../registry/schema.json",
+  "id": "origami",
+  "name": "Origami",
+  "tag": "orbux-origami",
+  "tier": "webgl",
+  "description": "A piece of folded paper that refolds itself for each step, crumples on error, and opens into a star when done.",
+  "tags": ["orb", "paper", "origami", "fold", "webgl"],
+  "states": [
+    "idle",
+    "thinking",
+    "streaming",
+    "tool-calling",
+    "waiting",
+    "done",
+    "error",
+    "cancelled"
+  ],
+  "useCases": ["showcase", "chat"],
+  "supportsProgress": false,
+  "placement": ["block"],
+  "dependencies": {},
+  "internalDeps": ["@vikast908/core"],
+  "files": ["origami.ts"],
+  "cssVars": [
+    "--orbux-size",
+    "--orbux-speed",
+    "--orbux-color",
+    "--orbux-color-2",
+    "--orbux-color-success",
+    "--orbux-color-error"
+  ],
+  "author": "OrbUX",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -6,6 +6,74 @@ Notable user-facing changes to OrbUX are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
+A new collection of 92 orbs, a new site, and one shared WebGL context. It removes all 230 non-orb
+loaders, so read **Removed** before upgrading.
+
+### Fixed
+
+- **WebGL loaders survive being moved.** Re-parenting a loader rebuilds its GL program instead of
+  leaving it blank, and a settled loader repaints when it is resized.
+- **WebGL loaders no longer freeze the page while they compile.** Shaders now compile in the background
+  where the browser supports it, starting when a loader comes near the screen. In a custom `ShaderElement`,
+  `program` is `null` and `setup()` has not run until then.
+- **Any number of WebGL loaders can share a page.** Browsers allow about 16 WebGL contexts, and each
+  loader used to take one, so a page with more, or one that kept mounting them, blanked some. All
+  loaders now draw through one shared context, and loaders with the same shader share a program. A custom
+  `ShaderElement` must set every uniform in `paint()`. One that overrides `setup()` still gets its own
+  context, but `gl.canvas` is no longer the canvas in its shadow root.
+- **`cancelled` stops.** Several loaders kept looping after a cancel.
+- **Theme colors.** `parseColor` no longer mixes a translucent color with the previous one, and
+  returns `null` for an invalid color so loaders use their fallback instead of black.
+- **Element lifecycle.** Properties set before an element is defined take effect, detaching clears a
+  pending `pulse()`, and re-assigning the same `paused` value no longer replays a settled state.
+- **`preflight.css`** reserves the real 140px box for WebGL loaders.
+- **Site.** The download label no longer sticks on `✓ Saved`, and the standalone demos keep their
+  selection and offer `cancelled`.
+
+### Added
+
+- **86 orbs.** Neural Web, Event Horizon, Thought Knot, Ink Drop, Galaxy, Maze, Frost, Murmuration, Lava
+  Lamp, Solar System, Kaleidoscope, Crystal Ball, Lightbulb, Tornado, Fractal Bloom, DNA Helix, Domino
+  Spiral, Constellation, Gyroscope, Circuit, Prism Gem, Cube Shift, Radar, Origami, Clockwork, Compass,
+  Safe Dial, Petri Dish, Satellite, Magnet, Puzzle Globe, 3D Printer, Fingerprint, Laser Cutter, Tiny
+  City, Glyph Globe, Fiber Optic, Loom, Light Trail, Dot Globe, Hourglass, Rain Glass, Fountain Pen,
+  Typewriter, Split Flap, Neon Sign, Zen Garden, Open Book, Skywriter, Waterfall, Pixel Canvas, Music
+  Box, Iris, Voice Ribbon, Jellyfish, Vinyl, Cymatics, Sound Burst, Harp, Speaker Cone, Songbird, Blue
+  Whale, Drum Skin, Piano Ring, Wind Chimes, Singing Bowl, Radio Dial, Tuning Fork, Bell, Moon Phase,
+  Snow Globe, Terrarium, Candle, Soap Bubble, Storm Globe, Firefly Jar, Fish Bowl, Campfire, Sleeping
+  Cat, Lighthouse, Coffee Cup, Sunset, Lotus Pond, Dandelion, Paper Lantern, and Wave in a Bottle. In
+  Hourglass, Moon Phase, Terrarium, 3D Printer, Pixel Canvas, Coffee Cup, and Sunset, `progress` drives
+  the picture instead of a ring.
+- **`maxPixels()` on `ShaderElement`.** A shader can cap how many pixels it renders at large sizes.
+  The default is no cap.
+
+### Removed
+
+- **Breaking: 230 older loaders.** The 200 structural recipes, 21 earlier handcrafted loaders such as
+  Orbit Ring, Ember Flame, and Neural Nodes, and the nine small CSS and Canvas loaders (Arc Spinner, Button
+  Spinner, Progress Bar, Pulse Dots, Shimmer Lines, Skeleton Stack, Typing Caret, Wave Bars, and Waveform
+  Scope) are gone from the package, along with their subpath exports.
+  To keep one, pin `@vikast908/loaders@0.2.2` or copy its source from that release.
+
+### Changed
+
+- **The six WebGL loaders look different.** Pulse Orb, Aurora Orb, Liquid Metal, Plasma Field,
+  Gradient Blob, and Energy Core have new shaders, a palette for each state, and a distinct motion for
+  each state. Tags, attributes, and CSS custom properties are unchanged. Set `--orbux-color` and
+  `--orbux-color-2` to keep your own colors.
+- **Progress ring color.** On those loaders the ring defaults to the state color instead of white, so it
+  shows on light pages. `--orbux-color-progress` still overrides it.
+- **Pulse Orb and Aurora Orb are see-through.** Both are now clear glass, so the page shows behind the
+  light inside them.
+- **New site.** The home page puts one orb in front of the current state, and one dock sets the state of
+  every loader on the page. Loaders sit directly on the page, with no cards or panels. The site opens in
+  dark appearance unless a visitor has chosen light.
+- **A new collection.** The site shows the 92 orbs. `/collection` groups them by what the agent is doing,
+  with links to jump to each group, and `/catalog/*` and `/matrix` redirect to it.
+- The browser checks share `scripts/lib/chrome-harness.mjs`, which reports Chrome startup errors.
+
 ## [0.2.2] - 2026-07-27
 
 Gallery UI fixes and headless interaction checks. Package APIs are unchanged.

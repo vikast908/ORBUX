@@ -1,7 +1,7 @@
 # Energy Core
 
-A pulsing hot core with a turbulent corona of flares. Intense while streaming, unstable red on
-`error`, calm green on `done`. Supports a `progress` ring.
+A small boiling star. Its corona streams, throws satellites for tool calls, eclipses while waiting,
+and flares red on `error`. Supports a `progress` ring.
 
 - **Tier:** WebGL · **Dependencies:** none (extends `@vikast908/core`)
 - **Progress:** supported
@@ -11,5 +11,6 @@ A pulsing hot core with a turbulent corona of flares. Intense while streaming, u
 <orbux-energy-core state="streaming" size="160px"></orbux-energy-core>
 ```
 
-Themed via `--orbux-color` / `--orbux-color-2` (active states; `done`/`error` stay semantic).
+Each state has its own palette. Set `--orbux-color` / `--orbux-color-2` to use your brand colors for the
+active states (`done`/`error` stay semantic).
 Clamps DPR to 2, auto-pauses offscreen.

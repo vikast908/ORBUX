@@ -1,106 +1,221 @@
-import { type AgentState, lerp, type OrbuxFrameInfo, ShaderElement } from '@vikast908/core';
+import {
+  type AgentState,
+  lerp,
+  type OrbuxFrameInfo,
+  ShaderElement,
+  TERMINAL_STATES,
+} from '@vikast908/core';
 
 const FRAG = /* glsl */ `
 precision highp float;
-uniform vec2  uRes;
+uniform vec2 uRes;
 uniform float uTime;
-uniform vec3  uColorA;   // highlight tint
-uniform vec3  uColorB;   // dark base metal
-uniform float uActivity;
-uniform float uState;
-uniform float uProgress;
-uniform vec3  uProgressColor;
+uniform vec3 uColorA;  // body
+uniform vec3 uColorB;  // light
+uniform vec4 uMove;    // energy, stream, tools, hollow
+uniform vec4 uPose;    // calm, fracture, breath, dull
+uniform float uProgress;  // 0..1, or < 0 to hide the ring
+uniform vec3 uProgressColor;
 
-float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
-float noise(vec2 p){
-  vec2 i=floor(p), f=fract(p);
-  float a=hash(i), b=hash(i+vec2(1,0)), c=hash(i+vec2(0,1)), d=hash(i+vec2(1,1));
-  vec2 u=f*f*(3.0-2.0*f);
-  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;
+float hash(vec3 p) {
+  p = fract(p * 0.3183099 + 0.1);
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
 }
-float fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.0; a*=0.5;} return v; }
-mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
+float noise(vec3 x) {
+  vec3 i = floor(x), f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x),
+        mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x),
+        mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
-void main(){
-  vec2 uv=(gl_FragCoord.xy*2.0-uRes)/min(uRes.x,uRes.y);
-  float r=length(uv); float t=uTime;
-  vec2 q=uv*rot(t*0.1);
-  float n=fbm(q*3.0 + fbm(q*2.0 + t*0.25)*(1.0+uActivity));
-  // metallic banding -> sharp specular streaks
-  float bands=sin(n*16.0 + t*2.0);
-  float hi=pow(0.5+0.5*bands, 3.0);
-  vec3 col=mix(uColorB, uColorA, hi);
-  float rim=smoothstep(0.86,0.98,r);
-  col=mix(col, uColorA, rim*0.5);
-  float body=smoothstep(0.92,0.6,r);
-  float glow=smoothstep(1.2,0.0,r)*0.28*uActivity;
+float surface(vec3 d, float t) {
+  float roll = noise(d * 1.9 + vec3(t * 0.35, -t * 0.28, t * 0.2)) - 0.5;
+  float h = roll * 0.34 * (0.45 + uMove.x) * (1.0 - uPose.x);
+  // streaming: waves run across the drop in one direction
+  h += uMove.y * 0.045 * sin(d.x * 11.0 - t * 5.0 + roll * 5.0);
+  // waiting: slow rings spread from the point facing the viewer
+  h += uMove.w * 0.03 * sin(acos(clamp(d.z, -1.0, 1.0)) * 13.0 - t * 2.4);
+  // error: ferrofluid spikes
+  float spike = smoothstep(0.38, 0.86, noise(d * 3.1 + 4.0));
+  h += uPose.y * (0.3 * spike - 0.12);
+  return h;
+}
 
-  // straight-alpha output: alpha alone carries the falloff. Weighting the
-  // color by body/glow as well composites the rim twice as dark (a dark
-  // square-ish fringe on light backgrounds).
-  vec3 outCol=mix(uColorA, col, body);
-  float alpha=max(body,glow);
-  // contain the halo to the inscribed circle so the square canvas never tints
-  alpha*=1.0-smoothstep(0.92,1.0,r);
-  if(uState>3.5&&uState<4.5) alpha*=smoothstep(0.18,0.28,r);
-  if(uState>2.5&&uState<3.5) alpha*=0.78+0.22*step(0.3,abs(sin(atan(uv.y,uv.x)*4.0)));
-  if(uProgress>=0.0){
-    float a01=mod(atan(uv.x,uv.y)+6.2831853,6.2831853)/6.2831853;
-    float ring=smoothstep(0.03,0.0,abs(r-0.96));
-    float fill=ring*step(a01,uProgress);
-    outCol=mix(outCol, uProgressColor, fill*0.9);
-    alpha=max(alpha,fill);
+float drop(vec3 p, float t) { return length(p) - 0.94 - surface(normalize(p), t); }
+
+// A photographer's light tent: dark horizon, broad overhead box, two strips.
+vec3 studio(vec3 d) {
+  float up = d.y;
+  float sky = smoothstep(-0.05, 0.75, up);
+  float floorLight = smoothstep(-0.1, -0.95, up) * 0.42;
+  vec3 col = mix(vec3(0.02), mix(uColorA, vec3(1.0), 0.18) * 0.8, sky);
+  col += uColorB * floorLight;
+  col += vec3(1.0) * smoothstep(0.55, 0.66, up) * smoothstep(0.55, 0.4, abs(d.x + 0.15)) * 0.95;
+  col += mix(uColorB, vec3(1.0), 0.55) * smoothstep(0.1, 0.05, abs(d.x - 0.72)) * smoothstep(0.75, 0.5, abs(up)) * 0.9;
+  col += mix(uColorA, vec3(1.0), 0.3) * smoothstep(0.07, 0.03, abs(d.x + 0.86)) * smoothstep(0.6, 0.4, abs(up)) * 0.7;
+  return col;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy * 2.0 - uRes) / min(uRes.x, uRes.y);
+  float px = 2.5 / min(uRes.x, uRes.y);
+  float t = uTime;
+  vec2 p = uv / 0.8;
+  vec3 pos = vec3(p, 1.7);
+  float dist = 1.0, nearest = 1.0;
+  for (int i = 0; i < 36; i++) {
+    dist = drop(pos, t);
+    nearest = min(nearest, dist);
+    if (dist < 0.003 || pos.z < -0.4) break;
+    pos.z -= dist * mix(0.62, 0.42, uPose.y);
   }
-  gl_FragColor=vec4(outCol,alpha);
+
+  vec3 outCol = vec3(0.0);
+  float alpha = 1.0 - smoothstep(0.0, px * 1.6, nearest - 0.003);
+  if (alpha > 0.0) {
+    vec2 e = vec2(0.012, 0.0);
+    float here = drop(pos, t);
+    vec3 n = normalize(vec3(drop(pos + e.xyy, t), drop(pos + e.yxy, t), drop(pos + e.yyx, t)) - here);
+    // tool calls: the surface locks into cut facets that step round
+    vec3 cut = n; cut.xz *= rot(floor(t * 1.6) * 0.32 + smoothstep(0.55, 1.0, fract(t * 1.6)) * 0.32);
+    cut = normalize(floor(cut * 2.4 + 0.5) / 2.4 + 1e-3);
+    cut.xz *= rot(-floor(t * 1.6) * 0.32 - smoothstep(0.55, 1.0, fract(t * 1.6)) * 0.32);
+    n = normalize(mix(n, cut, uMove.z * 0.82));
+    n.z = abs(n.z);
+    vec3 bounce = reflect(vec3(0.0, 0.0, -1.0), n);
+    vec3 chrome = studio(bounce);
+    vec3 dull = mix(uColorA, uColorB, 0.5 + 0.5 * n.y) * (0.35 + 0.45 * n.y);
+    vec3 col = mix(chrome, dull, uPose.w * 0.65);
+    float edge = pow(1.0 - n.z, 3.0);
+    vec3 film = 0.5 + 0.5 * cos(6.2831853 * (vec3(0.0, 0.33, 0.62) + n.z * 1.3 + n.y * 0.4));
+    col += edge * mix(uColorB, film, 0.45) * 0.4;
+    outCol = pow(max(col / (1.0 + dot(col, vec3(0.3, 0.59, 0.11)) * 0.12), 0.0), vec3(0.88));
+  }
+
+  if (uProgress >= 0.0) {
+    float turn = mod(atan(uv.x, uv.y) + 6.2831853, 6.2831853) / 6.2831853;
+    float ring = smoothstep(0.036, 0.02, abs(length(uv) - 0.95));
+    float fill = ring * step(turn, uProgress);
+    outCol = mix(outCol, uProgressColor, max(fill, ring * (1.0 - alpha)));
+    alpha = max(alpha, max(fill, ring * 0.2));
+  }
+  gl_FragColor = vec4(outCol, alpha);
 }
 `;
 
 type RGB = [number, number, number];
-const BASE: RGB = [0.05, 0.06, 0.09];
+type Vec4 = [number, number, number, number];
 
-const STATE_HI: Record<AgentState, { act: number; hi: RGB }> = {
-  idle: { act: 0.15, hi: [0.4, 0.45, 0.7] },
-  thinking: { act: 0.5, hi: [0.52, 0.52, 0.96] },
-  streaming: { act: 0.95, hi: [0.42, 0.82, 1.0] },
-  'tool-calling': { act: 0.72, hi: [0.32, 0.92, 0.82] },
-  waiting: { act: 0.22, hi: [0.46, 0.5, 0.72] },
-  done: { act: 0.3, hi: [0.32, 0.92, 0.52] },
-  error: { act: 0.55, hi: [1.0, 0.36, 0.36] },
-  cancelled: { act: 0.16, hi: [0.62, 0.67, 0.74] },
+/** How a state looks. The gesture carries the meaning; color only supports it. */
+interface Look {
+  a: RGB;
+  b: RGB;
+  /** energy, stream, tools, hollow */
+  move: Vec4;
+  /** calm, fracture, breath, dull */
+  pose: Vec4;
+}
+
+const LOOKS: Record<AgentState, Look> = {
+  idle: {
+    a: [0.349, 0.388, 0.612],
+    b: [0.561, 0.604, 0.769],
+    move: [0.2, 0, 0, 0],
+    pose: [0.5, 0, 0, 0],
+  },
+  thinking: {
+    a: [0.416, 0.388, 1],
+    b: [1, 0.604, 0.835],
+    move: [0.6, 0, 0, 0],
+    pose: [0, 0, 0, 0],
+  },
+  streaming: {
+    a: [0.122, 0.635, 0.847],
+    b: [0.624, 0.961, 1],
+    move: [0.45, 1, 0, 0],
+    pose: [0.35, 0, 0, 0],
+  },
+  'tool-calling': {
+    a: [0.878, 0.478, 0.11],
+    b: [1, 0.847, 0.58],
+    move: [0.4, 0, 1, 0],
+    pose: [0.8, 0, 0, 0],
+  },
+  waiting: {
+    a: [0.42, 0.498, 0.639],
+    b: [0.788, 0.847, 0.933],
+    move: [0.2, 0, 0, 1],
+    pose: [0.8, 0, 0, 0],
+  },
+  done: { a: [0.09, 0.627, 0.361], b: [0.714, 1, 0.808], move: [0.1, 0, 0, 0], pose: [1, 0, 0, 0] },
+  error: {
+    a: [0.827, 0.129, 0.173],
+    b: [1, 0.604, 0.478],
+    move: [0.35, 0, 0, 0],
+    pose: [0.6, 1, 0, 0],
+  },
+  cancelled: {
+    a: [0.427, 0.435, 0.467],
+    b: [0.71, 0.718, 0.745],
+    move: [0.3, 0, 0, 0],
+    pose: [0.6, 0, 0, 1],
+  },
 };
 
-/** Liquid Metal: a reflective, chrome-like orb with sharp specular streaks. */
+const flatten = ({ a, b, move, pose }: Look): number[] => [...a, ...b, ...move, ...pose];
+
+/**
+ * Liquid Metal: a drop of tinted chrome reflecting a studio. State changes the
+ * surface itself: it rolls, ripples, facets, spikes, or settles to a mirror ball.
+ */
 export class OrbuxLiquidMetal extends ShaderElement {
-  #act = 0.5;
-  #hi: RGB = [0.52, 0.52, 0.96];
+  #now = flatten(LOOKS.thinking);
 
   protected fragmentSource(): string {
     return FRAG;
   }
-  protected override timeScale(): number {
-    return 0.4 + this.#act;
-  }
+
   protected override fallbackBackground(): string {
-    return 'background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--orbux-color,#818cf8) 45%,white),#0b0d14 72%);';
+    return 'background:linear-gradient(180deg,#f4f6fb,color-mix(in srgb,var(--orbux-color,#7d86ff) 60%,#fff) 34%,#12141d 52%,color-mix(in srgb,var(--orbux-color,#7d86ff) 55%,#1b1e2b) 78%,#dfe4f2);';
+  }
+
+  protected override maxPixels(): number {
+    return 800_000;
+  }
+
+  protected override timeScale(): number {
+    return 0.35 + (this.#now[6] ?? 0) * 0.8;
   }
 
   protected paint(gl: WebGLRenderingContext, info: OrbuxFrameInfo): void {
-    const v = STATE_HI[info.state];
-    let hi = v.hi;
-    if (info.state === 'done') {
-      hi = this.cssColorRGB('--orbux-color-success', v.hi);
-    } else if (info.state === 'error') {
-      hi = this.cssColorRGB('--orbux-color-error', v.hi);
-    } else {
-      hi = this.cssColorRGB('--orbux-color', v.hi);
-    }
-    const rate = info.state === 'done' || info.state === 'error' ? 18 : 3.5;
+    const { state } = info;
+    const look = LOOKS[state];
+    const semantic = state === 'done' || state === 'error';
+    const a = semantic
+      ? this.cssColorRGB(state === 'done' ? '--orbux-color-success' : '--orbux-color-error', look.a)
+      : this.cssColorRGB('--orbux-color', look.a);
+    const b = semantic ? look.b : this.cssColorRGB('--orbux-color-2', look.b);
+    const target = flatten({ ...look, a, b });
+    // Terminal states settle after 240ms, so they must arrive before the loop stops.
+    const rate = TERMINAL_STATES.has(state) ? 18 : 4;
     const k = info.dt === 0 ? 1 : 1 - Math.exp(-rate * info.dt);
-    this.#act = lerp(this.#act, v.act, k);
-    for (let i = 0; i < 3; i++) this.#hi[i] = lerp(this.#hi[i] ?? 0, hi[i] ?? 0, k);
-    gl.uniform3fv(this.uniform('uColorA'), this.#hi);
-    gl.uniform3fv(this.uniform('uColorB'), BASE);
-    gl.uniform1f(this.uniform('uActivity'), this.#act);
+    this.#now = this.#now.map((value, i) => lerp(value, target[i] ?? value, k));
+
+    const now = this.#now;
+    gl.uniform3fv(this.uniform('uColorA'), now.slice(0, 3));
+    gl.uniform3fv(this.uniform('uColorB'), now.slice(3, 6));
+    // pulse() adds a short burst of energy on top of the state's own level.
+    const energy = (now[6] ?? 0) + info.activity * 0.35;
+    gl.uniform4fv(this.uniform('uMove'), [energy, ...now.slice(7, 10)]);
+    gl.uniform4fv(this.uniform('uPose'), now.slice(10, 14));
+    // Default the ring to the state's own mid tone: white would vanish on a light page.
+    const mid = a.map((value, i) => (value + (b[i] ?? 0)) / 2) as RGB;
+    gl.uniform3fv(this.uniform('uProgressColor'), this.cssColorRGB('--orbux-color-progress', mid));
   }
 }
 

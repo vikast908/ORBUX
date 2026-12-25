@@ -1,93 +1,77 @@
 ---
-import LoaderCard from '../components/LoaderCard.astro';
-import { loaders, registry, TIER_LABELS } from '../data/registry';
+import StateDock from '../components/StateDock.astro';
+import { featured, orbs } from '../data/collection';
 import Base from '../layouts/Base.astro';
 
-const tiersPresent = registry.tiers.filter((t) => loaders.some((l) => l.tier === t));
-const featuredLoaders = loaders.filter((loader) => !loader.tags.includes('recipe'));
+// Scale alternates down the wall so it never reads as a grid. The first orb shares
+// its row with the heading.
+const SCALE = ['l', 'm', 'l', 'l', 'm', 's', 's', 's', 'm', 'l', 'l', 'm'];
+const ON_STAGE = 'pulse-orb';
 ---
 
 <Base>
-  <section class="container hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span aria-hidden="true"></span> MIT-licensed Web Components</p>
-      <h1>State-aware loaders for agent interfaces.</h1>
-      <p class="lead">
-        Use one component API for thinking, streaming, tool calls, waiting, completion, and errors.
-        Choose CSS, Canvas 2D, or WebGL. Install from npm as
-        <code>@vikast908/core</code> and <code>@vikast908/loaders</code>.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="/catalog/1">Browse all {registry.count} loaders</a>
-        <a class="btn btn-secondary" href="/docs">Get started <span aria-hidden="true">→</span></a>
+  <div data-loader-scope>
+    <section class="stage" data-stage>
+      <p class="stage-word" aria-hidden="true" data-state-word style="--chars:8">thinking</p>
+      <div class="stage-orb" data-stage-orb>
+        <orbux-pulse-orb data-orbux data-autocycle state="thinking" aria-live="off"></orbux-pulse-orb>
       </div>
-      <div class="hero-facts" aria-label="Library highlights">
-        <span><strong>{registry.count}</strong> loaders</span>
-        <span><strong>8</strong> agent states</span>
-        <span><strong>@vikast908</strong> on npm</span>
+      <div class="stage-copy">
+        <h1>Show what your agent is doing.</h1>
+        <p>
+          {orbs.length} living orbs for AI interfaces. Set one state and they act it out.
+        </p>
+        <div class="stage-actions">
+          <a class="btn btn-primary" href="/docs">Get started</a>
+          <a class="text-link" href="/collection">See the collection</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-stage" aria-label="Interactive Pulse Orb preview">
-      <span class="stage-caption">Live state preview</span>
-      <orbux-pulse-orb data-orbux data-autocycle state="thinking" aria-live="off" style="--orbux-size:220px"
-      ></orbux-pulse-orb>
-      <span class="state-pill" data-state-pill>state = "thinking"</span>
-    </div>
-  </section>
-
-  <section class="container section" id="gallery">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Featured loaders</p>
-        <h2>Browse the handcrafted set.</h2>
-        <p>These CSS, Canvas, and WebGL loaders have their own markup and motion.</p>
+      <div class="stage-index" role="group" aria-label="Orb on stage">
+        {
+          featured.map(({ loader }) => (
+            <button
+              type="button"
+              class:list={['stage-pick', { 'is-active': loader.id === ON_STAGE }]}
+              data-stage-pick={loader.tag}
+              aria-pressed={loader.id === ON_STAGE ? 'true' : 'false'}
+            >
+              {loader.name}
+            </button>
+          ))
+        }
       </div>
-    </div>
+    </section>
 
-    <div class="filter-bar" data-filter-bar aria-label="Filter loaders by rendering technology">
-      <button class="chip is-active" data-filter-tier="all">All</button>
-      {
-        tiersPresent.map((t) => (
-          <button class="chip" data-filter-tier={t}>
-            {TIER_LABELS[t]}
-          </button>
-        ))
-      }
-    </div>
+    <section class="wall" id="collection" aria-labelledby="collection-title">
+      <div class="wall-grid">
+        <h2 id="collection-title">Change the state. All of them answer.</h2>
+        {
+          featured.map(({ loader, line }, i) => {
+            const Tag = loader.tag as unknown as keyof HTMLElementTagNameMap;
+            return (
+              <a class:list={['specimen', `is-${SCALE[i]}`]} href={`/loaders/${loader.id}`} data-specimen={loader.id}>
+                <Tag data-orbux state="thinking" quiet />
+                <span class="specimen-name">{loader.name}</span>
+                <span class="specimen-line">{line}</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
 
-    <div class="grid">
-      {featuredLoaders.map((loader) => <LoaderCard loader={loader} />)}
-    </div>
+    <section class="wire" aria-labelledby="wire-title">
+      <h2 id="wire-title">One property runs it.</h2>
+      <pre class="wire-code" id="wire-code"><code>{`import '@vikast908/loaders/pulse-orb';
 
-    <div class="catalog-cta">
-      <p>The structural catalog combines 20 forms with 10 motion patterns.</p>
-      <a class="btn btn-primary" href="/matrix">Browse the 200-recipe matrix</a>
-    </div>
-  </section>
+const orb = document.querySelector('orbux-pulse-orb');
+orb.state = '`}<b data-state-code>thinking</b>{`';`}</code></pre>
+      <div class="wire-actions">
+        <button class="btn btn-secondary" type="button" data-copy-target="#wire-code">Copy</button>
+        <a class="text-link" href="/docs">Read the docs</a>
+      </div>
+    </section>
+
+    <StateDock autoplay />
+  </div>
 </Base>
-
-<style>
-  .catalog-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 2.25rem;
-    padding: 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--surface-raised);
-  }
-
-  .catalog-cta p {
-    margin: 0;
-    color: var(--muted);
-  }
-
-  @media (max-width: 640px) {
-    .catalog-cta {
-      align-items: stretch;
-      flex-direction: column;
-    }
-  }
-</style>

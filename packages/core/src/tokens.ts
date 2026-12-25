@@ -1,7 +1,7 @@
 /**
- * The public CSS custom properties every OrbUX loader honors.
- * Loaders read these via CSS (with sensible fallbacks), so consumers can theme
- * without a rebuild:
+ * The public OrbUX CSS custom properties. A loader honors the ones listed in its
+ * `cssVars` metadata. Loaders read these via CSS (with sensible fallbacks), so
+ * consumers can theme without a rebuild:
  *
  *   orbux-pulse-orb { --orbux-color: #6366f1; --orbux-size: 160px; }
  */
@@ -22,7 +22,10 @@ export const ORBUX_TOKENS = {
   success: '--orbux-color-success',
   /** Error color used for `error` cues. */
   error: '--orbux-color-error',
-  /** Neutral color used for the user-initiated `cancelled` stop cue. */
+  /**
+   * Neutral color for the user-initiated `cancelled` stop cue, for custom loaders.
+   * The orbs dim and desaturate instead of reading it.
+   */
   cancelled: '--orbux-color-cancelled',
   /** Color used by determinate progress indicators. */
   progress: '--orbux-color-progress',

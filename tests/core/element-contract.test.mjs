@@ -228,3 +228,48 @@ test('pulse() raises the decaying activity signal', () => {
   assert.ok(Number.parseFloat(element.style.getPropertyValue('--orbux-activity')) > 0);
   element.remove();
 });
+
+test('disconnecting clears a pending activity burst', () => {
+  const element = mount();
+  element.pulse();
+  element.remove();
+  document.body.append(element);
+
+  assert.equal(element.activity, 0);
+  assert.equal(element.hasAttribute('data-pulsing'), false);
+  assert.equal(Number.parseFloat(element.style.getPropertyValue('--orbux-activity')), 0);
+  element.remove();
+});
+
+test('re-assigning the same paused value does not replay a settled terminal state', async () => {
+  const element = mount();
+  element.state = 'done';
+  await new Promise((resolve) => setTimeout(resolve, 270));
+  assert.equal(element.getAttribute('data-settled'), 'true');
+
+  element.paused = false;
+
+  assert.equal(element.getAttribute('data-settled'), 'true');
+  element.remove();
+});
+
+test('honors properties assigned before the element was upgraded', () => {
+  const element = document.createElement('orbux-contract-loader');
+  // What `el.state = ...` leaves behind when it runs before customElements.define.
+  const define = (name, value) =>
+    Object.defineProperty(element, name, {
+      value,
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    });
+  define('state', 'streaming');
+  define('progress', 0.25);
+  document.body.append(element);
+
+  assert.equal(element.getAttribute('data-state'), 'streaming');
+  assert.equal(element.getAttribute('aria-valuenow'), '25');
+  element.state = 'done';
+  assert.equal(element.getAttribute('data-state'), 'done');
+  element.remove();
+});
