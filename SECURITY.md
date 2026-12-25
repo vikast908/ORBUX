@@ -20,19 +20,11 @@ This table will be updated when the project establishes additional maintained re
 
 Do not open a public issue, discussion, or pull request for a suspected vulnerability.
 
-### Public-launch prerequisite
-
-GitHub Private Vulnerability Reporting must be enabled and the reporting link below must be tested
-before this repository is made public. Until that setting is enabled, OrbUX does not claim to offer
-a working confidential vulnerability intake and the public launch is blocked. The repository owner
-can enable it under **Settings → Security → Code security and analysis → Private vulnerability
-reporting**.
-
 Use GitHub's private vulnerability reporting flow:
 
 <https://github.com/vikast908/ORBUX/security/advisories/new>
 
-If that form is unavailable after public launch, do not disclose exploit details through an issue,
+If that form is unavailable, do not disclose exploit details through an issue,
 profile, discussion, or social post. The maintainer must restore private reporting or publish a
 monitored security address before accepting reports.
 

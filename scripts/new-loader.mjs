@@ -16,8 +16,8 @@ const ROOT = path.resolve(__dirname, '..');
 
 const id = process.argv[2];
 const tier = process.argv[3] ?? 'css-svg';
-// `lottie` is intentionally omitted until a Lottie loader actually ships (see
-// ROADMAP). Re-add it here and in the registry tiers when that happens.
+// `lottie` is intentionally omitted until a Lottie loader actually ships.
+// Re-add it here and in the registry tiers when that happens.
 const VALID_TIERS = ['css-svg', 'canvas', 'webgl'];
 
 if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
