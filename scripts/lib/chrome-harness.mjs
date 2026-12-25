@@ -65,6 +65,8 @@ export async function launchChrome(extraArgs = []) {
   // Hosted Linux runners restrict the user namespaces Chrome's sandbox needs, so
   // a downloaded Chrome aborts at startup. CI only loads our own local build.
   const sandboxArgs = process.platform === 'linux' && process.env.CI ? ['--no-sandbox'] : [];
+  // Those runners have no GPU either, and Chrome only falls back to software WebGL when asked.
+  const gpuArgs = process.env.CI ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
   const child = spawn(
     chrome,
     [
@@ -75,6 +77,7 @@ export async function launchChrome(extraArgs = []) {
       `--user-data-dir=${profile}`,
       '--window-size=1440,1200',
       ...sandboxArgs,
+      ...gpuArgs,
       ...extraArgs,
     ],
     { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true },
